@@ -40,7 +40,7 @@ test("examples and invalid inputs",()=>{
 });
 const pooled=text=>researchCheck("pooled-percentage-checker",text)[0];
 test("count checks distinguish rounding, missing participants and undefined rates",()=>{
-  for(const key of ["diagnostic-counts","pooled-percentage","f1-score","overlap"]){
+  for(const key of ["diagnostic-counts","pooled-percentage","f1-counts","overlap"]){
     assert.match(run(key),/Row 1 .*Matches/);
     assert.match(run(key),/Row 2 .*Check discrepancy/);
   }
