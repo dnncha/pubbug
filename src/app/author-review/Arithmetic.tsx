@@ -35,7 +35,11 @@ export default function Arithmetic({ v }: { v: Version }) {
         ({ value: { spec, result }, key }) => (
           <details key={key}>
             <summary>{spec.label}</summary>
-            <strong className={s.number}>{result}</strong>
+            {spec.method === "contrast" && spec.values.length === 8 ? (
+              <Contrast values={spec.values} />
+            ) : (
+              <strong className={s.number}>{result}</strong>
+            )}
             <p>{spec.assumption}</p>
             <small>Inputs in order · {spec.values.join(" · ")}</small>
             <Experiment spec={spec} />
@@ -52,20 +56,59 @@ export default function Arithmetic({ v }: { v: Version }) {
   );
 }
 
+function Contrast({ values }: { values: number[] }) {
+  const [a = 0, b = 0, c = 0, d = 0, e = 0, f = 0, g = 0, h = 0] = values;
+  const start = a - b - (c - d);
+  const end = e - f - (g - h);
+  return (
+    <div className={s.contrast}>
+      <table>
+        <caption>First value minus second, in the order above</caption>
+        <thead>
+          <tr>
+            <th scope="col">Difference</th>
+            <th scope="col">Baseline</th>
+            <th scope="col">Follow-up</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            ["Pair 1", a - b, e - f],
+            ["Pair 2", c - d, g - h],
+            ["Gap", start, end],
+          ].map(([label, first, last]) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              <td>{Number(Number(first).toPrecision(6))}</td>
+              <td>{Number(Number(last).toPrecision(6))}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div>
+        Change in gap <b>{Number((end - start).toPrecision(6))}</b>
+      </div>
+      <small>
+        Descriptive only. Assumes comparable groups and measurements over time.
+        Uncertainty requires additional data.
+      </small>
+    </div>
+  );
+}
 const names: Record<Calculation["method"], string[]> = {
   percent: ["Count", "Total"],
   ratio: ["Numerator", "Denominator"],
   change: ["Before", "After"],
   difference: ["First", "Second"],
   contrast: [
-    "A1",
-    "B1",
-    "A2",
-    "B2",
-    "Follow-up A1",
-    "Follow-up B1",
-    "Follow-up A2",
-    "Follow-up B2",
+    "Pair 1 · first",
+    "Pair 1 · second",
+    "Pair 2 · first",
+    "Pair 2 · second",
+    "Later pair 1 · first",
+    "Later pair 1 · second",
+    "Later pair 2 · first",
+    "Later pair 2 · second",
   ],
   sum: [],
   risk: ["Events A", "Total A", "Events B", "Total B"],
@@ -89,7 +132,7 @@ function Experiment({ spec }: { spec: Calculation }) {
         Explore a hypothetical change. The original calculation and review stay
         intact. These values are not saved.
       </small>
-      <div className={s.grid}>
+      <div className={s.scenarioInputs}>
         {values.map((entry, i) => {
           const label =
             names[spec.method][i] ??

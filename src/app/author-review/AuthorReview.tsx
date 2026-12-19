@@ -398,7 +398,10 @@ export default function AuthorReview() {
   const primaryFile = v?.files[0];
   const titleLine = primaryFile?.text.split("\n", 1)[0]?.trim() ?? "";
   const title =
-    titleLine.length > 24 && titleLine.length < 145 && !/[.!?]$/.test(titleLine)
+    titleLine.length > 12 &&
+    titleLine.length <= 300 &&
+    !/[.!]$/.test(titleLine) &&
+    !titleLine.includes(" | ")
       ? titleLine
       : primaryFile?.name;
   const noChecks = !checks?.matches.length && !checks?.flags.length;
@@ -568,36 +571,36 @@ export default function AuthorReview() {
         <span>
           <LockKeyhole size={14} /> Private workspace
         </span>
+        <Recovery
+          clearId={clearId}
+          disabled={!!busy}
+          data={{
+            history,
+            index,
+            files,
+            journal,
+            focus,
+            study,
+            prepared,
+            cached: Array.from(cache.entries()),
+          }}
+          load={(snapshot) => {
+            reset();
+            setCode("");
+            setKey("");
+            save(snapshot.history);
+            select(snapshot.index);
+            put(snapshot.files);
+            target(snapshot.journal);
+            ask(snapshot.focus);
+            describe(snapshot.study);
+            confirmStudy(false);
+            setCache(new Map(snapshot.cached));
+            const draft = snapshot.history[snapshot.index];
+            checked(draft ? local(draft.files) : undefined);
+          }}
+        />
       </div>
-      <Recovery
-        clearId={clearId}
-        disabled={!!busy}
-        data={{
-          history,
-          index,
-          files,
-          journal,
-          focus,
-          study,
-          prepared,
-          cached: Array.from(cache.entries()),
-        }}
-        load={(snapshot) => {
-          reset();
-          setCode("");
-          setKey("");
-          save(snapshot.history);
-          select(snapshot.index);
-          put(snapshot.files);
-          target(snapshot.journal);
-          ask(snapshot.focus);
-          describe(snapshot.study);
-          confirmStudy(false);
-          setCache(new Map(snapshot.cached));
-          const draft = snapshot.history[snapshot.index];
-          checked(draft ? local(draft.files) : undefined);
-        }}
-      />
       {busy && (
         <Progress label={busy} stop={() => controller.current?.abort()} />
       )}
@@ -645,7 +648,9 @@ export default function AuthorReview() {
                 <Download size={15} /> Save private history
               </button>
             </div>
-            <h1 className={s.reportTitle}>{title}</h1>
+            <h1 className={s.reportTitle} data-long={(title?.length ?? 0) > 90}>
+              {title}
+            </h1>
             {!!evaluation?.updates.length && (
               <section className={s.reassessment}>
                 <strong>After reassessment</strong>
@@ -696,10 +701,10 @@ export default function AuthorReview() {
                           <span key={kind}>
                             <b>{count}</b>{" "}
                             {kind === "Conclusion"
-                              ? "about the conclusion"
+                              ? "Conclusion"
                               : kind === "Analysis"
-                                ? "about the analysis"
-                                : "about wording"}
+                                ? "Analysis"
+                                : "Clarity"}
                           </span>
                         )
                       );

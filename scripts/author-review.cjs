@@ -79,11 +79,18 @@ const base = process.env.PUBBUG_API_URL || "http://127.0.0.1:3974";
       await btn("Clear review").click();
       await btn("Paste text").click();
       const quote = "PRIVATE-TRIAL 3 of 8 (75.0%)";
-      await page.getByLabel("Manuscript text").fill(quote);
+      const manuscriptTitle =
+        "Comparing outcomes after classroom assignment across several cohorts with different baseline characteristics and follow-up periods in a multicentre study";
+      await page
+        .getByLabel("Manuscript text")
+        .fill(manuscriptTitle + "\n" + quote);
       await btn("Check numbers and wording on this device").click();
       await page
         .getByText(/1 local check/)
         .first()
+        .waitFor();
+      await page
+        .getByRole("heading", { name: manuscriptTitle, exact: true })
         .waitFor();
       assert.deepEqual(requests, []);
       await btn("Start draft 2 from latest review").click();
@@ -234,14 +241,12 @@ const base = process.env.PUBBUG_API_URL || "http://127.0.0.1:3974";
       await page.getByText(/Local data summary/).waitFor();
       assert.equal(await page.getByText(/PRIVATE-TRIAL/).count(), 0);
       await fit();
-      await page
-        .context()
-        .route("http://127.0.0.1:3976/**", (route) =>
-          route.fulfill({
-            contentType: "text/html",
-            body: '<button onclick="opener.postMessage({kind: &quot;connected&quot;,transport: &quot;http&quot;,sessionToken:&quot;mock-session&quot;,providers:{codex:true}},&quot;*&quot;)">Approve</button>',
-          }),
-        );
+      await page.context().route("http://127.0.0.1:3976/**", (route) =>
+        route.fulfill({
+          contentType: "text/html",
+          body: '<button onclick="opener.postMessage({kind: &quot;connected&quot;,transport: &quot;http&quot;,sessionToken:&quot;mock-session&quot;,providers:{codex:true}},&quot;*&quot;)">Approve</button>',
+        }),
+      );
       const popup = page.waitForEvent("popup");
       await btn("Connect to Companion").click();
       const local = await popup;
