@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useMemo } from "react";
+import { FollowOptions, useList } from "./Following";
 import { ReaderVote } from "./ReaderVote";
 import {
   compareImpact,
@@ -36,6 +37,13 @@ import { methods, normalizeIdentifier, type ProofMethod } from "@/lib/proof";
 import { paperIdentifier } from "@/lib/domain/paper-directory";
 
 export type ExplorerCase = {
+  path: string;
+  group: string;
+  version: string;
+  eligible: boolean;
+  lead: string;
+  boundary: string;
+  source: string;
   caseId: string;
   slug: string;
   pbId?: string | undefined;
@@ -115,7 +123,7 @@ const reviewLabels = {
   pending:"Open without a recorded review"
 };
 
-type StatusFilter = "all" | CaseStatus;
+type StatusFilter = "all" | "unresolved" | CaseStatus;
 
 type SortMode =
   | "impact"
@@ -197,6 +205,8 @@ export function Explorer({
   cases: ExplorerCase[];
   comments: ExplorerComment[];
 }) {
+  const following = useList();
+  const [copy,setCopy] = useState("");
   const [expanded, setExpanded] = useState(false);
   const [ready, setReady] = useState(false);
   const [kind, setKind] = useState<"all" | EpistemicClass>("all");
@@ -213,7 +223,7 @@ export function Explorer({
   const [impactFilter, setImpactFilter] = useState<ImpactFilter>("all");
   const [journalFilter, setJournalFilter] = useState("");
   const [sortBy, setSortBy] = useState<SortMode>("impact");
-  const [showAll, setShowAll] = useState(false);
+  const [limit, setLimit] = useState(24);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -273,7 +283,7 @@ export function Explorer({
         if (record && Object.hasOwn(reviewLabels,record)) setReview(record);
         if (kindParam && Object.hasOwn(EPISTEMIC_LABELS, kindParam)) setKind(kindParam as EpistemicClass);
         const status = sParam === "verified" ? "reproduced" : sParam === "challenged" ? "disputed" : sParam;
-        if (status && Object.hasOwn(STATUS_LABELS, status)) setStatusFilter(status as CaseStatus);
+        if (status === "unresolved" || (status && Object.hasOwn(STATUS_LABELS, status))) setStatusFilter(status as CaseStatus);
       } else {
         setPreset("all");
         setImpactFilter("all");
@@ -285,6 +295,8 @@ export function Explorer({
   }, []);
 
   useEffect(() => {
+    setLimit(24);
+    setCopy("");
     if (!ready) return;
     const url = new URL(location.href);
     const filters = {
@@ -330,15 +342,20 @@ export function Explorer({
       if (!matchesTriagePreset(c as unknown as Parameters<typeof matchesTriagePreset>[0], preset)) return false;
       if (!matchesImpactFilter(c.impact, impactFilter)) return false;
       if (journalFilter && c.journal !== journalFilter) return false;
-      if (statusFilter !== "all" && c.status !== statusFilter) return false;
+      if (statusFilter === "unresolved") {
+        if (!["open","disputed","reproduced"].includes(c.status)) return false;
+      } else if (statusFilter !== "all" && c.status !== statusFilter) return false;
       if (kind !== "all" && c.epistemicClass !== kind) return false;
-      if (!q || match?.(c)) return true;
+      if (match) return match(c);
+      if (!q) return true;
       return includesQuery([
         c.caseId,
         c.slug,
         c.pbId || "",
         c.title,
         c.readingTitle,
+        c.lead,
+        c.group,
         c.journal,
         c.doi,
         c.pmid ? "PMID:" + c.pmid : "",
@@ -393,6 +410,7 @@ export function Explorer({
       if (journalFilter && (comment.meta?.journal || "") !== journalFilter) {
         return false;
       }
+      if (directId) return normalizeIdentifier(comment.doi).toLowerCase() === directId.toLowerCase();
       if (!q) return true;
       return includesQuery([
         comment.doi,
@@ -406,7 +424,7 @@ export function Explorer({
         "D-" + number,
       ].join(" "), q);
     });
-  }, [comments, group, journalFilter, q]);
+  }, [comments, group, journalFilter, q, directId]);
 
   const hasFilters = Boolean(
     method || review || q ||
@@ -418,8 +436,23 @@ export function Explorer({
       preset !== "all",
   );
   const visibleCases =
-    showAll ? matchingCases : matchingCases.slice(0, 24);
+    matchingCases.slice(0, limit);
   const totalMatches = matchingCases.length + matchingComments.length;
+
+  function download() {
+    const rows = matchingCases.map(c=>({
+      caseId:c.caseId, finding:c.readingTitle, summary:c.lead, limit:c.boundary,
+      status:SHORT_STATUS[c.status], revision:c.change, paper:c.paperTitle, doi:c.doi,
+      journal:c.journal, year:c.year || null, source:c.source,
+      url:new URL(c.path,location.origin).href
+    }));
+    const file = new Blob([JSON.stringify({retrieved:new Date().toISOString(),results:rows},null,2)],{type:"application/json"});
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(file);
+    link.download = "pubbug-findings.json";
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  }
 
   return (
     <>
@@ -491,7 +524,7 @@ export function Explorer({
               <div className="tracker-summary" role="status">
                 <span>
                   {group === "comments"
-                    ? `${totalMatches} discussion posts`
+                    ? `${Math.min(limit,totalMatches)} of ${totalMatches} discussion posts`
                     : `${visibleCases.length} of ${matchingCases.length} ${matchingCases.length === 1 ? "case" : "cases"}`}
                 </span>
                 {hasFilters && (
@@ -594,6 +627,7 @@ export function Explorer({
                   }
                 >
                   <option value="all">All statuses</option>
+                  <option value="unresolved">Unresolved</option>
                   {Object.entries(SHORT_STATUS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
                 </select>
                 <select
@@ -626,6 +660,17 @@ export function Explorer({
             </div>
           </div>
 
+          <div className="result-tools">
+            <button type="button" onClick={async()=>{
+              try {
+                await navigator.clipboard.writeText(location.href);
+                setCopy("Link copied");
+              } catch { setCopy("Copy the address from your browser."); }
+            }}>Copy search link</button>
+            {matchingCases.length>0 && <button type="button" onClick={download}>Download {matchingCases.length} {matchingCases.length===1 ? "finding" : "findings"} (JSON)</button>}
+            <a href="/?following=1">Following</a>
+            <span role="status">{copy}</span>
+          </div>
           {directId && (
             <div className="tracker-direct-bar">
               <span>
@@ -697,6 +742,19 @@ export function Explorer({
                         </>
                       )}
                     </div>
+                    <div className="tracker-control result-actions">
+                      <details>
+                        <summary>What the check found</summary>
+                        {c.lead && <p>{c.lead}</p>}
+                        {c.boundary && <p>{c.boundary}</p>}
+                        <p><strong>Where to look</strong> · {c.location}</p>
+                        <div className="result-tools">
+                          <a href={c.canonicalPath}>Read the finding</a>
+                          {/^https?:\/\//i.test(c.source) && <a href={c.source} target="_blank" rel="noreferrer">Open source ↗</a>}
+                          {c.eligible && <a href={c.path+"#verify"}>Verify or challenge</a>}
+                        </div>
+                      </details>
+                      <FollowOptions state={following} item={c} items={allCases}/>
                     <details className="tracker-control">
                       <summary>Impact and citations</summary>
                       <div className="tracker-meta">
@@ -718,6 +776,7 @@ export function Explorer({
                         <span>{DOMAIN_RISK_LABELS[c.impact.domainRisk]}</span>
                       </div>
                     </details>
+                    </div>
                   </div>
                   {isCommunityProof && (
                     <div className="tracker-control">
@@ -736,7 +795,7 @@ export function Explorer({
               );
             })}
 
-            {matchingComments.map(
+            {matchingComments.slice(0,limit).map(
               ({ number, comment, handle, created, score }) => {
                 const isAuthor =
                   comment.kind === "author-response" || comment.authorDeclared;
@@ -816,14 +875,14 @@ export function Explorer({
             )}
           </div>
 
-          {!showAll && matchingCases.length > visibleCases.length && (
+          {totalMatches > limit && (
             <div className="tracker-more">
               <button
                 type="button"
                 className="run"
-                onClick={() => setShowAll(true)}
+                onClick={() => setLimit(limit+24)}
               >
-                Show all {matchingCases.length} cases
+                Show {Math.min(24,totalMatches-limit)} more {group==="comments" ? "posts" : "findings"}
               </button>
             </div>
           )}
