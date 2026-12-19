@@ -50,6 +50,10 @@
 .case-followup > nav {
   position: sticky;
   top: 100px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  gap: 0;
   display: grid;
   font: 500 15px/1.5 var(--sans);
 }
@@ -57,13 +61,14 @@
   font: 550 13px/1.5 var(--mono);
   margin-bottom: 12px;
 }
-.case-followup > nav a {
+.case-followup > nav > a:not(.brand):not(.cta) {
+  border-radius: 0;
   padding: 9px 14px;
   border-left: 2px solid var(--line);
   text-decoration: none;
   color: var(--dim);
 }
-.case-followup > nav a:hover,
+.case-followup > nav > a[href]:hover,
 .case-followup:has(#citing-papers:target) a[href="#citing-papers"],
 .case-followup:has(#investigation:target) a[href="#investigation"],
 .case-followup:has(#discussion:target) a[href="#discussion"] {
@@ -152,9 +157,14 @@
 .case-report .report-actions, .case-report:last-of-type { margin-bottom: 20px; }
 @media (max-width: 850px) {
   .case-followup { display: block; padding-top: 24px; margin-top: 28px; }
-  .case-followup > nav { display: flex; flex-wrap: wrap; position: static; gap: 0 16px; margin-bottom: 24px; }
+  .case-followup > nav { grid-template-columns: repeat(3, minmax(0,1fr)); position: static; margin-bottom: 20px; font-size: 13px; }
   .case-followup > nav strong { display: none; }
-  .case-followup > nav a { border: 0; padding: 10px 0; }
+  .case-followup > nav > a:not(.brand):not(.cta) {
+    border: 0;
+    padding: 10px 0;
+    text-align: center;
+    white-space: normal;
+  }
 }
 @media (max-width: 600px) {
   .citation-entry > summary { grid-template-columns: 21px minmax(0,1fr) 14px; gap: 8px; padding-block: 18px; }
