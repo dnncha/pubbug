@@ -391,3 +391,22 @@ test("quoted words must be complete counts and cannot be reused or silently conv
     undefined,
   );
 });
+test("confidence intervals express the scale of a null result without assuming equivalence", () => {
+  assert.match(
+    run("means", [10, 2, 10, 10, 2, 10]),
+    /Welch 95% CI -1\.87912 to 1\.87912/,
+  );
+  assert.doesNotMatch(run("means", [1, 0, 3, 2, 0, 4]), /Welch/);
+});
+test("partial identification uses the correct populations and both extremes", () => {
+  assert.match(run("overlap", [7, 6, 10]), /3 to 6 of 10 .*7 to 10/);
+  assert.match(run("overlap", [2, 1, 10]), /0 to 1 of 10 .*2 to 3/);
+  assert.equal(run("overlap", [11, 0, 10]), undefined);
+  assert.match(
+    run("attrition", [4, 8, 10, 2, 5, 10]),
+    /observed 10 percentage points .*bounds -30 to 40/,
+  );
+  assert.match(run("attrition", [1, 2, 2, 1, 4, 4]), /bounds 25 to 25/);
+  assert.equal(run("attrition", [4, 3, 10, 1, 5, 8]), undefined);
+  assert.match(run("diagnostic", [100, 20, 90, 75]), /Youden J = 0\.65/);
+});

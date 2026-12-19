@@ -9,6 +9,15 @@ export const reanalysisInputs = {
     "Complete pairs",
   ],
   combined: [],
+  overlap: ["Count A", "Count B", "Total"],
+  attrition: [
+    "Events A",
+    "Observed A",
+    "Assigned A",
+    "Events B",
+    "Observed B",
+    "Assigned B",
+  ],
   logit: ["Coefficient", "Standard error"],
   table: [],
   proportionSize: [
@@ -28,6 +37,8 @@ export const reanalysisInputs = {
 };
 
 export const reanalysisTask = `For design-specific checks use these additional methods. All inputs must be printed in the supplied text. Never invent correlations or paired tests.
+overlap [count A,count B,total] sharp limits for the joint count and for either event in the same people when cross-classification is unknown. Use for composite outcomes or overlapping conditions.
+attrition [events A,observed A,assigned A,events B,observed B,assigned B] worst and best case risk difference for a binary endpoint with missing follow-up. Never treat a mean or a number of visits as a participant count.
 paired [mean before,SD before,mean after,SD after,n paired] bounds on SE for two measurements of the same units. Name the order. Do not mix independent groups or different follow-up populations.
 combined [mean,SD,n,mean,SD,n,...] pool disjoint subgroups, reconstruct overall mean and sample SD including between-group variation. Compare to the stated total.
 logit [logistic coefficient,standard error] recover Wald inference and odds ratio.
@@ -62,6 +73,49 @@ export function reanalyze(method: string, values: number[]) {
   const [a = 0, b = 0, c = 0, d = 0, e = 0] = values;
   const len = values.length;
   if (!values.every(Number.isFinite)) return;
+  if (
+    method === "overlap" &&
+    len === 3 &&
+    values.every(count) &&
+    c > 0 &&
+    a <= c &&
+    b <= c
+  ) {
+    const low = Math.max(0, a - (c - b)),
+      high = Math.min(a, b);
+    return (
+      "Both events · " +
+      low +
+      " to " +
+      high +
+      " of " +
+      c +
+      " · At least one · " +
+      (a - high + b) +
+      " to " +
+      (a - low + b) +
+      ". Bounds require the same population and complete classifications. Margins alone do not identify individual records."
+    );
+  }
+  if (method === "attrition" && len === 6 && values.every(count)) {
+    const f = values[5] ?? 0;
+    if (!b || !e || a > b || b > c || d > e || e > f) return;
+    const low = a / c - (f - e + d) / f;
+    const high = (c - b + a) / c - d / f;
+    return (
+      "Risk A minus B · observed " +
+      show(100 * (a / b - d / e)) +
+      " percentage points · with " +
+      (c - b) +
+      " and " +
+      (f - e) +
+      " outcomes missing, bounds " +
+      show(100 * low) +
+      " to " +
+      show(100 * high) +
+      " percentage points. Assign every missing event to B and none to A, then reverse. These bounds describe missingness only and exclude sampling uncertainty."
+    );
+  }
   if (
     method === "paired" &&
     len === 5 &&
@@ -234,7 +288,9 @@ export function reanalyze(method: string, values: number[]) {
       wilson(tp, tp + fp) +
       " · NPV " +
       wilson(tn, tn + fn) +
-      ". Wilson 95% intervals conditional on these counts. Check rounding, weighting and denominators before comparing. Rounded rates may permit multiple tables."
+      " · Youden J = " +
+      show((tp * neg - fp * b) / (b * neg)) +
+      ". Wilson 95% intervals for the four proportions conditional on these counts. Check rounding, weighting and denominators before comparing. Rounded rates may permit multiple tables."
     );
   }
   if (

@@ -27,6 +27,8 @@ export const calculation = z.object({
     "interval",
     "logInterval",
     "proportionSize",
+    "attrition",
+    "overlap",
   ]),
   values: z.array(z.number().finite()).min(1).max(24),
   sources: z
@@ -66,6 +68,24 @@ const counts = (x: number, y: number) =>
   count(x) && count(y) && x <= y && y > 0;
 const prob = (p: number) =>
   p >= 0 && p <= 1 ? (p < 1e-12 ? "< 1e-12" : "= " + show(p)) : "NaN";
+
+function welchInterval(delta: number, se: number, df: number) {
+  let lo = 0,
+    hi = 16;
+  for (let i = 0; i < 50; i++) {
+    const mid = (lo + hi) / 2;
+    if (pFromT(mid, df) > 0.05) lo = mid;
+    else hi = mid;
+  }
+  const half = hi * se;
+  return (
+    " · Welch 95% CI " +
+    show(delta - half) +
+    " to " +
+    show(delta + half) +
+    " for the mean difference. Requires independent groups. Does not reproduce a rank test or establish equivalence."
+  );
+}
 
 function estimate({ method, values }: Calculation) {
   const [a = 0, b = 0, c = 0, d = 0, e = 0, f = 0] = values;
@@ -186,7 +206,9 @@ function estimate({ method, values }: Calculation) {
     const df = (u + w) ** 2 / ((u * u) / (c - 1) + (w * w) / (f - 1));
     const extra =
       u + w > 0
-        ? " · two-sided Welch p " + prob(pFromT((a - d) / Math.sqrt(u + w), df))
+        ? " · two-sided Welch p " +
+          prob(pFromT((a - d) / Math.sqrt(u + w), df)) +
+          welchInterval(a - d, Math.sqrt(u + w), df)
         : "";
     return (
       `${a} − (${d}) = ${show(a - d)} · independent groups SE √(${b}²/${c} + ${e}²/${f}) = ${show(Math.hypot(b / Math.sqrt(c), e / Math.sqrt(f)))}` +
@@ -235,7 +257,7 @@ units.forEach((v, i) => words.set(v, i + 1));
     units.slice(0, 9).forEach((u, j) => words.set(t + "-" + u, n + j + 1));
   });
 function countSlot(method: string, index: number) {
-  if (["sum", "risk", "percent", "table"].includes(method)) return true;
+  if (["sum", "risk", "percent", "table", "attrition", "overlap"].includes(method)) return true;
   if (["combined", "means", "anova"].includes(method)) return index % 3 === 2;
   if (method === "diagnostic") return index < 2;
   return method === "paired" && index === 4;
