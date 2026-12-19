@@ -48,7 +48,7 @@ async function score(browser,width) {
       retractionChecked:i!==1,communityChecked:i!==2,findingsCount:0,openCheckCount:0,commentsCount:0,
       retracted:false,corrected:false,findings:[],paperUrl:"https://pubbug.org/paper/"+id
     }));
-    return route.fulfill({json:{results,count:3,flaggedCount:0,retractedCount:0}});
+    return route.fulfill({json:{results:records,count:3,flaggedCount:0,retractedCount:0}});
   });
   const list = page.locator("main textarea");
   const submit = page.getByRole("button",{name:"Screen papers",exact:true});
