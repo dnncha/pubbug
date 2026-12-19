@@ -25,7 +25,7 @@ export async function GET(req: NextRequest) {
     : [];
 
   const parts = [];
-  if (findings.length) parts.push(findings.length + (findings.length === 1 ? " case" : " cases"));
+  if (findings.length) parts.push(findings.length + (findings.length === 1 ? " finding" : " findings"));
   if (findings.some(c=>c.corrected)) parts.push("corrected");
   if (findings.some(c=>c.challenges)) parts.push("challenged");
   if (commComments.length) parts.push(commComments.length + (commComments.length === 1 ? " comment" : " comments"));

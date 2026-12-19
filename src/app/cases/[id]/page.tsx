@@ -16,6 +16,7 @@ import { IMPACT_OUTCOME_LABELS } from "@/lib/impact";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { notFound, permanentRedirect } from "next/navigation";
 import surveyNotes from "../../../../data/survey-notes.json";
+import { checkedOn, workbookRecheck } from "@/lib/domain/workbook-rechecks";
 import { traceFor } from "@/lib/trace-index";
 import { TraceReplay } from "@/components/TraceReplay";
 import replays from "../../../../data/workbook-replays.json";
@@ -214,6 +215,7 @@ export default async function Page({ params }: Props) {
 
   const reviewers = [...new Set(participation?.assessments.map(({entry})=>entry).filter((row) => !row.anonymous).map((row) => row.handle).filter(Boolean))];
   const trace = traceFor(c);
+  const recheck = workbookRecheck(c);
   const scene = trace && !film && !["overturned","withdrawn","retracted"].includes(c.baseStatus) ? traceScene(trace) : null;
   const visual = film || scene ? null : findingVisual(c);
   const replayMatch =
@@ -440,6 +442,7 @@ export default async function Page({ params }: Props) {
         </div>
 
         {trace && <TraceReplay trace={trace} />}
+        {recheck && <p>PubBug rechecked these cells against the original workbook on {checkedOn}. <a href={"/outcomes#file-"+c.caseId}>Inspect the automated check and shifted rows</a>.</p>}
         {c.publication && (
           <section id="case-record" className="card publication-record" aria-label="Finding record">
             <div>Reported by <a href="/@bunsen">Bunsen</a> · <time>{c.publishedAt}</time> · {c.caseId}</div>

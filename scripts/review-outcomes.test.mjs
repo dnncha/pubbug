@@ -61,3 +61,55 @@ test("RIS cites the report, never the subject paper or an anonymous member's ide
   assert.match(ris,/Agent account. Claim revision abc/);
   assert.doesNotMatch(ris,/hidden|^DO  -|^AU  - private/m);
 });
+
+test("published workbook rechecks agree with decimal replay and the one-row control",()=>{
+  const {workbookRecheck} = require("../src/lib/domain/workbook-rechecks.ts");
+  const {traceFor} = require("../src/lib/trace-index.ts");
+  const {compareRows} = require("../src/lib/traces.ts");
+  const report = require("../public/workbook-rechecks.json");
+  assert.ok(report.checks.length > 0);
+  assert.equal(new Set(report.checks.map(row=>row.caseId)).size,report.checks.length);
+  for (const row of report.checks) {
+    const item=findUnifiedCase(row.caseId);
+    const trace=traceFor(item);
+    assert.deepEqual(workbookRecheck(item),row);
+    assert.equal(workbookRecheck({...item,claimRevisionHash:"changed"}),undefined);
+    assert.equal(workbookRecheck({...item,baseStatus:"withdrawn"}),undefined);
+    for(const pair of row.comparisons){
+      const aligned = compareRows(trace,pair.columns,0);
+      assert.equal(pair.rows,aligned.length);
+      assert.equal(pair.matches,aligned.filter(r=>r.matches).length);
+      assert.equal(pair.shifted,compareRows(trace,pair.columns,1).filter(r=>r.matches).length);
+      assert.equal(pair.sharedZeros,aligned.filter(r=>Number(r.raw)===0 && Number(r.source)===0).length);
+    }
+  }
+});
+
+test("returning to a reference list compares like for like and keeps private text out of storage",()=>{
+  const {snapshot,compareWatch,readWatch}=require("../src/lib/domain/reference-watch.ts");
+  const result={query:"10.1234/xyz",title:"private title",commentsCount:1,authorResponsesCount:0,
+    retractionChecked:true,retracted:false,communityChecked:true,findings:[{id:"PB-001",revision:"abc",status:"open",title:"private title",update:"v1"}]};
+  const raw=JSON.stringify(snapshot([result],"2026-12-19T13:00:00Z"));
+  const saved=readWatch(raw);
+  assert.doesNotMatch(raw,/private title/);
+  assert.equal(readWatch("{"),null);
+  assert.equal(compareWatch(saved,[result]).changes.size,0);
+  assert.equal(compareWatch(saved,[{...result,query:"10.1234/abc"}]),null);
+  const changes = compareWatch(saved,[{...result,retracted:true,authorResponsesCount:1,findings:[{...result.findings[0],update:"v2"},{id:"PB-002"}]}]);
+  assert.deepEqual(changes.changes.get(result.query),["Retraction now flagged","Author response count changed","New finding on this list","Finding updated"]);
+  const partial=compareWatch(saved,[{...result,findings:[],commentsCount:0,retractionChecked:false,communityChecked:false}]);
+  assert.equal(partial.changes.size,0);
+  assert.equal(partial.incomplete,true);
+});
+
+test("a future withdrawal also removes the calculation from the active case and packet",()=>{
+  const {applyDecisions} = require("../src/lib/domain/decisions.ts");
+  const original = findUnifiedCase("PB-010");
+  const row = {caseId:original.caseId,revision:original.claimRevisionHash || "original",subject:"observation",target:original.question,disposition:"withdrawn",reason:"Different populations"};
+  const withdrawn=applyDecisions(original,[row]);
+  assert.ok(original.proof);
+  assert.equal(withdrawn.proof,undefined);
+  assert.equal(toInvestigationPacket(withdrawn).proof,null);
+  assert.ok(!withdrawn.evidenceBlocks.some(b=>b.proof));
+  assert.equal(findingVisual(withdrawn),null);
+});

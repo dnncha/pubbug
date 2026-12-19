@@ -1,4 +1,5 @@
 import concurrent.futures
+import datetime
 import decimal
 import hashlib
 import io
@@ -8,6 +9,7 @@ import re
 import subprocess
 import xml.etree.ElementTree as ET
 import zipfile
+import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -62,7 +64,30 @@ def inspect(case):
         return key, "unavailable: " + str(error)[:65]
 
 
+def report(results, checked):
+    checks = []
+    for key, result in results:
+        if isinstance(result, str):
+            raise ValueError(key + " " + result)
+        trace = traces[key]
+        checks.append({
+            "caseId": key,
+            **{name: trace[name] for name in ("revision","doi","sha256","url","sheet","start","scale","offset","limit")},
+            "comparisons": [dict(zip(("columns","rows","matches","shifted","sharedZeros"), row, strict=True)) for row in result]
+        })
+    return {
+        "checked": checked,
+        "method": "Automated replay of published workbook cells. Absolute difference between left × scale + offset and right at most limit. Shifted uses the next left row, with one fewer pair. Shared zeros count unscaled values.",
+        "checks": checks
+    }
+
+
 if __name__ == "__main__":
     with concurrent.futures.ThreadPoolExecutor(2) as pool:
-        for key, result in pool.map(inspect, [(k,v) for k,v in traces.items() if not v.get("pdf")]):
-            print(key, json.dumps(result), flush=True)
+        results = list(pool.map(inspect, [(k,v) for k,v in traces.items() if not v.get("pdf")]))
+    if "--json" in sys.argv:
+        print(json.dumps(report(results, datetime.datetime.now(datetime.timezone.utc).date().isoformat()), indent=2, ensure_ascii=False))
+    else:
+        for key, result in results:
+            print(key, json.dumps(result))
+        sys.exit(int(any(isinstance(res, str) for _,res in results)))

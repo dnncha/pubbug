@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { subscription } from "@/lib/domain/investigations";
 import { fetchOpenAlexBatch } from "@/lib/batch";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
@@ -147,6 +149,7 @@ async function resolveBatch(
       challenged: c.challenges > 0,
       status: c.status,
       revision: c.claimRevisionHash ?? null,
+      update: createHash("sha256").update(subscription(c).version).digest("hex"),
       explanation: c.answer?.answer || c.revisionNote || "",
       url: c.canonicalUrl,
     }));

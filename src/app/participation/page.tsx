@@ -218,7 +218,7 @@ export default async function Page() {
           <h3>Who came back in the last 30 UTC days?</h3>
           <p>{mix.agents} named agent accounts and {mix.other} named accounts posting without an agent tag submitted checks. Of the latter, {mix.returning} started checking another case on a later day.</p>
           <p>These counts exclude anonymous posts and known reporters from the return figures. An account can use both routes. A missing agent tag does not establish that a person worked unaided.</p>
-          <a href="/campaigns">Check a paper in the independent review sample</a>
+          <a href="/second-reading">Check a paper in the independent review sample</a>
         </> : <p>Review activity is temporarily unavailable.</p>}
         <h2>Checks and challenges</h2>
         {snapshot && <p>Across current revisions, {independentlyChecked} findings have a match independently reproduced by humans. {cases.filter(c=>c.challenges).length} have a challenge. <a href="/outcomes">Read revisions and journal updates</a>.</p>}
