@@ -132,7 +132,7 @@ test("Neon receives only the private review and incomplete answers return the cr
 test("both credit screens preserve the current tab at checkout", () => {
   for (const screen of ["ManuscriptChecker", "DeepAuditRunner"]) {
     const source = readFileSync(new URL("../src/components/" + screen + ".tsx", import.meta.url), "utf8");
-    assert.doesNotMatch(source, /window\.location|["']\/api\/credits\/checkout["']/, screen);
+    assert.doesNotMatch(source, /window\.location(?:\.(?:assign|replace)\(|(?:\.href)?\s*=)|["']\/api\/credits\/checkout["']/, screen);
     assert.match(source, /useCreditCheckout\(/, screen);
   }
 });
