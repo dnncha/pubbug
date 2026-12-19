@@ -77,4 +77,10 @@ test("private purchases pay for the chosen pack and only the model receives draf
   assert.equal(modelRequest.store, false);
   assert.deepEqual(ledger.map(entry => entry.op), ["credits_balance", "credits_grant", "credit_reserve", "credit_settle"]);
   assert.ok(!JSON.stringify(ledger).includes("PRIVATE-MARKER"));
+  const old = { ...metadata };
+  delete old.product;
+  await grant({ metadata: old, success_url: "https://other.invalid/notebook?checkout=success&pack=shot-1&session_id=123" });
+  assert.equal(ledger.length, 4);
+  await grant({ metadata: old, id: "cs_old", success_url: "https://pubbug.org/notebook?checkout=success&pack=shot-1&session_id={CHECKOUT_SESSION_ID}" });
+  assert.equal(ledger[4].ref, "cs_old");
 });

@@ -70,7 +70,7 @@ const base = process.env.PUBBUG_API_URL || "http://127.0.0.1:3974";
       assert.match(report, /37\.5/);
       assert.ok(requests.every(r => !r.includes("PRIVATE-TEST") && !r.includes("/api/") && !r.includes("3976")));
       assert.ok(await page.evaluate(() => !JSON.stringify([localStorage, sessionStorage]).includes("PRIVATE-TEST")));
-      await page.getByText("Clear all").click();
+      await page.getByRole("button", { name: "Clear all", exact: true }).click();
       assert.equal(await question.inputValue(), "");
       assert.equal(await page.getByRole("button", { name: "Undo", exact: true }).count(), 0);
       assert.equal(await page.getByLabel("Methods, controls and exclusions").inputValue(), "");

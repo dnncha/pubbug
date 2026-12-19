@@ -54,6 +54,7 @@ export async function POST(request: NextRequest) {
         amount_total?: number;
         currency?: string;
         mode?: string;
+        success_url?: string;
         metadata?: Record<string, string>;
       };
     };
@@ -73,13 +74,18 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ received: true, pending: true });
   }
 
-  if (session.metadata?.product !== "pubbug-credits") {
+  const metadata = session.metadata || {};
+  const legacy = !metadata.product && metadata.pubbug_handle && metadata.pack_id &&
+    ["/notebook", "/validate"].some(path => session.success_url?.startsWith(
+      `https://pubbug.org${path}?checkout=success&pack=${metadata.pack_id}&session_id=`
+    ));
+  if (!legacy && metadata.product !== "pubbug-credits") {
     return NextResponse.json({ received: true, ignored: true });
   }
-  const pack = findCreditPack(session.metadata.pack_id || "");
-  const handle = session.metadata.pubbug_handle?.trim().toLowerCase();
+  const pack = findCreditPack(metadata.pack_id || "");
+  const handle = metadata.pubbug_handle?.trim().toLowerCase();
   if (!pack || !handle || session.mode !== "payment" || session.currency !== "usd" ||
-      session.amount_total !== pack.priceCents || session.metadata.credits !== String(pack.credits)) {
+      session.amount_total !== pack.priceCents || metadata.credits !== String(pack.credits)) {
     return NextResponse.json({ error: "Unexpected credit purchase details." }, { status: 400 });
   }
   try {
