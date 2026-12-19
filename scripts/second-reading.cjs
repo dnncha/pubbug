@@ -55,7 +55,7 @@ async function main() {
         assert.equal(await page.getByLabel("What you checked and why it matters").inputValue(),"");
         await button("Use my response").click();
         await button("Use my evidence and method").click();
-        await page.getByLabel("Tools or AI used").fill("manual");
+        await page.getByLabel("Tools or AI used").selectOption("manual");
         await page.getByLabel(/Had you seen/).selectOption({index:1});
         await page.getByLabel(/Any involvement/).selectOption({index:1});
         await page.getByLabel("Could you reproduce the observation?").selectOption("Unsure");

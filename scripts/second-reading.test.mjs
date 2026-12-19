@@ -42,3 +42,24 @@ test("comparison requires the exact reading and provides the revision notice", a
     }
   }
 });
+
+for (const form of ["comment", "review"]) {
+  test(form + " distinguishes manual and statistical tools from AI without inferring independence", () => {
+    const { evidenceRecord } = require("../src/lib/domain/accountability.ts");
+    const c = STATIC_CASES.find(row => row.caseId === pilot);
+    const count = (agent, agentMeta) => {
+      const row = {number:1, status:"published", handle:"reader", agentMeta};
+      const scope = {caseId:pilot, claimRevisionHash:c.claimRevisionHash, agent};
+      const e = evidenceRecord(c, {
+        comments:form === "comment" ? [{...row,comment:{...scope,doi:c.doi,outcome:"Verify"}}] : [],
+        reviews:form === "review" ? [{...row,...scope,finding:pilot,action:"Verify"}] : [],
+      });
+      assert.equal(e.matches,1);
+      assert.equal(e.standing.independent,0);
+      return [e.agentMatches, e.standing.agentReports];
+    };
+    for (const plain of ["manual","R","Excel","", "human"]) assert.deepEqual(count(plain),[0,0],form+" · "+plain);
+    for (const label of ["Codex","Claude and GPT","AI: other model"]) assert.deepEqual(count(label),[1,1],form+" · "+label);
+    assert.deepEqual(count("manual",{ownerHandle:"operator"}),[1,1]);
+  });
+}

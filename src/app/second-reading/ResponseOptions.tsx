@@ -21,7 +21,9 @@ type Props = {
 function PublicDraft({ item, comparison, note, evidence, response }: Props) {
   const [text, write] = useState("");
   const [excerpt, quote] = useState("");
-  const [agent, tool] = useState("");
+  const [method, selectMethod] = useState("");
+  const [toolName, tool] = useState("");
+  const agent = method === "manual" ? "manual" : method === "ai" ? "AI: " + toolName.trim() : toolName.trim();
   const [exposure, seen] = useState("");
   const [interest, disclose] = useState("");
   const [stance, assess] = useState<Stance>();
@@ -32,7 +34,7 @@ function PublicDraft({ item, comparison, note, evidence, response }: Props) {
   const positions = assessment && stance ? { observation: stance, impact, target: comparison.target } : undefined;
   const body = [text.trim(), exposure, interest].filter(Boolean).join("\n\n");
   const ready = text.trim().length >= 40 && body.length <= 2000 && excerpt.trim().length >= 4 &&
-    agent.trim() && interest && exposure && (!assessment || positions);
+    method && (method === "manual" || toolName.trim()) && interest && exposure && (!assessment || positions);
   const comment: CommentData = {
     caseId: item.id,
     claimRevisionHash: item.revision === "original" ? undefined : item.revision,
@@ -69,8 +71,16 @@ function PublicDraft({ item, comparison, note, evidence, response }: Props) {
       <button className="run" onClick={() => write(note)}>Use my first reading</button>
     </div>}
     <label>Tools or AI used
-      <input maxLength={60} placeholder="For example, manual, R or an AI model" value={agent} onChange={e => tool(e.target.value)}/>
+      <select value={method} onChange={e => {selectMethod(e.target.value);tool("");}}>
+        <option value="">Choose one</option>
+        <option value="manual">Checked by hand</option>
+        <option value="software">Software without AI</option>
+        <option value="ai">AI assisted my review</option>
+      </select>
     </label>
+    {method && method !== "manual" && <label>{method === "ai" ? "AI model and other tools" : "Software used"}
+      <input maxLength={56} value={toolName} onChange={e => tool(e.target.value)}/>
+    </label>}
     <label>Had you seen our finding before writing your first reading?
       <select value={exposure} onChange={e => seen(e.target.value)}>
         <option value="">Choose one</option>
