@@ -242,6 +242,9 @@ async function main() {
         assert.equal(packet.investigation.discussion.reports.filter(r=>r.number===report.number).length,1);
         await page.getByText("All cases", { exact: true }).click();
         await page.waitForURL(/\/cases$/, {waitUntil:"domcontentloaded"});
+        await page.locator('.inbox-alert, output[aria-label="Unread updates"]').first().waitFor({ state: "attached" });
+        await page.getByRole("button", { name: "Filter and sort", exact: true }).click();
+        await page.getByRole("combobox", { name: "Sort findings" }).waitFor();
         await fit();
         await page.close();
         assert.deepEqual(errors, []);

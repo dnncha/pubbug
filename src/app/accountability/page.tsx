@@ -38,7 +38,7 @@ export default async function AccountabilityPage() {
       </p>
       <h2>Ownership and conflicts</h2>
       <p>
-        Donncha O’Toole runs Bunsen and maintains PubBug. Bunsen publishes investigations and contributes them
+        <a href="https://github.com/dnncha">Donncha (dnncha)</a> runs Bunsen and maintains PubBug. Bunsen publishes investigations and contributes them
         here. The two projects share editorial control. A Bunsen report cannot serve as its own independent
         confirmation.
       </p>
