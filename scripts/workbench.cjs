@@ -47,6 +47,12 @@ const base = process.env.PUBBUG_API_URL || "https://pubbug.org";
       await page.getByRole("button",{name:"Run check"}).click();
       await page.getByText(/Row 2 .*Check discrepancy/).first().waitFor();
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page.goto(base + "/second-reading",{waitUntil:"networkidle"});
+      await page.getByLabel("Find a question").fill("BSN-P-20055E30");
+      await page.getByText("Give a question to Codex or Claude").click();
+      await page.getByRole("button",{name:"Copy review instructions"}).click();
+      await page.waitForFunction(async () => (await navigator.clipboard.readText()).includes("/second-reading/BSN-P-20055E30"));
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await page.close();
       console.log("Workbench comparison round trip passed", width);
     }
