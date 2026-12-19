@@ -8,6 +8,7 @@ export const calculation = z.object({
     "ratio",
     "change",
     "difference",
+    "contrast",
     "sum",
     "risk",
     "means",
@@ -35,6 +36,7 @@ percent [count,total] gives percentage and descriptive Wilson interval
 ratio [numerator,denominator] includes ratios of odds ratios with shared reference
 change [before,after] relative percent change
 difference [first,second] subtraction
+contrast [A1,B1,A2,B2] gives (A1-B1)-(A2-B2). For a subgroup comparison over time, prioritize an eight-mean contrast [baseline A1,B1,A2,B2, follow-up A1,B1,A2,B2] returning the change in this interaction. State the two arms and both subgroups in order in the label. Descriptive only.
 sum [mutually exclusive counts]
 risk [events A,total A,events B,total B] crude differences, risk and odds ratios for independent groups
 Prioritize reported hypothesis tests when the required inputs are available. For ANOVA or t tests on independent groups, use summary statistics to actually reconstruct the test, even when the reported p looks plausible. Include allocation counts from Methods when explicitly confirmed for the analysis.
@@ -57,6 +59,27 @@ const prob = (p: number) =>
 function estimate({ method, values }: Calculation) {
   const [a = 0, b = 0, c = 0, d = 0, e = 0, f = 0] = values;
   const exact = (length: number) => values.length === length;
+  if (method === "contrast" && (exact(4) || exact(8))) {
+    const initial = a - b - (c - d);
+    const formula =
+      "(" + show(a - b) + ") − (" + show(c - d) + ") = " + show(initial);
+    if (exact(4))
+      return "Difference in differences · " + formula + " · Descriptive only";
+    const later = e - f - ((values[6] ?? 0) - (values[7] ?? 0));
+    return (
+      "Baseline · " +
+      formula +
+      " · Follow-up · (" +
+      show(e - f) +
+      ") − (" +
+      show((values[6] ?? 0) - (values[7] ?? 0)) +
+      ") = " +
+      show(later) +
+      " · Change in contrast = " +
+      show(later - initial) +
+      " · Descriptive only. Assumes comparable groups and measurements over time. Uncertainty requires additional data."
+    );
+  }
   if (method === "t" && exact(2) && b > 0)
     return "Two-sided t(" + b + ") = " + a + " · p " + prob(pFromT(a, b));
   if (method === "f" && exact(3) && a >= 0 && b > 0 && c > 0)

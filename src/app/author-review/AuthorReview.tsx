@@ -1199,8 +1199,8 @@ export default function AuthorReview() {
                       </label>
                     ))}
                     <p>
-                      Seven readings and an editor’s assessment will use{" "}
-                      {engine}. Allow a few minutes.
+                      Nine more requests will check the paper and prepare
+                      follow-up questions using {engine}. Allow a few minutes.
                     </p>
                     <button
                       className={s.textButton}

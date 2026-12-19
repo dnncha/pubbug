@@ -153,6 +153,8 @@ test("a detailed report survives six or more matching passages and a malformed n
     [],
   );
   assert.equal(r.issues.length, 16);
+  assert.ok(r.letter.includes("Check 0"));
+  assert.ok(r.letter.includes(issue.action));
   assert.match(r.limitations, /omitted/);
   const saved = restore(
     JSON.stringify({
@@ -299,4 +301,24 @@ test("repeat a size only when the quoted text explicitly assigns it to each grou
   assert.ok(replayGroupSize("n=16 in each group"));
   assert.equal(replayGroupSize("n = 16 total"), undefined);
   assert.equal(replayGroupSize("n = 16 per year"), undefined);
+});
+test("distinguish a post-test interaction from a change in that interaction", () => {
+  const text =
+    "At start 46.29 43.55 44.29 49.94. Later 65.13 55.58 70.11 71.83.";
+  const spec = {
+    method: "contrast",
+    label: "A vs B across strata 1 and 2",
+    assumption: "Stable strata",
+    values: [46.29, 43.55, 44.29, 49.94, 65.13, 55.58, 70.11, 71.83],
+    sources: [{ file: 0, quote: text }],
+  };
+  const result = replay([{ text }], spec);
+  assert.match(
+    result.result,
+    /8\.39.*11\.27.*Change in contrast = 2\.88.*Descriptive only/,
+  );
+  assert.equal(
+    replay([{ text }], { ...spec, values: [...spec.values.slice(0, 7), 2.88] }),
+    undefined,
+  );
 });

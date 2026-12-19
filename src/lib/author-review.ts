@@ -402,6 +402,10 @@ export async function referee(
     return [track(checked.data)];
   });
   const excluded = result.issues.length - issues.length;
+  const lead =
+    issues.find((i) => i.priority === "Conclusion") ??
+    issues.find((i) => i.priority === "Analysis") ??
+    issues[0];
   progress("Anticipating follow-up questions");
   let questions: Version["questions"];
   try {
@@ -412,7 +416,9 @@ export async function referee(
   return {
     ...result,
     letter: excluded
-      ? "Some proposed concerns could not be matched to the draft. Only those with matching passages are shown."
+      ? lead
+        ? lead.title + ". " + lead.action
+        : "No proposed concern could be verified against this draft. Check the extracted text before relying on this review."
       : result.letter,
     calculations,
     questions,
@@ -423,7 +429,8 @@ export async function referee(
     limitations:
       (excluded
         ? excluded +
-          " proposed issues omitted because details were incomplete or quotations did not match. "
+          (excluded === 1 ? " proposed issue was" : " proposed issues were") +
+          " omitted because details were incomplete or quotations did not match. "
         : "") +
       (questions === undefined ? "Follow-up questions unavailable. " : "") +
       result.limitations,
@@ -511,26 +518,6 @@ export function report(v: Version, previous: Issue[]) {
     ...assessment(v).updates.map(
       (r) => "Reassessment · " + r.title + " · " + r.decision + "\n" + r.answer,
     ),
-    ...(v.calculations || []).flatMap((c) => {
-      const check = replay(v.files, c);
-      return check
-        ? [
-            c.label +
-              " · " +
-              c.method +
-              " [" +
-              c.values.join(", ") +
-              "] · " +
-              check.result +
-              "\n" +
-              c.assumption +
-              "\n" +
-              c.sources
-                .map((e) => locate(v.files, e)?.where + " · " + e.quote)
-                .join("\n"),
-          ]
-        : [];
-    }),
     v.limitations,
     ...Object.entries(fields).map(
       ([k, label]) => label + "\n" + v.study[k as keyof Brief],
@@ -580,7 +567,41 @@ export function report(v: Version, previous: Issue[]) {
           ? "\n" + locate(v.files, c.evidence)?.where + " · " + c.evidence.quote
           : ""),
     ),
+    ...(v.calculations?.length
+      ? [
+          "Recalculated results · Check the groups, units and assumptions against the source.",
+        ]
+      : []),
+    ...(v.calculations || []).flatMap((c) => {
+      const check = replay(v.files, c);
+      return check
+        ? [
+            c.label +
+              " · " +
+              c.method +
+              " [" +
+              c.values.join(", ") +
+              "] · " +
+              check.result +
+              "\n" +
+              c.assumption +
+              "\n" +
+              c.sources
+                .map((e) => locate(v.files, e)?.where + " · " + e.quote)
+                .join("\n"),
+          ]
+        : [];
+    }),
     ...v.files.map((f) => f.name + " · " + f.coverage),
-    ...v.readings.map((r) => r.role + "\n" + r.report),
-  ].join("\n\n");
+    ...(v.readings.length
+      ? [
+          "Working notes from earlier readings · These may include objections later rejected.",
+        ]
+      : []),
+    ...v.readings
+      .filter((r) => r.role !== "Calculations")
+      .map((r) => r.role + "\n" + r.report),
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 }
