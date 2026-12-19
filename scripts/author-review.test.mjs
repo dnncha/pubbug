@@ -951,3 +951,122 @@ test("every possible small confusion matrix gives the same compatible totals as 
     assert.equal(result.split(" · ")[1].split(".")[0], totals.join(", "), key);
   }
 });
+
+test("the author report never appends declined objections or preliminary reader notes", () => {
+  const v = {
+    ...example,
+    issues: [
+      {
+        ...issue,
+        owner: "Alex",
+        draftReply: "unsubmitted reply",
+        draftEdit: "unapproved replacement",
+      },
+    ],
+    readings: [
+      { role: "Methods", report: "superseded criticism" },
+      { role: "Challenge", report: "an objection later discarded" },
+    ],
+  };
+  const out = report(v, []);
+  assert.match(out, /Alex/);
+  assert.doesNotMatch(
+    out,
+    /superseded criticism|an objection later discarded|unsubmitted reply|unapproved replacement/,
+  );
+  assert.equal(
+    restore(JSON.stringify({ format: "pubbug.author.v1", history: [v] }))[0]
+      .readings.length,
+    2,
+  );
+});
+
+test("the offline review escapes manuscript markup, links calculations to unique sources and keeps the private record separate", () => {
+  const { formattedReview } = require("@/lib/author-report");
+  const attempted =
+    '</style><img src=x onerror="bad"> & <script>bad()</script>';
+  const quote = "There were 15 events in 42 participants.";
+  const value = {
+    ...example,
+    files: [
+      {
+        ...example.files[0],
+        text: attempted + "\n" + quote + "\nPRIVATE REST",
+      },
+    ],
+    engine: attempted,
+    journal: attempted,
+    readings: [{ role: "Methods", report: "preliminary objection" }],
+    calculations: [
+      {
+        method: "percent",
+        label: attempted,
+        values: [15, 42],
+        sources: [{ file: 0, quote }],
+        assumption: "Complete follow-up",
+      },
+    ],
+    issues: [
+      {
+        ...issue,
+        title: attempted,
+        owner: attempted,
+        evidence: [{ file: 0, quote }],
+        checks: [1],
+        draftEdit: "PRIVATE EDIT",
+        draftReply: "PRIVATE REPLY",
+      },
+    ],
+  };
+  const out = formattedReview(value, [], 3);
+  assert.match(out, /Private manuscript review · Draft 3/);
+  assert.match(out, /&lt;img src=x onerror=&quot;bad&quot;&gt;/);
+  assert.match(out, /Content-Security-Policy/);
+  assert.match(out, /35\.7143%/);
+  assert.match(out, /href="#check-1"/);
+  assert.equal(out.split(quote).length, 2);
+  assert.doesNotMatch(out, /<img|<script|PRIVATE|preliminary objection/);
+  const ids = [...out.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const match of out.matchAll(/href="([^"]+)"/g)) {
+    assert.equal(match[1][0], "#");
+    assert.ok(ids.includes(match[1].slice(1)), match[1]);
+  }
+  const gone = formattedReview(
+    {
+      ...value,
+      issues: [
+        {
+          ...value.issues[0],
+          state: "Withdrawn by reviewer",
+          replies: [
+            {
+              author: "author message",
+              answer: "agreement",
+              decision: "Withdraw",
+            },
+          ],
+        },
+      ],
+    },
+    [],
+    4,
+  );
+  assert.doesNotMatch(
+    gone,
+    /There were 15|35\.7143%|author message|check-1|Original assessment/,
+  );
+  assert.match(gone, /withdrawn concern/);
+  assert.throws(
+    () =>
+      formattedReview(
+        {
+          ...value,
+          calculations: [{ ...value.calculations[0], values: [14, 42] }],
+        },
+        [],
+        1,
+      ),
+    /calculation/,
+  );
+});

@@ -658,14 +658,6 @@ export function report(v: Version, previous: Issue[]) {
         : [];
     }),
     ...v.files.map((f) => f.name + " · " + f.coverage),
-    ...(v.readings.length
-      ? [
-          "Working notes from earlier readings · These may include objections later rejected.",
-        ]
-      : []),
-    ...v.readings
-      .filter((r) => r.role !== "Calculations" && r.role !== "Reanalysis")
-      .map((r) => r.role + "\n" + r.report),
   ]
     .filter(Boolean)
     .join("\n\n");

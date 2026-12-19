@@ -46,6 +46,32 @@ const base = process.env.PUBBUG_API_URL || "http://127.0.0.1:3974";
       await page.getByText("Review suggested edit", { exact: true }).click();
       await btn("Accept edit").click();
       await page.getByLabel("Assigned to").fill("Alex");
+      const formatted = page.waitForEvent("download");
+      await btn("Download review").click();
+      const review = await formatted;
+      assert.equal(review.suggestedFilename(), "pubbug-review.html");
+      const offline = await browser.newPage({
+        viewport: { width, height: 900 },
+      });
+      const outbound = [];
+      offline.on("request", (r) => {
+        if (/^https?:/.test(r.url())) outbound.push(r.url());
+      });
+      await offline.setContent(
+        require("node:fs").readFileSync(await review.path(), "utf8"),
+      );
+      assert.match(await offline.locator("body").innerText(), /Alex/);
+      assert.match(await offline.locator("body").innerText(), /Accepted edit/);
+      await offline.locator(".index a").first().click();
+      await offline.locator("#finding-1 .links a").first().click();
+      assert.equal(await offline.evaluate(() => location.hash), "#source-1");
+      assert.ok(
+        await offline.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
+      assert.deepEqual(outbound, []);
+      await offline.close();
       const download = page.waitForEvent("download");
       await btn("Save private history").click();
       const file = await (await download).path();
