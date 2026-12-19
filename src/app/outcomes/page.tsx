@@ -3,6 +3,7 @@ import { Accountability } from "@/components/Accountability";
 import { STATIC_CASES, STATUS_LABELS } from "@/lib/ledger";
 import { buildMetadata, collectionListJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
+import { caseReading } from "@/lib/domain/case-reading";
 import { traceFor } from "@/lib/trace-index";
 
 const description="Follow corrections, retractions, author responses and revisions to scientific investigations. Inspect the evidence and rerun published comparisons.";
@@ -15,6 +16,12 @@ export default function Outcomes(){
   return <div className={styles.page}>
     <JsonLd data={collectionListJsonLd({name:"Research outcomes",description,path:"/outcomes",items:updates.map(c=>({name:c.title,path:c.canonicalPath,description:c.location}))})}/>
     <h1>What changed after publication?</h1>
+    {STATIC_CASES.filter(c=>c.answer).map(c=><article key={c.caseId} className="card">
+      <small>Challenge answered · {c.answer?.date}</small>
+      <h2><a href={c.canonicalPath+"#answer"}>{caseReading(c).title}</a></h2>
+      <p>{c.answer?.answer}</p>
+      <a href={c.answer?.source.url}>See the source</a>
+    </article>)}
     <p className="page-lead">Authors can reply, journals can correct a paper and PubBug can revise a finding. Each decision has its own record.</p>
     <p><a href="#updates">{updates.length} records with updates</a> · <a href="#workbooks">{replays.length} files to compare</a> · <a href="/participation">Participation</a></p>
     <p><a href="/accountability">Read challenges, appeals and conflict disclosures</a></p>
