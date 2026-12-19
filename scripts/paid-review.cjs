@@ -67,7 +67,7 @@ async function main() {
     const env = {
       ...process.env, PUBBUG_STORE_URL: store, PUBBUG_STORE_KEY: randomUUID(), PUBBUG_DB: db,
       PUBBUG_PORT: "3984", PUBBUG_LIVE: "0", NEXT_PUBLIC_SITE_URL: base,
-      PUBBUG_PRIVATE_GEMINI_KEY: "fixture", STRIPE_SECRET_KEY: "sk_test_fixture",
+      PUBBUG_NEON_API_KEY: "fixture", PUBBUG_NEON_PAID: "1", STRIPE_SECRET_KEY: "sk_test_fixture",
       STRIPE_WEBHOOK_SECRET: signatureKey, PUBBUG_TEST_PROVIDERS: "http://" + host + ":" + fixture.address().port,
     };
     const start = args => {
@@ -81,11 +81,12 @@ async function main() {
     browser = await chromium.launch({ args: ["--no-sandbox"] });
     const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const page = await context.newPage();
-    page.setDefaultTimeout(12000);
+    page.setDefaultTimeout(30000);
     const requests = [];
     context.on("request", r => requests.push({ url: r.url(), data: r.postData() || "" }));
     await context.route("https://checkout.stripe.com/**", route => route.fulfill({ contentType: "text/html", body: "<title>Stripe fixture</title>" }));
-    await page.goto(base + "/notebook", {waitUntil:"networkidle"});
+    await page.goto(base + "/notebook", {waitUntil:"load"});
+    await page.getByRole("tab", {name: /Pay per check/}).waitFor();
     const input = page.getByLabel("Results excerpt");
     await input.fill(draft);
     await page.getByText("Review notes and manual checks").click();

@@ -93,9 +93,13 @@ test("Neon receives only the private review and incomplete answers return the cr
     globalThis.fetch = original;
   });
   process.env = {
-    PUBBUG_PRIVATE_GEMINI_KEY: "neon-fixture", PUBBUG_PRIVATE_OPENAI_KEY: "unused",
+    PUBBUG_NEON_API_KEY: "neon-fixture", PUBBUG_PRIVATE_OPENAI_KEY: "unused",
     PUBBUG_STORE_KEY: "ledger-fixture", PUBBUG_STORE_URL: "https://ledger.invalid",
   };
+  const { getManagedAiCapabilities } = require("@/lib/managed-ai");
+  assert.equal(getManagedAiCapabilities().managedAiConfigured, false);
+  process.env.PUBBUG_NEON_PAID = "1";
+  assert.equal(getManagedAiCapabilities().standardModelLabel, "Google Gemini 4 Neon");
   const draft = "PRIVATE-MARKER Unpublished test draft.";
   const ledger = [];
   const calls = [];
