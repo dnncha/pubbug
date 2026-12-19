@@ -309,8 +309,8 @@ export async function challenge(
     .object({
       decision: z.enum(["Withdraw", "Uphold", "Uncertain"]),
       answer: required,
-      file: z.unknown(),
-      quote: z.unknown(),
+      file: z.unknown().optional(),
+      quote: z.unknown().optional(),
     })
     .parse(json(await ask(request(task, { ...packet, issue: i, author }))));
   const ref = citation.safeParse(r);
