@@ -52,3 +52,10 @@ test("qualifiers, line wrapping, grouped counts and partial equations", () => {
   assert.ok(rows[2].edit.corrected.endsWith("3 of\n8 (37.5%) returned."));
   for (const text of ["In 2020, p = .03.", "2 + 3 * 4 = 20", "3 + 4 = 7 + 1", "t(28) = 1.20, p = 1e-4", "3.5 of 8 (75%)", "3 of 8 (75%) and ".repeat(13)]) assert.equal(one(text).state,"empty",text);
 });
+
+test("denominator first in a cohort sentence keeps the author's wording and spacing", () => {
+  const text = "Of the 80 patients, 20 ( 30 % ) returned. Among 30 adults, 15 (50%) responded.";
+  const rows = checkResults(text);
+  assert.deepEqual(rows.map(row=>row.state),["flag","match"]);
+  assert.equal(rows[0].edit.corrected,text.replace("30 %","25.0 %"));
+});

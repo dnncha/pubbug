@@ -27,9 +27,8 @@ const arithmeticPattern = /(?<![\w.,+−×*/÷=-])(-?\d{1,9}(?:\.\d{1,6})?)\s*([
 
 function arithmetic(match: RegExpExecArray): Check {
   const line = match[0];
-  if (!match[1]) return unknown("Check the format of this result.");
   const [, left, sign, right, reported] = match;
-  if (!sign || !reported) return;
+  if (!sign || !reported) return unknown("Check the format of this result.");
   const method = operators[sign.toLowerCase() as keyof typeof operators];
   if (method === "ratio" && Number(right) === 0) return unknown("You can’t divide by zero.");
   try {
@@ -95,19 +94,23 @@ function probability(match: RegExpExecArray): Check {
   };
 }
 
+const cohortPattern = /\b(?:of|among)\s+(?:the\s+)?(\d{1,7})\s+(?:participants|patients|respondents|subjects|cases|children|adults|people|studies|samples|trials)\s*,\s*(\d{1,7})\s*\(\s*(\d{1,3}(?:\.\d{1,6})?)\s*%\s*\)/gi;
+
 function percentage(match: RegExpExecArray): Check {
-  const {calculation, message} = checkPercentage(match[0], match.input.slice(Math.max(0,match.index-80),match.index));
+  const countText = /^(?:of|among)/i.test(match[0]) ? match[2] + " of " + match[1] + " (" + match[3] + "%)" : match[0];
+  const {calculation, message} = checkPercentage(countText, match.input.slice(Math.max(0,match.index-80),match.index));
   if (!calculation) return unknown(message);
   return {
     state:calculation.mismatch ? "flag" : "match",
     message,
     detail:calculation.formula + " " + calculation.display + "% · Reported " + calculation.reported + "%. Assumes an unweighted count.",
-    edit:calculation.mismatch ? {suggestion:calculation.suggestion + "%", corrected:calculation.corrected} : undefined,
+    edit:calculation.mismatch ? {suggestion:calculation.suggestion + "%", corrected:match[0].replace(/\d+(?:\.\d+)?(?=\s*%)/,calculation.suggestion)} : undefined,
   };
 }
 
 const detectors = [
   [percentagePattern, percentage],
+  [cohortPattern, percentage],
   [arithmeticPattern, arithmetic],
   [confidenceIntervalPattern, confidenceInterval],
   [probabilityPattern, probability],
@@ -115,8 +118,9 @@ const detectors = [
 
 type Finding = Check & {start:number; excerpt:string; line:number};
 
+const notice = (message:string) => [{...unknown(message), start:0, excerpt:"", line:1}];
+
 export function checkResults(text: string): Finding[] {
-  const notice = (message:string) => [{...unknown(message), start:0, excerpt:"", line:1}];
   if (text.length > 2000) return notice("Use up to 2,000 characters, or open the private draft checker.");
   if (!text.trim()) return notice("Paste a paragraph or choose an example.");
   const found: Finding[] = [];
@@ -125,6 +129,7 @@ export function checkResults(text: string): Finding[] {
       const start = match.index;
       const excerpt = match[0];
       const before = text.slice(0,start);
+      if (pattern === cohortPattern && /\b(?:out|more than|less than|at least|at most)\s*$/i.test(before)) continue;
       if (pattern === arithmeticPattern && /[+−×*/÷=-][ \t]*$/.test(before)) continue;
       if (found.length === 12) return notice("Found more than 12 results. Try a shorter passage or open the private draft checker.");
       const result = check(match);
@@ -133,5 +138,5 @@ export function checkResults(text: string): Finding[] {
     }
   }
   if (!found.length) return notice("No check recognized. Try an example or use whole counts like 3 of 8 (75%).");
-  return found.sort((a,b) => a.start-b.start);
+  return found.toSorted((a,b) => a.start-b.start);
 }

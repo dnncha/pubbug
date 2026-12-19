@@ -3,7 +3,7 @@ import { calculate } from "../proof";
 
 export const sampleResult = "3 of 8 (75.0%) responded.";
 
-export const percentagePattern = /(?<![\w.,/+−–-])((?:\d{1,3}(?:,\d{3}){1,2}|\d{1,7}))\s*(?:\/|\b(?:out\s+)?of\b)\s*((?:\d{1,3}(?:,\d{3}){1,2}|\d{1,7}))\s*\(\s*(\d{1,3}(?:\.\d{1,6})?)\s*%\s*\)/gi;
+export const percentagePattern = /(?<![\w.,/+−–-])((?:\d,\d{3},\d{3}|\d{1,3},\d{3}|\d{1,7}))\s*(?:\/|\b(?:out\s+)?of\b)\s*((?:\d,\d{3},\d{3}|\d{1,3},\d{3}|\d{1,7}))\s*\(\s*(\d{1,3}(?:\.\d{1,6})?)\s*%\s*\)/gi;
 
 export function checkPercentage(text: string, prefix = "") {
   if (!text.trim()) return { message: "Enter a result like 3 of 8 (75.0%)." };
