@@ -750,3 +750,56 @@
     font-size: 14px;
   }
 }
+.saveLine,
+.recovery {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  margin: 10px 0 16px;
+}
+.recovery,
+.reassessment {
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  background: var(--wash);
+  border-radius: 14px;
+}
+.recovery .actions {
+  margin: 0;
+}
+.recovery small {
+  flex-basis: 100%;
+}
+.root .saveLine summary,
+.root .reassessment summary {
+  color: var(--accent);
+}
+.root .saveLine button {
+  min-height: 32px;
+}
+.reassessment details,
+.setup {
+  margin-top: 14px;
+}
+.reassessment p,
+.number {
+  display: block;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.number {
+  font-variant-numeric: tabular-nums;
+}
+.changes blockquote {
+  margin: 14px 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent);
+  font-family: var(--serif);
+  white-space: pre-wrap;
+}
+.changes blockquote small {
+  font-family: var(--sans);
+}
