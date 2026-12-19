@@ -205,7 +205,7 @@ export function Explorer({
   const available = useMemo(()=>Object.entries(methods).flatMap(([key,[label]])=>{
     const count = allCases.filter(c=>c.proofMethod===key).length;
     return count ? [{key,label,count}] : [];
-  }).sort((a,b)=>a.label.localeCompare(b.label)),[allCases]);
+  }).toSorted((a,b)=>a.label.localeCompare(b.label)),[allCases]);
   const [query, set] = useState("");
   const [group, setGroup] = useState<GroupKey>("all");
   const [preset, setPreset] = useState<TriagePresetId>("all");

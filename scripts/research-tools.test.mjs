@@ -38,13 +38,13 @@ test("examples and invalid inputs",()=>{
   assert.throws(()=>researchCheck("meta-analysis-calculator","1,0\n2,1"));
   assert.throws(()=>researchCheck("duplicate-spectrum-checker","1,\n2,3"));
 });
+const pooled=text=>researchCheck("pooled-percentage-checker",text)[0];
 test("count checks distinguish rounding, missing participants and undefined rates",()=>{
   for(const key of ["diagnostic-counts","pooled-percentage","f1-score","overlap"]){
     assert.match(run(key),/Row 1 .*Matches/);
     assert.match(run(key),/Row 2 .*Check discrepancy/);
   }
   assert.match(run("participant-flow"),/3 unaccounted/);
-  const pooled=text=>researchCheck("pooled-percentage-checker",text)[0];
   assert.match(pooled("1,10,0,6,6.2"),/tie rounding/);
   assert.match(pooled("1,10,0,6,6.3"),/Matches/);
   assert.match(pooled("1,10,0,6,6.20"),/discrepancy/);

@@ -1,4 +1,4 @@
-type Table = { columns: string[]; counts: number; rates: string[]; calculate: (a:number,b:number,c:number,d:number)=>number[][] };
+type Table = { columns: string[]; counts: number; rates: string[]; calculate: (a:number,b:number,c:number,d:number)=>[number,number][] };
 
 const tables: Record<string,Table> = {
   "participant-flow-checker": {
@@ -39,7 +39,8 @@ function compare(label:string,n:number,d:number,printed:string) {
 
 export function tableCheck(slug:string,text:string) {
   if (!Object.hasOwn(tables,slug)) return null;
-  const table = tables[slug]!;
+  const table = tables[slug];
+  if (!table) return null;
   const rows = text.trim().split(/\r?\n/);
   if (rows.length>1000) throw new Error("Check up to 1,000 rows at once.");
   return rows.flatMap((line,index)=>{
@@ -59,6 +60,6 @@ export function tableCheck(slug:string,text:string) {
     }
     if (slug==="overlap-checker" && c>Math.min(a,b)) throw new Error(row+" has more shared items than the smaller set.");
     if (slug==="pooled-percentage-checker" && (a>b || c>d)) throw new Error(row+" has more events than participants in a group.");
-    return table.calculate(a,b,c,d).map(([n,den],i)=>row+" · "+compare(table.rates[i]!,n!,den!,rates[i]!));
+    return table.calculate(a,b,c,d).map(([n,den],i)=>row+" · "+compare(table.rates[i] ?? "Rate",n,den,rates[i] ?? ""));
   });
 }
