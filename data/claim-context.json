@@ -2,28 +2,28 @@
   "BSN-P-3FB31568": {
     "revision": "123a9356e46f7aff6b6f3eddf81cc6b858af79fb5d326ab300fa39378608cf35",
     "topic": "Cancer research",
-    "question": "Do the matching plots prove fraud?",
+    "question": "Do the matching liver cancer plots prove fraud?",
     "limit": "The dots match. That leaves Figure 4A unable to support the single-gene claim on its own. The match cannot establish intent.",
     "check": "Compare the isolated dots in Figures 3A and 4A. The original plotting data and the intended caption could distinguish a misplaced panel from a problem with the analysis."
   },
   "BSN-P-23D59126": {
     "revision": "ceec465e2f18af41b3b4d5c5dc07451bf48a55f8b016313db94d0104d1976101",
     "topic": "Cancer research",
-    "question": "Can one pair of images settle the whole study?",
+    "question": "What does the overlap in the bowel cancer images tell us?",
     "limit": "The overlap concerns one tissue example. It cannot tell us whether the other samples were scored correctly or why the images match.",
     "check": "Compare the small clusters of nuclei in Figure 8A, Case 1. Nearby tissue sections can look alike. The slides and stain records could distinguish separate sections from a labeling error."
   },
   "BSN-P-86450DD0": {
     "revision": "746bc39445f576d15418a6e535ebd58f2fb64d3777050a7f8052a5bea96a8d85",
     "topic": "Vaccine trials",
-    "question": "Did the trial fail to show protection?",
-    "limit": "The uncertainty concerns ICU admission, an exploratory outcome with one event. The trial measured symptomatic COVID-19 separately as its primary outcome.",
+    "question": "What did the AZD1222 trial find about protection?",
+    "limit": "The trial estimated 74% efficacy against symptomatic COVID-19 (95% confidence interval 65.3% to 80.5%). One ICU admission leaves that separate outcome uncertain.",
     "check": "Read the interval for ICU admission alongside the interval for symptomatic disease. The single admission gives little precision about intensive care. It cannot settle the other outcome."
   },
   "BSN-P-D58EA847": {
     "revision": "8caf3f54796beb339b311a7192051112a0f04851caee9962cebb22989ff7a6b0",
     "topic": "Vaccine trials",
-    "question": "Did the extra events happen to vaccine recipients?",
+    "question": "Whose counts disagree in the BBIBP-CorV trial?",
     "limit": "Both counts are for placebo groups. The discrepancy cannot tell us how many vaccine recipients had severe events.",
     "check": "In Table 5, compare the four placebo rows with their total. Ask for a tally of people and a separate tally of events over the same 28 days. One person can have several events."
   },
