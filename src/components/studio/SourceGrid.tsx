@@ -21,7 +21,7 @@ export function SourceGrid({table, compact = false}: {table:SourceTable; compact
   if (compact) return (
     <dl className={styles.values} aria-label={location} aria-live="polite">
       {columns.map(({name,id},i)=><div key={id}>
-        <dt>{name}</dt><dd>{row.cells[i] || "—"}</dd>
+        <dt>{!i && row.above ? "Group above" : name}</dt><dd>{row.cells[i] || (!i && row.above) || "—"}</dd>
       </div>)}
     </dl>
   );

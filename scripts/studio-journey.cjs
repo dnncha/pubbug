@@ -16,14 +16,20 @@ async function checkMenu(page, width) {
     }));
     assert.deepEqual(clashes, [], "Menu descriptions need their own aligned line at " + width);
   };
-  if (width >= 1024) {
+  if (width > 760) {
     await checkItems();
     const shape = await menu.evaluate(el => {
       const groups = [...el.querySelectorAll(".nav-section")];
       const panel = el.querySelector(".nav-menu-panel");
-      return [new Set(groups.map(g => g.getBoundingClientRect().top)).size, panel.scrollHeight > panel.clientHeight, panel.getBoundingClientRect().left < 0];
+      return {
+        rows:new Set(groups.map(g => g.getBoundingClientRect().top)).size,
+        scrolls:panel.scrollHeight > panel.clientHeight,
+        fits:panel.getBoundingClientRect().left >= 0 && panel.getBoundingClientRect().right <= innerWidth && panel.scrollWidth <= panel.clientWidth,
+      };
     });
-    assert.deepEqual(shape, [1,false,false], "All desktop groups and links fit at " + width);
+    assert.ok(shape.fits,"Menu fits at "+width);
+    assert.equal(shape.rows,width >= 960 ? 1 : 2);
+    if (width >= 960) assert.equal(shape.scrolls,false,"All desktop groups and links fit at "+width);
     assert.deepEqual(await page.locator("nav > a[aria-current=page]").allTextContents(), ["Following"]);
   } else {
     await menu.getByRole("link",{name:"Following",exact:true}).waitFor();
@@ -151,7 +157,7 @@ async function lookupJourney(page) {
     if (calls===2) return route.fulfill({status:429,body:"Unavailable"});
     await route.fulfill({json:{paper:{
       doi:"10.1000/demo", title:"Two source passages", fullTextExcerpt:source, fullTextSource:"Abstract only", updates:[]
-    },existingFindings:[]}});
+    },existingFindings:[{id:"PB-003"}]}});
   });
   const launched = page.waitForRequest("**/api/audit");
   await button("Load paper").click();
@@ -164,6 +170,9 @@ async function lookupJourney(page) {
   await page.getByRole("alert").filter({hasText:"Too many paper lookups"}).waitFor();
   await button("Load paper").click();
   await page.locator(".paper-heading").getByText(/Abstract only/).waitFor();
+  await button("1 existing report").click();
+  await page.getByRole("link",{name:"PB-003",exact:true}).waitFor();
+  await page.getByRole("tab",{name:/^Checks/}).click();
   await page.getByRole("button",{name:/Group size.*GA/}).click();
   assert.equal(await page.locator("mark.studio-mark-active").innerText(),"GA (N=52)");
   await page.getByRole("tab",{name:/^Checks/}).click();
@@ -190,6 +199,28 @@ async function lookupJourney(page) {
   assert.equal(calls,3);
 }
 
+async function predictionTable(page) {
+  const button = name => page.getByRole("button",{name,exact:true}).first();
+  const source = "precision\trecall\tF1\tAUC\t\nRF\tNI\t0.94±0.06\t0.90±0.08\t0.93±0.07\t0.78±0.15\t\n\tI\t0.41±0.08\t0.87±0.05\t0.65±0.08\t\t";
+  await button("New audit").click();
+  if (!await page.getByLabel("Paper or table text").isVisible()) await button("Paste text / table").click();
+  await page.getByLabel("Paper or table text").fill(source);
+  await button("Open in Studio").click();
+  await button("Next calculation").click();
+  const panel = page.getByRole("complementary",{name:"Paper inspector"});
+  await panel.getByText("Group above",{exact:true}).waitFor();
+  await panel.getByText("≤ 0.563",{exact:true}).waitFor();
+  assert.match(await page.locator(".thread-context tr[aria-current=true]").innerText(),/0\.65±0\.08/);
+  for (const width of [1280,390,320]) {
+    await page.setViewportSize({width,height:840});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),"F1 table fits at "+width);
+  }
+  await button("Pin to Findings").click();
+  await button("Retain").click();
+  await button("Locate").click();
+  assert.match(await page.locator("mark.studio-mark-active").innerText(),/0\.65±0\.08/);
+}
+
 (async () => {
   const browser = await chromium.launch({ args: ["--no-sandbox"] });
   try {
@@ -197,7 +228,7 @@ async function lookupJourney(page) {
     page.setDefaultTimeout(12000);
     page.setDefaultNavigationTimeout(60000);
     await page.goto(base + "/?following=1",{waitUntil:"networkidle"});
-    for (const width of [1304,1024,390,320]) {
+    for (const width of [1304,1024,960,959,768,761,760,390,320]) {
       await page.setViewportSize({width,height:840});
       await checkMenu(page,width);
     }
@@ -205,6 +236,7 @@ async function lookupJourney(page) {
     console.log("Menu groups, labels, keyboard focus, active page and local following passed");
     await sourceReview(page);
     await lookupJourney(page);
+    await predictionTable(page);
     console.log("Studio source alignment, worksheet, calculator guards, privacy, exports and responsive layouts passed");
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -2391,7 +2391,11 @@ export function Studio({
               </div>
               {!session.practice && <div className="studio-paper-meta-row">
                 {session.isRetracted && <span className="pill pill-retracted">Retracted</span>}
-                {session.existing.length > 0 && <span className="pill pill-challenge">{session.existing.length} existing reports</span>}
+                {session.existing.length > 0 && <button type="button" className="chip-btn" onClick={()=>{
+                  setShowInspector(true);
+                  setInspectorTab("paper");
+                  setMobilePane("inspector");
+                }}>{session.existing.length === 1 ? "1 existing report" : session.existing.length + " existing reports"}</button>}
                 <WorkflowSelect value={session.workflow || workflowMode} onChange={handleSelectWorkflow} disabled={busy || Boolean(session.assignment)}/>
                 <button
                   type="button"

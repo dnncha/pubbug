@@ -150,7 +150,7 @@ export function ThreadView({
   onDualBlind: () => void;
   onStopRun: (jobId?: string) => void;
   onImportManualResponse: (rawText: string, mode: Review["mode"]) => void;
-  onJumpToQuote: (quote: string) => void;
+  onJumpToQuote: (quote: string, position?: number) => void;
   onChallengeDraft: (draft: Draft, originProvider: Provider) => void;
   manifest?: ModelManifest | undefined;
 }) {
@@ -431,7 +431,7 @@ export function ThreadView({
                           key={dKey}
                           report={d}
                           text={session.text}
-                          onJump={() => onJumpToQuote(d.excerpt)}
+                          onJump={position => onJumpToQuote(d.excerpt,position)}
                           challengeLabel={
                             otherProvider
                               ? `Challenge with ${PROVIDER_NAMES[otherProvider]}`
@@ -783,7 +783,7 @@ function ProofCard({
 }: {
   report: Draft;
   text: string;
-  onJump: () => void;
+  onJump: (position: number) => void;
   challengeLabel: string;
   canChallenge: boolean;
   onChallenge: () => void;
@@ -800,7 +800,7 @@ function ProofCard({
       <p className="proof-assumption">{report.assumption}</p>
 
       <div className="forensic-actions">
-        <button type="button" className="chip-btn" disabled={!span} onClick={onJump}>
+        <button type="button" className="chip-btn" disabled={!span} onClick={()=>span && onJump(span.start)}>
           <Crosshair size={12} />
           Locate in paper
         </button>

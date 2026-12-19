@@ -3,7 +3,7 @@ import { calculate, methods, type Proof, type ProofResult } from "./proof";
 import { runStatCheckSummary, type StatisticReading } from "./forensics/statcheck";
 import { checkNumbers } from "./forensics/numbers";
 import { runGrimSummary } from "./forensics/grim";
-import { tablePercentages, type SourceTable } from "./studio-tables";
+import { tableF1, tablePercentages, type SourceTable } from "./studio-tables";
 import type { ForensicHit, Paper } from "./studio";
 
 const probabilityTests = new Set(["t", "F", "chi2", "r", "z"]);
@@ -52,10 +52,19 @@ export function calculationLabels(proof: Proof, result: ProofResult = calculate(
   const printed = (p ? "p " : "") + (operator !== "=" || p ? operator + " " : "") + reported + (percent ? "%" : "");
   const places = reported.split(".")[1]?.length ?? 0;
   const exact = Number(result.result) === Number(reported);
-  const computed = method === "percent" && exact ? Number(result.result).toFixed(places) + "%" :
+  const computed = method === "f1Bound" && result.result.startsWith("≤ ")
+    ? "≤ " + roundBoundUp(result.result.slice(2), Math.max(4, places + 2))
+    : method === "percent" && exact ? Number(result.result).toFixed(places) + "%" :
     p ? "p ≈ " + result.result : percent && !result.result.includes("%")
     ? result.result.replace(/\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi, "$&%") : result.result;
   return {reported:printed, computed, formula:result.formula};
+}
+
+function roundBoundUp(value: string, places: number) {
+  const [whole,fraction = ""] = value.split(".");
+  if (fraction.length <= places) return value;
+  const last = Number(whole + fraction.slice(0,places)) + Number(/[1-9]/.test(fraction.slice(places)));
+  return String(last / 10 ** places);
 }
 
 export function percentageReadings(text: string) {
@@ -96,6 +105,10 @@ export function groupEvidence(source:string, excerpt:string, proof:Proof) {
 
 export function proofProblem(excerpt: string, proof: Proof, source = excerpt, offset = 0) {
   const text = normalized(excerpt);
+  if (proof.method === "f1Bound" && (/[\t|;]/.test(excerpt) || (excerpt.includes(",") && !/precision/i.test(excerpt)))) {
+    const row = tableF1(source).find(item => item.position === offset && item.excerpt === excerpt && agrees(item.proof,proof));
+    return row ? row.limit : "Check the column headings, class and printed precision. Quote the full row with precision, recall and F1.";
+  }
   if (proof.method === "percent") {
     if (/[\t|,;]/.test(excerpt)) {
       const row = tablePercentages(source).find(item => item.position >= offset && item.position + item.excerpt.length <= offset + excerpt.length && agrees(item.proof,proof));
@@ -227,6 +240,14 @@ export function readCalculations(paper: Pick<Paper, "text" | "doi">) {
     record("arithmetic",row.position,row.excerpt,row.proof,
       `The table gives ${count} events out of ${total}. Confirm the column definitions and any exclusions in the footnotes.`,
       row.limit || tableLimit(row.proof),undefined,row.table);
+  }
+  for (const row of tableF1(text)) {
+    const [precision, recall] = row.proof.inputs;
+    const above = row.table.rows[row.table.active]?.above;
+    record("arithmetic",row.position,row.excerpt,row.proof,
+      (above ? `The row above says “${above}”. Confirm that the label carries over. ` : "") +
+      `Precision ${precision} and recall ${recall} bound mean F1 only for the same class, runs and weights. Check how the scores were averaged.`,
+      row.limit,undefined,row.table);
   }
   for (const {excerpt,proof,assumption} of sourceNumbers(text)) {
     if (proof.method === "percent") continue;

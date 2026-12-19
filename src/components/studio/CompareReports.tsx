@@ -5,7 +5,7 @@ import { PROVIDER_SHORT, ensureThreads, draftEvidence, getReviewDrafts, type Rev
 
 export function CompareReports({session, jump, open}: {
   session: Session;
-  jump: (quote: string) => void;
+  jump: (quote: string, position?: number) => void;
   open: (review: Review) => void;
 }) {
   const [expanded, expand] = useState(false);
@@ -67,7 +67,7 @@ export function CompareReports({session, jump, open}: {
                 {labels && <code>{labels.formula} → {labels.computed} (reported {labels.reported})</code>}
                 <p>{draft.assumption}</p>
                 <small>{problem ? problem : same ? "Same passage and calculation in both" : "No exact match in the other report"}</small>
-                {span && <button className="chip-btn" onClick={() => jump(draft.excerpt)}>Show passage</button>}
+                {span && <button className="chip-btn" onClick={() => jump(draft.excerpt,span.start)}>Show passage</button>}
               </section>;
             })}
             <p><b>Limitations</b> {report.limitations || "None supplied"}</p>

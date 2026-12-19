@@ -343,9 +343,9 @@ export function PaperInspector({
               {session.existing.length > 0 && (
                 <div className="paper-existing-row">
                   <AlertTriangle size={13} />
-                  <span>Already reported:</span>
+                  <span>Existing reports</span>
                   {session.existing.map((id) => (
-                    <a key={id} href={"/pcve/" + id}>
+                    <a key={id} href={"/pcve/" + encodeURIComponent(id)}>
                       {id}
                     </a>
                   ))}
@@ -600,7 +600,7 @@ export function PaperInspector({
                           type="button"
                           className="chip-btn"
                           disabled={!entry.located}
-                          onClick={() => onJumpToQuote(entry.draft.excerpt)}
+                          onClick={() => onJumpToQuote(entry.draft.excerpt,entry.span?.start)}
                         >
                           <Crosshair size={12} />
                           Locate

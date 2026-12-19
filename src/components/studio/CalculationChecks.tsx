@@ -2,6 +2,7 @@
 
 import { ArrowRight, Calculator, CheckCircle2, CircleHelp, FileSearch, MessageSquare, Pin, ScanSearch } from "lucide-react";
 import { draftEvidence, findingKey, type Session, type StudioScan } from "@/lib/studio";
+import type { CalculationReading } from "@/lib/studio-evidence";
 import type { Draft } from "@/lib/proof";
 import { SourceGrid } from "./SourceGrid";
 import { WorkbookCheck } from "./WorkbookCheck";
@@ -16,7 +17,7 @@ export function CalculationComparison({reported, computed, formula}: {
   return <div className={styles.math}>
     <dl>
       <div><dt>Reported</dt><dd>{reported}</dd></div>
-      <div><dt>Recalculated</dt><dd>{computed}</dd></div>
+      <div><dt>{computed.startsWith("≤ ") ? "Upper bound" : "Recalculated"}</dt><dd>{computed}</dd></div>
     </dl>
     {formula && <code>{formula}</code>}
   </div>;
@@ -30,6 +31,13 @@ const outcomes = [
 
 function phrase(value: number, singular: string, plural: string) {
   return `${value} ${value === 1 ? singular : plural}`;
+}
+
+function optionText(entry: CalculationReading) {
+  const row = entry.table?.rows[entry.table.active];
+  if (!row) return entry.excerpt.slice(0,100);
+  const data = row.cells.filter(Boolean).join(" / ");
+  return "Line " + row.line + " · " + (row.above ? "Below " + row.above + " · " : "") + data.slice(0,80);
 }
 
 export function CalculationChecks({
@@ -95,7 +103,7 @@ export function CalculationChecks({
         <button type="button" className="run" aria-label="Previous calculation" disabled={!index}
           onClick={() => selectReading(rows[index-1]?.id ?? "")}><ArrowRight size={16}/></button>
         <select aria-label="Calculation to inspect" value={readingId} onChange={event => selectReading(event.target.value)}>
-          {rows.map((entry,i) => <option key={entry.id} value={entry.id}>{i+1} of {rows.length} · {entry.table ? "Line " + entry.table.rows[entry.table.active]?.line + " · " + entry.table.rows[entry.table.active]?.cells.join(" / ").slice(0,80) : entry.excerpt.slice(0,100)}</option>)}
+          {rows.map((entry,i) => <option key={entry.id} value={entry.id}>{i+1} of {rows.length} · {optionText(entry)}</option>)}
         </select>
         <button type="button" className="run" aria-label="Next calculation" disabled={index === rows.length-1}
           onClick={() => selectReading(rows[index+1]?.id ?? "")}><ArrowRight size={16}/></button>

@@ -95,7 +95,7 @@ export function StudioLauncher({
             <form className={`studio-paste-box ${styles.paste}`} onSubmit={event => {event.preventDefault();onOpen();}}>
               <label>Paper or table text
                 <textarea rows={4} disabled={busy} value={text} onChange={event => onText(event.target.value)}
-                  placeholder="Paste a result or a table with Count, Total and Percent columns." />
+                  placeholder="Paste a result or a table with column headers, such as Count, Total and Percent." />
               </label>
               <label>Title (optional)
                 <input value={title} disabled={busy} onChange={event => onTitle(event.target.value)} placeholder="e.g. Follow-up, Table 1" />

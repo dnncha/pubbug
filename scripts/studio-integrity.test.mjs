@@ -272,3 +272,64 @@ test("a named group needs a second, locatable source passage for its denominator
   }
   assert.ok(studio.draftEvidence(text,{...reading.draft,proof:{...reading.draft.proof,inputs:[66]}}).problem);
 });
+
+test("repeated table rows keep their own line and column definitions after retention", () => {
+  const row = "A,3,8,75.0";
+  const text = ["Arm,Age,Total,Percent",row,"","Arm,Count,Total,Percent",row].join("\n");
+  const source = {...paper,text};
+  const hit = studio.scanStudioSource(source).hits[0];
+  assert.equal(hit.draft.location,"Table row · line 5");
+  const start = text.lastIndexOf(row);
+  const [entry] = studio.findings(decided(hit.draft,"retain",source));
+  assert.equal(entry.decision,"retain");
+  assert.equal(entry.span.start,start);
+  assert.ok(studio.exportDossierMarkdown(decided(hit.draft,"retain",source)).includes("offsets "+start+" to "+text.length));
+  assert.ok(studio.draftEvidence(text,{...hit.draft,location:"Table row · line 2"}).problem);
+  assert.ok(studio.draftEvidence(text,{...hit.draft,location:"Table row · line 6"}).problem);
+});
+
+test("the injury prediction table checks the central values on each class row", () => {
+  const text = "precision\trecall\tF1\tAUC\t\nDT\tNI\t0.96±0.05\t0.87±0.09\t0.91±0.04\t0.76±0.12\t\n\tI\t0.50±0.11\t0.80±0.07\t0.64±0.10\t\t\nRF\tNI\t0.94±0.06\t0.90±0.08\t0.93±0.07\t0.78±0.15\t\n\tI\t0.41±0.08\t0.87±0.05\t0.65±0.08\t\t";
+  const source = {...paper,text};
+  const scan = studio.scanStudioSource(source);
+  assert.equal(scan.calculations.length,4);
+  const last = scan.calculations.at(-1);
+  assert.equal(last.table.rows[last.table.active].line,5);
+  assert.equal(last.table.rows[last.table.active-1].cells[0],"RF");
+  assert.equal(last.outcome,"flagged");
+  assert.deepEqual(last.draft.proof,{method:"f1Bound",inputs:[.41,.87,2],reported:"0.65",operator:"="});
+  assert.match(last.computed,/^≤ 0\.563/);
+  assert.match(last.detail,/weights/);
+  assert.equal(studio.draftEvidence(text,last.draft).problem,"");
+  assert.equal(text.slice(last.position,last.position+last.excerpt.length),last.excerpt);
+  assert.equal(scan.calculations[0].outcome,"consistent");
+  assert.match(studio.exportWorkflowReport(decided(last.draft,"retain",source),"peer-review"),/0\.65/);
+  for (const changed of [
+    text.replace("recall\tF1","F1\trecall"),
+    text.replace("precision","median precision"),
+    text.replace("precision","specificity"),
+    text.replace("0.41±0.08","0.41±0.09"),
+  ]) assert.ok(studio.draftEvidence(changed,last.draft).problem,changed);
+  for (const inputs of [[.08,.87,2],[.41,.05,2],[.41,.87,3]]) {
+    assert.ok(studio.draftEvidence(text,{...last.draft,proof:{...last.draft.proof,inputs}}).problem);
+  }
+});
+
+test("F1 table checks abstain on ambiguous groups, scale, spread, precision and weighting", () => {
+  const header = "Model,Class,F1 score,Precision,Recall";
+  const clean = header+"\nRF,I,0.65,0.41,0.87\nRF,NI,0.56,0.41,0.87";
+  assert.deepEqual(studio.scanStudioSource({...paper,text:clean}).calculations.map(row=>row.outcome),["flagged","consistent"]);
+  for (const text of [
+    "Precision\tRecall\tF1\n0.01\t0.41\t0.87\t0.65",
+    "Class\tPrecision\tRecall\tF1\nI\t0.41\t0.87\t0.65\t0.05",
+    header+"\nRF,I,0.65,0.4,0.87",
+    header+"\nRF,I,0.65,41%,0.87",
+    header+"\nRF,I,0.65,0.41±0.08,0.87",
+    "Median scores\n"+clean,
+    "Standard deviations\n"+clean,
+    "Different averaging weights by metric\n"+clean,
+    "Precision,Recall,F1,F1\n0.41,0.87,0.65,0.56",
+    "Precision,Recall,Macro F1\n0.41,0.87,0.65",
+    "Precision,Recall,F1\n0.41,0.87,1.20",
+  ]) assert.equal(studio.summarizeVerification({...paper,text}).flagged,0,text);
+});

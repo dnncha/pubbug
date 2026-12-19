@@ -375,7 +375,7 @@ export const SAMPLE_PAPERS: {
   {
     id: "doi-ml",
     label: "Predicting soccer injuries with GPS",
-    subtitle: "Prediction results · 10.1371/journal.pone.0201264",
+    subtitle: "Precision, recall and F1 · 10.1371/journal.pone.0201264",
     doi: "10.1371/journal.pone.0201264",
   },
   {
@@ -986,9 +986,24 @@ export function findQuoteSpan(
   return null;
 }
 
-export function draftEvidence(text: string, draft: Pick<Draft, "excerpt" | "proof">) {
+function tableSpan(text: string, excerpt: string, line: number) {
+  let start = 0;
+  for (let i=1; i<line; i++) {
+    const newline = text.indexOf("\n",start);
+    if (newline < 0) return null;
+    start = newline + 1;
+  }
+  const end = text.indexOf("\n",start);
+  const row = text.slice(start,end < 0 ? text.length : end);
+  if (!excerpt || row.trim() !== excerpt) return null;
+  start += row.indexOf(excerpt);
+  return {start,end:start + excerpt.length};
+}
+
+export function draftEvidence(text: string, draft: Pick<Draft, "excerpt" | "proof"> & {location?:string}) {
   const { excerpt, proof } = draft;
-  const span = findQuoteSpan(text, excerpt);
+  const line = draft.location?.match(/^Table row · line ([1-9]\d*)$/)?.[1];
+  const span = line ? tableSpan(text,excerpt,Number(line)) : findQuoteSpan(text, excerpt);
   if (!span) return { span, problem: "This quote is missing from the loaded source. Include the exact result in context." };
   try {
     const run = calculate(proof);
@@ -1033,7 +1048,7 @@ export function findings(session: Session) {
     const {span, problem, groupQuote} = draftEvidence(session.text,draft);
     const located = !!span;
     return {
-      key, draft, sources: [...sources], located, groupQuote,
+      key, draft, sources: [...sources], located, groupQuote, span,
       problem, paired: !problem && blind.size >= 2,
       decision: problem && session.decisions?.[key] === "retain" ? "pending" : session.decisions?.[key] || "pending",
     };
@@ -1251,8 +1266,7 @@ export function exportDossierMarkdown(session: Session, retainedOnly = false, sc
   if (allDrafts.length > 0) {
     lines.push(`## Reviewed and proposed calculations (${allDrafts.length})`, "");
     lines.push("Check the source, denominator and assumptions before drawing conclusions.", "");
-    allDrafts.forEach(({ sources, draft, decision, problem, groupQuote }, idx) => {
-      const span = findQuoteSpan(session.text, draft.excerpt);
+    allDrafts.forEach(({ sources, draft, decision, problem, groupQuote, span }, idx) => {
       let calcSummary = "";
       try {
         const labels = calculationLabels(draft.proof);
