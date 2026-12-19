@@ -18,7 +18,7 @@ export const researchTools = [
     related:"/cases?group=diagnostic",next:"Read findings about prediction"
   },
   {
-    slug:"f1-score-checker",title:"F1, precision and recall checker",
+    slug:"f1-counts-checker",title:"F1, precision and recall checker",
     description:"Rebuild a classifier’s scores from its confusion matrix.",
     input:"Enter true positives, false positives, false negatives, F1, precision and recall in that order. Use commas or tabs and one row per class. Enter scores as percentages without the % sign, keeping the reported precision.",
     example:"40,10,20,72.7,80,66.7\n40,10,20,75.0,80,66.7",
@@ -33,7 +33,7 @@ export const researchTools = [
     example:"60,40,30,60,42.9\n60,40,30,60,50.0",
     method:"Dice counts the shared items twice and divides by the sum of both sizes. Jaccard divides the intersection by the union, here 30/70.",
     limits:"Use counts of distinct items or binary pixels on the same grid. Soft masks, smoothing and per-image averaging change these formulas.",
-    related:"/tools/f1-score-checker",next:"Check classification scores"
+    related:"/tools/f1-counts-checker",next:"Check classification scores"
   },
   {
     slug:"pooled-percentage-checker",title:"Combined percentage checker",

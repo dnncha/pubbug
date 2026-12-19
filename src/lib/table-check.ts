@@ -10,7 +10,7 @@ const tables: Record<string,Table> = {
     rates:["Sensitivity","Specificity","Accuracy","Positive predictive value","Negative predictive value"],
     calculate:(tp,fp,fn,tn)=>[[tp,tp+fn],[tn,tn+fp],[tp+tn,tp+fp+fn+tn],[tp,tp+fp],[tn,tn+fn]]
   },
-  "f1-score-checker": {
+  "f1-counts-checker": {
     columns:["True positives","False positives","False negatives"], counts:3,
     rates:["F1","Precision","Recall"],
     calculate:(tp,fp,fn)=>[[2*tp,2*tp+fp+fn],[tp,tp+fp],[tp,tp+fn]]

@@ -53,5 +53,5 @@ test("count checks distinguish rounding, missing participants and undefined rate
   assert.throws(()=>pooled("11,10,0,6,50"));
   assert.throws(()=>researchCheck("overlap-checker","5,6,6,50,50"));
   assert.throws(()=>researchCheck("participant-flow-checker","10,-2,2,10"));
-  assert.throws(()=>researchCheck("f1-score-checker","1,0,0,100,100,"));
+  assert.throws(()=>researchCheck("f1-counts-checker","1,0,0,100,100,"));
 });

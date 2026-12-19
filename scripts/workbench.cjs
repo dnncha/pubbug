@@ -42,7 +42,7 @@ const base = process.env.PUBBUG_API_URL || "https://pubbug.org";
       await page.waitForURL(/review=human/);
       await page.getByRole("button",{name:"Clear filters"}).click();
       await page.waitForURL(base + "/cases");
-      await page.goto(base + "/tools/f1-score-checker");
+      await page.goto(base + "/tools/f1-counts-checker");
       await page.getByRole("button",{name:"Load example"}).click();
       await page.getByRole("button",{name:"Run check"}).click();
       await page.getByText(/Row 2 .*Check discrepancy/).first().waitFor();
