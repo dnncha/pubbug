@@ -2,6 +2,7 @@ import { useState } from "react";
 import { locate, type Issue, type Version } from "@/lib/author-review";
 import styles from "./review.module.css";
 
+const pct = (v: number) => Number((100 * v).toFixed(2));
 function Sensitivity({ demo }: { demo: boolean }) {
   const [values, set] = useState(
     demo ? ["84", "100", "120", "84", "120"] : ["", "", "", "", ""],
@@ -21,7 +22,7 @@ function Sensitivity({ demo }: { demo: boolean }) {
     a <= b &&
     b <= c &&
     d <= e;
-  const pct = (v: number) => Number((100 * v).toFixed(2));
+
   return (
     <details open={demo} className={styles.box}>
       <summary>Test an assumption about missing outcomes</summary>
@@ -73,7 +74,7 @@ function Sensitivity({ demo }: { demo: boolean }) {
             />
           </label>
           {[(a + extra) / c, d / e].map((rate, i) => (
-            <div className={styles.plot} key={i}>
+            <div className={styles.plot} key={i ? "control" : "treatment"}>
               {i ? "B" : "A"}
               <div>
                 <div style={{ width: rate * 100 + "%" }} />
@@ -115,7 +116,7 @@ export default function Findings({ v, update, rebut, connected }: Props) {
                 type="button"
                 aria-pressed={index === n}
                 onClick={() => select(n)}
-                key={n}
+                key={item.title + n}
               >
                 <small>
                   {item.priority} · {item.state}
@@ -154,15 +155,17 @@ function IssueView({
   connected: boolean;
 }) {
   const [answer, set] = useState("");
-  const first = i.evidence[0]!;
-  const [edit, revise] = useState(i.accepted || i.edit || first.quote);
+  const first = i.evidence[0];
+  const [edit, revise] = useState(i.accepted || i.edit || first?.quote || "");
+  if (!first) return null;
   return (
     <section>
       <h2>{i.title}</h2>
       {i.evidence.map((e, n) => {
-        const span = locate(v.files, e)!;
+        const span = locate(v.files, e);
+        if (!span) return null;
         return (
-          <details key={n} className={styles.quote} open={n === 0}>
+          <details key={e.quote + n} className={styles.quote} open={n === 0}>
             <summary>
               {span.where}
               {!span.unique ? " · first of several matches" : ""}
@@ -266,7 +269,7 @@ function IssueView({
       <details className={styles.box} open={!!i.replies.length}>
         <summary>Challenge this concern</summary>
         {i.replies.map((r, n) => (
-          <div key={n}>
+          <div key={r.answer + n}>
             <p>{r.author}</p>
             <b>{r.decision}</b>
             <p>{r.answer}</p>

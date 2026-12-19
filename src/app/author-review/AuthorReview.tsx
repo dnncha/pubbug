@@ -36,13 +36,14 @@ function download(name: string, text: string) {
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
 function local(files: Source[]) {
-  return inspect([files[0]!.text], false);
+  return inspect([(files[0] ?? empty).text], false);
 }
 function localIssues(files: Source[], checks: ReturnType<typeof local>) {
   return checks.flags
     .filter(
       (f) =>
-        f.quote.trim().length >= 5 && files[0]!.text.includes(f.quote.trim()),
+        f.quote.trim().length >= 5 &&
+        (files[0] ?? empty).text.includes(f.quote.trim()),
     )
     .map((f) =>
       track({
@@ -82,7 +83,7 @@ export default function AuthorReview() {
   const cache = useRef(new Map<string, string>());
   const top = useRef<HTMLDivElement>(null);
   const picker = useRef<HTMLInputElement>(null);
-  const manuscript = files[0]!;
+  const manuscript = files[0] ?? empty;
   const connected = consent && Boolean(api ? key.trim() : token);
   const packet = { files, journal, focus, study };
   const size = files.reduce((n, f) => n + f.text.length, 0);
@@ -90,7 +91,8 @@ export default function AuthorReview() {
   const ready = !!manuscript.text.trim() && size <= 160000;
   useEffect(() => {
     try {
-      connect(sessionStorage.getItem("pubbug-companion-session") || "");
+      const saved = sessionStorage.getItem("pubbug-companion-session");
+      if (saved) queueMicrotask(() => connect(saved));
     } catch {}
     return () => controller.current?.abort();
   }, []);
@@ -109,7 +111,8 @@ export default function AuthorReview() {
     warn("");
   }
   function show(items: Version[], n: number) {
-    const item = items[n]!;
+    const item = items[n];
+    if (!item) return;
     checked(local(item.files));
     save(items);
     select(n);
@@ -247,7 +250,7 @@ export default function AuthorReview() {
             comparisons: previous.map((i, n) => ({
               index: n,
               status: "Cannot tell" as const,
-              reason: sources[0]!.text.includes(i.evidence[0]!.quote)
+              reason: manuscript.text.includes(i.evidence[0]?.quote ?? "")
                 ? "The original passage still appears. Check the context."
                 : "The wording changed or disappeared. Check whether the concern was addressed.",
             })),
@@ -271,10 +274,16 @@ export default function AuthorReview() {
     return run(
       "Checking your reply against the supplied files",
       async (signal) => {
-        const item = v!.issues[n]!;
-        const { files, journal, focus, study } = v!;
+        const item = v?.issues[n];
+        if (!item || !v) return;
+
         const reply = await challenge(
-          { files, journal, focus, study },
+          {
+            files: v.files,
+            journal: v.journal,
+            focus: v.focus,
+            study: v.study,
+          },
           item,
           text,
           reviewer(signal),
@@ -466,8 +475,8 @@ export default function AuthorReview() {
                   onChange={(e) => show(history, +e.target.value)}
                 >
                   {history.map((h, n) => (
-                    <option key={n} value={n}>
-                      Draft {n + 1} · {h.files[0]!.name}
+                    <option key={h.engine + n} value={n}>
+                      Draft {n + 1} · {h.files[0]?.name}
                     </option>
                   ))}
                 </select>
@@ -504,7 +513,7 @@ export default function AuthorReview() {
               </summary>
               <p>{checks.coverage} Confirm each assumption before revising.</p>
               {[...checks.flags, ...checks.matches].map((f, n) => (
-                <p key={n}>
+                <p key={f.where + n}>
                   <b>
                     {n < checks.flags.length ? "Check" : "Match"} · {f.where} ·{" "}
                     {f.label}
@@ -535,7 +544,7 @@ export default function AuthorReview() {
                   ),
               )}
               {v.files.map((f, n) => (
-                <details key={n}>
+                <details key={f.name + n}>
                   <summary>
                     {f.name} · {f.coverage}
                   </summary>
@@ -705,7 +714,7 @@ export default function AuthorReview() {
                   characters across all files
                 </small>
                 {files.slice(1).map((f, n) => (
-                  <details className={s.box} key={n}>
+                  <details className={s.box} key={f.name + n}>
                     <summary>
                       {f.name} · {f.coverage}
                     </summary>

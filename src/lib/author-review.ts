@@ -137,10 +137,11 @@ export function locate(files: Source[], ref: Concern["evidence"][number]) {
   };
 }
 export function edited(v: Version) {
-  const text = v.files[0]!.text;
+  const text = v.files[0]?.text ?? "";
   const changes = v.issues
     .flatMap((i) => {
-      const ref = i.evidence[0]!;
+      const ref = i.evidence[0];
+      if (!ref) throw Error("Missing source passage.");
       const span = locate(v.files, ref);
       if (!i.accepted) return [];
       if (ref.file !== 0 || !span?.unique)
@@ -153,7 +154,7 @@ export function edited(v: Version) {
         },
       ];
     })
-    .sort((a, b) => b.start - a.start);
+    .toSorted((a, b) => b.start - a.start);
   let edge = text.length,
     result = text;
   for (const c of changes) {
@@ -229,15 +230,15 @@ export async function referee(
   const readings: Version["readings"] = [];
   for (const [role, job] of Object.entries(roles)) {
     progress("Reading " + (readings.length + 1) + " of 7 · " + role);
-    const report = await ask(
+    const reading = await ask(
       request(
         job +
           " Work independently. In at most 180 words, report only material concerns, exact supporting passages with file index (0 is manuscript), the strongest defense and what you could not verify. Say if no concern survives.",
         packet,
       ),
     );
-    if (!report.trim()) throw Error(role + " returned no review.");
-    readings.push({ role, report });
+    if (!reading.trim()) throw Error(role + " returned no review.");
+    readings.push({ role, report: reading });
   }
   progress("Checking objections against the sources");
   const task =
