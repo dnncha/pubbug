@@ -7,15 +7,20 @@ async function main() {
     const local = base === "http://127.0.0.1:3973" && process.env.PUBBUG_DB;
     const consensus = local ? await require("./consensus.cjs")() : null;
     for (const width of [390, 1280]) {
-      const page = await browser.newPage({ viewport: { width, height: 860 } });
       const errors = [];
-      page.setDefaultTimeout(12000);
-      page.setDefaultNavigationTimeout(45000);
-      page.on("response", async (r) => {
-        if (r.url().endsWith("/api/account") && r.status() >= 400)
-          console.log("Account response", r.status(), (await r.json()).error);
-      });
-      page.on("pageerror", (e) => { console.error(page.url(), e.message); errors.push(page.url() + " " + e.message); });
+      async function openJourney(name) {
+        console.log("Starting", name, width);
+        const tab = await browser.newPage({ viewport: { width, height: 860 } });
+        tab.setDefaultTimeout(12000);
+        tab.setDefaultNavigationTimeout(45000);
+        tab.on("pageerror", (e) => errors.push(tab.url() + " " + e.message));
+        tab.on("requestfinished", (request) => {
+          const duration = request.timing().responseEnd;
+          if (duration > 3000) console.log("Slow request", Math.round(duration), new URL(request.url()).pathname);
+        });
+        return tab;
+      }
+      let page = await openJourney(local ? "source review" : "case search");
       const fit = async () =>
         assert.ok(
           await page.evaluate(
@@ -159,7 +164,9 @@ async function main() {
           "Published, attributed, notified and cited source review at",
           width,
         );
-        await page.context().clearCookies();
+        await page.close();
+        page = await openJourney("discussion");
+        await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
         await page.goto(base + "/checks", { waitUntil: "networkidle" });
         await fit();
         await page.getByRole("button", { name: "Data" }).click();
@@ -230,12 +237,10 @@ async function main() {
         await page.getByText("All cases", { exact: true }).click();
         await page.waitForURL(/\/cases$/, {waitUntil:"domcontentloaded"});
         await fit();
-        await page.context().clearCookies();
-      }
-      if (local && process.env.PUBBUG_CHECKS_ONLY === "1") {
-        assert.deepEqual(errors, []);
         await page.close();
-        continue;
+        assert.deepEqual(errors, []);
+        if (process.env.PUBBUG_CHECKS_ONLY === "1") continue;
+        page = await openJourney("case search");
       }
       await page.goto(base, { waitUntil: "networkidle" });
       await fit();
@@ -360,6 +365,8 @@ async function main() {
         await consensus.finish();
         await fit();
       }
+      await page.close();
+      page = await openJourney("calculators");
       await page.goto(base + "/tools", { waitUntil: "networkidle" });
       await page.locator('.calc-directory a[href="/tools/grim-test"]').click();
       await page.waitForLoadState("networkidle");
@@ -401,7 +408,8 @@ async function main() {
       }
       await page.goto(base + "/agents", { waitUntil: "networkidle" });
       await fit();
-      await page.goto(base + "/supplements", { waitUntil: "networkidle" });
+      await page.goto(base + "/supplements", { waitUntil: "domcontentloaded" });
+      await page.getByText("Try NumPy seed(42) demo").waitFor();
       await fit();
       await page.getByText("Try NumPy seed(42) demo").click();
       await page.getByText(/PRNG sequence match/).waitFor();
