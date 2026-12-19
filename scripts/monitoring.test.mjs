@@ -12,6 +12,19 @@ const now=Date.now();
 const query="10.1000/abc";
 const row={query,communityChecked:true,retractionChecked:true,retracted:false,commentsCount:0,authorResponsesCount:0,findings:[]};
 
+test("the composer restores the exact draft before any prefill, with no global drafts on records or replies",()=>{
+  const {commentDraftKeys}=require("../src/lib/domain/comment-drafts.ts");
+  const key="pubbug_comment_"+query;
+  for (const [args,expected,scoped] of [
+    [[],key,false],[["case","v2"],key+"_case_v2",false],
+    [[undefined,undefined,3],key+"_3",true],[[undefined,undefined,3,7],key+"_3_reply_7",true],
+    [["case","v2",undefined,7],key+"_case_v2_reply_7",true]
+  ]) {
+    const keys=commentDraftKeys(query.toUpperCase(),...args);
+    assert.deepEqual(keys,scoped?[expected]:[expected,"pubbug_prefill_comment","pubbug_resubmit_comment"]);
+  }
+});
+
 test("a retired comparison seeds exactly its three sibling calculators and never returns as a live test",()=>{
   const data=buildMonitoring(STATIC_CASES,empty,[]);
   assert.equal(data.cases.length,STATIC_CASES.length);

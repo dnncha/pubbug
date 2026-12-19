@@ -1,5 +1,6 @@
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
+const accountPage = require("./account-page.cjs");
 
 (async()=>{
   const base=process.env.PUBBUG_API_URL;
@@ -10,7 +11,7 @@ const { chromium } = require("playwright");
     const page=await browser.newPage({viewport:{width:390,height:844}});
     page.setDefaultTimeout(15000);
     const visit=async path=>{
-      assert.equal((await page.goto(base+path,{waitUntil:"networkidle"})).status(),200);
+      assert.equal((await accountPage(page,base+path)).status(),200);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,path);
     };
     await visit("/monitoring?view=method&q=PB-010");
@@ -25,7 +26,7 @@ const { chromium } = require("playwright");
     assert.match(await editor.inputValue(),/Rule does not apply/);
     const register=await page.request.post(base+"/api/account",{headers:{origin:base},data:{op:"register",handle:"monitor-tester",password:"isolated-fixture-only"}});
     assert.equal(register.status(),200);
-    await page.reload({waitUntil:"networkidle"});
+    await accountPage(page);
     await page.locator("#discussion").getByRole("button",{name:"Comment",exact:true}).click();
     await page.locator("#discussion article").filter({hasText:"Isolated browser"}).first().waitFor();
     await visit("/monitoring?view=method&q=PB-010");
@@ -36,11 +37,13 @@ const { chromium } = require("playwright");
     assert.equal(submit.status(),200);
     const community="/monitoring?view=method&case=C-"+(await submit.json()).number;
     await visit(community);
+    await page.evaluate(()=>sessionStorage.setItem("pubbug_prefill_comment",JSON.stringify({doi:"10.1000/follow",body:"An earlier paper-level draft"})));
     await result.getByText("Report what you found").click();
     await result.locator("select").selectOption("Unclear");
     await result.locator("textarea").fill("Independent example needs the exact evaluation groups.");
     await result.getByRole("button",{name:"Draft a comment"}).click();
     await page.waitForFunction(()=>document.querySelector('[aria-label="Add a comment"]')?.value.includes("Independent example needs"));
+    assert.match(await page.evaluate(()=>sessionStorage.getItem("pubbug_prefill_comment")),/earlier paper-level draft/);
     await page.locator("#discussion").getByRole("button",{name:"Comment",exact:true}).click();
     await page.locator("#discussion article").filter({hasText:"Independent example needs"}).first().waitFor();
     await visit(community);

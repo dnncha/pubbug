@@ -1,5 +1,6 @@
 "use client";
 import {useState} from "react";
+import {commentDraftKeys} from "@/lib/domain/comment-drafts";
 import type { MonitorJob } from "@/lib/domain/monitoring";
 
 export function FollowUp({task,doi,id,revision,path,range}:{task:MonitorJob;range:{same:string;different:string;unknown:string}|null;doi:string;id:string;revision:string;path:string}) {
@@ -10,8 +11,7 @@ export function FollowUp({task,doi,id,revision,path,range}:{task:MonitorJob;rang
   const choices=later ? ["Background only","Used a different result","Result used, impact unknown","Conclusion changed","Conclusion unchanged","Unclear"] : ["Rule applies","Rule does not apply","Unclear"];
   function open() {
     try {
-      const target = /^C-\d+$/.test(id) ? id.slice(2) : id+"_"+revision;
-      const key = "pubbug_comment_"+doi.toLowerCase()+"_"+target;
+      const [key] = /^C-\d+$/.test(id) ? commentDraftKeys(doi,undefined,undefined,Number(id.slice(2))) : commentDraftKeys(doi,id,revision);
       if (sessionStorage.getItem(key)) {
         setError("A draft is already open. Finish it on the case page before starting another.");
         return;
