@@ -43,7 +43,7 @@ async function score(browser,width) {
   const posts = [];
   await page.route("**/api/lookup",route=>{
     posts.push(route.request().postDataJSON().identifiers);
-    const results = [doi,"10.1234/other","10.1234/last"].map((id,i)=>({
+    const records = [doi,"10.1234/other","10.1234/last"].map((id,i)=>({
       doi:id,query:id,title:["Reference A","Reference B","Reference C"][i],journal:"Example",year:2024,
       retractionChecked:i!==1,communityChecked:i!==2,findingsCount:0,openCheckCount:0,commentsCount:0,
       retracted:false,corrected:false,findings:[],paperUrl:"https://pubbug.org/paper/"+id

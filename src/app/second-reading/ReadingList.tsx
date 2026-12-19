@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import type { Reading } from "@/lib/domain/second-reading";
 import s from "./reading.module.css";
 
-export function ReadingList({ items }: { items: Reading[] }) {
+export function ReadingList({ items, initial }: { items: Reading[]; initial:string }) {
   const [drafts,setDrafts] = useState(new Set<string>());
   const [resume,onlyDrafts] = useState(false);
   useEffect(()=>{
@@ -22,7 +22,7 @@ export function ReadingList({ items }: { items: Reading[] }) {
   const [year,setYear] = useState("");
   const [selected,select] = useState("");
   const [field, choose] = useState("");
-  const [query, search] = useState("");
+  const [query, search] = useState(initial);
   const [sample, limit] = useState(false);
   const identifier = searchIdentifier(query).toLowerCase();
   const words = query.toLowerCase().trim().split(/\s+/);

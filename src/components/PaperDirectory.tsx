@@ -90,7 +90,7 @@ export function PaperDirectory({ browsePapers, coverage, weekly, following, find
   }
   const isReport = publicSource(query) || (!id && (/^https?:\/\//i.test(query) || /[.!?]\s+[A-Z]/.test(query) || /\d+\s+(?:of|out of)\s+\d+\s*\(/i.test(query) || query.length>180) && !results.length);
   const searching = browse || Boolean(query.trim());
-  const action = blind && results.length ? "Show questions" : isReport ? "Check claim" : open ? "Open paper" : query.trim() ? "Show results" : "Find a paper";
+  const action = blind && results.length ? "Show papers" : isReport ? "Check claim" : open ? "Open paper" : query.trim() ? "Show results" : "Find a paper";
   return (
     <div className={styles.directory}>
       {draft !== null && <div hidden={!audit}><AuditDesk key={draft} initial={draft} items={findings} close={back}/></div>}
@@ -156,14 +156,14 @@ export function PaperDirectory({ browsePapers, coverage, weekly, following, find
             )}
           </div>}
         </div>
-        {results.some(row=>row.questions.length>0) && <label className={styles.blind}>
+        {(blind || results.some(row=>row.questions.length>0)) && <label className={styles.blind}>
           <input type="checkbox" checked={blind} onChange={event=>hideFindings(event.target.checked)}/>
           Hide findings while I check the paper
         </label>}
         {!live && <p role="status">Community reviews are unavailable. Showing saved records only.</p>}
         {results.slice(0,limit).map(row => (
           <article key={row.id} className={styles.paperResult}>
-          <a href={paperLink(row.id)} className={styles.row}>
+          <a href={blind ? "/second-reading?q="+encodeURIComponent(row.id) : paperLink(row.id)} className={styles.row}>
             <span className={styles.journal}>{row.journal || "Paper record"}{row.year > 0 && <small>{row.year}</small>}</span>
             <span>
               <strong>{row.title}</strong>

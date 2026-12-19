@@ -184,8 +184,8 @@ export default async function Page() {
             {label:"Independent human reproduction recorded",value:independentlyChecked},
           ].map(({label,value})=><div key={label}>
             <span>{label}</span>
-            <strong>{value == null || !cases.length ? "Unavailable" : value+" / "+cases.length+" · "+(value*100/cases.length).toFixed(1)+"%"}</strong>
-            {value != null && cases.length>0 && <meter aria-label={label} min={0} max={cases.length} value={value}/>}
+            <strong>{typeof value !== "number" || !cases.length ? "Unavailable" : value+" / "+cases.length+" · "+(value*100/cases.length).toFixed(1)+"%"}</strong>
+            {typeof value === "number" && cases.length>0 && <meter aria-label={label} min={0} max={cases.length} value={value}/>}
           </div>)}
         </div>
         <a href="/second-reading">Read a source before seeing PubBug’s answer →</a>
