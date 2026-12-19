@@ -1,12 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, LockKeyhole } from "lucide-react";
-import {
-  compareResults,
-  nextStep,
-  uses,
-  type Use,
-} from "@/lib/domain/reliance";
+import { compareResults, nextStep, uses, type Use } from "@/lib/domain/reliance";
 import { ReviewActions } from "./ReviewActions";
 import s from "./ResearchSupport.module.css";
 
@@ -28,8 +23,7 @@ function Reliance({ item }: { item: Context }) {
   const [after, setAfter] = useState("");
   const [note, edit] = useState("");
   const step = use && nextStep(use, item.journal, item.inactive);
-  const numbers =
-    use === "number" && !item.inactive && item.journal !== "Paper retracted";
+  const numbers = use === "number" && !item.inactive && item.journal !== "Paper retracted";
   const comparison = numbers && compareResults(before, after);
   function save() {
     if (!use) return;
@@ -47,9 +41,7 @@ function Reliance({ item }: { item: Context }) {
       .filter(Boolean)
       .join("\n");
     const link = document.createElement("a");
-    link.href = URL.createObjectURL(
-      new Blob([text], { type: "text/plain;charset=utf-8" }),
-    );
+    link.href = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
     link.download = item.caseId + "-review.txt";
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
@@ -57,7 +49,7 @@ function Reliance({ item }: { item: Context }) {
   return (
     <div className={s.panel}>
       <p>
-        Find{" "}
+        Check{" "}
         <a href={item.source} target="_blank" rel="noopener noreferrer">
           {item.location}
         </a>{" "}
@@ -67,12 +59,7 @@ function Reliance({ item }: { item: Context }) {
         <legend>How did you use the paper?</legend>
         {(Object.keys(uses) as Use[]).map((key) => (
           <label key={key} className={s.option}>
-            <input
-              type="radio"
-              name="use-of-paper"
-              checked={key === use}
-              onChange={() => choose(key)}
-            />
+            <input type="radio" name="use-of-paper" checked={key === use} onChange={() => choose(key)} />
             {uses[key]}
           </label>
         ))}
@@ -83,9 +70,7 @@ function Reliance({ item }: { item: Context }) {
             <p>{step}</p>
             {item.check && use !== "background" && <p>{item.check}</p>}
           </div>
-          <p className={s.hint}>
-            Your entries stay in this tab. Download a copy before leaving.
-          </p>
+          <p className={s.hint}>Your entries stay in this tab. Download a copy before leaving.</p>
           {numbers && (
             <>
               <div className={s.pair}>
@@ -175,10 +160,7 @@ function PrivateReply({ item }: { item: Context }) {
           });
           const data = await response.json();
           if (response.status !== 201 || !data.receipt) {
-            fail(
-              data.error ||
-                "We couldn’t confirm receipt. Your draft is still here.",
-            );
+            fail(data.error || "We couldn’t confirm receipt. Your draft is still here.");
             return;
           }
           edit("");
@@ -193,13 +175,14 @@ function PrivateReply({ item }: { item: Context }) {
     >
       <p>
         This goes to PubBug’s operator. It stays in the private inbox for 30 days.{" "}
-        <a href="/accountability#private-replies" target="_blank" rel="noopener noreferrer">How we handle replies</a>
+        <a href="/accountability#private-replies" target="_blank" rel="noopener noreferrer">
+          How we handle replies
+        </a>
       </p>
       <label>
         What should we recheck?
         <span className={s.hint}>
-          Include a table, figure or source link. Leave out patient details and
-          restricted data.
+          Include a table, figure or source link. Leave out patient details and restricted data.
         </span>
         <textarea
           required
@@ -223,11 +206,7 @@ function PrivateReply({ item }: { item: Context }) {
         />
       </label>
       {error && <p role="alert">{error}</p>}
-      <button
-        className={s.submit}
-        disabled={pending || !message.trim()}
-        type="submit"
-      >
+      <button className={s.submit} disabled={pending || !message.trim()} type="submit">
         {pending ? "Sending…" : "Send privately"}
       </button>
     </form>
@@ -238,8 +217,7 @@ export function ResearchSupport({ item }: { item: Context }) {
   useEffect(() => {
     function reveal() {
       const id = window.location.hash.slice(1);
-      if (!["respond", "reliance", "revision", "interpretation"].includes(id))
-        return;
+      if (!["respond", "reliance", "revision", "interpretation"].includes(id)) return;
       const panel = document.getElementById(id);
       if (panel instanceof HTMLDetailsElement) {
         panel.open = true;
@@ -266,8 +244,8 @@ export function ResearchSupport({ item }: { item: Context }) {
         <div className={s.choices}>
           <details>
             <summary>
-              <LockKeyhole size={15} aria-hidden="true" /> Send evidence
-              privately <ChevronDown size={16} aria-hidden="true" />
+              <LockKeyhole size={15} aria-hidden="true" /> Send evidence privately{" "}
+              <ChevronDown size={16} aria-hidden="true" />
             </summary>
             <PrivateReply item={item} />
           </details>
@@ -275,19 +253,17 @@ export function ResearchSupport({ item }: { item: Context }) {
             <div>
               <strong>Reply in public</strong>
               <p>
-                Author responses appear beside this finding. An appeal asks
-                PubBug to change or withdraw a claim.
+                Author responses appear beside this finding. An appeal asks PubBug to change or withdraw a
+                claim.
               </p>
               <ReviewActions authorOnly />
               <details className={s.orcid}>
                 <summary>
-                  How to confirm authorship{" "}
-                  <ChevronDown size={15} aria-hidden="true" />
+                  How to confirm authorship <ChevronDown size={15} aria-hidden="true" />
                 </summary>
                 <p>
-                  Include your ORCID link in a named response. Add the published
-                  reply URL to your public ORCID websites so readers can check
-                  it against the paper’s author list.
+                  Include your ORCID link in a named response. Add the published reply URL to your public
+                  ORCID websites so readers can check it against the paper’s author list.
                 </p>
               </details>
             </div>

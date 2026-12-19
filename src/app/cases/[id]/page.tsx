@@ -307,7 +307,7 @@ export default async function Page({ params }: Props) {
     <div className="case-shell">
       <JsonLd
         data={[
-          primarySchema,
+          ...(bounds.inactive || bounds.impactWithdrawn ? [] : [primarySchema]),
           breadcrumbJsonLd([
             { name: "PubBug", path: "/" },
             { name: "Cases", path: "/cases" },
@@ -343,7 +343,8 @@ export default async function Page({ params }: Props) {
 
         <article className="case-story" aria-labelledby="case-title">
           <RevisionNotice item={c}/>
-          <h1 id="case-title">{bounds.inactive || bounds.impactWithdrawn ? bounds.caution : reading.title}</h1>
+          <h1 id="case-title">{reading.title}</h1>
+          {(bounds.inactive || bounds.impactWithdrawn) && <p className="case-lead">{bounds.caution}</p>}
           {!bounds.inactive && !bounds.impactWithdrawn && reading.lead && reading.lead !== reading.title && <p className="case-lead">{reading.lead}</p>}
 
           <EvidenceRecord item={c} data={data} fair={fair} citation={citation}/>
@@ -377,7 +378,6 @@ export default async function Page({ params }: Props) {
             <a href={related[0].canonicalPath}>{caseReading(related[0]).title}</a>
           </aside>}
           <a href="#investigation">Review progress and case history ↓</a>
-          {comments && <> · <a href="#respond">Respond to this finding</a></>}
           <span aria-hidden="true" style={{display:"block",height:1}}/>
         </article>
           {debate?.label && <aside className="dispute-note">

@@ -1,12 +1,17 @@
 .tools {
-  border-top: 1px solid var(--line);
+  border-block: 1px solid var(--line);
   overflow-wrap: anywhere;
 }
 .tools details {
+  margin: 0;
   scroll-margin-top: 5rem;
 }
 .tools details + details {
   border-top: 1px solid var(--line);
+}
+.tools label {
+  margin: 0;
+  font-size: 15px;
 }
 .tools summary {
   display: flex;
@@ -96,6 +101,7 @@
   gap: 6px;
 }
 .panel .option {
+  font-weight: 400;
   display: flex;
   align-items: center;
   gap: 10px;

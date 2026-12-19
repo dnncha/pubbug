@@ -6,8 +6,7 @@ export function revisionLabel(c: UnifiedCase) {
   if (c.baseStatus === "overturned") return "Finding overturned";
   if (c.baseStatus === "withdrawn") return "Finding withdrawn";
   if (c.impactWithdrawn) return "Interpretation withdrawn";
-  if (/\bwe (?:also )?withdraw\b/i.test(c.revisionNote || ""))
-    return "Part of our claim withdrawn";
+  if (/\bwe (?:also )?withdraw\b/i.test(c.revisionNote || "")) return "Part of our claim withdrawn";
   if (c.revisionNote || c.revised) return "We revised this finding";
   return "";
 }
@@ -20,23 +19,17 @@ export function journalLabel(c: UnifiedCase) {
 }
 
 const questions: Partial<Record<Proof["method"], string>> = {
-  frequency:
-    "Did some people skip the question or contribute more than one response?",
+  frequency: "Did some people skip the question or contribute more than one response?",
   percent: "Could missing responses have changed the denominator?",
   F: "Did the analysis use different degrees of freedom from the ones printed?",
   sum: "Could the groups overlap or omit some participants?",
   sum4: "Did all four groups count the same outcome over the same period?",
   ratio: "Do the numerator and denominator refer to the same comparison?",
-  f1Bound:
-    "Did the authors average across different classes or use different weights for each score?",
-  accuracyRange:
-    "Did all three rates come from the same predictions at the same threshold?",
-  ciBound:
-    "Could the estimate and interval have come from different rows or models?",
-  oddsRatio2x2:
-    "Did the model adjust for other variables or use the opposite reference group?",
-  fisher2x2:
-    "Did the analysis use a different test or account for time to the event?",
+  f1Bound: "Did the authors average across different classes or use different weights for each score?",
+  accuracyRange: "Did all three rates come from the same predictions at the same threshold?",
+  ciBound: "Could the estimate and interval have come from different rows or models?",
+  oddsRatio2x2: "Did the model adjust for other variables or use the opposite reference group?",
+  fisher2x2: "Did the analysis use a different test or account for time to the event?",
   ppv: "Did the calculation use a different prevalence from the one in the sample?",
   npv: "Did the calculation use a different prevalence from the one in the sample?",
 };
@@ -46,56 +39,49 @@ export function interpretation(c: UnifiedCase) {
   if (scope.inactive || scope.sourceStatus === "retracted") return null;
   if (scope.impactWithdrawn)
     return {
-      alternative:
-        "The observation alone cannot support the conclusion we withdrew.",
+      alternative: "The observation alone cannot support the conclusion we withdrew.",
       stands: scope.caution,
-      check:
-        "Check the decision and its sources before citing the earlier interpretation.",
+      check: "Check the decision and its sources before citing the earlier interpretation.",
     };
   if (
     c.caseId === "BSN-P-D61AEB14" &&
-    c.claimRevisionHash ===
-      "af4a8956577d5eb08e6a28eb98dbeea98bed5617553118cb4239f91950eb2aa5"
+    c.claimRevisionHash === "af4a8956577d5eb08e6a28eb98dbeea98bed5617553118cb4239f91950eb2aa5"
   )
     return {
       alternative:
         "Different studies may have contributed to each pooled rate. The three rates then need not fit one set of predictions.",
-      stands:
-        "This comparison gives no reason to reject the individual studies’ estimates.",
-      check:
-        "Compare the studies and weights behind each rate in the supplement.",
+      stands: "This comparison gives no reason to reject the individual studies’ estimates.",
+      check: "Compare the studies and weights behind each rate in the supplement.",
     };
   if (
     c.caseId === "BSN-P-9360AE52" &&
-    c.claimRevisionHash ===
-      "ac357ecbddff422598107925cb98b04677278942c56b53b010ad61e270ad38ce"
+    c.claimRevisionHash === "ac357ecbddff422598107925cb98b04677278942c56b53b010ad61e270ad38ce"
   )
     return {
       alternative:
         "A minus sign could have gone missing in print. The table alone cannot tell us whether the coefficients or the test statistics have the wrong signs.",
       stands: scope.limit,
-      check:
-        "Compare the second survey’s regression output with Table 4 and Supplementary Table A.3.",
+      check: "Compare the second survey’s regression output with Table 4 and Supplementary Table A.3.",
     };
   if (c.caseId === "PB-001" && !c.claimRevisionHash && c.corrected)
     return {
-      alternative:
-        "A dropped zero in the comparison would explain the tenfold difference.",
+      alternative: "A dropped zero in the comparison would explain the tenfold difference.",
       stands:
         "The correction changes the reference dose used for comparison. It leaves the exposure estimate unchanged.",
-      check:
-        "Check whether your work used the original 42,000 or the corrected 420,000 nanograms per day.",
+      check: "Check whether your work used the original 42,000 or the corrected 420,000 nanograms per day.",
     };
   const question = c.investigationPacket.question || c.question;
   const specific =
-    /^(could|might|did|were|does|can|are|is|which|how|was|do|what)\b.*\?$/i.test(
-      question,
-    ) &&
+    /^(could|might|did|were|does|can|are|is|which|how|was|do|what)\b.*\?$/i.test(question) &&
     !/^can you verify whether/i.test(question) &&
     question.length <= 240;
   const figure = c.evidenceBlocks.some((b) => b.kind === "figure_image");
   const workbook = c.evidenceBlocks.some((b) => b.kind === "data_workbook");
-  const possibleCause = specific && /^(?:could|might|can)\b|different|shared|reference|underlying|processed|transcri|labelled|export|adjusted|rounding|scal(?:e|ing)|definitions?|denominator/i.test(question);
+  const possibleCause =
+    specific &&
+    /^(?:could|might|can)\b|different|shared|reference|underlying|processed|transcri|labelled|export|adjusted|rounding|scal(?:e|ing)|definitions?|denominator/i.test(
+      question,
+    );
   const alternative =
     (c.proof && questions[c.proof.method]) ||
     (possibleCause

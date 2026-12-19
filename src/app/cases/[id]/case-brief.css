@@ -478,8 +478,9 @@
 #author-replies blockquote + blockquote {margin-top: 16px}
 #author-replies p {white-space: pre-wrap}
 #evidence-record {gap: 0; padding: 12px 0; scroll-margin-top: 5rem}
-#evidence-record > details > summary {padding-block: 10px; font-weight: 500}
-#evidence-record > details + details > summary {font-size: 14px; color: var(--dim)}
+#evidence-record > details {margin: 0}
+#evidence-record > details > summary {padding-block: 11px; font-weight: 500}
+#evidence-record > details:not(#interpretation) > summary {font-size: 14px; color: var(--dim)}
 #evidence-record > details[open] {padding-bottom: 14px}
 #evidence-record > .actions {border-top: 1px solid var(--line); padding-top: 10px}
 #evidence-record #interpretation {scroll-margin-top: 5rem}

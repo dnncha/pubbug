@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { require } from "./load-engine.mjs";
+const { caseReading } = require("../src/lib/domain/case-reading.ts");
 const { findUnifiedCase, STATIC_CASES } = require("../src/lib/ledger.ts");
 const { revisionLabel, journalLabel, interpretation } = require("../src/lib/domain/finding-context.ts");
 const { nextStep, compareResults } = require("../src/lib/domain/reliance.ts");
@@ -17,6 +18,8 @@ test("a journal correction, a narrower claim and a withdrawn finding have distin
   assert.equal(revisionLabel({ ...pooled, impactWithdrawn: true }), "Interpretation withdrawn");
   assert.equal(revisionLabel({ ...pooled, baseStatus: "withdrawn" }), "Finding withdrawn");
   assert.equal(interpretation({ ...pooled, baseStatus: "withdrawn" }), null);
+  assert.equal(caseReading({ ...pooled, impactWithdrawn: true }).title, pooled.paperTitle);
+  assert.equal(caseReading({ ...pooled, baseStatus: "withdrawn" }).articleId, undefined);
   assert.equal(
     journalLabel({ ...pooled, baseStatus: "withdrawn", sourceStatus: "corrected" }),
     "Journal correction",
