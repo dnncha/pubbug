@@ -410,3 +410,20 @@ test("partial identification uses the correct populations and both extremes", ()
   assert.equal(run("attrition", [4, 3, 10, 1, 5, 8]), undefined);
   assert.match(run("diagnostic", [100, 20, 90, 75]), /Youden J = 0\.65/);
 });
+test("missing category sensitivity covers both margins and every possible table", () => {
+  const observed = run("missingGroups", [326, 170, 16, 16, 43, 37, 16, 31, 92, 69]);
+  assert.match(observed, /320\/326 .*0\.0475742.*400 possible.*0\.0149656 to 0\.159262/);
+  assert.match(
+    run("missingGroups", [10, 4, 2, 1, 2, 4]),
+    /0 events and 1 non-event.*2 possible.*Small expected/,
+  );
+  for (const inputs of [
+    [10, 4, 2, 1, 2, 5],
+    [10, 3, 2, 1, 2, 4],
+    [10, 4, 0, 0, 2, 4],
+    [10, 4, 1, 3, 1, 5],
+    [10, 4, 1, 3, 1],
+    [1000000, 100, 1, 3, 1, 4],
+  ])
+    assert.equal(run("missingGroups", inputs), undefined);
+});

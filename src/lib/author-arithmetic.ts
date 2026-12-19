@@ -28,6 +28,7 @@ export const calculation = z.object({
     "logInterval",
     "proportionSize",
     "attrition",
+    "missingGroups",
     "overlap",
   ]),
   values: z.array(z.number().finite()).min(1).max(24),
@@ -257,7 +258,10 @@ units.forEach((v, i) => words.set(v, i + 1));
     units.slice(0, 9).forEach((u, j) => words.set(t + "-" + u, n + j + 1));
   });
 function countSlot(method: string, index: number) {
-  if (["sum", "risk", "percent", "table", "attrition", "overlap"].includes(method)) return true;
+  if (
+    ["sum", "risk", "percent", "table", "attrition", "overlap", "missingGroups"].includes(method)
+  )
+    return true;
   if (["combined", "means", "anova"].includes(method)) return index % 3 === 2;
   if (method === "diagnostic") return index < 2;
   return method === "paired" && index === 4;

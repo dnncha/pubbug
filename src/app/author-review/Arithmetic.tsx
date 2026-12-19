@@ -142,10 +142,10 @@ function Experiment({ spec }: { spec: Calculation }) {
               ? ["Mean", "SD", "Size"][i % 3] +
                 " · group " +
                 (1 + Math.floor(i / 3))
-              : spec.method === "table"
+              : spec.method === "table" || spec.method === "missingGroups"
                 ? (i % 2 ? "Other" : "Events") +
                   " · group " +
-                  (1 + Math.floor(i / 2))
+                  ((spec.method === "table" ? 1 : 0) + Math.floor(i / 2))
                 : "Count " + (i + 1));
           return (
             <label key={label}>

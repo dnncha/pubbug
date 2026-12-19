@@ -1,3 +1,4 @@
+import { missingGroups } from "./author-allocation";
 import { pFromChi2, pFromZ } from "./forensics/stat-table";
 
 export const reanalysisInputs = {
@@ -20,6 +21,7 @@ export const reanalysisInputs = {
   ],
   logit: ["Coefficient", "Standard error"],
   table: [],
+  missingGroups: ["Full sample", "Full event count"],
   proportionSize: [
     "Population",
     "Expected %",
@@ -37,6 +39,7 @@ export const reanalysisInputs = {
 };
 
 export const reanalysisTask = `For design-specific checks use these additional methods. All inputs must be printed in the supplied text. Never invent correlations or paired tests.
+missingGroups [full sample size,full event count,events A,non-events A,events B,non-events B,...] enumerate all allocations when the grouping variable is missing for some people but binary outcomes are known. Prioritize this check for incomplete cross-tabs including when only the full non-event count is printed (reverse event coding throughout). Name the coding. Both totals and all cells must be printed. No adjustment. Limited to 10,000 allocations.
 overlap [count A,count B,total] sharp limits for the joint count and for either event in the same people when cross-classification is unknown. Use for composite outcomes or overlapping conditions.
 attrition [events A,observed A,assigned A,events B,observed B,assigned B] worst and best case risk difference for a binary endpoint with missing follow-up. Never treat a mean or a number of visits as a participant count.
 paired [mean before,SD before,mean after,SD after,n paired] bounds on SE for two measurements of the same units. Name the order. Do not mix independent groups or different follow-up populations.
@@ -73,6 +76,7 @@ export function reanalyze(method: string, values: number[]) {
   const [a = 0, b = 0, c = 0, d = 0, e = 0] = values;
   const len = values.length;
   if (!values.every(Number.isFinite)) return;
+  if (method === "missingGroups") return missingGroups(values);
   if (
     method === "overlap" &&
     len === 3 &&
