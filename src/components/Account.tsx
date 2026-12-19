@@ -219,7 +219,7 @@ export function Account({
     const account = saved.some(row=>samePaper(row.doi,w.doi));
     const local = localWatch.some(row=>samePaper(row.doi,w.doi));
     const updates = publications.filter(r=>samePaper(r.doi,w.doi) && r.date>w.created).toSorted((a,b)=>b.date-a.date);
-    return {...w,account,local,updates};
+    return {title:w.title,doi:w.doi,created:w.created,account,local,updates};
   }).toSorted((a,b)=>(b.updates[0]?.date || 0)-(a.updates[0]?.date || 0) || b.created-a.created);
   if (quick && body && handle) return (
     <div className="thread-send">

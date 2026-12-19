@@ -22,16 +22,22 @@ export function WatchButton({ doi, title }: { doi: string; title: string }) {
     sync();
     window.addEventListener("storage",sync);
     window.addEventListener(watchKey,sync);
-    api().then(res=>{
-      if (cancelled) return;
-      setHandle(res.handle || null);
-      setAccount(Boolean(res.handle && res.watchlist?.some((x:{doi:string})=>samePaper(x.doi,norm))));
-    }).catch(()=>{
-      if (cancelled) return;
-      setHandle(null);
-      setAccount(false);
-      setNote("Account unavailable. Changes apply to this browser only.");
-    }).finally(()=>{ if (!cancelled) setLoaded(norm); });
+    async function load() {
+      try {
+        const res = await api();
+        if (cancelled) return;
+        setHandle(res.handle || null);
+        setAccount(Boolean(res.handle && res.watchlist?.some((x:{doi:string})=>samePaper(x.doi,norm))));
+      } catch {
+        if (cancelled) return;
+        setHandle(null);
+        setAccount(false);
+        setNote("Account unavailable. Changes apply to this browser only.");
+      } finally {
+        if (!cancelled) setLoaded(norm);
+      }
+    }
+    void load();
     return () => {
       cancelled = true;
       window.removeEventListener("storage",sync);

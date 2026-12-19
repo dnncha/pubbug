@@ -43,6 +43,9 @@ export type ExplorerCase = {
   eligible: boolean;
   lead: string;
   boundary: string;
+  revisionHash: string | null;
+  revisionNote: string | null;
+  response: string | null;
   source: string;
   caseId: string;
   slug: string;
@@ -442,7 +445,9 @@ export function Explorer({
   function download() {
     const rows = matchingCases.map(c=>({
       caseId:c.caseId, finding:c.readingTitle, summary:c.lead, limit:c.boundary,
-      status:SHORT_STATUS[c.status], revision:c.change, paper:c.paperTitle, doi:c.doi,
+      status:SHORT_STATUS[c.status], revision:c.change, revisionHash:c.revisionHash,
+      revisionNote:c.revisionNote, response:c.response, location:c.location,
+      paper:c.paperTitle, doi:c.doi,
       journal:c.journal, year:c.year || null, source:c.source,
       url:new URL(c.path,location.origin).href
     }));
@@ -747,6 +752,7 @@ export function Explorer({
                         <summary>What the check found</summary>
                         {c.lead && <p>{c.lead}</p>}
                         {c.boundary && <p>{c.boundary}</p>}
+                        {c.response && <p><strong>Response</strong> · {c.response}</p>}
                         <p><strong>Where to look</strong> · {c.location}</p>
                         <div className="result-tools">
                           <a href={c.canonicalPath}>Read the finding</a>
