@@ -3,16 +3,17 @@ import { test } from "node:test"
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { artifacts } from "./open-result-artifacts.mjs"
+import { read, check, compare, dependencies } from "../public/standard/0.1/check.mjs"
+
+const bytes = file => readFileSync(new URL("../public/standard/0.1/" + file, import.meta.url))
 
 test("Downloadable schemas, review and MIRA export match the reference implementation", async () => {
   for (const [file, value] of Object.entries(await artifacts())) {
-    assert.deepEqual(JSON.parse(readFileSync(new URL("../public/standard/0.1/" + file, import.meta.url))), value)
+    assert.deepEqual(JSON.parse(bytes(file)), value)
   }
 })
 
 test("The starter kit distinguishes a hypothetical source update from a changed local calculation", async () => {
-  const { read, check, compare, dependencies } = await import("../public/standard/0.1/check.mjs")
-  const bytes = file => readFileSync(new URL("../public/standard/0.1/" + file, import.meta.url))
   const original = bytes("example.json")
   const simulation = bytes("simulation.json")
   const derivative = read(bytes("derivative.json"))
