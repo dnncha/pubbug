@@ -4,7 +4,7 @@
 .wrap thead {background:var(--canvas)}
 .wrap th,.wrap td {padding:8px; text-align:right; color:inherit; border:0}
 .wrap th {font-weight:550; color: var(--dim); overflow-wrap:normal; white-space:normal; vertical-align:bottom}
-.wrap th:first-child {text-align:left; padding-left:12px}
+.wrap th:first-child {position:sticky; inset-inline-start:0; z-index:1; background:var(--canvas); text-align:left; padding-left:12px}
 .wrap th:last-child,.wrap td:last-child {padding-right:12px}
 .wrap tbody tr {border-top:1px solid var(--line)}
 .wrap td {white-space:normal; overflow-wrap:break-word; word-break:normal; min-width:5ch; max-width:21em}
