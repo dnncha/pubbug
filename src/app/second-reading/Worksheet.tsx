@@ -113,6 +113,7 @@ export function Worksheet({ item }: { item: Reading }) {
       <h2 ref={heading} tabIndex={-1}>{comparison.title}</h2>
       {comparison.notice && <p><strong>{comparison.notice}</strong></p>}
       <p>{comparison.lead}</p>
+      {comparison.answer && <p>{comparison.answer}</p>}
       {comparison.lead !== comparison.caution && <p className={s.hint}>{comparison.caution}</p>}
       {comparison.revisionNote && <div className={s.first}><strong>What PubBug revised</strong><p>{comparison.revisionNote}</p></div>}
       <div className="actions">

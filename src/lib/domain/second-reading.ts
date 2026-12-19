@@ -74,6 +74,7 @@ export function comparison(c: UnifiedCase | undefined, revision: string) {
     caution: scope.caution,
     notice: [journalLabel(c), revisionLabel(c)].filter(Boolean).join(" · "),
     revisionNote: c.revisionNote,
+    answer: canAssess ? c.answer?.answer : undefined,
     canAssess,
     target: canAssess ? impactTarget(c) : "",
     path: c.canonicalPath,

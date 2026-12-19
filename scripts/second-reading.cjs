@@ -9,7 +9,7 @@ async function checkAdditionalCases(browser, reader, outside) {
   assert.ok((await submit(author,{op:"register",handle:authorHandle,password:"test-only-submitter"})).ok());
   const draft = {doi:"10.1234/second-reading",location:"Table 7 · hidden submitter conclusion",
     excerpt:"3 of 8 participants",assumption:"All eight participants gave one response.",agent:"manual",
-    proof:{method:"percent",inputs:[3,8],operator:"=",reported:"75.0%"}};
+    proof:{method:"percent",inputs:[3,8],operator:"=",reported:"75.0"}};
   const posted = await submit(author,{op:"submitAnonymous",consent:true,as:authorHandle,body:{draft}});
   assert.ok(posted.ok(),await posted.text());
   const id = "C-"+(await posted.json()).number;

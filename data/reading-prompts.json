@@ -176,8 +176,8 @@
   "BSN-P-D61AEB14": {
     "revision": "af4a8956577d5eb08e6a28eb98dbeea98bed5617553118cb4239f91950eb2aa5",
     "field": "Diagnostic accuracy",
-    "place": "Table 1 · Retinal fundus photography · Age-related macular degeneration",
-    "question": "How do the reported sensitivity, specificity and sample composition relate to overall accuracy?"
+    "place": "Table 1 and Supplementary Figures 15–17 · Age-related macular degeneration",
+    "question": "Which studies contribute to each estimate of accuracy, sensitivity and specificity?"
   },
   "BSN-P-A2AF22C3": {
     "revision": "66cebe970f77b5cc07e899f01f43a52a073aac8890e8aaa93e0b01e64064aecc",
