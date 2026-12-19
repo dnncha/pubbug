@@ -93,3 +93,19 @@ test("stopping and restarting while a lookup is running does not restore the for
   assert.equal(monitor.library("a").alerts.length,0);
   db.close();
 });
+
+test("metadata changes stay private and cannot change a case decision",async()=>{
+  const db=new DatabaseSync(":memory:");
+  let timestamp=now;
+  const monitor=monitoring(db,async()=>({message:{DOI:query,deposited:{timestamp}}}));
+  monitor.record({available:true,cases:[{id:"A",doi:query,state:{revision:"v1",decision:"open"}}],scans:0,replayed:0},now);
+  await monitor.checkSources(now);
+  assert.equal(monitor.report().sources.pending,0);
+  timestamp=now+1000;
+  await monitor.checkSources(now+86400001);
+  assert.equal(monitor.report().sources.pending,1);
+  assert.equal(monitor.report().timing.observed,1);
+  assert.equal(monitor.report().events.length,0);
+  assert.ok(!JSON.stringify(monitor.report()).includes(query));
+  db.close();
+});

@@ -77,7 +77,10 @@ export default async function Page({searchParams}:{searchParams:Promise<{case?:s
       <p>{cases.filter(c=>c.partial).length} partial citation searches · {cases.filter(c=>c.indexed===null).length} missing scans · {cases.filter(c=>c.state.replay==="Run failed").length} failed calculations.</p>
       {log && <p>Crossref metadata checked for {log.sources.recent} of {log.sources.total} registered DOIs in the last 25 hours. {log.sources.failed} lookups need a retry. {log.sources.pending} changes await private review. A deposit can be a routine metadata edit.</p>}
       <details><summary>Recent scheduled runs</summary>{log?.runs.map(r=><p key={r.stamp}>{date(r.stamp)} · {r.count?r.count+" cases, "+r.scans+" scans, "+r.replayed+" calculations":"Case check failed"}</p>)}</details>
-      <h2>What reviewers established</h2>
+      <h2>How long follow-up takes</h2>
+      <p>{log?.timing?.observed ? "For "+log.timing.observed+" metadata changes with dates, PubBug first saw the change an average of "+log.timing.hours+" hours after the Crossref deposit." : "No timed metadata changes yet."} This measures discovery of a deposit, not discovery of an error.</p>
+      <p>{log?.decisions?.resolved ? "From the start of monitoring to a recorded decision, "+log.decisions.resolved+" resolutions took an average of "+log.decisions.days+" days." : "No transitions to a resolution observed yet."}</p>
+      <h2>What reviewers reported</h2>
       <p>{checks.filter(t=>t.task.reports.length).length} of {checks.length} later-paper questions have a report. Readers reported {reports.filter(r=>r.outcome==="Conclusion changed").length} changed conclusions and {reports.filter(r=>r.outcome==="Conclusion unchanged").length} unchanged. These are contributor reports and can conflict.</p>
       <p>{delays.length?"Median time from publication on PubBug to a recorded independent human reproduction was "+delays[Math.floor(delays.length/2)]+" days across "+delays.length+" cases.":"No timed independent human reproductions available."} {cases.filter(c=>c.state.decision==="overturned").length} findings overturned. <a href="/outcomes">Read corrections and withdrawals</a>.</p>
       <h2>How checks improve</h2>

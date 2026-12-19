@@ -30,6 +30,7 @@ export function referenceChanges(previous, rows) {
       after.replies = row.authorResponsesCount;
       after.comments = row.commentsCount;
       if (before.reports) {
+        if (!row.retractionChecked) after.reports = {...before.reports,...after.reports};
         for (const [key, hash] of Object.entries(after.reports)) {
           if (before.reports[key] !== hash)
             changes.push((before.reports[key] ? "Updated finding · " : "New finding · ") + key);
@@ -56,6 +57,7 @@ export function monitoring(db, load = request) {
     CREATE TABLE IF NOT EXISTS monitor_events(seq INTEGER PRIMARY KEY, id TEXT, stamp INTEGER, revision TEXT, kind TEXT, before TEXT, after TEXT);
     CREATE TABLE IF NOT EXISTS monitor_runs(stamp INTEGER PRIMARY KEY, count INTEGER, scans INTEGER, replayed INTEGER, issues INTEGER);
     CREATE TABLE IF NOT EXISTS monitor_metadata(doi TEXT PRIMARY KEY, checked INTEGER, attempted INTEGER, signature TEXT, notices TEXT, pending INTEGER);
+    CREATE TABLE IF NOT EXISTS monitor_changes(seq INTEGER PRIMARY KEY, doi TEXT, stamp INTEGER, deposited INTEGER, signature TEXT, notices TEXT, reviewed INTEGER, evidence TEXT);
     CREATE TABLE IF NOT EXISTS monitor_libraries(owner TEXT PRIMARY KEY, generation TEXT, ids TEXT, states TEXT, alerts TEXT, checked INTEGER, attempted INTEGER, missing INTEGER, due INTEGER);
   `);
   const query = sql => db.prepare(sql);
@@ -97,7 +99,7 @@ export function monitoring(db, load = request) {
   }
   function record(snapshot, now) {
     if (!snapshot.available || !snapshot.cases.length) throw Error("No case data");
-    let issues=0;
+    let issues=snapshot.cases.length-snapshot.scans;
     db.exec("BEGIN IMMEDIATE");
     try {
       for (const item of snapshot.cases) {
@@ -105,7 +107,7 @@ export function monitoring(db, load = request) {
         const old = prior && JSON.parse(prior.state);
         const state = {...item.state};
         if (state.passages===null && old && state.revision===old.revision) state.passages=old.passages;
-        if (state.passages===null) issues++;
+        if (state.replay==="Run failed") issues++;
         for (const key of old ? Object.keys(state) : ["baseline"]) {
           if (old && (old[key]===state[key] || (key==="passages" && state[key]===null))) continue;
           query("INSERT INTO monitor_events(id,stamp,revision,kind,before,after) VALUES(?,?,?,?,?,?)")
@@ -128,10 +130,20 @@ export function monitoring(db, load = request) {
         const {message} = await load("https://api.crossref.org/works/"+encodeURIComponent(doi));
         if (message.DOI.toLowerCase()!==doi) continue;
         const notices = [...(message["updated-by"] || []),...(message.relation?.["is-corrected-by"] || [])];
-        const hash = digest([message.deposited?.timestamp, notices]);
+        const deposited = message.deposited?.timestamp ?? null;
+        const hash = digest([deposited, notices]);
         const pending = signature ? signature!==hash : notices.length>0;
-        query("UPDATE monitor_metadata SET checked=?,signature=?,notices=?,pending=max(pending,?) WHERE doi=?")
-          .run(now,hash,JSON.stringify(notices),Number(pending),doi);
+        db.exec("BEGIN IMMEDIATE");
+        try {
+          if (pending) query("INSERT INTO monitor_changes(doi,stamp,deposited,signature,notices) VALUES(?,?,?,?,?)")
+            .run(doi,now,deposited,hash,JSON.stringify(notices));
+          query("UPDATE monitor_metadata SET checked=?,signature=?,notices=?,pending=max(pending,?) WHERE doi=?")
+            .run(now,hash,JSON.stringify(notices),Number(pending),doi);
+          db.exec("COMMIT");
+        } catch (error) {
+          db.exec("ROLLBACK");
+          throw error;
+        }
       } catch {
         continue;
       }
@@ -142,6 +154,11 @@ export function monitoring(db, load = request) {
       runs:query("SELECT * FROM monitor_runs ORDER BY stamp DESC LIMIT 48").all(),
       events:id ? query("SELECT * FROM monitor_events WHERE id=? ORDER BY seq DESC").all(id)
         :query("SELECT * FROM monitor_events WHERE kind!='baseline' ORDER BY seq DESC LIMIT 100").all(),
+      timing:query(`SELECT count(*) observed, round(avg((stamp-deposited)/3600000.0),1) hours FROM monitor_changes
+        WHERE deposited>0 AND deposited<=stamp`).get(),
+      decisions:query(`SELECT count(*) resolved,round(avg((a.stamp-b.stamp)/86400000.0),1) days FROM monitor_events a
+        JOIN monitor_events b ON b.id=a.id AND b.kind='baseline'
+        WHERE a.kind='decision' AND a.after IN ('withdrawn','overturned','corrected','retracted')`).get(),
       sources:query("SELECT count(*) total,count(*) FILTER(WHERE checked>?) recent,count(*) FILTER(WHERE attempted>checked) failed,count(*) FILTER(WHERE pending=1) pending FROM monitor_metadata").get(Date.now()-day-3600000)
     };
   }
@@ -152,7 +169,7 @@ export function monitoring(db, load = request) {
     const now = Date.now();
     try {
       const last = query("SELECT max(stamp) stamp FROM monitor_runs").get().stamp;
-      if (!last || now-last>=30*60000) {
+      if (!last || now-last>=(last && !query("SELECT count FROM monitor_runs WHERE stamp=?").get(last)?.count?5:30)*60000) {
         try {
           record(await load("https://pubbug.org/api/monitoring?catalogue=1"),now);
         } catch {

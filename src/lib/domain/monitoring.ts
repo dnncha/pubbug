@@ -62,6 +62,8 @@ export type MonitorJob = {
 export type MonitorLog = {
   runs:{stamp:number;count:number;scans:number;replayed:number;issues:number}[];
   events:{seq:number;id:string;stamp:number;revision:string;kind:string;before:string|null;after:string|null}[];
+  timing:{observed:number;hours:number|null};
+  decisions:{resolved:number;days:number|null};
   sources:{total:number;recent:number;pending:number;failed:number};
 };
 
