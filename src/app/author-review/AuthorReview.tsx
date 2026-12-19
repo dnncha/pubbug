@@ -549,7 +549,7 @@ export default function AuthorReview() {
           : "Codex uses your connected account."}{" "}
         {v
           ? "One request per challenge."
-          : "Eleven requests cover the study summary, six readings, a challenge, reanalysis, an assessment and follow-up questions."}{" "}
+          : "Eleven requests cover the study summary, six readings, reanalysis, a challenge, an assessment and follow-up questions."}{" "}
         Provider limits and retention policies apply. Remove personal data and
         secrets first.
       </p>

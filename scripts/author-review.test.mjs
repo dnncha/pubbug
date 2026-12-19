@@ -434,6 +434,12 @@ test("missing category sensitivity covers both margins and every possible table"
     assert.equal(run("missingGroups", inputs), undefined);
 });
 
+const quoteIssue = (quote) => ({
+  ...issue,
+  evidence: [{ file: 0, quote }],
+  edit: "",
+});
+
 test("recover a mistyped letter only from a unique verbatim passage, never a changed number", async () => {
   const genuine = "Meta-analyses will use at least 2 studies out of 15.";
   const mistyped = genuine.replace("Meta", "Met\u0430");
@@ -441,11 +447,8 @@ test("recover a mistyped letter only from a unique verbatim passage, never a cha
   const study = { ...example, files: [{ ...example.files[0], text: genuine }] };
   const answer = {
     ...example,
-    issues: [mistyped, mistyped.replace("15", "16")].map((quote) => ({
-      ...issue,
-      evidence: [{ file: 0, quote }],
-      edit: "",
-    })),
+    retain: [1],
+    issues: [mistyped, mistyped.replace("15", "16")].map(quoteIssue),
     comparisons: [
       { index: 0, status: "Resolved", reason: "Changed", evidence: source },
     ],
@@ -467,7 +470,7 @@ test("recover a mistyped letter only from a unique verbatim passage, never a cha
       },
     ],
   };
-  const run = (packet) =>
+  const reviewDraft = (packet) =>
     referee(
       packet,
       [issue],
@@ -475,7 +478,7 @@ test("recover a mistyped letter only from a unique verbatim passage, never a cha
       () => {},
       [],
     );
-  const r = await run(study);
+  const r = await reviewDraft(study);
   assert.deepEqual(
     r.issues.map((i) => i.evidence[0].quote),
     [genuine],
@@ -497,7 +500,7 @@ test("recover a mistyped letter only from a unique verbatim passage, never a cha
     () => restore(JSON.stringify({ format: "pubbug.author.v1", history })),
     /match/,
   );
-  const repeated = await run({
+  const repeated = await reviewDraft({
     ...study,
     files: [{ ...study.files[0], text: genuine + " " + genuine }],
   });
@@ -517,13 +520,255 @@ test("do not reinterpret a different scientific symbol, negation, file or value 
     async () =>
       JSON.stringify({
         ...example,
-        issues: inputs.map((text) => ({
-          ...issue,
-          evidence: [{ file: 0, quote: text }],
-        })),
+        issues: inputs.map(quoteIssue),
       }),
     () => {},
     [],
   );
   assert.equal(r.issues.length, 0);
+});
+
+test("binary comparisons show both the size of the difference and conditional evidence in sparse tables", () => {
+  assert.match(
+    run("risk", [1, 21, 0, 21]),
+    /Newcombe 95% CI for the difference -11.1902 to 22.6694 .*Fisher exact p = 1\b/,
+  );
+  assert.match(
+    run("risk", [1, 10, 9, 13]),
+    /-79.0963 to -18.6523 .*Fisher exact p = 0.00968213/,
+  );
+  assert.match(run("table", [9, 4, 1, 9]), /Fisher exact p = 0.00968213/);
+  assert.doesNotMatch(run("risk", [0, 10, 0, 10]), /Fisher|ratio/);
+  assert.doesNotMatch(run("risk", [50000, 100000, 50000, 100000]), /Fisher/);
+});
+
+test("enumerating small fixed-margin tables reproduces probability-ordered Fisher tests", () => {
+  const choose = (n, k) => (k === 0 ? 1 : (n * choose(n - 1, k - 1)) / k);
+  const { fisher } = require("@/lib/author-inference");
+  for (let n = 1; n <= 8; n++)
+    for (let m = 1; m <= 8; m++)
+      for (let s = 1; s < n + m; s++) {
+        const weights = new Map();
+        for (let i = Math.max(0, s - m); i <= Math.min(n, s); i++)
+          weights.set(i, choose(n, i) * choose(m, s - i));
+        for (const [a, w] of weights) {
+          const expected =
+            [...weights.values()].reduce(
+              (sum, v) => sum + (v <= w ? v : 0),
+              0,
+            ) / choose(n + m, s);
+          assert.equal(
+            Number(fisher(a, n, s - a, m).split(" = ")[1]),
+            Number(expected.toPrecision(6)),
+            [a, n, s - a, m].join(","),
+          );
+        }
+      }
+});
+
+test("missing pairings can move exact inference across the threshold", () => {
+  assert.match(
+    run("pairedMargins", [12, 6, 20]),
+    /-30 percentage points .*6 to 18 .*p = 0.03125 .*p = 0.237885/,
+  );
+  assert.match(
+    run("pairedMargins", [90, 94, 100]),
+    /4 to 16 .*p = 0.125 .*p = 0.454498/,
+  );
+  assert.match(run("pairedMargins", [4, 4, 4]), /No discordant pairs/);
+  assert.equal(run("pairedMargins", [4, 5, 4]), undefined);
+  assert.equal(run("pairedMargins", [4.5, 5, 6]), undefined);
+  assert.match(
+    run("differencePrecision", [4, 1, 1, 1]),
+    /First minus second = 3 .* SE 0 to 2 .*correlation above -0.171/,
+  );
+  assert.match(
+    run("differencePrecision", [4, 1, 4, 1]),
+    /No admissible correlation/,
+  );
+  assert.match(
+    run("differencePrecision", [6, 1, 1, 1]),
+    /excludes zero even at the largest SE/,
+  );
+  assert.equal(run("differencePrecision", [4, 0, 1, 1]), undefined);
+});
+
+test("multi-step calculations use reported inputs, permit conditional arithmetic, and cannot execute arbitrary expressions", () => {
+  const text = "Cases 21 of 50. The second sample had 32 of 80.";
+  const files = [{ name: "Paper", coverage: "", text }];
+  const spec = {
+    method: "derive",
+    label: "Crude ratio",
+    assumption: "Independent samples",
+    values: [21, 50, 32, 80],
+    sources: [{ file: 0, quote: text }],
+    work: {
+      inputs: ["A cases", "A total", "B cases", "B total"],
+      steps: [
+        { label: "Ratio", formula: "(x1/x2)/(x3/x4)" },
+        { label: "Change in percent", formula: "100*(s1-1)" },
+        { label: "Check", formula: "min(exp(ln(s1)), max(abs(-s1),sqrt(s2)))" },
+      ],
+    },
+  };
+  const { scenario } = require("@/lib/author-arithmetic");
+  assert.match(
+    replay(files, spec).result,
+    /s1 Ratio .* = 1.05\ns2 .* = 5\ns3 .* = 1.05/,
+  );
+  assert.match(
+    scenario(spec, ["24", "50", "32", "80"]),
+    /s1 Ratio .* = 1.2\ns2 .* = 20/,
+  );
+  assert.equal(scenario(spec, ["24", "0", "32", "80"]), undefined);
+  assert.equal(replay(files, { ...spec, values: [22, 50, 32, 80] }), undefined);
+  assert.equal(replay(files, { ...spec, method: "risk" }), undefined);
+  assert.equal(replay(files, { ...spec, work: undefined }), undefined);
+  const draft = { ...example, files, issues: [], calculations: [spec] };
+  const raw = JSON.stringify({ format: "pubbug.author.v1", history: [draft] });
+  assert.match(report(restore(raw)[0], []), /s2 Change in percent/);
+  for (const formula of [
+    "x5",
+    "s1",
+    "s2",
+    "x1+15",
+    "x1/0",
+    "sqrt(-x2)",
+    "exp(1000+x1)",
+    "x1**2",
+    "x1 x2",
+    "x1.",
+    "x1(x2)",
+    "x1 +",
+    "ln(0)*x1",
+    "x1.constructor",
+    "x1 + globalThis",
+    "min(x1)",
+    "x1\n2",
+    "x1; x1",
+    "x1 + " + "(".repeat(200) + "x2",
+  ]) {
+    const bad = structuredClone(spec);
+    bad.work.steps[0].formula = formula + " + x1 + x2 + x3 + x4";
+    assert.equal(replay(files, bad), undefined, formula);
+  }
+  assert.throws(() => restore(raw.replace("100*(s1-1)", "1")), /calculation/);
+  assert.throws(
+    () => restore(raw.replace("(x1/x2)/(x3/x4)", "x1/x2")),
+    /calculation/,
+  );
+});
+
+test("challenge sees the second calculation pass and only selected results reach a finding", async () => {
+  const quote = "The study included 2 of 8 records.";
+  const files = [{ name: "Study", text: quote, coverage: "" }];
+  const plan = (method, label) => ({
+    label,
+    method,
+    assumption: "Complete",
+    sources: [{ file: 0, quote }],
+    values: [2, 8],
+  });
+  const calls = [];
+  const packet = { ...example, files };
+  const r = await referee(
+    packet,
+    [],
+    async (prompt) => {
+      calls.push(prompt);
+      if (prompt.includes("Design arithmetic checks"))
+        return JSON.stringify({
+          calculations: [
+            prompt.includes("NEW,")
+              ? plan("percent", "Second result")
+              : plan("ratio", "First result"),
+          ],
+        });
+      if (prompt.includes("Adjudicate the independent reports"))
+        return JSON.stringify({
+          ...example,
+          retain: [2, 999, 2],
+          issues: [
+            { ...issue, checks: [1, 2, 2, 3], evidence: [{ file: 0, quote }] },
+          ],
+        });
+      if (prompt.includes("Anticipate reviewer questions"))
+        return '{"questions":[]}';
+      return "Reader";
+    },
+    () => {},
+    [],
+  );
+  assert.equal(calls.length, 10);
+  assert.match(calls[7], /Check 2 · Second result/);
+  assert.match(calls[7], /The study included 2 of 8 records/);
+  assert.deepEqual(r.issues[0].checks, [1]);
+  assert.deepEqual(
+    r.calculations.map((c) => c.label),
+    ["Second result"],
+  );
+  const raw = JSON.stringify({
+    format: "pubbug.author.v1",
+    history: [{ ...packet, ...r }],
+  });
+  const out = report(restore(raw)[0], []);
+  assert.match(out, /Related calculations · 1/);
+  assert.doesNotMatch(out, /First result/);
+  assert.throws(
+    () => restore(raw.replace('"checks":[1]', '"checks":[2]')),
+    /missing calculation/,
+  );
+});
+
+test("a decimal comma is an explicit choice per source and cannot split into two counts", () => {
+  const text =
+    "Coefficient 0,507 with standard error 0,16. Group A had 1,200 records.";
+  const check = (values, decimal, quote = text.split(". ")[0]) =>
+    replay([{ text }], {
+      method: "ratio",
+      label: "Signal",
+      values,
+      sources: [{ file: 0, quote, decimal }],
+      assumption: "Same scale",
+    })?.result;
+  assert.match(check([0.507, 0.16], "comma"), /3.16875/);
+  assert.equal(check([507, 16]), undefined);
+  assert.equal(check([0.507, 0.16]), undefined);
+  assert.equal(
+    check([1200, 1200], undefined, "Group A had 1,200 records."),
+    undefined,
+  );
+  assert.equal(run("sum", [5, 8]), "5 + 8 = 13");
+  assert.match(
+    replay([{ text }], {
+      method: "difference",
+      label: "Check",
+      values: [1200, 0.507],
+      sources: [
+        { file: 0, quote: "Group A had 1,200 records." },
+        { file: 0, quote: "Coefficient 0,507", decimal: "comma" },
+      ],
+      assumption: "Illustrative only",
+    })?.result,
+    /1199.49/,
+  );
+});
+
+const verifyF = (text, values, decimal) =>
+  replay([{ text }], {
+    method: "f",
+    label: "Interaction",
+    values,
+    sources: [{ file: 0, quote: text, decimal }],
+    assumption: "Recheck the printed test with the reported degrees of freedom.",
+  })?.result;
+
+test("compact F degrees of freedom survive reopening without splitting decimal estimates", () => {
+  const text = "Source | F(1,60) | p\nInteraction | 6.214 | 0.015";
+  assert.match(verifyF(text, [6.214, 1, 60]), /0\.01/);
+  assert.ok(verifyF("F [2,150] = 4.12", [4.12, 2, 150]));
+  assert.ok(verifyF("F(2,150) = 4,12", [4.12, 2, 150], "comma"));
+  assert.equal(verifyF("Statistic = 6.214 (1,60)", [6.214, 1, 60]), undefined);
+  assert.equal(verifyF("F(2,150) = 4.12 at 5", [4.12, 2150, 5]), undefined);
+  assert.equal(verifyF("F(2,150) = 4,12", [4.12, 2, 15], "comma"), undefined);
 });

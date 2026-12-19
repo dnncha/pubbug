@@ -1,50 +1,60 @@
+import { derivation, derive, derivationTask } from "./author-derivation";
+import { riskPrecision, wilsonLimits } from "./author-inference";
 import { reanalyze, reanalysisTask } from "./author-reanalysis";
 import { pFromF, pFromT, pFromChi2 } from "./forensics/stat-table";
 import { z } from "zod";
 
-export const calculation = z.object({
-  label: z.string().trim().min(1),
-  method: z.enum([
-    "percent",
-    "ratio",
-    "change",
-    "difference",
-    "contrast",
-    "sum",
-    "risk",
-    "means",
-    "anova",
-    "t",
-    "f",
-    "chiSquare",
-    "sample",
-    "correlation",
-    "diagnostic",
-    "paired",
-    "combined",
-    "table",
-    "logit",
-    "interval",
-    "logInterval",
-    "proportionSize",
-    "attrition",
-    "missingGroups",
-    "overlap",
-  ]),
-  values: z.array(z.number().finite()).min(1).max(24),
-  sources: z
-    .array(
-      z.object({
-        file: z.number().int().nonnegative(),
-        quote: z.string().trim().min(5),
-      }),
-    )
-    .min(1),
-  assumption: z.string().trim().min(1),
-});
+export const calculation = z
+  .object({
+    label: z.string().trim().min(1),
+    method: z.enum([
+      "percent",
+      "ratio",
+      "change",
+      "difference",
+      "contrast",
+      "sum",
+      "risk",
+      "means",
+      "anova",
+      "t",
+      "f",
+      "chiSquare",
+      "sample",
+      "correlation",
+      "diagnostic",
+      "paired",
+      "combined",
+      "table",
+      "logit",
+      "interval",
+      "logInterval",
+      "proportionSize",
+      "attrition",
+      "missingGroups",
+      "overlap",
+      "pairedMargins",
+      "differencePrecision",
+      "derive",
+    ]),
+    values: z.array(z.number().finite()).min(1).max(24),
+    sources: z
+      .array(
+        z.object({
+          file: z.number().int().nonnegative(),
+          quote: z.string().trim().min(5),
+          decimal: z.literal("comma").optional(),
+        }),
+      )
+      .min(1),
+    assumption: z.string().trim().min(1),
+    work: derivation.optional(),
+  })
+  .refine((item) => (item.method === "derive") === !!item.work);
 export type Calculation = z.infer<typeof calculation>;
-export const calculationTask = `Design arithmetic checks for a local calculator. Return ONLY JSON {"calculations":[{"label":"specific claim or quantity, groups and order","method":"percent","values":[5,20],"sources":[{"file":0,"quote":"exact continuous passage"}],"assumption":"what must hold and what this cannot establish"}]}. No invented or derived inputs. Quote every input number from a unique contiguous passage, file indices start at zero. Use multiple sources when needed. Use actual numeric values, no percent symbols. Aim for 4 to 12 genuinely useful, distinct checks if possible. Prefer important contrasts, denominators, losses and inconsistent totals. Include checks that may support the authors. If no check applies return an empty array. Methods and ordered input values:
+export const calculationTask = `Design arithmetic checks for a local calculator. Return ONLY JSON {"calculations":[{"label":"specific claim or quantity, groups and order","method":"percent","values":[5,20],"sources":[{"file":0,"quote":"exact continuous passage"}],"assumption":"what must hold and what this cannot establish"}]}. No invented or derived inputs. You can derive intermediate quantities inside the derive method. Quote every input number from a unique contiguous passage, file indices start at zero. Use multiple sources when needed. If a quoted passage uses a decimal comma, add "decimal":"comma" to that source only, preserve its punctuation and supply ordinary JSON numbers with the correct scale. Do not mix decimal conventions in one quote. Use actual numeric values, no percent symbols. Aim for 4 to 12 genuinely useful, distinct checks if possible. Prefer important contrasts, denominators, losses and inconsistent totals. Include checks that may support the authors. If no check applies return an empty array. Methods and ordered input values:
 ${reanalysisTask}
+${derivationTask}
 Prioritize checks of the primary scientific claim over isolated percentages. Reproduce estimates and uncertainty by independent routes when available. Choose logit for reported regression coefficients and interval reconstruction for pooled effects. An integer written as a single English word or hyphenated number from one through ninety-nine can serve as a count. Keep the original words in the quotation.
 percent [count,total] gives percentage and descriptive Wilson interval
 ratio [numerator,denominator] includes ratios of odds ratios with shared reference
@@ -52,7 +62,7 @@ change [before,after] relative percent change
 difference [first,second] subtraction
 contrast [A1,B1,A2,B2] gives (A1-B1)-(A2-B2). For a subgroup comparison over time, prioritize an eight-mean contrast [baseline A1,B1,A2,B2, follow-up A1,B1,A2,B2] returning the change in this interaction. State the two arms and both subgroups in order in the label. Descriptive only.
 sum [mutually exclusive counts]
-risk [events A,total A,events B,total B] crude differences, risk and odds ratios for independent groups
+risk [events A,total A,events B,total B] crude difference with Newcombe interval and Fisher exact test for small tables, risk and odds ratios for independent groups
 Prioritize reported hypothesis tests when the required inputs are available. For ANOVA or t tests on independent groups, use summary statistics to actually reconstruct the test, even when the reported p looks plausible. Include allocation counts from Methods when explicitly confirmed for the analysis.
 anova [mean A,SD A,n A,mean B,SD B,n B,...] 2 to 8 groups. Classic equal-variance one-way test of independent groups, exploratory when clustering is possible.
 t [reported t, degrees of freedom] two-sided
@@ -88,7 +98,8 @@ function welchInterval(delta: number, se: number, df: number) {
   );
 }
 
-function estimate({ method, values }: Calculation) {
+function estimate({ method, values, work }: Calculation) {
+  if (method === "derive") return derive(values, work)?.result;
   const [a = 0, b = 0, c = 0, d = 0, e = 0, f = 0] = values;
   const exact = (length: number) => values.length === length;
   if (method === "contrast" && (exact(4) || exact(8))) {
@@ -162,15 +173,8 @@ function estimate({ method, values }: Calculation) {
     );
   }
   if (method === "percent" && exact(2) && counts(a, b)) {
-    const p = a / b,
-      critical = 1.959963984540054,
-      factor = 1 + (critical * critical) / b;
-    const center = (p + (critical * critical) / (2 * b)) / factor;
-    const half =
-      (critical *
-        Math.sqrt((p * (1 - p) + (critical * critical) / (4 * b)) / b)) /
-      factor;
-    return `${a} / ${b} = ${show(100 * p)}% · Wilson 95% interval ${show(a === 0 ? 0 : 100 * (center - half))}–${show(a === b ? 100 : 100 * (center + half))}% assuming independent binomial observations`;
+    const [lower, upper] = wilsonLimits(a, b);
+    return `${a} / ${b} = ${show(100 * (a / b))}% · Wilson 95% interval ${show(100 * lower)}–${show(100 * upper)}% assuming independent binomial observations`;
   }
   if (method === "ratio" && exact(2) && b !== 0)
     return `${a} / ${b} = ${show(a / b)}`;
@@ -189,7 +193,8 @@ function estimate({ method, values }: Calculation) {
     return (
       `${a}/${b} vs ${c}/${d} · crude difference ${show(100 * (a / b - c / d))} percentage points` +
       rr +
-      or
+      or +
+      riskPrecision(a, b, c, d)
     );
   }
   if (
@@ -259,7 +264,16 @@ units.forEach((v, i) => words.set(v, i + 1));
   });
 function countSlot(method: string, index: number) {
   if (
-    ["sum", "risk", "percent", "table", "attrition", "overlap", "missingGroups"].includes(method)
+    [
+      "sum",
+      "risk",
+      "pairedMargins",
+      "percent",
+      "table",
+      "attrition",
+      "overlap",
+      "missingGroups",
+    ].includes(method)
   )
     return true;
   if (["combined", "means", "anova"].includes(method)) return index % 3 === 2;
@@ -278,13 +292,32 @@ export function replay(files: { text: string }[], candidate: unknown) {
     if (!text) return;
     const start = text.indexOf(source.quote);
     if (start < 0 || start !== text.lastIndexOf(source.quote)) return;
-    const span = text;
+    const comma = source.decimal === "comma";
+    if (comma && !/\d,\d/.test(source.quote)) return;
+    const numerals =
+      spec.method === "f"
+        ? text.replace(
+            /\bF\s*(?:\(\s*\d+\s*,\s*\d+\s*\)|\[\s*\d+\s*,\s*\d+\s*\])/gi,
+            (pair) => pair.replace(",", " "),
+          )
+        : text;
+    const span = comma
+      ? numerals.replace(/[.,]/g, (c) => (c === "," ? "." : ","))
+      : numerals;
     for (const m of span.matchAll(
       /(?<![\w.])[-−+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:[eE][+-]?\d+)?(?!\w)|(?<![\w.])[-−+]?\.\d+(?!\w)/g,
     )) {
       if (
         m.index < start ||
         m.index + m[0].length > start + source.quote.length
+      )
+        continue;
+      if (
+        /^[+−-]?0,/.test(m[0]) ||
+        /\d,$/.test(span.slice(Math.max(0, m.index - 2), m.index)) ||
+        /^,\d/.test(
+          span.slice(m.index + m[0].length, m.index + m[0].length + 2),
+        )
       )
         continue;
       const key = source.file + "." + m.index;

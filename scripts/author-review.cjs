@@ -118,6 +118,20 @@ const base = process.env.PUBBUG_API_URL || "http://127.0.0.1:3974";
                     sources: [{ file: 0, quote }],
                     assumption: "Counts are complete.",
                   },
+                  {
+                    label: "Proportion remaining",
+                    method: "derive",
+                    values: [3, 8],
+                    sources: [{ file: 0, quote }],
+                    assumption: "One record per participant.",
+                    work: {
+                      inputs: ["Included", "Group size"],
+                      steps: [
+                        { label: "Remaining", formula: "x2-x1" },
+                        { label: "Percent remaining", formula: "100*s1/x2" },
+                      ],
+                    },
+                  },
                 ],
               }
             : prompt.includes("Anticipate reviewer questions")
@@ -134,11 +148,13 @@ const base = process.env.PUBBUG_API_URL || "http://127.0.0.1:3974";
               : prompt.includes("Adjudicate the independent reports")
                 ? {
                     letter: "Check the denominator.",
+                    retain: [1, 2],
                     limitations: "No raw data",
                     issues: [
                       {
                         priority: "Analysis",
                         title: "Count discrepancy",
+                        checks: [2],
                         impact: "The rate may change",
                         action: "Check table",
                         defense: "Possible weights",
@@ -180,11 +196,30 @@ const base = process.env.PUBBUG_API_URL || "http://127.0.0.1:3974";
       await fit();
       await page.getByText("Check the arithmetic").click();
       await page.getByText("Observed percentage", { exact: true }).click();
-      await page.getByText("Try different inputs").click();
+      await page
+        .getByText("Observed percentage", { exact: true })
+        .locator("..")
+        .getByText("Try different inputs")
+        .click();
       await page.getByLabel("Count", { exact: true }).fill("4");
       await page.getByText(/Scenario · 4 \/ 8 = 50%/).waitFor();
       await btn("Reset inputs").click();
       await page.getByText("Check the arithmetic").click();
+      const linked = page
+        .locator("details")
+        .filter({
+          has: page.getByText("How the numbers work", { exact: true }),
+        })
+        .last();
+      await linked.locator("summary").first().click();
+      await linked.getByText("62.5", { exact: true }).waitFor();
+      await linked.getByText("Try different inputs").click();
+      await linked.getByLabel("Included", { exact: true }).fill("4");
+      const row = linked.getByRole("row", { name: /Percent remaining/ });
+      await row.getByRole("cell", { name: "62.5", exact: true }).waitFor();
+      await row.getByRole("cell", { name: "50", exact: true }).waitFor();
+      await fit();
+      await linked.locator("summary").first().click();
       await page.getByText("Prepare for peer review").click();
       await page.getByText("How were cases defined?").click();
       await page.getByText("Bring the definition.").waitFor();
