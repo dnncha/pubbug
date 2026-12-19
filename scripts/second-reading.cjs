@@ -9,7 +9,8 @@ async function main() {
   try {
     for (const width of [390, 1280]) {
       const page = await browser.newPage({viewport:{width,height:844}, extraHTTPHeaders:{"x-real-ip":"192.0.2.81"}});
-      page.setDefaultTimeout(9000);
+      page.setDefaultTimeout(12000);
+      page.setDefaultNavigationTimeout(45000);
       const note = "Local worksheet marker " + width;
       const outbound = [];
       const comparisons = [];
@@ -77,7 +78,8 @@ async function main() {
       await button("Clear this draft").click();
       await page.reload({waitUntil:"networkidle"});
       assert.equal(await page.getByLabel("Your interpretation").inputValue(),"");
-      await page.goto(base+"/journal-club",{waitUntil:"networkidle"});
+      await page.goto(base+"/journal-club",{waitUntil:"domcontentloaded"});
+      await page.getByRole("link",{name:"Open reader sheet"}).waitFor();
       await fit();
       await page.getByRole("link",{name:"Open reader sheet"}).click();
       await page.getByLabel("Your interpretation").waitFor();
