@@ -27,7 +27,7 @@ export default function StandardPage() {
   const example = readFileSync("public/standard/0.1/example.json", "utf8")
   return (
     <div className={s.page}>
-      <div className={s.kicker}>Open Result Standard <span>Public draft 0.1</span></div>
+      <div className={s.kicker}>Open Result Standard <span>Base 0.1 · Checks 0.2</span></div>
       <h1>Publish what would change your mind.</h1>
       <p className={s.lead}>
         A paper tells us what a team concluded. A result should also tell the next team exactly
@@ -39,6 +39,8 @@ export default function StandardPage() {
         <a href={base + "spec.md"}>Read the specification</a>
         <a href="/standard/kit.zip" download>Download the kit</a>
       </div>
+      <p className={s.trial}><strong>We tried the draft on 42 papers.</strong> The first version could add up counts
+        it had no way to check. <a href="/standard/trial">See where it failed and try version 0.2</a> on an original workbook.</p>
       <section>
         <h2>One question can outlive a paper.</h2>
         <p>Imagine looking up a question you studied ten years ago. You can still cite the exact answer
