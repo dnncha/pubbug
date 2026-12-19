@@ -2,7 +2,7 @@
 import {useState} from "react";
 import type { MonitorJob } from "@/lib/domain/monitoring";
 
-export function FollowUp({task,doi,id,revision,path}:{task:MonitorJob;doi:string;id:string;revision:string;path:string}) {
+export function FollowUp({task,doi,id,revision,path,range}:{task:MonitorJob;range:{same:string;different:string;unknown:string}|null;doi:string;id:string;revision:string;path:string}) {
   const [outcome,setOutcome]=useState("");
   const [text,setText]=useState("");
   const [error,setError]=useState("");
@@ -32,6 +32,7 @@ export function FollowUp({task,doi,id,revision,path}:{task:MonitorJob;doi:string
         {choices.map(choice=><option key={choice}>{choice}</option>)}
       </select>
     </label>
+    {range && !later && <p role="status">Accuracy comparison · {outcome==="Rule applies"?range.same:outcome==="Rule does not apply"?range.different:range.unknown}. The range applies only to the same evaluation.</p>}
     <label>{later?"Identify the passage and input. For a recalculation, include both estimates, uncertainty and the conclusion.":"Identify the source rows, assumptions and any alternative explanation."}
       <textarea rows={4} maxLength={1900} value={text} onChange={event=>setText(event.target.value)}/>
     </label>

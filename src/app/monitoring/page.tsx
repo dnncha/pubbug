@@ -54,6 +54,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{case?:s
     {item ? <><p className="mon-lead"><a href={item.path}>Read the finding</a> · {item.location} · <a href="/monitoring">All cases</a></p>
       <p>{item.revisionNote}</p>
       <p>{item.state.replay} · {item.checked===null?"No current citation scan":count(item.checked)+" later texts checked · "+item.possible+" possible uses"}{item.partial?" · Partial search":""}</p>
+      <div className="mon-actions"><a href={link("changes")}>View check history</a><a href={item.path+"#investigation"}>Review the evidence</a></div>
       <details><summary>Related cases and sources</summary>
         <p>Sharing a method or dataset alone says nothing about whether results are affected.</p>
         {item.peers.length===0 && !item.sources.length && <p>No linked checks found.</p>}
@@ -66,7 +67,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{case?:s
     {!id && <dl className="mon-totals">
       <div><dt>Published cases</dt><dd>{cases.length}</dd></div>
       <div><dt>Full texts checked¹</dt><dd>{scans.length?count(scans.reduce((n,c)=>n+(c.checked??0),0)):"—"}</dd></div>
-      <div><dt>Passages to review</dt><dd>{scans.length?checks.length:"—"}</dd></div>
+      <div><dt>Later-paper checks</dt><dd>{scans.length?checks.length:"—"}</dd></div>
     </dl>}
     <div className="mon-tabs" aria-label="Monitoring views">{Object.entries(tabs).map(([key,title])=><a key={key} href={link(key)} aria-current={key===view?"page":undefined}>{title}</a>)}</div>
     {view==="mine" ? <ReferenceMonitor/> : view==="health" ? <>
@@ -121,7 +122,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{case?:s
           <a href={caseLink(c.id)}>Case activity</a>
         </div>
         {task.reports.map(r=><p key={r.number}><a href={"/records/"+r.number}>Reported · {r.outcome}</a> · Check this account against the source</p>)}
-        {task.kind!=="review" && available && <FollowUp task={task} doi={c.doi} id={c.id} path={c.path} revision={c.state.revision}/>}
+        {task.kind!=="review" && available && <FollowUp range={c.range} task={task} doi={c.doi} id={c.id} path={c.path} revision={c.state.revision}/>}
       </article>)}
       <div className="mon-actions">{page>1 && <a href={link(view,page-1)}>← Previous</a>}{matches.length>10 && <span>Page {page} of {Math.ceil(matches.length/10)}</span>}{page*10<matches.length && <a href={link(view,page+1)}>Next →</a>}</div>
     </>}

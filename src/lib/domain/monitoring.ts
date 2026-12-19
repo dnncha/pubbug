@@ -90,7 +90,8 @@ export function buildMonitoring(cases:UnifiedCase[], data:CommunitySnapshot|null
       const responses = comments.flatMap(({number,status,comment})=>{
         if (status!=="published" || comment.replyTo || comment.evidenceUrl!==url || !comment.location.startsWith("Follow-up "+key+" · ")) return [];
         const outcome=comment.location.split(" · ")[1];
-        return outcome ? [{number,outcome}] : [];
+        const valid = kind==="later" ? ["Background only","Used a different result","Result used, impact unknown","Conclusion changed","Conclusion unchanged","Unclear"] : ["Rule applies","Rule does not apply","Unclear"];
+        return outcome && valid.includes(outcome) && comment.body.length>=30 && comment.body.startsWith(outcome+". ") ? [{number,outcome}] : [];
       });
       tasks.push({key,kind,priority,question,reason,related,evidence:url,excerpt,reports:responses});
     };
@@ -125,12 +126,12 @@ export function buildMonitoring(cases:UnifiedCase[], data:CommunitySnapshot|null
       id:c.caseId,slug:c.slug,doi:c.doi,path:c.canonicalPath,title:caseReading(c).title,location:c.location,evidence,
       state:{revision,status:c.status,decision:c.baseStatus,activity:hash(subscription(c).version),
         assessment:hash(assessments.map(a=>[a.entry.number,a.outcome,a.entry.reviewLabel]).toSorted()),
-        method,detector:current?.version || "",replay:replayStatus,passages:scan?hash(later.map(e=>e.work).toSorted()):null,
-        tasks:hash(tasks.map(t=>t.key).toSorted())},
+        method,detector:current?.version || "",replay:replayStatus,passages:scan?hash(later.map(e=>[e.work,e.kind,e.kind!=="citation"?e.excerpt:""]).toSorted()):null,
+        tasks:hash(tasks.filter(t=>t.kind!=="later").map(t=>t.key).toSorted())},
       checked:scan?.checked??null,indexed:scan?.indexed??null,possible:scan?.candidates??null,partial:scan?.partial??null,updated:scan?.updated??null,
       reviewDays:first && first>=published ? Math.floor((first-published)/86400000) : null,
-      range:c.proof?.method==="accuracyRange" && active ? {
-        same:accuracyCheck("same",c.proof.inputs[0]!,c.proof.inputs[1]!,c.proof.reported,c.proof.inputs[2]!),
+      range:c.proof?.method==="accuracyRange" && active && replayStatus!=="Run failed" ? {
+        same:accuracyCheck("same",Number(c.proof.inputs[0]),Number(c.proof.inputs[1]),c.proof.reported,Number(c.proof.inputs[2])),
         different:accuracyCheck("different",0,0,"0",0), unknown:accuracyCheck("unknown",0,0,"0",0)
       } : null,
       tasks,sources,uses,peers:peers.map(p=>p.caseId),detector:detector?.detectorId || null,

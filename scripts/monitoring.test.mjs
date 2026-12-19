@@ -31,7 +31,7 @@ test("a later passage stays a question, with separate reports pinned to the curr
   const later=build().tasks.filter(t=>t.kind==="later");
   assert.equal(later.length,1);
   const task=later[0];
-  const comment={caseId:c.caseId,claimRevisionHash:c.claimRevisionHash,doi:c.doi,contribution:"depends",location:"Follow-up "+task.key+" · Conclusion unchanged",evidenceUrl:task.evidence,body:"The stated effect remained similar with the input removed."};
+  const comment={caseId:c.caseId,claimRevisionHash:c.claimRevisionHash,doi:c.doi,contribution:"depends",location:"Follow-up "+task.key+" · Conclusion unchanged",evidenceUrl:task.evidence,body:"Conclusion unchanged. The stated effect remained similar with the input removed."};
   const data={...empty,comments:[{number:8,comment,status:"published",created:now}]};
   const assessed=build(data);
   assert.equal(assessed.tasks.find(t=>t.kind==="later").reports[0].number,8);
