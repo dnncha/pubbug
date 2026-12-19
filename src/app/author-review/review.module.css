@@ -446,6 +446,32 @@
 .root summary:hover {
   color: var(--accent);
 }
+.changes {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.root .changes > summary {
+  color: var(--ink);
+}
+.changes > summary span + span {
+  margin-inline-start: 14px;
+  font-size: 13px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.changes details {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.changes details span {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 13px;
+  color: var(--accent);
+}
 .breakdown {
   display: flex;
   gap: 10px 20px;

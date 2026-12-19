@@ -578,24 +578,33 @@ export default function AuthorReview() {
               </button>
             )}
             {!!v.comparisons.length && (
-              <section className={s.box}>
-                <h2>Since draft {index}</h2>
+              <details key={index} className={s.changes}>
+                <summary>
+                  <span>Since draft {index}</span>
+                  <span>
+                    {
+                      v.comparisons.filter((c) => c.status === "Resolved")
+                        .length
+                    }{" "}
+                    of {v.comparisons.length} resolved
+                  </span>
+                </summary>
                 {v.comparisons.map((c) => (
-                  <p key={c.index}>
-                    <b>
-                      {history[index - 1]?.issues[c.index]?.title} · {c.status}
-                    </b>
-                    <br />
-                    {c.reason}
+                  <details key={c.index}>
+                    <summary>
+                      <span>{c.status}</span>
+                      {history[index - 1]?.issues[c.index]?.title}
+                    </summary>
+                    <p>{c.reason}</p>
                     {c.evidence && (
                       <small>
                         {locate(v.files, c.evidence)?.where} · “
                         {c.evidence.quote}”
                       </small>
                     )}
-                  </p>
+                  </details>
                 ))}
-              </section>
+              </details>
             )}
             <Findings
               key={index}
