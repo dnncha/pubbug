@@ -58,7 +58,6 @@ export function HomeChecker() {
         })}
       </div>
       <div className={styles.actions}>
-        <span>Checked in this browser</span>
         {previous !== undefined && <button type="button" onClick={() => replace(previous)}>Undo change</button>}
         {text && <button type="button" onClick={() => replace("")}>Clear</button>}
         <button type="button" onClick={() => replace(sampleResult)} disabled={text === sampleResult}><RotateCcw size={14} aria-hidden="true"/>Reset</button>
