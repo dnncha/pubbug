@@ -1,3 +1,4 @@
+import { classification } from "./author-classification";
 import { derivation, derive, derivationTask } from "./author-derivation";
 import { riskPrecision, wilsonLimits } from "./author-inference";
 import { reanalyze, reanalysisTask } from "./author-reanalysis";
@@ -23,6 +24,7 @@ export const calculation = z
       "sample",
       "correlation",
       "diagnostic",
+      "classification",
       "paired",
       "combined",
       "table",
@@ -49,13 +51,15 @@ export const calculation = z
       .min(1),
     assumption: z.string().trim().min(1),
     work: derivation.optional(),
+    precision: z.array(z.number().int().min(0).max(4)).max(21).optional(),
   })
   .refine((item) => (item.method === "derive") === !!item.work);
 export type Calculation = z.infer<typeof calculation>;
 export const calculationTask = `Design arithmetic checks for a local calculator. Return ONLY JSON {"calculations":[{"label":"specific claim or quantity, groups and order","method":"percent","values":[5,20],"sources":[{"file":0,"quote":"exact continuous passage"}],"assumption":"what must hold and what this cannot establish"}]}. No invented or derived inputs. You can derive intermediate quantities inside the derive method. Quote every input number from a unique contiguous passage, file indices start at zero. Use multiple sources when needed. If a quoted passage uses a decimal comma, add "decimal":"comma" to that source only, preserve its punctuation and supply ordinary JSON numbers with the correct scale. Do not mix decimal conventions in one quote. Use actual numeric values, no percent symbols. Aim for 4 to 12 genuinely useful, distinct checks if possible. Prefer important contrasts, denominators, losses and inconsistent totals. Include checks that may support the authors. If no check applies return an empty array. Methods and ordered input values:
 ${reanalysisTask}
 ${derivationTask}
-Prioritize checks of the primary scientific claim over isolated percentages. Reproduce estimates and uncertainty by independent routes when available. Choose logit for reported regression coefficients and interval reconstruction for pooled effects. An integer written as a single English word or hyphenated number from one through ninety-nine can serve as a count. Keep the original words in the quotation.
+Prioritize checks of the primary scientific claim over isolated percentages. Reproduce estimates and uncertainty by independent routes when available. Choose logit for reported regression coefficients and interval reconstruction for pooled effects. An integer written as a single English word or hyphenated number from one through ninety-nine can serve as a count. For derive or difference, a spelled-out count must directly name its unit. Keep the original words in the quotation.
+classification [upper limit on sample size, accuracy %, sensitivity %, specificity %, accuracy %, sensitivity %, specificity %, ...] search for integer class counts compatible with all reported rates on the SAME binary test set. Use one to seven rows with metrics in this order on the 0–100 scale. Quote the full printed decimals. Use tight source passages for one cutoff or several models, with sample bound at most 10,000. Identify every row in the label. This is a conditional test of ordinary unweighted rates, not a reconstruction of macro-averaged or cross-validated performance. Do not mix train and test splits or confuse precision with specificity.
 percent [count,total] gives percentage and descriptive Wilson interval
 ratio [numerator,denominator] includes ratios of odds ratios with shared reference
 change [before,after] relative percent change
@@ -98,7 +102,8 @@ function welchInterval(delta: number, se: number, df: number) {
   );
 }
 
-function estimate({ method, values, work }: Calculation) {
+function estimate({ method, values, work, precision }: Calculation) {
+  if (method === "classification") return classification(values, precision);
   if (method === "derive") return derive(values, work)?.result;
   const [a = 0, b = 0, c = 0, d = 0, e = 0, f = 0] = values;
   const exact = (length: number) => values.length === length;
@@ -287,6 +292,7 @@ export function replay(files: { text: string }[], candidate: unknown) {
   const spec = parsed.data;
   const tokens: number[] = [];
   const seen = new Set<string>();
+  const precision = new Map<number, number>();
   for (const source of spec.sources) {
     const text = files[source.file]?.text;
     if (!text) return;
@@ -323,10 +329,31 @@ export function replay(files: { text: string }[], candidate: unknown) {
       const key = source.file + "." + m.index;
       if (!seen.has(key)) {
         seen.add(key);
-        tokens.push(Number(m[0].replaceAll(",", "").replace("−", "-")));
+        const token = m[0].replaceAll(",", "").replace("−", "-");
+        const value = Number(token);
+        if (spec.method === "classification") {
+          const places = /e/i.test(token)
+            ? -1
+            : (token.split(".")[1]?.length ?? 0);
+          const existing = precision.get(value);
+          precision.set(
+            value,
+            existing === undefined || existing === places ? places : -1,
+          );
+        }
+        tokens.push(value);
       }
     }
   }
+  if (spec.method === "classification") {
+    const places = spec.values.slice(1).map((n) => precision.get(n) ?? -1);
+    if (
+      places.some((d) => d < 0 || d > 4) ||
+      (spec.precision && spec.precision.join() !== places.join())
+    )
+      return;
+    spec.precision = places;
+  } else if (spec.precision) return;
   const writtenCounts = new Map<number, number>();
   const locations = new Set<string>();
   for (const source of spec.sources) {
@@ -353,6 +380,15 @@ export function replay(files: { text: string }[], candidate: unknown) {
         words.has(right.trim().toLowerCase().split(/\W+/)[0] ?? "")
       )
         continue;
+      if (spec.method === "derive" || spec.method === "difference") {
+        const phrase = source.quote.slice(m.index + m[0].length);
+        if (
+          !/^\s+(?:(?:machine|ML|learning|supervised|randomized|included|eligible|independent|complete|observed|reported|distinct|individual|paired|clinical)\s+){0,3}(?:study|studies|participants?|patients?|cases?|subjects?|samples?|observations?|pairs?|items?|measurements?|reports?|records?|groups?|classes?|sites?|arms?|schools?|models?|algorithms?|approaches|trials?|cohorts?|raters?|events?|outcomes?|tests?)\b(?![-‐‑])/i.test(
+            phrase,
+          )
+        )
+          continue;
+      }
       const key = source.file + "." + pos;
       if (locations.has(key)) continue;
       locations.add(key);
@@ -378,7 +414,15 @@ export function replay(files: { text: string }[], candidate: unknown) {
     const pos = tokens.indexOf(number);
     if (pos < 0) {
       const remaining = writtenCounts.get(number);
-      if (!remaining || !countSlot(spec.method, index)) return;
+      if (
+        !remaining ||
+        !(
+          countSlot(spec.method, index) ||
+          spec.method === "difference" ||
+          spec.method === "derive"
+        )
+      )
+        return;
       writtenCounts.set(number, remaining - 1);
       continue;
     }

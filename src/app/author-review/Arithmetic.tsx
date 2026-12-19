@@ -181,6 +181,7 @@ function Contrast({ values }: { values: number[] }) {
 const names: Record<Calculation["method"], string[]> = {
   ...reanalysisInputs,
   derive: [],
+  classification: ["Largest possible sample"],
   percent: ["Count", "Total"],
   ratio: ["Numerator", "Denominator"],
   change: ["Before", "After"],
@@ -255,7 +256,11 @@ function ScenarioResults({
   );
 }
 function Experiment({ spec }: { spec: Calculation }) {
-  const original = spec.values.map(String);
+  const original = spec.values.map((n, i) =>
+    spec.method === "classification" && i > 0
+      ? n.toFixed(spec.precision?.[i - 1])
+      : String(n),
+  );
   const [values, set] = useState(original);
   const changed = values.some((v, i) => v !== original[i]);
   const result = changed ? scenario(spec, values) : undefined;
@@ -272,15 +277,19 @@ function Experiment({ spec }: { spec: Calculation }) {
           const label =
             spec.work?.inputs[i] ??
             names[spec.method][i] ??
-            (spec.method === "anova" || spec.method === "combined"
-              ? ["Mean", "SD", "Size"][i % 3] +
-                " · group " +
-                (1 + Math.floor(i / 3))
-              : spec.method === "table" || spec.method === "missingGroups"
-                ? (i % 2 ? "Other" : "Events") +
+            (spec.method === "classification"
+              ? ["Accuracy %", "Sensitivity %", "Specificity %"][(i - 1) % 3] +
+                " · row " +
+                (1 + Math.floor((i - 1) / 3))
+              : spec.method === "anova" || spec.method === "combined"
+                ? ["Mean", "SD", "Size"][i % 3] +
                   " · group " +
-                  ((spec.method === "table" ? 1 : 0) + Math.floor(i / 2))
-                : "Count " + (i + 1));
+                  (1 + Math.floor(i / 3))
+                : spec.method === "table" || spec.method === "missingGroups"
+                  ? (i % 2 ? "Other" : "Events") +
+                    " · group " +
+                    ((spec.method === "table" ? 1 : 0) + Math.floor(i / 2))
+                  : "Count " + (i + 1));
           return (
             <label key={key}>
               {label}

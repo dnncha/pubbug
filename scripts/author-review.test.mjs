@@ -760,7 +760,8 @@ const verifyF = (text, values, decimal) =>
     label: "Interaction",
     values,
     sources: [{ file: 0, quote: text, decimal }],
-    assumption: "Recheck the printed test with the reported degrees of freedom.",
+    assumption:
+      "Recheck the printed test with the reported degrees of freedom.",
   })?.result;
 
 test("compact F degrees of freedom survive reopening without splitting decimal estimates", () => {
@@ -771,4 +772,182 @@ test("compact F degrees of freedom survive reopening without splitting decimal e
   assert.equal(verifyF("Statistic = 6.214 (1,60)", [6.214, 1, 60]), undefined);
   assert.equal(verifyF("F(2,150) = 4.12 at 5", [4.12, 2150, 5]), undefined);
   assert.equal(verifyF("F(2,150) = 4,12", [4.12, 2, 15], "comma"), undefined);
+});
+
+test("classification checks recover candidate class sizes using the printed rounding, not a guessed split", () => {
+  const values = [
+    430, 71.43, 49.02, 85.37, 69.92, 47.06, 84.15, 67.67, 17.65, 98.78, 57.14,
+    41.18, 67.07,
+  ];
+  const text =
+    "430 records\nA | 71.43 | 49.02 | 85.37\nB | 69.92 | 47.06 | 84.15\nC | 67.67 | 17.65 | 98.78\nD | 57.14 | 41.18 | 67.07";
+  const check = checkWordCount(text, "classification", values);
+  assert.ok(check);
+  assert.match(check.result, /3 possible totals.*133, 266, 399/);
+  assert.match(check.result, /430 .*not compatible/);
+  assert.match(check.result, /51 positive.*82 negative/);
+  assert.match(check.result, /TP 25.*TN 70/);
+  assert.match(check.result, /cross-validation/);
+  assert.match(check.result, /does not identify/);
+  const { scenario } = require("@/lib/author-arithmetic");
+  assert.match(
+    scenario(check.spec, ["133", ...values.slice(1).map(String)]),
+    /133 is compatible/,
+  );
+  assert.match(
+    scenario(check.spec, ["132", ...values.slice(1).map(String)]),
+    /No possible totals/,
+  );
+  assert.equal(
+    scenario(check.spec, ["132", "71.435", ...values.slice(2).map(String)]),
+    undefined,
+  );
+  const raw = JSON.stringify({
+    format: "pubbug.author.v1",
+    history: [
+      {
+        ...example,
+        files: [{ ...example.files[0], text }],
+        issues: [],
+        calculations: [check.spec],
+      },
+    ],
+  });
+  assert.match(report(restore(raw)[0], []), /133, 266, 399/);
+  assert.equal(
+    checkWordCount(text, "classification", [431, ...values.slice(1)]),
+    undefined,
+  );
+});
+
+test("preserve trailing zeroes, handle unknown tie rules, guard impossible and excessive denominator searches", () => {
+  const values = [200, 85, 80, 90];
+  const full = checkWordCount(
+    "N of 200 | 85.00 | 80.00 | 90.00",
+    "classification",
+    values,
+  );
+  const coarse = checkWordCount(
+    "N of 200 | 85 | 80 | 90",
+    "classification",
+    values,
+  );
+  assert.ok(full && coarse);
+  assert.notEqual(full.result, coarse.result);
+  assert.match(full.result, /10 possible totals/);
+  assert.match(run("classification", [8, 88, 100, 75]), /8 is compatible/);
+  assert.match(run("classification", [8, 87, 100, 75]), /8 is compatible/);
+  assert.match(run("classification", [20, 100, 80, 80]), /No possible totals/);
+  for (const v of [
+    [1000000000, 90, 90, 90],
+    [20, 110, 100, 90],
+    [2, 0, -1, 0],
+    [12, 20, 40],
+    [1, 100, 100, 100],
+    [9.1, 50, 50, 50],
+    [10000, 100, 100, 100],
+  ])
+    assert.equal(run("classification", v), undefined);
+});
+
+test("count and mean use distinct quoted inputs while ungrounded denominators remain unavailable", () => {
+  const text = "Concordance for the three raters was 0.52, 0.76 and 0.64.";
+  const calc = (formula) =>
+    replay([{ text }], {
+      method: "derive",
+      label: "Unweighted summary",
+      assumption: "Equal rater weights",
+      values: [0.52, 0.76, 0.64],
+      work: { inputs: ["A", "B", "C"], steps: [{ label: "Result", formula }] },
+      sources: [{ file: 0, quote: text }],
+    });
+  assert.match(calc("mean(x1,x2,x3)").result, /= 0\.64$/);
+  assert.match(calc("(x1+x2+x3) / count(x1,x2,x3)").result, /= 0\.64$/);
+  for (const formula of [
+    "mean(x1,x2,1,x3)",
+    "count(x1,x1,x2,x3)",
+    "mean(x1, x2+1, x3)",
+    "count(s1,x1,x2,x3)",
+    "1+1+1",
+  ])
+    assert.equal(calc(formula), undefined);
+});
+
+const writtenShortfall = (text, method = "difference") =>
+  replay([{ text }], {
+    method,
+    label: "Study shortfall",
+    assumption: "Disjoint studies",
+    values: [9, 10],
+    sources: [{ file: 0, quote: text }],
+    ...(method === "derive"
+      ? {
+          work: {
+            inputs: ["Reported", "Required"],
+            steps: [{ label: "Shortfall", formula: "x1-x2" }],
+          },
+        }
+      : {}),
+  });
+
+test("arithmetic may use written sample counts with an explicit unit, never an arbitrary number word", () => {
+  for (const method of ["difference", "derive"]) {
+    assert.match(
+      writtenShortfall("9 included, minimum ten studies.", method).result,
+      /-1/,
+    );
+    assert.match(
+      writtenShortfall("9 included, using ten machine learning models.", method)
+        .result,
+      /-1/,
+    );
+    for (const text of [
+      "9 included, score of ten.",
+      "9 studies, ten percent.",
+      "9 cases in ten thousand studies.",
+      "9 cases, ten-point scale.",
+      "9 cases on a scale from one to ten.",
+    ])
+      assert.equal(writtenShortfall(text, method), undefined);
+  }
+});
+
+test("every possible small confusion matrix gives the same compatible totals as direct enumeration", () => {
+  const { classification } = require("@/lib/author-classification");
+  const expected = new Map();
+  for (let n = 2; n <= 10; n++) {
+    for (let p = 1; p < n; p++) {
+      for (let tp = 0; tp <= p; tp++) {
+        for (let tn = 0; tn <= n - p; tn++) {
+          const rates = [
+            Math.round((100 * (tp + tn)) / n),
+            Math.round((100 * tp) / p),
+            Math.round((100 * tn) / (n - p)),
+          ];
+          expected.set(rates.join(), []);
+        }
+      }
+    }
+  }
+  for (const [key, totals] of expected) {
+    const rates = key.split(",").map(Number);
+    const [acc, sens, spec] = rates;
+    for (let n = 2; n <= 10; n++) {
+      for (let p = 1; p < n; p++) {
+        for (let tp = 0; tp <= p; tp++) {
+          for (let tn = 0; tn <= n - p; tn++) {
+            if (
+              Math.abs((100 * (tp + tn)) / n - acc) <= 0.5 &&
+              Math.abs((100 * tp) / p - sens) <= 0.5 &&
+              Math.abs((100 * tn) / (n - p) - spec) <= 0.5 &&
+              !totals.includes(n)
+            )
+              totals.push(n);
+          }
+        }
+      }
+    }
+    const result = classification([10, ...rates], [0, 0, 0]);
+    assert.equal(result.split(" · ")[1].split(".")[0], totals.join(", "), key);
+  }
 });

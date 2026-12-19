@@ -15,7 +15,7 @@ export const derivation = z.object({
 });
 type Work = z.infer<typeof derivation>;
 
-export const derivationTask = `derive [printed values, in order] for a consequential calculation the other methods cannot do. Include one additional field "work":{"inputs":["short input name and unit", ...],"steps":[{"label":"quantity and unit","formula":"(x1-x2)/x3"},{"label":"percent","formula":"100*s1"}]}. Name every value and use all of them. x1, x2, ... refer to values. s1, s2, ... refer to earlier steps only. Reuse an input by referring to it again. Each step must depend on supplied evidence. Use only + - * / ( ) abs sqrt ln exp min(a,b) max(a,b). Write x1*x1 for a square. The only allowed constants are 0, 1, 2, 100, 1000 and 1.96 for identities, scaling and the normal 95% critical value. Use explicit * for multiplication. Never synthesize missing observations or scientific assumptions from constants. Up to 10 steps of 180 characters each. Check the direction, dimensions and interpretation. Do not equate reconstruction under assumptions with a demonstrated error.`;
+export const derivationTask = `derive [printed values, in order] for a consequential calculation the other methods cannot do. Include one additional field "work":{"inputs":["short input name and unit", ...],"steps":[{"label":"quantity and unit","formula":"(x1-x2)/x3"},{"label":"percent","formula":"100*s1"}]}. Name every value and use all of them. x1, x2, ... refer to values. s1, s2, ... refer to earlier steps only. Reuse an input by referring to it again. Each step must depend on supplied evidence. Use only + - * / ( ) abs sqrt ln exp min(a,b) max(a,b) mean(x1,x2,...) count(x1,x2,...). For an unweighted mean of reported items, use mean with at least two distinct input references. To count the items, use count with those same distinct input references. Never construct item counts by adding constants. Write x1*x1 for a square. The only allowed constants are 0, 1, 2, 100, 1000 and 1.96 for identities, scaling and the normal 95% critical value. Use explicit * for multiplication. Never synthesize missing observations or scientific assumptions from constants. Up to 10 steps of 180 characters each. Check the direction, dimensions and interpretation. Do not equate reconstruction under assumptions with a demonstrated error.`;
 
 const constants = new Set(["0", "1", "2", "100", "1000", "1.96"]);
 const unary = new Map([
@@ -49,6 +49,27 @@ function evaluate(
       const n = sum();
       expect(")");
       return n;
+    }
+    if (t === "mean" || t === "count") {
+      expect("(");
+      const entries = new Set<string>();
+      let total = 0;
+      for (;;) {
+        const id = tokens[pos++];
+        if (!id || !/^x\d+$/.test(id) || entries.has(id))
+          throw Error("Expected distinct input values");
+        const v = variables.get(id);
+        if (v === undefined) throw Error("Unknown input");
+        entries.add(id);
+        used.add(id);
+        total = finite(total + v);
+        if (tokens[pos] !== ",") break;
+        pos++;
+      }
+      expect(")");
+      if (entries.size < 2) throw Error("Expected two or more inputs");
+      grounded = true;
+      return t === "count" ? entries.size : total / entries.size;
     }
     const value = variables.get(t);
     if (value !== undefined) {
