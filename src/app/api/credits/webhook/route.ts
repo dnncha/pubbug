@@ -51,7 +51,9 @@ export async function POST(request: NextRequest) {
       object?: {
         id?: string;
         payment_status?: string;
-        customer_details?: { email?: string };
+        amount_total?: number;
+        currency?: string;
+        mode?: string;
         metadata?: Record<string, string>;
       };
     };
@@ -62,7 +64,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Malformed webhook payload." }, { status: 400 });
   }
 
-  if (event.type !== "checkout.session.completed") {
+  if (event.type !== "checkout.session.completed" && event.type !== "checkout.session.async_payment_succeeded") {
     return NextResponse.json({ received: true, ignored: true });
   }
 
@@ -71,39 +73,27 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ received: true, pending: true });
   }
 
-  const packId = session.metadata?.pack_id || "";
-  const pack = findCreditPack(packId);
-  const credits = pack?.credits || Number(session.metadata?.credits || "0");
-  if (!Number.isInteger(credits) || credits < 1) {
-    return NextResponse.json({ error: "Invalid pack credits metadata." }, { status: 400 });
+  if (session.metadata?.product !== "pubbug-credits") {
+    return NextResponse.json({ received: true, ignored: true });
   }
-
-  const handle = session.metadata?.pubbug_handle?.trim().toLowerCase() || "";
+  const pack = findCreditPack(session.metadata.pack_id || "");
+  const handle = session.metadata.pubbug_handle?.trim().toLowerCase();
+  if (!pack || !handle || session.mode !== "payment" || session.currency !== "usd" ||
+      session.amount_total !== pack.priceCents || session.metadata.credits !== String(pack.credits)) {
+    return NextResponse.json({ error: "Unexpected credit purchase details." }, { status: 400 });
+  }
   try {
-    if (handle) {
-      const res = await store({
-        op: "credits_grant",
-        handle,
-        amount: credits,
-        kind: "stripe",
-        ref: session.id,
-      });
-      if (!res.ok) {
-        return NextResponse.json({ error: "Could not record credit grant." }, { status: 502 });
-      }
-      return NextResponse.json({ received: true, grantedTo: handle, credits });
-    }
-
     const res = await store({
-      op: "shot_token_create",
-      amount: credits,
-      stripeSessionId: session.id,
-      email: session.customer_details?.email || "",
+      op: "credits_grant",
+      handle,
+      amount: pack.credits,
+      kind: "stripe",
+      ref: session.id,
     });
     if (!res.ok) {
-      return NextResponse.json({ error: "Could not mint shot token." }, { status: 502 });
+      return NextResponse.json({ error: "Could not record credit grant." }, { status: 502 });
     }
-    return NextResponse.json({ received: true, mintedGuestToken: true, credits });
+    return NextResponse.json({ received: true, credits: pack.credits });
   } catch (err: unknown) {
     return NextResponse.json(
       { error: getErrorMessage(err, "Webhook fulfillment failed.") },
