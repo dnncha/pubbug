@@ -3,7 +3,12 @@ import assert from "node:assert/strict";
 import { require } from "./load-engine.mjs";
 const { caseReading } = require("../src/lib/domain/case-reading.ts");
 const { findUnifiedCase, STATIC_CASES } = require("../src/lib/ledger.ts");
-const { revisionLabel, journalLabel, interpretation } = require("../src/lib/domain/finding-context.ts");
+const {
+  revisionLabel,
+  journalLabel,
+  sourceLinks,
+  interpretation,
+} = require("../src/lib/domain/finding-context.ts");
 const { nextStep, compareResults } = require("../src/lib/domain/reliance.ts");
 const { hasAuthorReply, evidenceRecord } = require("../src/lib/domain/accountability.ts");
 
@@ -73,4 +78,26 @@ test("the local comparison reports changes without inferring significance", () =
   assert.match(nextStep("background", "Paper retracted", false), /retraction notice/);
   assert.match(nextStep("number", "", true), /withdrawn finding/);
   assert.match(nextStep("conclusion", "", false), /remaining evidence/);
+});
+
+test("an interpretation withdrawal keeps the observation and changes the reliance advice", () => {
+  const advice = nextStep("conclusion", "", false, true);
+  assert.match(advice, /withdrew its interpretation/);
+  assert.match(advice, /observation remains/);
+  assert.doesNotMatch(advice, /disputed result/);
+});
+test("link only a known journal notice as the correction", () => {
+  const original = findUnifiedCase("PB-001");
+  const direct = sourceLinks(original);
+  assert.equal(direct.paper, "https://doi.org/" + original.doi);
+  assert.equal(direct.update.href, original.source);
+  assert.equal(direct.update.label, "Read correction");
+  for (const id of ["BSN-P-2381B32D", "BSN-P-02248D2B"]) {
+    const item = findUnifiedCase(id);
+    const links = sourceLinks(item);
+    assert.equal(links.paper, item.source);
+    assert.match(links.update.href, /^\/paper\/.+#updates$/);
+    assert.equal(links.update.label, "Check journal updates");
+  }
+  assert.equal(sourceLinks(findUnifiedCase("PB-021")).update, null);
 });

@@ -1,4 +1,4 @@
-import { interpretation, journalLabel, revisionLabel } from "@/lib/domain/finding-context";
+import { interpretation, journalLabel, revisionLabel, sourceLinks } from "@/lib/domain/finding-context";
 import { EvidenceRecord, RevisionNotice } from "@/components/EvidenceRecord";
 import { scopeOfFinding } from "@/lib/domain/accountability";
 import { reviewStanding, resultNote } from "@/lib/domain/result-check";
@@ -148,6 +148,7 @@ export default async function Page({ params }: Props) {
   const film = filmFor(c);
   const bounds = scopeOfFinding(c);
   const fair = interpretation(c);
+  const links = sourceLinks(c);
   const citation = resultNote(
     c,
     bounds.impactWithdrawn ? bounds.caution : bounds.observation,
@@ -389,13 +390,14 @@ export default async function Page({ params }: Props) {
             {comments && <a className="run" href="#discussion">Discussion ({comments.length + (responses?.length ?? 0)})</a>}
             <a
               className="run"
-              href={c.source}
+              href={links.paper}
               target="_blank"
               rel="noopener noreferrer"
             >
-              {c.corrected ? "Read correction" : "Read paper"}{" "}
+              Read paper{" "}
               <ExternalLink size={13} aria-hidden="true" />
             </a>
+            {links.update && <a href={links.update.href}>{links.update.label}</a>}
             <a href="#verify">Share your review</a>
           </div>
         <Follow item={subscription(c)} items={allCases.filter(x=>x.group===c.group || x.journal===c.journal || x.doi===c.doi).map(subscription)}/>

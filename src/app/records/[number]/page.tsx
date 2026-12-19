@@ -1,4 +1,4 @@
-import { journalLabel, revisionLabel } from "@/lib/domain/finding-context";
+import { journalLabel, revisionLabel, sourceLinks } from "@/lib/domain/finding-context";
 import { hasAuthorReply } from "@/lib/domain/accountability";
 import {
   ArrowUpRight,
@@ -88,6 +88,7 @@ export default async function Page({ params }: Props) {
     linked || e.draft
       ? findUnifiedCase(linked || "C-" + e.number, data)
       : undefined;
+  const update = item && sourceLinks(item).update;
   const debate = item && discussion(item, caseParticipation(item, data));
   const report = debate?.reports.find((row) => row.number === e.number);
   const summary =
@@ -164,7 +165,7 @@ export default async function Page({ params }: Props) {
         <div className={s.intro}>
           <div className={s.kind}>{r.label}</div>
           {item && revisionLabel(item) && <a href={item.canonicalPath+"#revision"}><strong>{revisionLabel(item)}</strong></a>}
-          {item && journalLabel(item) && <a href={item.source}><strong>{journalLabel(item)}</strong></a>}
+          {item && update && <p><strong>{journalLabel(item)}</strong> · <a href={update.href}>{update.label}</a></p>}
           <h1>{headline}</h1>
           {item && hasAuthorReply(item,data) && <a href={item.canonicalPath+"#author-replies"}>Read the author response · self-declared</a>}
           <div className={s.byline}>

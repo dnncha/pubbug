@@ -12,6 +12,8 @@ type Context = {
   location: string;
   journal: string;
   inactive: boolean;
+  impactWithdrawn: boolean;
+  update: { label: string; href: string } | null;
   check: string;
   citation: string;
   live: boolean;
@@ -22,13 +24,14 @@ function Reliance({ item }: { item: Context }) {
   const [before, setBefore] = useState("");
   const [after, setAfter] = useState("");
   const [note, edit] = useState("");
-  const step = use && nextStep(use, item.journal, item.inactive);
+  const step = use && nextStep(use, item.journal, item.inactive, item.impactWithdrawn);
   const numbers = use === "number" && !item.inactive && item.journal !== "Paper retracted";
   const comparison = numbers && compareResults(before, after);
   function save() {
     if (!use) return;
     const text = [
       item.citation,
+      item.update && item.update.label + " · " + new URL(item.update.href, window.location.origin).href,
       "\nMy use of the paper",
       uses[use],
       step,
@@ -53,7 +56,15 @@ function Reliance({ item }: { item: Context }) {
         <a href={item.source} target="_blank" rel="noopener noreferrer">
           {item.location}
         </a>{" "}
-        in the source.
+        in the paper.
+        {item.update && (
+          <>
+            {" "}
+            <a href={item.update.href} target="_blank" rel="noopener noreferrer">
+              {item.update.label}
+            </a>
+          </>
+        )}
       </p>
       <fieldset>
         <legend>How did you use the paper?</legend>

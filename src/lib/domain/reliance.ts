@@ -6,11 +6,13 @@ export const uses = {
 
 export type Use = keyof typeof uses;
 
-export function nextStep(use: Use, journal: string, inactive: boolean) {
+export function nextStep(use: Use, journal: string, inactive: boolean, impactWithdrawn = false) {
   if (inactive)
     return "Check the original paper and the withdrawal notice. Recheck any claim that depends on the withdrawn finding.";
   if (journal === "Paper retracted")
     return "Read the retraction notice. Identify every use of this paper and check whether independent evidence supports it.";
+  if (impactWithdrawn)
+    return "PubBug withdrew its interpretation. The observation remains on record. If you cited our conclusion, check it against the paper and revise any wording that relies on our earlier interpretation.";
   switch (use) {
     case "number":
       return journal === "Journal correction"

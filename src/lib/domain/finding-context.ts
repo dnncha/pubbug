@@ -1,3 +1,4 @@
+import { paperLink, source } from "../community";
 import type { UnifiedCase } from "../ledger";
 import type { Proof } from "../proof";
 import { scopeOfFinding } from "./scope";
@@ -16,6 +17,22 @@ export function journalLabel(c: UnifiedCase) {
   if (status === "retracted") return "Paper retracted";
   if (status === "corrected" || c.corrected) return "Journal correction";
   return "";
+}
+
+export function sourceLinks(c: UnifiedCase) {
+  const direct =
+    c.caseId === "PB-001" &&
+    c.doi === "10.1016/j.chemosphere.2024.143319" &&
+    c.source === "https://doi.org/10.1016/j.chemosphere.2024.143903" &&
+    journalLabel(c) === "Journal correction";
+  return {
+    paper: direct ? source(c.doi) : c.source,
+    update: !journalLabel(c)
+      ? null
+      : direct
+        ? { label: "Read correction", href: c.source }
+        : { label: "Check journal updates", href: paperLink(c.doi) + "#updates" },
+  };
 }
 
 const questions: Partial<Record<Proof["method"], string>> = {

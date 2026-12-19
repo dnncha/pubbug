@@ -1,7 +1,7 @@
 import { RevisionCompare } from "./RevisionCompare";
 import type { UnifiedCase, CommunitySnapshot } from "@/lib/ledger";
 import { evidenceRecord } from "@/lib/domain/accountability";
-import { type interpretation, journalLabel, revisionLabel } from "@/lib/domain/finding-context";
+import { type interpretation, journalLabel, revisionLabel, sourceLinks } from "@/lib/domain/finding-context";
 import { ReviewActions } from "./ReviewActions";
 import { ResearchSupport } from "./ResearchSupport";
 import { Authorship } from "./Authorship";
@@ -30,6 +30,7 @@ export function EvidenceRecord({
   citation: string;
 }) {
   const e = evidenceRecord(c, data);
+  const links = sourceLinks(c);
   const source =
     c.origin === "bunsen"
       ? "Bunsen investigation"
@@ -69,7 +70,10 @@ export function EvidenceRecord({
       {!e.context && !e.inactive && !e.impactWithdrawn && <p>{e.caution}</p>}
       {e.challenges && !e.inactive ? (
         <p>
-          <a href="#discussion">Read {e.challenges === 1 ? "the challenge" : "all " + e.challenges + " challenges"} to this version</a>
+          <a href="#discussion">
+            Read {e.challenges === 1 ? "the challenge" : "all " + e.challenges + " challenges"} to this
+            version
+          </a>
         </p>
       ) : null}
       {fair && !e.impactWithdrawn && (
@@ -96,7 +100,9 @@ export function EvidenceRecord({
         item={{
           caseId: c.caseId,
           revision: e.revision || "original",
-          source: c.source,
+          source: links.paper,
+          update: links.update,
+          impactWithdrawn: e.impactWithdrawn,
           location: c.location,
           journal: journalLabel(c),
           inactive: e.inactive,
@@ -110,7 +116,7 @@ export function EvidenceRecord({
           {source} · {standing}
         </summary>
         <p>
-          <a href={c.source}>{c.paperTitle}</a> · {c.location}
+          <a href={links.paper}>{c.paperTitle}</a> · {c.location}
         </p>
         {e.context && <p>{e.caution}</p>}
         {e.clinicalInterpretation && <p>No specialist assessment recorded for this version.</p>}
