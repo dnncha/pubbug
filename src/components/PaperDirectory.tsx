@@ -130,6 +130,7 @@ export function PaperDirectory({ browsePapers, coverage, weekly, following, find
             <p>A coauthor changes the count from 6 to 3. The percentage still says 75%. PubBug flags the mismatch so you can check the numbers before you submit.</p>
             <div className={styles.draftLinks}>
               <a href="/notebook">Check a draft privately</a>
+              <a href="/author-review">Review my manuscript</a>
               <a href="/ci">Check every revision on GitHub</a>
             </div>
           </div>

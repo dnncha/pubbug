@@ -57,6 +57,7 @@ const base = process.env.PUBBUG_API_URL || "https://pubbug.org";
       const draftCheck = page.getByRole("region", {name:"Catch mistakes before you publish"});
       await draftCheck.locator(".pb-revision").waitFor();
       assert.equal(await draftCheck.getByRole("link", {name:"Check a draft privately"}).getAttribute("href"), "/notebook");
+      assert.equal(await draftCheck.getByRole("link", {name:"Review my manuscript"}).getAttribute("href"), "/author-review");
       await draftCheck.scrollIntoViewIfNeeded();
       await draftCheck.locator('.pb-check[data-phase="match"]').waitFor({timeout:20000});
       assert.equal(await draftCheck.locator(".pb-rate").innerText(), "37.5");
