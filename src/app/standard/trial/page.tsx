@@ -92,6 +92,21 @@ export default function Trial() {
         All 1,590 positions agreed after allowing for the stated shift and tolerance.
         A reader still needs the original measurements to check how the researchers made the figure.</p>
     </section>
+    <section>
+      <h2>Then we tried 100 other papers.</h2>
+      <p>We searched 4,414 abstracts from <a href="https://europepmc.org/">Europe PMC</a> for a count,
+        a total and a percentage written together. We took the first eligible comparison from each of
+        100 papers outside the original set. We kept both agreements and disagreements.</p>
+      <p><strong>91 agreed after rounding.</strong> Five more fit if the writer dropped the extra digits.
+        In one abstract, the phrase “more than” turned an apparent mismatch into a correct statement.
+        Three comparisons still need a closer look at their sources.</p>
+      <p>That wording mistake led us to change the reader. A phrase like “more than 9 out of 10”
+        now prompts a request for the actual counts. A percentage that fits truncation prompts a check
+        of the rounding convention.</p>
+      <p className={s.note}>The search favored one English phrasing in open-access articles from 2024.
+        We revised the language rules while reading the sample. These results cannot estimate an error rate.
+        <a href="/standard/0.2/abstracts.json" download> Download the 100 excerpts and checks</a>.</p>
+    </section>
     <section id="rerun">
       <h2>Run the comparison yourself.</h2>
       <p>Use a publisher’s spreadsheet or try changing a printed percentage.
@@ -110,9 +125,8 @@ export default function Trial() {
       <p>Pick one calculation from a paper. Keep the claim, its assumptions and the exact numbers together
         so someone else can repeat the check. Your entries and files stay on this device.</p>
       <Author />
-      <p className={s.note}>A qualifier can change the whole check. “More than 9 out of 10” can mean
-        94%. We found that wording in an <a href="https://pubmed.ncbi.nlm.nih.gov/39229785/">abstract outside the trial</a>.
-        The first parser dropped “more than” and flagged a difference. It now asks for exact counts.</p>
+      <p className={s.note}>For a real example, try “more than 9 out of 10 (94%)” from
+        <a href="https://pubmed.ncbi.nlm.nih.gov/39229785/"> this plain-language abstract</a>.</p>
     </section>
     <section>
       <h2>Keep the evidence with the test.</h2>
@@ -120,7 +134,7 @@ export default function Trial() {
         calculation to run. The receipt identifies the test and distinguishes an original workbook from a transcription.
         You can run it offline with Node.js 22 and Python 3. The PDF example also needs pypdf.</p>
       <div className={s.links}>
-        <a href="/standard/trial/kit.zip" download>Download all 45 examples</a>
+        <a href="/standard/trial/kit.zip" download>Download tests and source links</a>
         <a href="/standard/0.2/trial.json" download>Results as JSON</a>
         <a href="/standard/0.2/spec.md">Method and limitations</a>
       </div>

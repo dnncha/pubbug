@@ -97,6 +97,12 @@ In each workbook, withholding the file and truncating it by one byte both blocke
 
 Separately, we transcribed three percentages selected for expected agreement from [economics](https://pubmed.ncbi.nlm.nih.gov/26940865/), [social science](https://pubmed.ncbi.nlm.nih.gov/31346273/) and [Many Labs 2](https://journals.sagepub.com/doi/10.1177/2515245918810225). All three were compatible at printed precision. We did not evaluate the individual replication outcomes. Code is distributed under the included MIT license. Original publications and files retain their own terms.
 
+## A second sample from Europe PMC
+
+We screened 4,414 abstracts to reach 100 additional distinct DOIs. The first 5,000 IDs were retrieved in API order. Source records were joined by PMID to keep that order. We used the first eligible count, total and percentage per DOI. The original arithmetic test matched nearest rounding in 91 cases. Five other percentages fit dropping extra digits. We did not establish that the authors chose truncation. One passage gave a bound. Three comparisons still need human review. We refined the language cues after seeing these examples. The sample is restricted by English phrasing, access, date and availability of a DOI. It cannot provide a general error rate or a blind estimate of the revised reader's performance.
+
+The [snapshot](https://pubbug.org/standard/0.2/abstracts.json) preserves the query, PMID, DOI, extracted numerical phrase, a SHA-256 of the UTF-8 abstract after removing tags and decoding HTML entities, original inputs and an artificial change. The reference field compares the literal numbers as if they were exact counts. Reading records how to interpret the excerpt. Changed is a simulation. All 100 changes fell outside the original rounding interval. Use the original papers to judge wording and weighting.
+
 ## Repeat the test on other papers
 
 From a PubBug checkout, run `python3 scripts/open-result-external.py --collect sample.json` to take up to 100 further DOIs from a fixed query to [Europe PMC](https://europepmc.org/RestfulWebService). The query looks for 2024 English-language open-access records with abstracts. The script visits up to 5,000 results in API order. It retains the first literal count, total and percentage in parentheses per eligible DOI, excluding the 45 trial papers. It makes no selection by agreement. Search results can change. Keep the saved snapshot for comparison.

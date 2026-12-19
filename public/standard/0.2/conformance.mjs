@@ -161,3 +161,25 @@ test("A quoted bound or approximation cannot become an exact count", async () =>
   for(const text of ["38 out of 53 (71.6%)","33 out of 446 (7.39%)"]) assert.equal(counts(text)[0].truncated,true)
   assert.equal(counts("5/14 (38%)")[0].truncated,false)
 })
+
+test("The separate abstract sample replays every original and artificial input", async () => {
+  const {counts}=await import("./counts.mjs")
+  const {printed}=await import("./check.mjs")
+  const sample=JSON.parse(readFileSync(new URL("./abstracts.json",import.meta.url),"utf8"))
+  assert.equal(new Set([...rows,...sample.records].map(r=>r.doi.toLowerCase())).size,145)
+  const totals={rounds:0,truncation:0,context:0,review:0}
+  for (const row of sample.records) {
+    const [result]=counts(row.phrase)
+    const source={series:{entries:[{value:row.count},{value:row.total}]}}
+    const run=reported=>printed({operation:"percent",unit:"%",reported},source).status
+    assert.equal(result.count,row.count)
+    assert.equal(result.total,row.total)
+    assert.equal(result.reported,row.reported)
+    assert.equal(run(row.reported),row.reference)
+    assert.equal(run(row.changed),"outside")
+    const reading=result.status==="context"?"context":result.truncated?"truncation":result.status==="compatible"?"rounds":"review"
+    assert.equal(reading,row.reading)
+    totals[reading]++
+  }
+  assert.deepEqual(totals,{rounds:91,truncation:5,context:1,review:3})
+})

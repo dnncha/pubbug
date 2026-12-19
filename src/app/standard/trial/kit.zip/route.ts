@@ -5,7 +5,7 @@ export const dynamic = "force-static"
 
 export function GET() {
   const files = ["0.1/check.mjs", "0.1/schema.json", "0.1/spec.md",
-    "0.2/spec.md", "0.2/schema.json", "0.2/check.mjs", "0.2/extract.py", "0.2/run.mjs", "0.2/trial.mjs", "0.2/trial.json",
+    "0.2/spec.md", "0.2/schema.json", "0.2/check.mjs", "0.2/extract.py", "0.2/run.mjs", "0.2/trial.mjs", "0.2/trial.json", "0.2/abstracts.json",
     "0.2/conformance.mjs", "0.2/statistics.mjs", "0.2/paths.py", "0.2/counts.mjs"]
   const entries = Object.fromEntries(files.map(name => [
     "open-result/" + name, readFileSync("public/standard/" + name),
