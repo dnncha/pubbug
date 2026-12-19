@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
 import { LockKeyhole, ArrowUpRight } from "lucide-react";
-import { readings, pilot } from "@/lib/domain/second-reading";
+import { cache } from "react";
+import { readingCase } from "@/lib/reading-case";
+import { source } from "@/lib/community";
+import { readingFor, pilot } from "@/lib/domain/second-reading";
 import { buildMetadata } from "@/lib/seo";
 import { Copy } from "@/components/Submit";
 import { Worksheet } from "../Worksheet";
@@ -8,9 +11,14 @@ import s from "../reading.module.css";
 
 type Props = { params: Promise<{id:string}> };
 
+const loadReading = cache(async (id: string) => {
+  const c = await readingCase(id);
+  return c && readingFor(c);
+});
+
 export async function generateMetadata({params}: Props) {
   const {id} = await params;
-  const item = readings.find(r => r.id === id);
+  const item = await loadReading(id);
   if (!item) return {};
   return buildMetadata({
     title: item.question,
@@ -21,7 +29,7 @@ export async function generateMetadata({params}: Props) {
 
 export default async function Page({params}: Props) {
   const {id} = await params;
-  const item = readings.find(r => r.id === id);
+  const item = await loadReading(id);
   if (!item) notFound();
   return <div className={s.page}>
     <div className={s.line}>
@@ -35,7 +43,8 @@ export default async function Page({params}: Props) {
       <p><strong>Find {item.place}</strong></p>
       <div className="actions">
         <a className="cta" href={item.source} rel="noreferrer" target="_blank">Open the paper <ArrowUpRight size={16}/></a>
-        <a href={"https://doi.org/"+item.doi} target="_blank" rel="noreferrer">{item.doi}</a>
+        {item.companion && <a href={item.companion[1]} target="_blank" rel="noreferrer">{item.companion[0]} ↗</a>}
+        <a href={source(item.doi)} target="_blank" rel="noreferrer">{item.doi}</a>
       </div>
     </section>
     <Worksheet key={item.id + item.revision} item={item}/>
@@ -44,7 +53,7 @@ export default async function Page({params}: Props) {
       <p>Use a separate device or tab for each reader. Compare only after everyone has written their own assessment. A group discussion is one contribution.</p>
       <div className="actions">
         <Copy label="Copy question link" value={"https://pubbug.org"+item.path}/>
-        {item.id === pilot && <a href="/journal-club/first-reading.pdf" download>Blank worksheet (PDF)</a>}
+        {item.id === pilot && item.inSample && <a href="/journal-club/first-reading.pdf" download>Blank worksheet (PDF)</a>}
         <a href="/journal-club">Host instructions</a>
       </div>
     </details>

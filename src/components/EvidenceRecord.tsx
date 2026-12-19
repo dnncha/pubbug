@@ -78,7 +78,7 @@ export function EvidenceRecord({
           </a>
         </p>
       ) : null}
-      {task && <p><a href={task.path}>Review the source privately</a> or copy the question for a colleague.</p>}
+      <p><a href={task.path}>Review the source privately</a> or copy a link that opens the question with the finding hidden.</p>
       {fair && !e.impactWithdrawn && (
         <details id="interpretation">
           <summary>What else could explain this?</summary>
