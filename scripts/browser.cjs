@@ -380,8 +380,9 @@ async function main() {
       });
       assert.match(await output.innerText(), /98.1 or 100.0/);
       await page.goto(share.replace("https://pubbug.org", base), {
-        waitUntil: "networkidle",
+        waitUntil: "domcontentloaded",
       });
+      await page.getByRole("alert").filter({ hasText: "Shared inputs loaded" }).waitFor();
       assert.equal(await page.getByLabel("Reported mean").inputValue(), "3.44");
       await button("Build a report").click();
       assert.equal(

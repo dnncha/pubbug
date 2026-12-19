@@ -5,6 +5,7 @@ export async function GET(req: Request) {
   const c = STATIC_CASES.find((row) => row.caseId === id && row.origin === "bunsen");
   if (id && !c) return Response.json({ message: "No linked Bunsen record." }, { status: 404 });
   try {
+    if (process.env.PUBBUG_LIVE === "0") throw Error("Offline");
     const res = await fetch("https://bunsen.science/audits/ledger.json", {
       signal: AbortSignal.timeout(7000),
       next: { revalidate: 600 },

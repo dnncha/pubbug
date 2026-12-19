@@ -167,3 +167,33 @@ test("replaced links and new journal events both change the following version", 
   ])
     assert.notEqual(subscription(c).version, subscription({ ...c, ...patch }).version);
 });
+
+test("offline community reports never send fixture identifiers to OpenAlex", async (t) => {
+  const { community } = require("../src/lib/store.ts");
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async (url) => {
+    calls.push(String(url));
+    const draft = {
+      doi: "10.1234/fixture-390",
+      location: "Table 1",
+      excerpt: "Mean 3.44, n = 12",
+      assumption: "Integer responses",
+      agent: "",
+      proof: { method: "grim", inputs: [12], operator: "=", reported: "3.44" },
+    };
+    return Response.json({ entries: [{ handle: "fixture", draft }] });
+  });
+  const before = { ...process.env };
+  try {
+    process.env.PUBBUG_STORE_KEY = "isolated-test";
+    process.env.PUBBUG_STORE_URL = "http://127.0.0.1:3978";
+    process.env.PUBBUG_LIVE = "0";
+    await community();
+    assert.deepEqual(calls, [process.env.PUBBUG_STORE_URL]);
+  } finally {
+    for (const key of ["PUBBUG_STORE_KEY", "PUBBUG_STORE_URL", "PUBBUG_LIVE"]) {
+      if (before[key] === undefined) delete process.env[key];
+      else process.env[key] = before[key];
+    }
+  }
+});

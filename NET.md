@@ -82,3 +82,5 @@ Use Node 22.13+, Corepack and Python 3.10+. After `corepack pnpm install --froze
 19 December 2026 · Participation response order. The mobile paper journey on ddf46f5 received ready before writing and failed its count. The browser check now waits for each outstanding acknowledgement, including paper_open, then checks each stage exactly once (rung 7). The response order depends on concurrent browser requests and the store. A type, source rule or isolated sweep cannot prove delivery.
 
 19 December 2026 · Reply notification. The contribution test on 96db0cd timed out waiting for network silence during the challenge redirect. Check the destination and the actual inbox notification independently of background requests (rung 7). The browser alone follows the redirect and renders the signed-in reply.
+
+19 December 2026 · Offline community lookups. A mocked fetch recorded an OpenAlex request for 10.1234/fixture-390 with PUBBUG_LIVE=0. The community regression now permits only the isolated store. Source and authorship checks also respect offline mode. The shared GRIM journey waits for the restored inputs notice and verifies the value in both calculator and report.

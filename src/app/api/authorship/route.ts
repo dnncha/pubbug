@@ -1,6 +1,7 @@
 import { community } from "@/lib/store";
 import { matchesAuthor } from "@/lib/domain/authorship";
 async function get(url: string) {
+  if (process.env.PUBBUG_LIVE === "0") throw Error("Offline");
   const res = await fetch(url, {
     headers: { Accept: "application/json" },
     redirect: "error",
