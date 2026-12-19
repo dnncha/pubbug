@@ -673,7 +673,7 @@ export function Explorer({
                             c.evidenceBlocks[0]?.kind || "methods_text"
                           ]}
                       </span>
-                      {c.proofMethod && <span>· {methods[c.proofMethod][0]}</span>}
+                      {c.proofMethod && c.category !== methods[c.proofMethod][0] && <span>· {methods[c.proofMethod][0]}</span>}
                       {c.reviews && c.reviews.independent>0 && c.status==="reproduced" ? <span>· Independent human match</span> : c.reviews && c.reviews.human>0 && <span>· Human review</span>}
                       {c.reviews && c.reviews.automated>0 && <span>· AI review</span>}
                       {c.pbId && (
