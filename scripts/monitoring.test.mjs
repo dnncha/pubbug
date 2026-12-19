@@ -109,3 +109,17 @@ test("metadata changes stay private and cannot change a case decision",async()=>
   assert.ok(!JSON.stringify(monitor.report()).includes(query));
   db.close();
 });
+
+test("visibility, published challenges and supported library identifiers stay separate",()=>{
+  const {visibleHistory}=require("../src/lib/monitoring-server.ts");
+  const {monitorIds}=require("../src/lib/domain/reference-watch.ts");
+  assert.deepEqual(monitorIds(["https://doi.org/10.1000/ABC",query,"https://pubmed.ncbi.nlm.nih.gov/123456/","https://arxiv.org/abs/2401.23456v2","other"]),[query,"pmid:123456","10.48550/arxiv.2401.23456"]);
+  const c=findUnifiedCase("PB-011");
+  assert.deepEqual(visibleHistory({events:[{id:c.caseId},{id:"C-123"}]},[c]).events,[{id:c.caseId}]);
+  const review={handle:"another-reader",number:2,caseId:c.caseId,claimRevisionHash:c.claimRevisionHash,finding:c.caseId,created:now,action:"Challenge",reviewLabel:"Independently reproduced by humans",status:"published"};
+  const data={...empty,reviews:[review]};
+  const check=()=>buildMonitoring([c],data,[]).cases[0].reviewDays;
+  assert.equal(check(),null);
+  review.action="Verify";
+  assert.ok(Number.isFinite(check()));
+});

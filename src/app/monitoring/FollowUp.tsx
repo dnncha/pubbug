@@ -10,13 +10,14 @@ export function FollowUp({task,doi,id,revision,path,range}:{task:MonitorJob;rang
   const choices=later ? ["Background only","Used a different result","Result used, impact unknown","Conclusion changed","Conclusion unchanged","Unclear"] : ["Rule applies","Rule does not apply","Unclear"];
   function open() {
     try {
-      const current = revision==="original" ? undefined : revision;
-      if (sessionStorage.getItem("pubbug_comment_"+doi.toLowerCase()+"_"+id+"_"+revision) || sessionStorage.getItem("pubbug_prefill_comment")) {
+      const target = /^C-\d+$/.test(id) ? id.slice(2) : id+"_"+revision;
+      const key = "pubbug_comment_"+doi.toLowerCase()+"_"+target;
+      if (sessionStorage.getItem(key)) {
         setError("A draft is already open. Finish it on the case page before starting another.");
         return;
       }
-      sessionStorage.setItem("pubbug_prefill_comment",JSON.stringify({
-        caseId:id,doi,claimRevisionHash:current,kind:later?"citation":"methodology",
+      sessionStorage.setItem(key,JSON.stringify({
+        kind:later?"citation":"methodology",
         contribution:later ? (outcome.startsWith("Conclusion") || outcome.startsWith("Result used")?"depends":"cites") : "explanation",
         location:"Follow-up "+task.key+" · "+outcome,evidenceUrl:task.evidence,
         body:outcome+". "+text.trim()

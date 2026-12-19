@@ -23,10 +23,9 @@ export default async function Page({searchParams}:{searchParams:Promise<{case?:s
   const id=params.case || "";
   const view=params.view && Object.hasOwn(tabs,params.view)?params.view:"all";
   const term=params.q?.trim().toLowerCase() || "";
-  const {cases,log,available,registry,shared,controls,lessons} = await monitoringData();
+  const {cases,log,available,registry,shared,controls,lessons} = await monitoringData(id,false,true);
   const byId = new Map(cases.map(c=>[c.id,c]));
   const item = byId.get(id);
-  const localLog=id && item ? (await import("@/lib/store")).store({op:"monitor_report",id}).then(async r=>r.ok ? await r.json() as typeof log : null).catch(()=>null) : null;
   const latest = log?.runs[0];
   const last = log?.runs.find(r=>r.count);
   const fresh = latest && latest.count>0 && Date.now()-latest.stamp<3600000;
@@ -35,7 +34,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{case?:s
   const matches = tasks.filter(({c,task})=>(!id || c.id===id) && (view==="all" || task.kind===view || view==="method" && task.kind==="update") &&
     (!term || [c.title,c.id,c.slug,c.doi,c.location,task.question,task.reason,task.related].join(" ").toLowerCase().includes(term)))
     .toSorted((a,b)=>a.task.priority-b.task.priority || a.task.reports.length-b.task.reports.length || a.c.id.localeCompare(b.c.id));
-  const history=(await localLog || (id?null:log))?.events ?? [];
+  const history=log?.events ?? [];
   const page=Math.min(Math.max(1,Math.ceil(matches.length/10)),Math.max(1,Math.floor(Number(params.page)||1)));
   function link(next:string, index=1) {
     const query=new URLSearchParams({view:next});
@@ -46,6 +45,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{case?:s
   }
 
   const delays=cases.flatMap(c=>c.reviewDays===null?[]:[c.reviewDays]).toSorted((a,b)=>a-b);
+  const median=delays.length ? ((delays[Math.floor((delays.length-1)/2)]??0)+(delays[Math.floor(delays.length/2)]??0))/2 : null;
   const checks=tasks.filter(t=>t.task.kind==="later");
   const reports=checks.flatMap(t=>t.task.reports);
   return <div className="monitor">
@@ -82,7 +82,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{case?:s
       <p>{log?.decisions?.resolved ? "From the start of monitoring to a recorded decision, "+log.decisions.resolved+" resolutions took an average of "+log.decisions.days+" days." : "No transitions to a resolution observed yet."}</p>
       <h2>What reviewers reported</h2>
       <p>{checks.filter(t=>t.task.reports.length).length} of {checks.length} later-paper questions have a report. Readers reported {reports.filter(r=>r.outcome==="Conclusion changed").length} changed conclusions and {reports.filter(r=>r.outcome==="Conclusion unchanged").length} unchanged. These are contributor reports and can conflict.</p>
-      <p>{delays.length?"Median time from publication on PubBug to a recorded independent human reproduction was "+delays[Math.floor(delays.length/2)]+" days across "+delays.length+" cases.":"No timed independent human reproductions available."} {cases.filter(c=>c.state.decision==="overturned").length} findings overturned. <a href="/outcomes">Read corrections and withdrawals</a>.</p>
+      <p>{delays.length?"Median time from publication on PubBug to a recorded independent human reproduction was "+median+" days across "+delays.length+" cases.":"No timed independent human reproductions available."} {cases.filter(c=>c.state.decision==="overturned").length} findings overturned. <a href="/outcomes">Read corrections and withdrawals</a>.</p>
       <h2>How checks improve</h2>
       {lessons.map(l=><div key={l.id}><h3>Accuracy comparison · rule {l.version}</h3>
         <p><a href={byId.get(l.id)?.path}>A challenge changed this comparison</a>. {l.question}</p>

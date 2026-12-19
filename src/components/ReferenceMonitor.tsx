@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { monitorIds } from "@/lib/domain/reference-watch";
 import { api } from "./Account";
 import { paperLink } from "@/lib/community";
 import { hasSessionHint } from "@/lib/client-cache";
@@ -11,6 +12,7 @@ export type Library = {
 const date = (ms:number) => new Date(ms).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});
 
 export function ReferenceMonitor({ids}:{ids?:string[]}) {
+  const supported = monitorIds(ids || []);
   const [account,setAccount] = useState<{handle:string|null;library:Library|null}>();
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState("");
@@ -43,7 +45,7 @@ export function ReferenceMonitor({ids}:{ids?:string[]}) {
     setBusy(true);
     setError("");
     try {
-      const result = await api({op,as:account.handle,id:list?.generation,value:op==="monitor_start"?ids:list?.checked});
+      const result = await api({op,as:account.handle,id:list?.generation,value:op==="monitor_start"?supported:list?.checked});
       setAccount({...account,library:result.library as Library|null});
       setConfirm(false);
     } catch (e) { setError((e as Error).message); }
@@ -70,8 +72,9 @@ export function ReferenceMonitor({ids}:{ids?:string[]}) {
       <p>Get updates here when PubBug findings or discussions change, or OpenAlex flags a retraction. Checks run daily even when you’re away.</p>
       <p>PubBug saves only the identifiers, comparison results and alerts in your account until you stop. OpenAlex receives the identifiers. Your file stays on this device.</p>
       {!account.handle && <p><a href="/me">Sign in or create an account</a> before starting daily checks.</p>}
+      {ids && supported.length<ids.length && <p>{supported.length} distinct DOIs or PubMed IDs can be monitored out of {ids.length} entries.</p>}
       {!ids?.length ? <a href="/screen">Screen a reference list →</a> : account.handle &&
-        <button className="cta" disabled={busy} onClick={()=>send("monitor_start")}>Monitor {ids.length} references daily</button>}
+        <button className="cta" disabled={busy || !supported.length} onClick={()=>send("monitor_start")}>Monitor {supported.length} {supported.length===1?"reference":"references"} daily</button>}
     </>)}
   </section>;
 }

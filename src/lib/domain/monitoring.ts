@@ -85,12 +85,12 @@ export function buildMonitoring(cases:UnifiedCase[], data:CommunitySnapshot|null
     const evidence = source.paper;
     const replayStatus = replay(c);
     const reports = assessments.filter(a=>a.entry.status==="published" && !a.entry.anonymous && !linkedReporter(c,a.entry));
-    const independent = reports.filter(a=>a.entry.reviewLabel==="Independently reproduced by humans");
+    const independent = reports.filter(a=>a.outcome==="Verify" && a.entry.reviewLabel==="Independently reproduced by humans");
     const tasks:MonitorJob[]=[];
     const schedule = (kind:MonitorJob["kind"], priority:number, question:string, reason:string, related:string, url:string, excerpt="", version="")=>{
       const key = hash([c.caseId,revision,kind,related,url,excerpt,version]).slice(0,20);
       const responses = comments.flatMap(({number,status,comment})=>{
-        if (status!=="published" || comment.replyTo || comment.evidenceUrl!==url || !comment.location.startsWith("Follow-up "+key+" · ")) return [];
+        if (status!=="published" || (comment.replyTo && (c.origin!=="community" || c.caseId!=="C-"+comment.replyTo)) || comment.evidenceUrl!==url || !comment.location.startsWith("Follow-up "+key+" · ")) return [];
         const outcome=comment.location.split(" · ")[1];
         const valid = kind==="later" ? ["Background only","Used a different result","Result used, impact unknown","Conclusion changed","Conclusion unchanged","Unclear"] : ["Rule applies","Rule does not apply","Unclear"];
         return outcome && valid.includes(outcome) && comment.body.length>=30 && comment.body.startsWith(outcome+". ") ? [{number,outcome}] : [];

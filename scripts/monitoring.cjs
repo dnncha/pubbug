@@ -30,6 +30,21 @@ const { chromium } = require("playwright");
     await page.locator("#discussion article").filter({hasText:"Isolated browser"}).first().waitFor();
     await visit("/monitoring?view=method&q=PB-010");
     await page.getByText("Reported · Rule does not apply").waitFor();
+    const submit=await page.request.post(base+"/api/account",{headers:{origin:base},data:{op:"submit",consent:true,as:"monitor-tester",body:{draft:{
+      doi:"10.1000/follow",location:"Independent example",agent:"",excerpt:"Accuracy 99%, sensitivity 80%, specificity 90%.",assumption:"Single evaluation sample with a common threshold.",proof:{method:"accuracyRange",inputs:[80,90,0],operator:"=",reported:"99"}
+    }}}});
+    assert.equal(submit.status(),200);
+    const community="/monitoring?view=method&case=C-"+(await submit.json()).number;
+    await visit(community);
+    await result.getByText("Report what you found").click();
+    await result.locator("select").selectOption("Unclear");
+    await result.locator("textarea").fill("Independent example needs the exact evaluation groups.");
+    await result.getByRole("button",{name:"Draft a comment"}).click();
+    await page.waitForFunction(()=>document.querySelector('[aria-label="Add a comment"]')?.value.includes("Independent example needs"));
+    await page.locator("#discussion").getByRole("button",{name:"Comment",exact:true}).click();
+    await page.locator("#discussion article").filter({hasText:"Independent example needs"}).first().waitFor();
+    await visit(community);
+    await page.getByText("Reported · Unclear").waitFor();
     await page.route("**/api/lookup",route=>route.fulfill({json:{count:1,results:[{query:"10.1000/sample",doi:"10.1000/sample",title:"Sample",paperUrl:"/paper/10.1000/sample",communityChecked:true,retractionChecked:true,retracted:false,findings:[],findingsCount:0,commentsCount:0,authorResponsesCount:0}],flaggedCount:0,retractedCount:0}}));
     await visit("/screen");
     await page.getByText("Try sample library").click();
