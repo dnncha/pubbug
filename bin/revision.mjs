@@ -28,10 +28,13 @@ function scan(buffer) {
   return { flags, matches };
 }
 
+const git = (...args) => execFileSync("git", args, { stdio: ["ignore", "pipe", "pipe"] });
+
+const keys = r => r.flags.map(f => JSON.stringify([f.kind, f.quote, f.detail]));
+
 function previous(file, base) {
   if (!base || /^0+$/.test(base)) return;
   if (base !== "HEAD" && !/^[a-f0-9]{40}$/.test(base)) throw Error();
-  const git = (...args) => execFileSync("git", args, { stdio: ["ignore", "pipe", "pipe"] });
   if (!git("ls-tree", "-z", base, "--", ":(literal)" + file).length) return;
   return scan(git("show", base + ":" + file));
 }
@@ -40,10 +43,9 @@ try {
   const [file, base, mode] = process.argv.slice(2);
   if (!/\.(md|tex|txt)$/i.test(file) || file.startsWith("/") || file.split("/").includes("..")) throw Error();
   const current = scan(process.env.GITHUB_ACTIONS
-    ? execFileSync("git", ["show", "HEAD:" + file], { stdio: ["ignore", "pipe", "pipe"] })
+    ? git("show", "HEAD:" + file)
     : readFileSync(file));
   const prior = previous(file, base);
-  const keys = r => r.flags.map(f => JSON.stringify([f.kind, f.quote, f.detail]));
   const delta = prior && compareFlags(keys(prior), keys(current));
   const count = current.flags.length;
   const outcome = count ? "Review needed" : current.matches ? "No discrepancies found in the calculations checked" : "No calculations recognized";
