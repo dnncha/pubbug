@@ -1,12 +1,13 @@
 import { paperLink } from "@/lib/community";
 import type { Literature } from "@/lib/domain/literature";
 
+const number = (value:number) => value.toLocaleString("en");
+
 export function CitingPapers({scan, communityAvailable}: {scan:Literature | null; communityAvailable:boolean}) {
   if (!scan) return <details id="citing-papers"><summary>Later papers</summary>
     <p>No current scan is available for this claim. Other papers may still use the result.</p></details>;
   const leads = scan.examples.filter(row => row.kind !== "citation");
   const references = scan.examples.filter(row => row.kind === "citation");
-  const number = (value:number) => value.toLocaleString("en");
   return <section id="citing-papers" aria-labelledby="later-heading">
     <h2 id="later-heading">Later papers</h2>
     <p>{scan.candidates ? <><strong>{number(scan.candidates)} possible {scan.candidates===1?"use":"uses"}</strong> in {number(scan.checked)} full texts. A paper may cite the study without using the result in question.</> : <>No matching passage found in {number(scan.checked)} full texts so far. Unavailable text and indirect references can hide a dependency.</>} {scan.partial && "The citation search is incomplete."}</p>
