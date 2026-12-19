@@ -33,7 +33,7 @@ export function missingGroups(values: number[]) {
   let observed = 0,
     cases = 0,
     smallest = Infinity;
-  const cells = [];
+  const cells: { yes: number; no: number }[] = [];
   for (let i = 2; i < values.length; i += 2) {
     const yes = values[i] ?? 0,
       no = values[i + 1] ?? 0;
