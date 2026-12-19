@@ -810,7 +810,7 @@ export function SuperValidator({
                 <div className="sv-privacy-banner">
                   <LockKeyhole size={15} />
                   <span>
-                    <strong>100% in your browser.</strong> Your PDF, Excel or CSV data, JATS XML, Python or Jupyter code, and BibTeX never leave this tab. Nothing is uploaded.
+                    <strong>Your local check stays in this tab.</strong> Nothing is published. Only share text with your own agent or model if you have permission.
                   </span>
                 </div>
                 <div
@@ -860,6 +860,8 @@ export function SuperValidator({
                   Or paste draft results or tables to check in this browser
                   <textarea
                     rows={3}
+                    spellCheck={false}
+                    autoComplete="off"
                     value={draftText}
                     placeholder="Paste manuscript sections, tables, or stats…"
                     onKeyDown={(e) => {
@@ -868,7 +870,7 @@ export function SuperValidator({
                         void runPrivateDraftFiles([]);
                       }
                     }}
-                    onChange={(e) => setDraftText(e.target.value)}
+                    onChange={(e) => { clearResults(); setDraftText(e.target.value); }}
                   />
                 </label>
                 <div className="actions">
@@ -1412,7 +1414,7 @@ export function SuperValidator({
 
             {deepInput && <details className={styles.more}>
               <summary>Get a second opinion with AI</summary>
-              <p>Choose how to share the source for review. Hosted checks cost 1 credit. Your own provider may bill you separately.</p>
+              <p>Use your own agent, API key or local model. For an unpublished draft, use the <a href="/notebook">private manuscript checker</a>.</p>
               <DeepAuditRunner input={deepInput} studioHref={studio} />
             </details>}
           </section>

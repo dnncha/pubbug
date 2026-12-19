@@ -12,11 +12,6 @@ const {
   synthesizeCrossModelAudit,
   exportPrivateReview,
 } = require("@/lib/domain/private-audit");
-const {
-  sanitizeCreditMetadata,
-  canTransitionCreditRun,
-  tierCreditCost,
-} = require("@/lib/domain/credits");
 
 function makeCrossModelFixture(model, extraMath) {
   return parsePrivateAiAudit(
@@ -42,8 +37,8 @@ function makeCrossModelFixture(model, extraMath) {
       reviewerQuestions: ["Clarify blinding."],
     }),
     {
-      custodyClass: "pubbug-zero-retention",
-      providerLabel: "PubBug Managed AI",
+      custodyClass: "user-managed-ai",
+      providerLabel: "Your agent",
       modelsUsed: [model],
       focus: "presubmit",
       durationMs: 900,
@@ -173,29 +168,6 @@ test("cross-model blind synthesis merges verified math agreements and distinct f
   assert.equal(combined.verifiedMathFindings.length, 2);
   assert.equal(combined.crossModel?.agreedMathCount, 1);
   assert.equal(combined.crossModel?.singleModelMathCount, 1);
-});
-
-test("credit metadata sanitizer drops manuscript text and guards run transitions", () => {
-  const sanitized = sanitizeCreditMetadata({
-    packId: "pack-5",
-    tier: "standard",
-    model: "claude-sonnet-4-6",
-    manuscriptText: "SECRET UNPUBLISHED DATA",
-    filename: "secret.pdf",
-    findings: "should never be stored",
-  });
-  assert.deepEqual(sanitized, {
-    packId: "pack-5",
-    tier: "standard",
-    model: "claude-sonnet-4-6",
-  });
-
-  assert.equal(tierCreditCost("standard"), 1);
-  assert.equal(tierCreditCost("cross_model"), 2);
-  assert.equal(canTransitionCreditRun("reserved", "settled"), true);
-  assert.equal(canTransitionCreditRun("reserved", "refunded"), true);
-  assert.equal(canTransitionCreditRun("settled", "refunded"), false);
-  assert.equal(canTransitionCreditRun("refunded", "settled"), false);
 });
 
 test("unified SQLite credit runs enforce atomic reservation, terminal settlement/refund, guest shot tokens, and zero public writes", async () => {
@@ -404,33 +376,4 @@ test("author handoff binds the review to the draft and replays calculations", ()
   assert.throws(() => parsePrivateAiAudit(raw, { ...meta, reviewId: "draft-2" }), /complete JSON/);
   assert.throws(() => parsePrivateAiAudit(raw, { ...meta, manuscriptText: "Different draft" }), /quote/);
   assert.throws(() => parsePrivateAiAudit("{}", meta), /complete JSON/);
-});
-
-test("managed OpenAI check requests bounded output and rejects unstructured replies", async t => {
-  const { runManagedPrivateAudit } = require("@/lib/managed-ai");
-  const saved = { ...process.env };
-  const fetchBefore = globalThis.fetch;
-  t.after(() => {
-    globalThis.fetch = fetchBefore;
-    for (const key of ["PUBBUG_HOSTED_LLM_KEY", "PUBBUG_HOSTED_LLM_PROVIDER", "PUBBUG_HOSTED_LLM_MODEL"]) {
-      if (saved[key] === undefined) delete process.env[key];
-      else process.env[key] = saved[key];
-    }
-  });
-  process.env.PUBBUG_HOSTED_LLM_KEY = "fixture";
-  process.env.PUBBUG_HOSTED_LLM_PROVIDER = "openai";
-  delete process.env.PUBBUG_HOSTED_LLM_MODEL;
-  let content = "Incomplete response";
-  globalThis.fetch = async (url, options) => {
-    assert.equal(url, "https://api.openai.com/v1/chat/completions");
-    const body = JSON.parse(options.body);
-    assert.equal(body.model, "gpt-6.3-astra");
-    assert.equal(body.store, false);
-    assert.ok(body.max_completion_tokens > 0);
-    return Response.json({ choices: [{ message: { content } }] });
-  };
-  const input = { runId: "fixture", tier: "standard", focus: "presubmit", promptText: "Check this draft", manuscriptText: "Draft" };
-  await assert.rejects(runManagedPrivateAudit(input), /complete JSON/);
-  content = JSON.stringify({ summary: "No issues found", verdict: "clean", mathFindings: [], qualitativeFindings: [] });
-  assert.equal((await runManagedPrivateAudit(input)).audit.verdict, "clean");
 });
