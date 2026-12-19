@@ -5,6 +5,14 @@ const base = process.env.PUBBUG_API_URL || "https://pubbug.org";
 (async () => {
   const browser = await chromium.launch({ args: ["--no-sandbox"] });
   try {
+    const firstPaint = await browser.newPage({javaScriptEnabled:false, viewport:{width:390,height:844}});
+    for (const route of ["/ci", "/"]) {
+      await firstPaint.goto(base + route, {waitUntil:"load"});
+      const frame = await firstPaint.locator(".pb-revision").boundingBox();
+      assert.ok(frame && frame.x >= 0 && frame.x + frame.width <= 390, route + " manuscript outside phone before hydration " + JSON.stringify(frame));
+      assert.equal(await firstPaint.evaluate(() => document.documentElement.scrollWidth), 390, route + " page overflow before hydration");
+    }
+    await firstPaint.close();
     for (const width of [390, 1280]) {
       const page = await browser.newPage({ viewport: { width, height: 844 } });
       page.setDefaultTimeout(45000);
