@@ -18,7 +18,6 @@ const poster = { ...initial, count:"3", run:2, phase:"flag" };
 const compact = { below:500, width:358, height:280 };
 const cursor = { at:"margin", ripple:true };
 
-
 async function script(a:Act<typeof initial>) {
   await a.wait(1200);
   await a.set({count:"3", phase:"running", run:2});
@@ -46,7 +45,7 @@ export default function RevisionDemo() {
         <div className="pb-source">
           <div className="pb-commit"><GitCommitHorizontal size={17}/>Revision <span className="pb-cross">{[1,2,3].map(n => <span key={n} data-active={s.run === n}>{n}</span>)}</span></div>
           <div className="pb-line"><span>11</span>Results</div>
-          <div className="pb-line"><span>12</span><div><span className="pb-cross">{["6","3"].map(n => <span key={n} data-active={s.count === n}>{n}</span>)}</span> of 8 (<span data-target="rate" data-cursor="ibeam" className="pb-rate" data-selected={s.selected} data-phase={s.phase}>{s.rate}</span>%) responded.</div></div>
+          <div className="pb-line"><span>12</span><div><span className="pb-cross">{["6","3"].map(n => <span key={n} data-active={s.count === n}>{n}</span>)}</span> of 8 (<span data-target="rate" data-cursor="ibeam" className="pb-rate" data-selected={s.selected} data-phase={s.phase}><span>{s.rate}</span></span>%) responded.</div></div>
           <div className="pb-line" data-target="margin"><span>13</span></div>
         </div>
         <div className="pb-check" data-phase={s.phase}>
