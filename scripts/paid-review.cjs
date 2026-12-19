@@ -100,8 +100,15 @@ async function main() {
     await page.getByText("0 credits available", { exact: true }).waitFor();
     const send = page.getByRole("button", { name: /Send for private review/ });
     assert.ok(await send.isDisabled());
+    const buy = page.getByRole("button", { name: /Buy Single Paper/ });
+    await page.evaluate(() => { window.originalOpen = window.open; window.open = () => null; });
+    await buy.click();
+    await page.getByText(/Allow a new tab for Stripe checkout/).waitFor();
+    assert.equal(providers.length, 0);
+    assert.equal(await input.inputValue(), draft);
+    await page.evaluate(() => { window.open = window.originalOpen; });
     const checkout = context.waitForEvent("page", { timeout: 10000 });
-    await page.getByRole("button", { name: /Buy Single Paper/ }).click();
+    await buy.click();
     const stripe = await checkout;
     await stripe.waitForURL("https://checkout.stripe.com/c/pay/cs_test_review");
     assert.equal(await stripe.evaluate(() => window.opener), null);

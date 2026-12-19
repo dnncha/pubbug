@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import { require } from "./load-engine.mjs";
 
 const { NextRequest } = require("next/server");
@@ -125,5 +126,13 @@ test("Neon receives only the private review and incomplete answers return the cr
     assert.equal(init.headers["x-goog-api-key"], "neon-fixture");
     assert.equal(init.redirect, "error");
     assert.ok(init.body.includes(draft));
+  }
+});
+
+test("both credit screens preserve the current tab at checkout", () => {
+  for (const screen of ["ManuscriptChecker", "DeepAuditRunner"]) {
+    const source = readFileSync(new URL("../src/components/" + screen + ".tsx", import.meta.url), "utf8");
+    assert.doesNotMatch(source, /window\.location|["']\/api\/credits\/checkout["']/, screen);
+    assert.match(source, /useCreditCheckout\(/, screen);
   }
 });
