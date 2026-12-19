@@ -112,7 +112,7 @@ const reviewLabels = {
   independent:"Independent human match",
   human:"Human review",
   automated:"AI review",
-  pending:"Open for a first review"
+  pending:"Open without a recorded review"
 };
 
 type StatusFilter = "all" | CaseStatus;
@@ -453,8 +453,8 @@ export function Explorer({
                       setGroup(key);
                       if (key === "comments") {
                         setMethod("");
-                      setReview("");
-                      setStatusFilter("all");
+                        setReview("");
+                        setStatusFilter("all");
                         setPreset("all");
                         setImpactFilter("all");
                         setKind("all");
@@ -546,7 +546,7 @@ export function Explorer({
               <div className="tracker-filters">
                 {group !== "comments" && <>
                   <select aria-label="Filter by calculation" value={method} onChange={e=>setMethod(e.target.value)}>
-                    <option value="">All calculations and other evidence</option>
+                    <option value="">Any calculation</option>
                     {available.map(({key,label,count})=><option key={key} value={key}>{label} ({count})</option>)}
                     {method && !available.some(item=>item.key===method) && <option value={method}>{methods[method as ProofMethod][0]} (0)</option>}
                   </select>
@@ -612,7 +612,7 @@ export function Explorer({
                 </select>
               </div>
             {group !== "comments" && <p style={{margin:"0 14px 12px",fontSize:14}}>
-              {review && !allCases.some(c=>c.reviews) ? "Review history is unavailable. Clear the review filter to see saved findings." : "A review can agree or disagree. An independent human match means another person reproduced this result. It says nothing about the rest of the paper."}
+              {review && !allCases.some(c=>c.reviews) ? "Review history is unavailable. Clear the review filter to see saved findings." : "A review can agree or disagree. An independent human match means another person reproduced this result. The match applies only to that result."}
               {" "}<a href="/tools">Check your own numbers</a>
             </p>}
             <details className="impact-explainer" hidden={group === "comments"}>
