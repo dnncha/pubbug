@@ -109,6 +109,7 @@ const version = z.object({
         "Cannot tell",
       ]),
       reason: required,
+      evidence: citation.optional().catch(undefined),
     }),
   ),
 });
@@ -165,11 +166,28 @@ export function edited(v: Version) {
   }
   return result;
 }
+function verifyComparisons(
+  files: Source[],
+  comparisons: Version["comparisons"],
+): Version["comparisons"] {
+  return comparisons.map((c) => {
+    if (c.evidence && locate(files, c.evidence)) return c;
+    if (c.status === "Resolved" || c.status === "Partly addressed")
+      return {
+        index: c.index,
+        status: "Cannot tell",
+        reason:
+          "The reviewer did not supply a matching passage in the revised files.",
+      };
+    return { index: c.index, status: c.status, reason: c.reason };
+  });
+}
 export function restore(raw: string) {
   const { history } = archive.parse(JSON.parse(raw));
   for (const v of history) {
     if (v.issues.some((i) => i.evidence.some((e) => !locate(v.files, e))))
       throw Error("A passage does not match the saved draft.");
+    v.comparisons = verifyComparisons(v.files, v.comparisons);
     edited(v);
   }
   return history;
@@ -242,7 +260,7 @@ export async function referee(
   }
   progress("Checking objections against the sources");
   const task =
-    'Adjudicate the independent reports against original texts. Drop unsupported or duplicate criticisms. Write a short editorial letter leading with what holds up and what could change the conclusion. Rank issues by consequence. For each, copy verbatim contiguous text including punctuation (prefer unique whole sentences), first the manuscript passage to edit, then corroborating sources. edit replaces exactly the first quote, or empty when analysis is needed. Compare each prior issue by zero-based index to this draft, even if no longer raised. Never assume disappearance resolves it. Return only JSON shaped {"letter":"...","limitations":"...","issues":[{"title":"...","priority":"Conclusion|Analysis|Clarity","evidence":[{"file":0,"quote":"..."}],"impact":"...","defense":"...","action":"...","edit":""}],"comparisons":[{"index":0,"status":"Resolved|Partly addressed|Still open|Cannot tell","reason":"..."}]}. Choose one value per enum. Empty arrays allowed.';
+    'Adjudicate the independent reports against original texts. Drop unsupported or duplicate criticisms. Write a short editorial letter leading with what holds up and what could change the conclusion. Rank issues by consequence. For each, copy verbatim contiguous text including punctuation (prefer unique whole sentences), first the manuscript passage to edit, then corroborating sources. edit replaces exactly the first quote, or empty when analysis is needed. Compare each prior issue by zero-based index to this draft, even if no longer raised. Never assume disappearance resolves it. For Resolved or Partly addressed, include evidence from the revised files using an exact passage. Return only JSON shaped {"letter":"...","limitations":"...","issues":[{"title":"...","priority":"Conclusion|Analysis|Clarity","evidence":[{"file":0,"quote":"..."}],"impact":"...","defense":"...","action":"...","edit":""}],"comparisons":[{"index":0,"status":"Resolved|Partly addressed|Still open|Cannot tell","reason":"...","evidence":{"file":0,"quote":"exact revised passage"}}]}. Choose one value per enum. Empty arrays allowed.';
   const prior = previous.map(
     ({ title, impact, evidence, action, replies }) => ({
       title,
@@ -269,6 +287,7 @@ export async function referee(
   const excluded = result.issues.length - issues.length;
   return {
     ...result,
+    comparisons: verifyComparisons(packet.files, result.comparisons),
     readings,
     issues,
     limitations:
@@ -285,15 +304,20 @@ export async function challenge(
   ask: Ask,
 ) {
   const task =
-    'Reconsider this specific concern. Find the cited evidence in the supplied materials. If unavailable, say what is missing. Withdraw only if the evidence resolves the concern. Return only JSON {"decision":"Withdraw|Uphold|Uncertain","answer":"explain with evidence","file":0,"quote":"exact supporting passage"} using zero-based file index. Choose one decision.';
+    'Reconsider this specific concern. Find the cited evidence in the supplied materials. If unavailable, return Uncertain, explain what is missing and omit file and quote. Withdraw only if the evidence resolves the concern. Return only JSON {"decision":"Withdraw|Uphold|Uncertain","answer":"explain with evidence","file":0,"quote":"exact supporting passage"} using zero-based file index. Choose one decision.';
   const r = z
     .object({
       decision: z.enum(["Withdraw", "Uphold", "Uncertain"]),
       answer: required,
-      ...citation.shape,
+      file: z.unknown(),
+      quote: z.unknown(),
     })
     .parse(json(await ask(request(task, { ...packet, issue: i, author }))));
-  const match = locate(packet.files, r);
+  const ref = citation.safeParse(r);
+  const match = ref.success ? locate(packet.files, ref.data) : undefined;
+  if (r.decision === "Uncertain" && !match)
+    return { author, decision: r.decision, answer: r.answer };
+
   if (!match)
     throw Error(
       "The reply quoted text outside these files. The concern remains unchanged.",
@@ -337,7 +361,15 @@ export function report(v: Version, previous: Issue[]) {
         .join("\n"),
     ),
     ...v.comparisons.map(
-      (c) => previous[c.index]?.title + " · " + c.status + "\n" + c.reason,
+      (c) =>
+        previous[c.index]?.title +
+        " · " +
+        c.status +
+        "\n" +
+        c.reason +
+        (c.evidence
+          ? "\n" + locate(v.files, c.evidence)?.where + " · " + c.evidence.quote
+          : ""),
     ),
     ...v.files.map((f) => f.name + " · " + f.coverage),
     ...v.readings.map((r) => r.role + "\n" + r.report),

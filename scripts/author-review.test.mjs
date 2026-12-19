@@ -87,3 +87,48 @@ test("private archive validates original text and exports nonoverlapping accepte
     /match/,
   );
 });
+test("a resolution needs a passage in this version, including on restore", async () => {
+  const comparisons = ["Resolved", "Partly addressed", "Resolved"].map(
+    (status, index) => ({
+      index,
+      status,
+      reason: "changed",
+      evidence:
+        index === 0
+          ? issue.evidence[0]
+          : index === 1
+            ? { file: 0, quote: "not in the paper" }
+            : undefined,
+    }),
+  );
+  const v = { ...example, comparisons };
+  const result = await referee(
+    example,
+    [issue, issue, issue],
+    async () => JSON.stringify(v),
+    () => {},
+    [],
+  );
+  for (const record of [
+    result,
+    restore(JSON.stringify({ format: "pubbug.author.v1", history: [v] }))[0],
+  ]) {
+    assert.deepEqual(
+      record.comparisons.map((c) => c.status),
+      ["Resolved", "Cannot tell", "Cannot tell"],
+    );
+  }
+});
+test("uncertain replies can request missing materials without a quote", async () => {
+  const answer = "Please supply the original analysis plan.";
+  const reply = await challenge(example, issue, "See protocol", async () =>
+    JSON.stringify({ answer, decision: "Uncertain" }),
+  );
+  assert.equal(reply.answer, answer);
+  await assert.rejects(
+    challenge(example, issue, "See protocol", async () =>
+      JSON.stringify({ answer, decision: "Uphold" }),
+    ),
+    /outside/,
+  );
+});

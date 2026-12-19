@@ -54,6 +54,20 @@ const base = process.env.PUBBUG_API_URL || "http://127.0.0.1:3974";
         await page.getByLabel("Manuscript text").inputValue(),
         /Among pupils tested/,
       );
+      await page.getByLabel("Manuscript files").setInputFiles([
+        {
+          name: "revision.txt",
+          mimeType: "text/plain",
+          buffer: Buffer.from("Revised trial data."),
+        },
+        {
+          name: "new.csv",
+          mimeType: "text/csv",
+          buffer: Buffer.from("new,counts"),
+        },
+      ]);
+      await page.getByText(/new.csv/).waitFor();
+      assert.equal(await page.getByText(/Attendance log/).count(), 0);
       await btn("Check numbers and wording on this device").click();
       await page.getByText("Since draft 1").waitFor();
       page.on("dialog", (d) => d.accept());

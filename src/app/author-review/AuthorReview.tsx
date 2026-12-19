@@ -6,6 +6,7 @@ import { LockKeyhole, Files, ArrowRight, FileText } from "lucide-react";
 import { ZodError } from "zod";
 import {
   blank,
+  locate,
   fields,
   edited,
   reconstruct,
@@ -198,7 +199,7 @@ export default function AuthorReview() {
     const incoming = Array.from(list || []);
     if (!incoming.length) return;
     await run("Reading files", async (signal) => {
-      const next = append ? files.slice() : files.slice(1);
+      const next = append ? files : [];
       const added: Source[] = [];
       for (const file of incoming) {
         added.push(await read(file, progress));
@@ -208,7 +209,7 @@ export default function AuthorReview() {
             "Choose shorter extracts. Combined limit is 160,000 characters.",
           );
       }
-      replace(append ? [...next, ...added] : [...added, ...next]);
+      replace([...next, ...added]);
     });
   }
   function review(ai: boolean) {
@@ -498,6 +499,12 @@ export default function AuthorReview() {
                     </b>
                     <br />
                     {c.reason}
+                    {c.evidence && (
+                      <small>
+                        {locate(v.files, c.evidence)?.where} · “
+                        {c.evidence.quote}”
+                      </small>
+                    )}
                   </p>
                 ))}
               </section>
@@ -648,7 +655,7 @@ export default function AuthorReview() {
             </h1>
             <p className={s.intro}>
               {last
-                ? "Replace the manuscript or edit the text. Check the supplements before comparing drafts."
+                ? "Uploading replaces all files. If you edit the text instead, check the existing supplements before comparing drafts."
                 : "Bring your manuscript and the evidence behind it. Check the numbers here, then ask independent AI readers to test your main conclusion."}
             </p>
             <div
@@ -682,7 +689,7 @@ export default function AuthorReview() {
                 }}
               />
               <button onClick={() => picker.current?.click()}>
-                {manuscript.text ? "Replace manuscript" : "Choose files"}
+                {manuscript.text ? "Replace all files" : "Choose files"}
               </button>
               {!manuscript.text && !last && (
                 <button className={s.soft} onClick={() => show([example], 0)}>
