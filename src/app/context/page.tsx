@@ -7,6 +7,8 @@ import { community } from "@/lib/store";
 import { buildMetadata } from "@/lib/seo";
 import styles from "@/app/investigations/reading.module.css";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = buildMetadata({
   title: "What can an AI audit tell us?",
   description: "Compare claims about cancer research and vaccine studies with the original figures, trial outcomes and open questions.",
@@ -26,12 +28,12 @@ export default async function Context() {
   return <div className={styles.page}>
     <h1>What can an AI audit tell us?</h1>
     <p>A reader can confirm that two plots match and still have no idea why. A trial can give a clear answer about one outcome and leave another uncertain. Start with the claim you saw and compare it with the paper.</p>
-    <nav className={styles.index} aria-label="Studies by topic">
+    <div role="navigation" className={styles.index} aria-label="Studies by topic">
       {topics.map(topic => <a key={topic} href={"#" + examples.find(row => row.context.topic === topic)?.c.caseId}>
         {topic} <span>{examples.filter(row => row.context.topic === topic).length} checks ↓</span>
       </a>)}
       <a href="/">Find another paper by title or DOI →</a>
-    </nav>
+    </div>
     <details>
       <summary>Can we estimate how much research is wrong?</summary>
       <p>These examples were selected because someone had a question. Even if every observation here holds up, we cannot use that selection to estimate fraud or error rates across science. That would require a representative sample, a consistent definition of error and independent checks of flagged and unflagged papers.</p>
