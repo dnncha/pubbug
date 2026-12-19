@@ -21,6 +21,7 @@ export function replay(c:UnifiedCase) {
   if (!c.proof || c.impactWithdrawn || ["withdrawn","overturned"].includes(c.baseStatus)) return "No active calculator";
   try {
     const result = calculate(c.proof);
+    if (c.proof.method==="accuracyRange") return "Calculated · check the evaluation groups";
     if (result.inconclusive) return "Inconclusive";
     return result.mismatch ? "Difference reproduced" : "No difference detected";
   } catch { return "Run failed"; }
@@ -43,7 +44,7 @@ export function controls() {
 }
 
 function family(c:UnifiedCase) {
-  const rule = lessons[c.caseId];
+  const rule = lessons[c.caseId]?.revision===c.claimRevisionHash ? lessons[c.caseId] : undefined;
   const method = rule?.method ?? c.proof?.method;
   return method ? "calculator/"+method : c.proofStandard?.calibration.detectorId || "";
 }
@@ -69,7 +70,7 @@ export function buildMonitoring(cases:UnifiedCase[], data:CommunitySnapshot|null
   const groups = buildSharedSourceIndex(cases);
   const registry = DETECTOR_CALIBRATIONS.map(rule=>Object.assign({},rule,{
     uses:cases.filter(c=>c.proofStandard?.calibration.detectorId===rule.detectorId).map(c=>c.caseId)
-  })));
+  }));
   const items = cases.map(c=>{
     const scan = byId.get(c.caseId);
     const detector = c.proofStandard?.calibration;
@@ -128,13 +129,17 @@ export function buildMonitoring(cases:UnifiedCase[], data:CommunitySnapshot|null
         tasks:hash(tasks.map(t=>t.key).toSorted())},
       checked:scan?.checked??null,indexed:scan?.indexed??null,possible:scan?.candidates??null,partial:scan?.partial??null,updated:scan?.updated??null,
       reviewDays:first && first>=published ? Math.floor((first-published)/86400000) : null,
+      range:c.proof?.method==="accuracyRange" && active ? {
+        same:accuracyCheck("same",c.proof.inputs[0]!,c.proof.inputs[1]!,c.proof.reported,c.proof.inputs[2]!),
+        different:accuracyCheck("different",0,0,"0",0), unknown:accuracyCheck("unknown",0,0,"0",0)
+      } : null,
       tasks,sources,uses,peers:peers.map(p=>p.caseId),detector:detector?.detectorId || null,
       revisionNote:c.answer?.answer || c.revisionNote || "",changed:Boolean(changed(c)),
       preceding:c.history?.length??0
     };
   });
   return {schema:"pubbug.monitoring.v1",available:Boolean(data),scans:byId.size,
-    replayed:items.filter(i=>["Difference reproduced","No difference detected","Inconclusive"].includes(i.state.replay)).length,
+    replayed:items.filter(i=>["Difference reproduced","No difference detected","Inconclusive","Calculated · check the evaluation groups"].includes(i.state.replay)).length,
     cases:items,registry,shared:groups.sharedGroups,controls:controls(),lessons:Object.entries(lessons).map(([id,l])=>Object.assign({id},l))};
 }
 export type Monitored = ReturnType<typeof buildMonitoring>["cases"][number];
