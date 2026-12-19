@@ -123,7 +123,8 @@ export function PaperDirectory({ browsePapers, coverage, weekly, following, find
         </div>}
         {!searching && !following && !browse && <div className={styles.author}>
           <strong>Catch mistakes before you publish.</strong>
-          <a href="/notebook">Check a draft privately</a>
+          <a href="/author-review">Review my manuscript</a>
+<a href="/notebook">Check a draft privately</a>
           <a href="/ci">Check every revision on GitHub</a>
         </div>}
       </section>
