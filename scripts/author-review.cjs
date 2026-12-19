@@ -77,7 +77,7 @@ const base = process.env.PUBBUG_API_URL || "http://127.0.0.1:3974";
         .setInputFiles(file);
       assert.equal(await page.getByLabel("Assigned to").inputValue(), "Alex");
       await btn("Clear review").click();
-      await page.getByText("Paste manuscript text").click();
+      await btn("Paste text").click();
       const quote = "PRIVATE-TRIAL 3 of 8 (75.0%)";
       await page.getByLabel("Manuscript text").fill(quote);
       await btn("Check numbers and wording on this device").click();
