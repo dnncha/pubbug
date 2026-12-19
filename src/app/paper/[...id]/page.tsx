@@ -368,25 +368,25 @@ export default async function Page({ params }: Props) {
             <summary>Authors and paper IDs</summary>
             {meta && meta.authors.length > 0 && <p>{meta.authors.join(", ")}</p>}
             <div className="id-strip">
-            <code>{canonicalDoi}</code>
-            {pmid && (
-              <a
-                href={"https://pubmed.ncbi.nlm.nih.gov/" + pmid + "/"}
-                target="_blank"
-                rel="noreferrer"
-              >
-                PMID:{pmid} ↗
-              </a>
-            )}
-            {pmcid && (
-              <a
-                href={"https://pmc.ncbi.nlm.nih.gov/articles/" + pmcid + "/"}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {pmcid} ↗
-              </a>
-            )}
+              <code>{canonicalDoi}</code>
+              {pmid && (
+                <a
+                  href={"https://pubmed.ncbi.nlm.nih.gov/" + pmid + "/"}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  PMID:{pmid} ↗
+                </a>
+              )}
+              {pmcid && (
+                <a
+                  href={"https://pmc.ncbi.nlm.nih.gov/articles/" + pmcid + "/"}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {pmcid} ↗
+                </a>
+              )}
             </div>
           </details>
           <a
@@ -409,8 +409,8 @@ export default async function Page({ params }: Props) {
       <PaperView/>
       <div className={styles.tabs} aria-label="On this paper">
         <a href="#cases">Findings ({casesForPaper.length})</a>
-        <a href="#updates">Journal updates</a>
-        {data && <a href="#discussion">Discussion ({paperComments.length})</a>}
+        <a href="#updates">Updates</a>
+        {data && <a href="#discussion">Discussion{paperComments.length > 0 && " (" + paperComments.length + ")"}</a>}
         <a href="#sources">Sources</a>
       </div>
       <div className={styles.layout}>
@@ -482,7 +482,6 @@ export default async function Page({ params }: Props) {
           </aside>)}
           <section id="cases">
             <h2 className={styles.sectionTitle}>Findings on this paper</h2>
-            {casesForPaper.length > 1 && <p className={styles.scope}>Each case covers a separate result. A correction to one may leave the others unchanged.</p>}
             {casesForPaper.length === 0 && <p>{data ? "We haven’t published a finding on this paper yet. Its results may still need checking." : "No saved cases are available."} <a href={"/validate?q=" + query}>Check a result</a> · <a href={"/studio?q=" + query}>Investigate with AI</a></p>}
             {casesForPaper.map(c => <PaperCase key={c.caseId} c={c} live={Boolean(data)} reply={hasAuthorReply(c,data)} />)}
           </section>

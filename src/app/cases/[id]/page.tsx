@@ -351,15 +351,15 @@ export default async function Page({ params }: Props) {
           {c.editorialUpdate && <p><strong>Clarification · <time dateTime={c.editorialUpdate.date}>{c.editorialUpdate.date}</time></strong> {c.editorialUpdate.clarification} The original evidence download retains the earlier wording.</p>}
           <EvidenceRecord item={c} data={data} fair={fair} citation={citation}>
             {!bounds.inactive && !bounds.impactWithdrawn && <>
-            {scene && <TraceStage scene={scene}/>}
-            {visual?.kind==="worksheet" && <FindingStage {...visual}/>}
-            {visual?.kind==="comparison" && <ComparisonStage pair={visual.pair}/>}
-            {film && <ProofFilm film={film}/>}
-            {paragraphs.length > 0 && (
-              <div className="case-body">
-                {paragraphs.map(text => <p key={text}>{text}</p>)}
-              </div>
-            )}
+              {scene && <TraceStage scene={scene}/>}
+              {visual?.kind==="worksheet" && <FindingStage {...visual}/>}
+              {visual?.kind==="comparison" && <ComparisonStage pair={visual.pair}/>}
+              {film && <ProofFilm film={film}/>}
+              {paragraphs.length > 0 && (
+                <div className="case-body">
+                  {paragraphs.map(text => <p key={text}>{text}</p>)}
+                </div>
+              )}
             </>}
           </EvidenceRecord>
           <section className="result-check" aria-label="Check this result">

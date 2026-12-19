@@ -6,7 +6,7 @@
 }
 .finder {
   max-width: 748px;
-  margin: 0 auto clamp(12px, 2.8vw, 36px);
+  margin: 0 auto clamp(12px, 2vw, 24px);
   text-align: center;
 }
 .finder h1, .story h3, .row strong, .bar h2 {
@@ -17,7 +17,7 @@
 }
 .finder p {
   margin: 10px auto 0;
-  max-width: 53ch;
+  max-width: 76ch;
   font-size: clamp(15px, 1.6vw, 17px);
   line-height: 1.45;
   color: var(--dim);
@@ -60,7 +60,7 @@
 .tools, .tools details div {justify-content: center; margin: 4px 0 0}
 .tools details {margin: 0}
 .tools details[open] {flex-basis: 100%}
-.tools summary, .tools button, .finder .clear, .filters button, .directory .back, .empty p button {
+.tools summary, .tools button, .tools > a, .finder .clear, .filters button, .directory .back, .empty p button {
   background: none;
   box-shadow: none;
   border: 0;
@@ -70,6 +70,7 @@
   cursor: pointer;
   font: 500 14px/1.4 var(--sans);
 }
+.tools > a {display: inline-flex; align-items: center; justify-content: center}
 .tools summary {padding-block: 12px; list-style: none}
 .tools summary::-webkit-details-marker {display: none}
 .tools summary::after {content:""; display:inline-block; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-3px) rotate(45deg); margin-left:8px}
@@ -130,7 +131,7 @@
 .investigate div:first-child a {font: 500 22px/1.24 var(--serif); color: var(--ink); letter-spacing: -.012em}
 @media (hover: hover) {
   .row:hover, .resultLink:hover {text-decoration: none}
-  .row:hover strong, .resultLink:hover, .story h3 a:hover, .tools button:hover, .tools summary:hover, .back:hover, .investigate a:hover, .more > summary:hover {
+  .row:hover strong, .resultLink:hover, .story h3 a:hover, .tools button:hover, .tools > a:hover, .tools summary:hover, .back:hover, .investigate a:hover, .more > summary:hover {
     color: var(--accent);
     background: transparent;
     text-decoration: underline;
@@ -156,8 +157,11 @@
   .finder form {padding: 5px 5px 5px 10px; gap: 3px; margin-top: 14px}
   .finder form > svg {display: none}
   .finder .searchAction {padding-inline: 12px}
-  .tools {column-gap: 16px; margin-top: 0; text-align: center}
-  .tools button, .tools summary {font-size: 13px}
+  .tools {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin-top: 2px; text-align: center}
+  .tools details[open] {grid-column: 1 / -1}
+  .tools:has(details[open]) > a {grid-column: 1 / -1}
+  .tools details div {border-block: 1px solid var(--line); padding-block: 6px}
+  .tools button, .tools summary, .tools > a {font-size: 13px; min-height: 38px; padding-block: 7px}
   .filters {display: grid; grid-template-columns: 1fr 1fr; width: 100%; margin-top: 8px; gap: 4px}
   .filters button {justify-content: center; border: 1px solid var(--line)}
   .filters button[aria-pressed=true] {border-color: var(--accent)}
