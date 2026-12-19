@@ -76,6 +76,9 @@ test("validator prompts and Pass 2 JSON parser work deterministically", () => {
   const p2 = buildSuperValidatorChallengePrompt(input, "Candidate 1");
   assert.ok(p2.includes("HOSTILE OVERTURN"));
 
+  for (const badReply of ["Not JSON", "{}", '{"executiveSummary":"All clear","findings":[{}]}']) {
+    assert.throws(() => parseDeepAuditJson(badReply, { mode: "draft", model: "fake", rawPass1: "Candidate 1" }), /No conclusion/);
+  }
   const parsed = parseDeepAuditJson(
     "```json\n" +
       JSON.stringify({

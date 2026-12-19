@@ -180,7 +180,7 @@ export function DeepAuditRunner({
         <div>
           <h3>Review the evidence with AI</h3>
           <p>
-            The first review looks for discrepancies. A second review checks for other explanations.
+            The first review looks for discrepancies. The same model then checks for other explanations.
           </p>
         </div>
         <div className="actions">
@@ -348,7 +348,7 @@ export function DeepAuditRunner({
             </div>
           ) : (
             <p className="notice">
-              The second review found a possible explanation for each flagged result.
+              No unresolved findings were returned. Check the source and coverage limits before relying on this review.
             </p>
           )}
 

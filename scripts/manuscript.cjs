@@ -88,7 +88,9 @@ const base = process.env.PUBBUG_API_URL || "http://127.0.0.1:3974";
         const headers = { "Access-Control-Allow-Origin": base, "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "content-type,x-goog-api-key,authorization", "Access-Control-Allow-Private-Network": "true" };
         if (r.method() === "OPTIONS") return route.fulfill({ status: 204, headers });
         calls.push({ url: r.url(), headers: r.headers(), body: r.postDataJSON() });
-        const text = JSON.stringify({ ...agentResult, reviewId: undefined, summary: "Direct review " + calls.length });
+        const text = calls.length === 4
+          ? JSON.stringify({ executiveSummary: "No further issues reported.", coverageLimits: "Text only.", findings: [] })
+          : JSON.stringify({ ...agentResult, reviewId: undefined, summary: "Direct review " + calls.length });
         const chunk = r.url().includes("googleapis.com")
           ? { candidates: [{ content: { parts: [{ thought: true, text: "ignored" }, { text }] } }] }
           : { choices: [{ delta: { content: text } }] };

@@ -377,3 +377,40 @@ test("author handoff binds the review to the draft and replays calculations", ()
   assert.throws(() => parsePrivateAiAudit(raw, { ...meta, manuscriptText: "Different draft" }), /quote/);
   assert.throws(() => parsePrivateAiAudit("{}", meta), /complete JSON/);
 });
+
+test("direct provider keys only go in headers and custom models require a safe destination", async t => {
+  const { runByokStream } = require("@/lib/byok");
+  const calls = [];
+  const key = "test-key-not-a-secret";
+  const events = { onProgress() {}, onDelta() {} };
+  t.mock.method(globalThis, "fetch", async (url, opts) => {
+    calls.push({ url, opts });
+    const data = url.includes("anthropic.com")
+      ? { type: "content_block_delta", delta: { type: "text_delta", text: "done" } }
+      : url.includes("googleapis.com")
+        ? { candidates: [{ content: { parts: [{ text: "done" }] } }] }
+        : { choices: [{ delta: { content: "done" } }] };
+    return new Response("data: " + JSON.stringify(data) + "\n\n");
+  });
+  const config = { apiKey: key, model: "test-model", persist: false };
+  for (const [provider, hostname, header] of [
+    ["anthropic", "api.anthropic.com", "x-api-key"],
+    ["openai", "api.openai.com", "authorization"],
+    ["openrouter", "openrouter.ai", "authorization"],
+    ["gemini-api", "generativelanguage.googleapis.com", "x-goog-api-key"],
+  ]) {
+    assert.equal(await runByokStream({ ...config, provider }, "draft", events), "done");
+    const { url, opts } = calls.at(-1);
+    assert.equal(new URL(url).hostname, hostname);
+    assert.ok(new Headers(opts.headers).get(header).endsWith(key));
+    assert.equal(opts.redirect, "error");
+    assert.equal(opts.credentials, "omit");
+    assert.equal(opts.referrerPolicy, "no-referrer");
+    assert.ok(!url.includes(key) && !opts.body.includes(key));
+    if (provider === "openai") assert.equal(JSON.parse(opts.body).store, false);
+  }
+  for (const baseUrl of ["http://remote.example/v1", "https://pubbug.org/v1", "https://api.pubbug.org", "https://remote.example/v1?key=test"]) {
+    await assert.rejects(runByokStream({ ...config, provider: "custom", baseUrl }, "draft", events));
+  }
+  assert.equal(calls.length, 4);
+});

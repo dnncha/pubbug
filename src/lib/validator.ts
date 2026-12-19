@@ -141,6 +141,7 @@ export function buildSinglePromptForExternalAgent(input: SuperValidationInput): 
 }
 
 export function summarizeDeterministicSignals(opts: {
+  privateDraft?: boolean;
   audit?: PaperAuditReport | null | undefined;
   sheet?: SpreadsheetReport | null | undefined;
   code?: CodeAuditReport | null | undefined;
@@ -151,7 +152,7 @@ export function summarizeDeterministicSignals(opts: {
   if (opts.audit) {
     const a = opts.audit;
     lines.push(
-      `Paper: ${a.paper.title} (${a.paper.doi || a.paper.identifier})`,
+      opts.privateDraft ? "Private draft" : `Paper: ${a.paper.title} (${a.paper.doi || a.paper.identifier})`,
       `Coverage: ${a.coverage.scope}, ${a.scannedCharCount} chars, ${a.coverage.tablesParsed} tables parsed, ${a.coverage.detectorsRun} deterministic detectors run.`,
       `Retracted: ${a.paper.isRetracted ? "YES" : "No"} | Retracted references: ${a.paper.retractedReferences.length} | Publisher updates: ${a.paper.updates.length} | Existing PubBug cases: ${a.existingFindings.length}`,
     );
@@ -187,7 +188,7 @@ export function summarizeDeterministicSignals(opts: {
   if (opts.sheet) {
     const s = opts.sheet;
     lines.push(
-      `Spreadsheet: ${s.filename} (${s.summary.sheetCount} sheets, ${s.summary.hiddenSheetCount} hidden, ${s.summary.anomalyCount} anomalies, ${s.summary.partialReuseCount} partial-series matches)`,
+      `Spreadsheet: ${opts.privateDraft ? "local file" : s.filename} (${s.summary.sheetCount} sheets, ${s.summary.hiddenSheetCount} hidden, ${s.summary.anomalyCount} anomalies, ${s.summary.partialReuseCount} partial-series matches)`,
     );
     for (const an of s.anomalies.slice(0, 12)) {
       lines.push(`- [Sheet ${an.severity}] ${an.sheet} ${an.location}: ${an.title}. ${an.detail}`);
@@ -198,7 +199,7 @@ export function summarizeDeterministicSignals(opts: {
     const c = opts.code;
     lines.push(`Code audit: ${c.source} (${c.filesScanned} files scanned, ${c.findings.length} leakage/eval findings)`);
     for (const f of c.findings.slice(0, 10)) {
-      lines.push(`- [Code ${f.severity}] ${f.file}:${f.line} ${f.title}. ${f.explanation}`);
+      lines.push(`- [Code ${f.severity}] ${opts.privateDraft ? "local file" : f.file}:${f.line} ${f.title}. ${f.explanation}`);
     }
   }
 
@@ -261,11 +262,12 @@ export function parseDeepAuditJson(
       "DROPPED_BENIGN",
     ]);
 
-    const rawFindings = Array.isArray(parsed.findings) ? parsed.findings : [];
+    if (!Array.isArray(parsed.findings) || typeof parsed.executiveSummary !== "string" || !parsed.executiveSummary.trim()) throw new Error();
+    const rawFindings = parsed.findings;
     const findings: DeepAuditFinding[] = [];
     for (let i = 0; i < rawFindings.length; i++) {
       const item = rawFindings[i];
-      if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+      if (!item || typeof item !== "object" || Array.isArray(item)) throw new Error();
       const rec = item as Record<string, unknown>;
       const cat =
         typeof rec.category === "string" && allowedCategories.has(rec.category)
@@ -280,7 +282,7 @@ export function parseDeepAuditJson(
           ? (rec.verdict as DeepAuditFinding["verdict"])
           : "NEEDS_SOURCE_CHECK";
       const headline = typeof rec.headline === "string" ? rec.headline.trim() : "";
-      if (!headline) continue;
+      if (!headline) throw new Error();
       findings.push({
         id: typeof rec.id === "string" && rec.id.trim() ? rec.id.trim() : `SV-${i + 1}`,
         category: cat,
@@ -303,10 +305,7 @@ export function parseDeepAuditJson(
       mode: meta.mode,
       model: meta.model,
       passesCompleted: 2,
-      executiveSummary:
-        typeof parsed.executiveSummary === "string" && parsed.executiveSummary.trim()
-          ? parsed.executiveSummary.trim()
-          : "Completed 2-pass forensic audit and hostile anti-false-positive challenge.",
+      executiveSummary: parsed.executiveSummary.trim(),
       findings,
       droppedCount,
       coverageLimits:
@@ -317,20 +316,8 @@ export function parseDeepAuditJson(
       rawPass2,
       completedAt: new Date().toISOString(),
     };
-  } catch {
-    return {
-      mode: meta.mode,
-      model: meta.model,
-      passesCompleted: 2,
-      executiveSummary: rawPass2.slice(0, 600) || "Completed 2-pass forensic review.",
-      findings: [],
-      droppedCount: 0,
-      coverageLimits:
-        "The model returned unstructured text instead of JSON. Review the raw Pass 2 challenge transcript below.",
-      rawPass1: meta.rawPass1,
-      rawPass2,
-      completedAt: new Date().toISOString(),
-    };
+  } catch (cause) {
+    throw new Error("The second review returned an incomplete report. No conclusion was drawn. Check the model settings and try again.", { cause });
   }
 }
 
