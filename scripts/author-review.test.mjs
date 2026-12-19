@@ -284,19 +284,19 @@ test("a reassessment supersedes the earlier letter and keeps private edits out o
     0,
   );
 });
+const replayGroupSize = (phrase) => {
+  const text = "A 23 ± 2, B 21 ± 3. " + phrase;
+  return replay([{ text }], {
+    method: "means",
+    label: "A versus B",
+    assumption: "Independent groups",
+    values: [23, 2, 16, 21, 3, 16],
+    sources: [{ file: 0, quote: text }],
+  });
+};
 test("repeat a size only when the quoted text explicitly assigns it to each group", () => {
-  const check = (phrase) => {
-    const text = "A 23 ± 2, B 21 ± 3. " + phrase;
-    return replay([{ text }], {
-      method: "means",
-      label: "A versus B",
-      assumption: "Independent groups",
-      values: [23, 2, 16, 21, 3, 16],
-      sources: [{ file: 0, quote: text }],
-    });
-  };
-  assert.ok(check("n = 16 per cell"));
-  assert.ok(check("n=16 in each group"));
-  assert.equal(check("n = 16 total"), undefined);
-  assert.equal(check("n = 16 per year"), undefined);
+  assert.ok(replayGroupSize("n = 16 per cell"));
+  assert.ok(replayGroupSize("n=16 in each group"));
+  assert.equal(replayGroupSize("n = 16 total"), undefined);
+  assert.equal(replayGroupSize("n = 16 per year"), undefined);
 });
