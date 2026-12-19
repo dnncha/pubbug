@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Download, FileUp, ListChecks, ShieldAlert } from "lucide-react";
 import { paperLink } from "@/lib/community";
 import { compareWatch, readWatch, snapshot, watchKey, type ReferenceWatch } from "@/lib/domain/reference-watch";
@@ -101,6 +101,23 @@ function escCsv(v: unknown) {
   return '"' + String(v ?? "").replaceAll('"', '""') + '"';
 }
 
+function readSavedList() {
+  try {
+    return localStorage.getItem(watchKey);
+  } catch {
+    return null;
+  }
+}
+
+function listenForChanges(refresh:()=>void) {
+  window.addEventListener("storage",refresh);
+  window.addEventListener(watchKey,refresh);
+  return ()=>{
+    window.removeEventListener("storage",refresh);
+    window.removeEventListener(watchKey,refresh);
+  };
+}
+
 export function Screener({
   initialSource = "",
   initialIds = "",
@@ -121,23 +138,15 @@ export function Screener({
   );
   const [dragging, setDragging] = useState(false);
   const ranInitial = useRef(false);
-  const [watch,setWatch] = useState<ReferenceWatch | null>(null);
+  const watch = readWatch(useSyncExternalStore(listenForChanges, readSavedList, ()=>null));
   const [storageError,storageFailed] = useState(false);
   const delta = watch && data ? compareWatch(watch,data.results) : null;
-
-  useEffect(() => {
-    try {
-      setWatch(readWatch(localStorage.getItem(watchKey)));
-    } catch {
-      storageFailed(true);
-    }
-  }, []);
 
   function remember(next: ReferenceWatch | null) {
     try {
       if (next) localStorage.setItem(watchKey,JSON.stringify(next));
       else localStorage.removeItem(watchKey);
-      setWatch(next);
+      window.dispatchEvent(new Event(watchKey));
       storageFailed(false);
     } catch {
       storageFailed(true);
