@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { freshEvidence } from "./author-citations";
 
 import { calculation, calculationTask, replay } from "./author-arithmetic";
 export const roles = {
@@ -236,13 +237,14 @@ function request(task: string, data: unknown) {
     );
   return text;
 }
-function json(raw: string) {
+function json(raw: string, files: Source[]) {
   try {
     return JSON.parse(
       raw
         .trim()
         .replace(/^```(?:json)?\s*/i, "")
         .replace(/\s*```$/, ""),
+      freshEvidence(files),
     ) as unknown;
   } catch {
     throw Error("The reviewer returned incomplete JSON. Retry this step.");
@@ -258,6 +260,7 @@ export async function reconstruct(files: Source[], ask: Ask) {
           files,
         ),
       ),
+      files,
     ),
   );
 }
@@ -272,7 +275,9 @@ export async function anticipate(packet: Packet, issues: Issue[], ask: Ask) {
     'Anticipate reviewer questions the main report missed. You are a fresh specialist on this study design. Read the underlying paper, then rule out anything already covered by the listed concerns. Do not restate them. Find consequential blind spots and questions a thoughtful human referee could still raise, with the specific evidence an author could prepare to answer each. Test what would still fail if the author made every proposed change. Ask for precise, answerable analyses, records or calibrations. Where feasible, specify a quantitative check or give a defensible bound. Check the rationale for this setting, recruitment, contamination, measurement sensitivity and ceiling effects, coding decisions, subgroup heterogeneity and pooled endpoints, timing and alternative analyses of recorded variables, model assumptions, ethics, consent, privacy and future data sharing as applicable. Prioritize a question only if the cited passage makes it pertinent. Do not assume missing material is absent from the study or request inappropriate analyses. Respect whether this is a protocol. No invented facts or citations. Aim for zero to six non-overlapping questions. Return only JSON {"questions":[{"question":"...","why":"short consequence","prepare":"record, analysis or defensible response","evidence":{"file":0,"quote":"unique verbatim contiguous passage"}}]}.';
   const covered = issues.map((i) => [i.title, i.action, i.test]);
   const raw = await ask(request(task, { ...packet, covered }));
-  const parsed = z.object({ questions: z.array(z.unknown()) }).parse(json(raw));
+  const parsed = z
+    .object({ questions: z.array(z.unknown()) })
+    .parse(json(raw, packet.files));
   return parsed.questions.flatMap((entry) => {
     const r = question.safeParse(entry);
     if (!r.success || !locate(packet.files, r.data.evidence)?.unique) return [];
@@ -332,7 +337,7 @@ export async function referee(
         try {
           planned = z
             .object({ calculations: z.array(z.unknown()) })
-            .parse(json(reading)).calculations;
+            .parse(json(reading, packet.files)).calculations;
         } catch {
           planned = [];
           skipped++;
@@ -390,7 +395,10 @@ export async function referee(
   const result = review
     .extend({ comparisons: version.shape.comparisons })
     .parse(
-      json(await ask(request(task, { ...packet, readings, prior, checks }))),
+      json(
+        await ask(request(task, { ...packet, readings, prior, checks })),
+        packet.files,
+      ),
     );
   if (
     result.comparisons.length !== prior.length ||
@@ -475,6 +483,7 @@ export async function challenge(
             author,
           }),
         ),
+        packet.files,
       ),
     );
   const ref = citation.safeParse(r);

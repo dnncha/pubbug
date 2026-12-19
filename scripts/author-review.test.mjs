@@ -411,8 +411,14 @@ test("partial identification uses the correct populations and both extremes", ()
   assert.match(run("diagnostic", [100, 20, 90, 75]), /Youden J = 0\.65/);
 });
 test("missing category sensitivity covers both margins and every possible table", () => {
-  const observed = run("missingGroups", [326, 170, 16, 16, 43, 37, 16, 31, 92, 69]);
-  assert.match(observed, /320\/326 .*0\.0475742.*400 possible.*0\.0149656 to 0\.159262/);
+  const observed = run(
+    "missingGroups",
+    [326, 170, 16, 16, 43, 37, 16, 31, 92, 69],
+  );
+  assert.match(
+    observed,
+    /320\/326 .*0\.0475742.*400 possible.*0\.0149656 to 0\.159262/,
+  );
   assert.match(
     run("missingGroups", [10, 4, 2, 1, 2, 4]),
     /0 events and 1 non-event.*2 possible.*Small expected/,
@@ -426,4 +432,98 @@ test("missing category sensitivity covers both margins and every possible table"
     [1000000, 100, 1, 3, 1, 4],
   ])
     assert.equal(run("missingGroups", inputs), undefined);
+});
+
+test("recover a mistyped letter only from a unique verbatim passage, never a changed number", async () => {
+  const genuine = "Meta-analyses will use at least 2 studies out of 15.";
+  const mistyped = genuine.replace("Meta", "Met\u0430");
+  const source = { file: 0, quote: mistyped };
+  const study = { ...example, files: [{ ...example.files[0], text: genuine }] };
+  const answer = {
+    ...example,
+    issues: [mistyped, mistyped.replace("15", "16")].map((quote) => ({
+      ...issue,
+      evidence: [{ file: 0, quote }],
+      edit: "",
+    })),
+    comparisons: [
+      { index: 0, status: "Resolved", reason: "Changed", evidence: source },
+    ],
+    questions: [
+      {
+        question: "Which two?",
+        evidence: source,
+        why: "Selection",
+        prepare: "List",
+      },
+    ],
+    calculations: [
+      {
+        label: "Included",
+        method: "percent",
+        values: [2, 15],
+        sources: [source],
+        assumption: "Complete.",
+      },
+    ],
+  };
+  const run = (packet) =>
+    referee(
+      packet,
+      [issue],
+      async () => JSON.stringify(answer),
+      () => {},
+      [],
+    );
+  const r = await run(study);
+  assert.deepEqual(
+    r.issues.map((i) => i.evidence[0].quote),
+    [genuine],
+  );
+  assert.equal(r.questions[0].evidence.quote, genuine);
+  assert.equal(r.calculations[0].sources[0].quote, genuine);
+  assert.equal(r.comparisons[0].evidence.quote, genuine);
+  const challengeReply = async () =>
+    JSON.stringify({ ...source, answer: "Confirmed", decision: "Qualify" });
+  assert.ok(
+    (await challenge(study, issue, "Recheck", challengeReply)).answer.includes(
+      genuine,
+    ),
+  );
+  const history = [{ ...study, ...r }];
+  restore(JSON.stringify({ format: "pubbug.author.v1", history }));
+  history[0].issues[0].evidence[0].quote = mistyped;
+  assert.throws(
+    () => restore(JSON.stringify({ format: "pubbug.author.v1", history })),
+    /match/,
+  );
+  const repeated = await run({
+    ...study,
+    files: [{ ...study.files[0], text: genuine + " " + genuine }],
+  });
+  assert.equal(repeated.issues.length, 0);
+});
+
+test("do not reinterpret a different scientific symbol, negation, file or value as a typography change", async () => {
+  const quote = "Group A showed no change in p at 7 days.";
+  const inputs = [
+    quote.replace(" p ", " \u0440 "),
+    quote.replace("no ", ""),
+    quote.replace("7", "8"),
+  ];
+  const r = await referee(
+    { ...example, files: [{ ...example.files[0], text: quote }] },
+    [],
+    async () =>
+      JSON.stringify({
+        ...example,
+        issues: inputs.map((text) => ({
+          ...issue,
+          evidence: [{ file: 0, quote: text }],
+        })),
+      }),
+    () => {},
+    [],
+  );
+  assert.equal(r.issues.length, 0);
 });
