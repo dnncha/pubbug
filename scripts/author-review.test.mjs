@@ -19,7 +19,7 @@ test("independent readers stay separate until the challenge, and the editor cann
     [],
     async (prompt) => {
       calls.push(prompt);
-      return calls.length < 8
+      return calls.length < 9
         ? "PRIVATE-READING"
         : JSON.stringify({
             ...example,
@@ -32,10 +32,11 @@ test("independent readers stay separate until the challenge, and the editor cann
     () => {},
     [],
   );
-  assert.equal(calls.length, 9);
+  assert.equal(calls.length, 10);
   assert.ok(calls.slice(0, 6).every((p) => !p.includes("PRIVATE-READING")));
   assert.ok(calls[6].includes("PRIVATE-READING"));
   assert.ok(calls[7].includes("PRIVATE-READING"));
+  assert.ok(calls[8].includes("PRIVATE-READING"));
   assert.equal(result.issues.length, 1);
   assert.match(result.limitations, /omitted/);
   assert.equal(result.issues[0].state, "Open");
@@ -319,6 +320,74 @@ test("distinguish a post-test interaction from a change in that interaction", ()
   );
   assert.equal(
     replay([{ text }], { ...spec, values: [...spec.values.slice(0, 7), 2.88] }),
+    undefined,
+  );
+});
+test("reconstruct cross-tabs, reject empty margins, and keep crude odds separate", () => {
+  assert.match(
+    run("table", [30, 10, 20, 20]),
+    /50\/80 events.*5\.33333.*0\.0209213.*crude odds ratio A vs B = 3/,
+  );
+  assert.match(run("table", [2, 0, 1, 6]), /Sparse cells/);
+  assert.equal(run("table", [1, 0, 2, 0]), undefined);
+  assert.equal(run("table", [1, 2, 3]), undefined);
+  assert.match(run("logit", [0, 0.2]), /Odds ratio = 1 .*two-sided p = 1/);
+  assert.match(run("interval", [-2, -5, 1]), /includes the null 0/);
+  assert.match(run("logInterval", [2, 1.25, 3.2]), /excludes the null 1/);
+  assert.match(run("interval", [3, 2, 12]), /Asymmetric/);
+  assert.equal(run("logInterval", [0.1, 0, 1]), undefined);
+});
+test("separate repeated measurements from independent strata", () => {
+  assert.match(
+    run("paired", [6, 2, 8, 3, 100]),
+    /Second minus first = 2 .*0\.1 to 0\.5.*rank test cannot/,
+  );
+  assert.match(
+    run("combined", [10, 1, 3, 12, 1, 3]),
+    /Combined n = 6 .*mean = 11 .*SD = 1\.41421/,
+  );
+  assert.equal(run("paired", [1, 2, 3, 4, 0]), undefined);
+  assert.equal(run("combined", [1, 2, 3, 4, 1, -1]), undefined);
+});
+test("diagnostic denominators are conditional and predictive values use reconstructed cells", () => {
+  assert.match(
+    run("diagnostic", [100, 20, 90, 75]),
+    /TP 18, FN 2, TN 60, FP 20 .*sensitivity 90% .*specificity 75% .*PPV 47\.3684% .*NPV 96\.7742%/,
+  );
+  assert.equal(run("diagnostic", [20, 25, 90, 75]), undefined);
+  assert.match(run("diagnostic", [100, 20, 0, 100]), /PPV undefined/);
+  assert.match(run("proportionSize", [1000000, 50, 5, 95]), /→ 384 complete/);
+  assert.equal(run("proportionSize", [1000, 50, 5, 90]), undefined);
+});
+const checkWordCount = (text, method, values) =>
+  replay([{ text }], {
+    method,
+    label: "Summary",
+    assumption: "Complete sample",
+    values,
+    sources: [{ file: 0, quote: text }],
+  });
+test("quoted words must be complete counts and cannot be reused or silently converted into scores", () => {
+  assert.match(
+    checkWordCount(
+      "Twenty-four students answered out of 70.",
+      "percent",
+      [24, 70],
+    ).result,
+    /34\.2857%/,
+  );
+  for (const text of [
+    "Twenty-four hundred among 70.",
+    "Twenty-fourth entry in 70.",
+    "Twenty-four percent of 70.",
+  ])
+    assert.equal(checkWordCount(text, "percent", [24, 70]), undefined);
+  assert.equal(
+    checkWordCount("Twenty-four out of 70.", "sum", [24, 24]),
+    undefined,
+  );
+  assert.equal(
+    checkWordCount("Twenty-four out of 70.", "ratio", [24, 70]),
     undefined,
   );
 });
