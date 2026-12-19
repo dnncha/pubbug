@@ -140,6 +140,7 @@ const base = process.env.PUBBUG_API_URL || "http://127.0.0.1:3974";
       await page.getByLabel("Research question").fill("Corrected question");
       await btn("Confirm summary and run review").click();
       await page.getByText("Check the denominator.").waitFor();
+      assert.equal(await page.getByText("Since draft 1").count(), 1);
       const reason = page.getByText("The same numbers remain.");
       assert.equal(await reason.isVisible(), false);
       await page.getByText("Since draft 1").click();

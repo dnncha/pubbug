@@ -578,7 +578,7 @@ export default function AuthorReview() {
               </button>
             )}
             {!!v.comparisons.length && (
-              <details key={index} className={s.changes}>
+              <details key={"changes-" + index} className={s.changes}>
                 <summary>
                   <span>Since draft {index}</span>
                   <span>
