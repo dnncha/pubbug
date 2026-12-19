@@ -9,8 +9,7 @@ test("Wei 2023 section 4.1 compares the three achievement tests without changing
   assert.deepEqual(rows.map(row=>row.state),["match","flag","flag"]);
   assert.deepEqual(rows.map(row=>row.comparison.label),["F(1, 58) = 94.35","F(1, 58) = 10.89","F(1, 58) = 8.37"]);
   assert.ok(rows.every(row=>row.comparison.reported==="p < 0.001" && !row.edit));
-  assert.match(rows[1].comparison.computed,/0.0017/);
-  assert.match(rows[2].comparison.computed,/0.0054/);
+  assert.deepEqual(rows.map(row=>row.comparison.computed),["p ≈ 9.02e-14","p ≈ 0.00166","p ≈ 0.00536"]);
 });
 
 test("several results stay independent and edits preserve surrounding lines", () => {
