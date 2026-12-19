@@ -1,0 +1,43 @@
+"use client";
+import {useState} from "react";
+import type { MonitorJob } from "@/lib/domain/monitoring";
+
+export function FollowUp({task,doi,id,revision,path}:{task:MonitorJob;doi:string;id:string;revision:string;path:string}) {
+  const [outcome,setOutcome]=useState("");
+  const [text,setText]=useState("");
+  const [error,setError]=useState("");
+  const later=task.kind==="later";
+  const choices=later ? ["Background only","Used a different result","Result used, impact unknown","Conclusion changed","Conclusion unchanged","Unclear"] : ["Rule applies","Rule does not apply","Unclear"];
+  function open() {
+    try {
+      const current = revision==="original" ? undefined : revision;
+      if (sessionStorage.getItem("pubbug_comment_"+doi.toLowerCase()+"_"+id+"_"+revision) || sessionStorage.getItem("pubbug_prefill_comment")) {
+        setError("A draft is already open. Finish it on the case page before starting another.");
+        return;
+      }
+      sessionStorage.setItem("pubbug_prefill_comment",JSON.stringify({
+        caseId:id,doi,claimRevisionHash:current,kind:later?"citation":"methodology",
+        contribution:later ? (outcome.startsWith("Conclusion") || outcome.startsWith("Result used")?"depends":"cites") : "explanation",
+        location:"Follow-up "+task.key+" · "+outcome,evidenceUrl:task.evidence,
+        body:outcome+". "+text.trim()
+      }));
+      window.location.assign(path+"#compose-comment");
+    } catch { setError("Browser storage is unavailable. Copy your notes into the case discussion."); }
+  }
+  return <details>
+    <summary>Report what you found</summary>
+    <label>What does the source show?
+      <select value={outcome} onChange={event=>setOutcome(event.target.value)}>
+        <option value="">Choose an outcome</option>
+        {choices.map(choice=><option key={choice}>{choice}</option>)}
+      </select>
+    </label>
+    <label>{later?"Identify the passage and input. For a recalculation, include both estimates, uncertainty and the conclusion.":"Identify the source rows, assumptions and any alternative explanation."}
+      <textarea rows={4} maxLength={1900} value={text} onChange={event=>setText(event.target.value)}/>
+    </label>
+    <p>Review your draft on the case page before posting. Anyone can challenge a report.</p>
+    <button className="run" type="button" disabled={!outcome || text.trim().length<30} onClick={open}>Draft a comment</button>
+    {text.length>0 && text.trim().length<30 && <p>Include at least 30 characters of reasoning.</p>}
+    {error && <p role="alert">{error}</p>}
+  </details>;
+}

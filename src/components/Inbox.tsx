@@ -43,6 +43,8 @@ export function Inbox() {
       } else if (!localWatchlist.length) {
         return;
       }
+      const unread = (me as AccountMe & {library?:{alerts?:unknown[]}}).library?.alerts?.length || 0;
+      if (unread && location.pathname!=="/me") setCount(unread);
       const mine = new Set(me.entries.map((e) => e.number));
       const data = await fetchCommunity();
       if (!data) return;
