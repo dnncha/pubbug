@@ -70,12 +70,7 @@ export function FollowOptions({item,items,state}:{item:Subject;items:(Subject & 
 }
 
 export function Following({items,live}:{items:Finding[];live:boolean}) {
-  const state = useList();
-  return <FollowOptions item={item} items={items} state={state}/>;
-}
-
-export function FollowOptions({item,items,state}:{item:Subject;items:(Subject & {version:string})[];state:ReturnType<typeof useList>}) {
-  const {list,save,failed} = state;
+  const {list,save,failed,update} = useList();
   const names = Object.keys(list);
   const related = items.filter(x=>subjects(x).some(n=>list[n]));
   const changed = (x: Finding) => live && subjects(x).some(n=>list[n] && !list[n].includes(x.version));
