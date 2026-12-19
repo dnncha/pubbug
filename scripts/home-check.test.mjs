@@ -30,7 +30,7 @@ test("confidence bounds, rounding and test tails", () => {
 });
 
 test("malformed or unsupported input never passes by default", () => {
-  for (const text of ["", "3 / 0 = 0","3+5*4=20","1 + 2 = 3e4","OR 2 (95% CI 3–1)", "t(0) = 3.2, p = .01","r(12) = 1.2, p < .05","t(10) = 1.1, p = 1.1", "3+2=5\n".repeat(13), "a".repeat(2001)]) {
+  for (const text of ["", "3 / 0 = 0","3+5*4=20","1 + 2 = 3e4","OR 2 (95% CI 3–1)", "OR 2 (95% CI 1–3", "RR 2 [1,3)", "OR 2, 1,3", "t(0) = 3.2, p = .01","r(12) = 1.2, p < .05","t(10) = 1.1, p = 1.1", "3+2=5\n".repeat(13), "a".repeat(2001)]) {
     assert.equal(one(text).state,"empty",text);
     assert.equal(one(text).edit,undefined);
   }

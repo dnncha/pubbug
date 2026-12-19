@@ -21,7 +21,7 @@ const unknown = (message: string): Check => ({state:"empty", message});
 const operators = { "+":"sum", "-":"difference", "−":"difference", "×":"product", "*":"product", "x":"product", "/":"ratio", "÷":"ratio" } as const;
 
 function arithmetic(line: string): Check | undefined {
-  const match = /^\s*(-?\d{1,9}(?:\.\d{1,6})?)\s*([+−×*x÷/\-])\s*(-?\d{1,9}(?:\.\d{1,6})?)\s*=\s*(-?\d{1,13}(?:\.\d{1,9})?)\s*\.?\s*$/i.exec(line);
+  const match = /^\s*(-?\d{1,9}(?:\.\d{1,6})?)\s*([+−×*x÷/-])\s*(-?\d{1,9}(?:\.\d{1,6})?)\s*=\s*(-?\d{1,13}(?:\.\d{1,9})?)\s*\.?\s*$/i.exec(line);
   if (!match) return;
   const [, left, sign, right, reported] = match;
   if (!sign || !reported) return;
@@ -47,10 +47,12 @@ function arithmetic(line: string): Check | undefined {
 }
 
 function confidenceInterval(line: string): Check | undefined {
-  const match = /^(?:a?OR|a?HR|a?RR|IRR|PR)\s*[:=]?\s*(\d{1,9}(?:\.\d{1,9})?)\s*[(,\[]\s*(?:95\s*%\s*CI\s*[:=]?\s*)?(\d+(?:\.\d+)?)\s*(?:to|–|—|-|,)\s*(\d+(?:\.\d+)?)\s*[)\]]?\.?$/i.exec(line.trim());
+  const match = /^(?:a?OR|a?HR|a?RR|IRR|PR)\s*[:=]?\s*(\d{1,9}(?:\.\d{1,9})?)\s*([,([])\s*(95\s*%\s*CI\s*[:=]?\s*)?(\d+(?:\.\d+)?)\s*(?:to|–|—|-|,)\s*(\d+(?:\.\d+)?)\s*([)\]])?\.?$/i.exec(line.trim());
   if (!match?.[1]) return;
-  const low = Number(match[2]);
-  const high = Number(match[3]);
+  const closing = match[2] === "(" ? ")" : match[2] === "[" ? "]" : undefined;
+  if (closing !== match[6] || (match[2] === "," && !match[3])) return unknown("Try OR = 1.8 (95% CI 1.1–1.5).");
+  const low = Number(match[4]);
+  const high = Number(match[5]);
   if (low > high || high > 1e12 || low <= 0 || !Number(match[1])) return unknown("Use a positive ratio and positive interval limits in ascending order.");
   const { mismatch } = calculate({method:"ciBound", inputs:[low,high], operator:"=", reported:match[1]});
   return {
@@ -108,6 +110,7 @@ export function checkResults(text: string) {
   return indexes.map(index => {
     const result = checkLine(lines[index] ?? "");
     const edit = result.edit;
-    return {...result, line:index+1, edit:edit && {...edit, corrected:lines.map((value,i) => i === index ? edit.corrected : value).join("\n")}};
+    if (edit) edit.corrected = lines.map((value,i) => i === index ? edit.corrected : value).join("\n");
+    return Object.assign(result, {line:index+1});
   });
 }
