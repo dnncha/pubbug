@@ -140,9 +140,10 @@ export function Account({
     if (result.handle) joinedRef.current?.(result.handle);
     else if (hasBodyRef.current) count("signup");
   }, []);
+  const standalone = !body;
   useEffect(() => {
     const sync = () => setLocalWatch(readWatches());
-    if (!body) {
+    if (standalone) {
       sync();
       window.addEventListener("storage",sync);
       window.addEventListener(watchKey,sync);
@@ -157,7 +158,7 @@ export function Account({
       window.removeEventListener("storage",sync);
       window.removeEventListener(watchKey,sync);
     };
-  }, [refresh, Boolean(body)]);
+  }, [refresh, standalone]);
   async function perform(data: { op: string; [key: string]: unknown }) {
     wait(true);
     quick?.pending(true);

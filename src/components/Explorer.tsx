@@ -206,7 +206,7 @@ export function Explorer({
   comments: ExplorerComment[];
 }) {
   const following = useList();
-  const [copy,setCopy] = useState("");
+  const [copy,setCopy] = useState({key:"",message:""});
   const [expanded, setExpanded] = useState(false);
   const [ready, setReady] = useState(false);
   const [kind, setKind] = useState<"all" | EpistemicClass>("all");
@@ -223,7 +223,9 @@ export function Explorer({
   const [impactFilter, setImpactFilter] = useState<ImpactFilter>("all");
   const [journalFilter, setJournalFilter] = useState("");
   const [sortBy, setSortBy] = useState<SortMode>("impact");
-  const [limit, setLimit] = useState(24);
+  const searchKey = JSON.stringify([method,review,kind,group,preset,impactFilter,journalFilter,sortBy,statusFilter,query]);
+  const [page,setPage] = useState({key:"",limit:24});
+  const limit = page.key === searchKey ? page.limit : 24;
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -295,8 +297,6 @@ export function Explorer({
   }, []);
 
   useEffect(() => {
-    setLimit(24);
-    setCopy("");
     if (!ready) return;
     const url = new URL(location.href);
     const filters = {
@@ -664,12 +664,12 @@ export function Explorer({
             <button type="button" onClick={async()=>{
               try {
                 await navigator.clipboard.writeText(location.href);
-                setCopy("Link copied");
-              } catch { setCopy("Copy the address from your browser."); }
+                setCopy({key:searchKey,message:"Link copied"});
+              } catch { setCopy({key:searchKey,message:"Copy the address from your browser."}); }
             }}>Copy search link</button>
             {matchingCases.length>0 && <button type="button" onClick={download}>Download {matchingCases.length} {matchingCases.length===1 ? "finding" : "findings"} (JSON)</button>}
             <a href="/?following=1">Following</a>
-            <span role="status">{copy}</span>
+            <span role="status">{copy.key===searchKey && copy.message}</span>
           </div>
           {directId && (
             <div className="tracker-direct-bar">
@@ -880,7 +880,7 @@ export function Explorer({
               <button
                 type="button"
                 className="run"
-                onClick={() => setLimit(limit+24)}
+                onClick={() => setPage({key:searchKey,limit:limit+24})}
               >
                 Show {Math.min(24,totalMatches-limit)} more {group==="comments" ? "posts" : "findings"}
               </button>

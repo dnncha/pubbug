@@ -1,8 +1,7 @@
 import { subscription } from "@/lib/domain/investigations";
 import { scopeOfFinding } from "@/lib/domain/scope";
-import { sourceLinks } from "@/lib/domain/finding-context";
 import { reviewStanding } from "@/lib/domain/result-check";
-import { revisionLabel } from "@/lib/domain/finding-context";
+import { revisionLabel, sourceLinks } from "@/lib/domain/finding-context";
 import styles from "./cases.module.css";
 import { Explorer, type ExplorerCase, type ExplorerComment } from "@/components/Explorer";
 import { JsonLd } from "@/components/JsonLd";

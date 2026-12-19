@@ -11,7 +11,7 @@ export function WatchButton({ doi, title }: { doi: string; title: string }) {
   const [handle, setHandle] = useState<string | null>(null);
   const [local,setLocal] = useState(false);
   const [account,setAccount] = useState(false);
-  const [ready,setReady] = useState(false);
+  const [loaded,setLoaded] = useState<string>();
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
   const watched = account || local;
@@ -22,7 +22,6 @@ export function WatchButton({ doi, title }: { doi: string; title: string }) {
     sync();
     window.addEventListener("storage",sync);
     window.addEventListener(watchKey,sync);
-    setReady(false);
     api().then(res=>{
       if (cancelled) return;
       setHandle(res.handle || null);
@@ -32,7 +31,7 @@ export function WatchButton({ doi, title }: { doi: string; title: string }) {
       setHandle(null);
       setAccount(false);
       setNote("Account unavailable. Changes apply to this browser only.");
-    }).finally(()=>{ if (!cancelled) setReady(true); });
+    }).finally(()=>{ if (!cancelled) setLoaded(norm); });
     return () => {
       cancelled = true;
       window.removeEventListener("storage",sync);
@@ -77,7 +76,7 @@ export function WatchButton({ doi, title }: { doi: string; title: string }) {
       <button
         type="button"
         className={watched ? "run watched" : "run"}
-        disabled={busy || !ready}
+        disabled={busy || loaded !== norm}
         aria-pressed={watched}
         onClick={toggle}
       >
