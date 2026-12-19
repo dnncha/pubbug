@@ -145,12 +145,17 @@ async function main() {
         await comment.getByText("1",{exact:true}).waitFor();
         await comment.getByRole("button",{name:"Upvote"}).click();
         await comment.getByText("0",{exact:true}).waitFor();
-        await page.goto(base + "/challenge", { waitUntil: "networkidle" });
+        await page.goto(base + "/challenge", { waitUntil: "domcontentloaded" });
         await page.getByText("1 new update on your work or watched papers").click();
         await page
           .getByText("@" + peerHandle + " replied to your comment")
           .waitFor();
-        await page.goto(base + "/journal-club", { waitUntil: "networkidle" });
+        await page.waitForFunction(
+          key => Number(localStorage.getItem(key)) > 0,
+          "pubbug_seen_checker-" + width,
+        );
+        await page.goto(base + "/journal-club", { waitUntil: "domcontentloaded" });
+        await page.getByLabel("Unread updates").waitFor({ state: "attached" });
         assert.equal(await page.locator(".inbox-alert").count(), 0);
         await fit();
         console.log(
