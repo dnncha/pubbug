@@ -62,6 +62,7 @@ const inbox = (...args) =>
     const download = page.waitForEvent("download");
     await record.getByRole("button", { name: "Download review note" }).click();
     const text = require("node:fs").readFileSync(await (await download).path(), "utf8");
+    assert.equal(text.split("https://doi.org/10.1016/j.chemosphere.2024.143903").length, 2);
     assert.ok(
       text.includes(localNote) &&
         text.includes("10.1016/j.chemosphere.2024.143319") &&

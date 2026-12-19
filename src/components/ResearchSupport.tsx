@@ -31,7 +31,6 @@ function Reliance({ item }: { item: Context }) {
     if (!use) return;
     const text = [
       item.citation,
-      item.update && item.update.label + " · " + new URL(item.update.href, window.location.origin).href,
       "\nMy use of the paper",
       uses[use],
       step,

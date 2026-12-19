@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { require } from "./load-engine.mjs";
+const { resultNote } = require("../src/lib/domain/result-check.ts");
 const { caseReading } = require("../src/lib/domain/case-reading.ts");
 const { findUnifiedCase, STATIC_CASES } = require("../src/lib/ledger.ts");
 const {
@@ -92,6 +93,10 @@ test("link only a known journal notice as the correction", () => {
   assert.equal(direct.paper, "https://doi.org/" + original.doi);
   assert.equal(direct.update.href, original.source);
   assert.equal(direct.update.label, "Read correction");
+  const citation = resultNote(original, "Test", "Limit", journalLabel(original), "2026-12-19");
+  assert.ok(citation.includes("Source · " + original.location + " · " + direct.paper));
+  assert.ok(citation.includes("Read correction · " + original.source));
+  assert.equal(citation.split(original.source).length, 2);
   for (const id of ["BSN-P-2381B32D", "BSN-P-02248D2B"]) {
     const item = findUnifiedCase(id);
     const links = sourceLinks(item);
