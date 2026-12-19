@@ -35,6 +35,7 @@ export default function StandardPage() {
       </p>
       <div className={s.links}>
         <a className="cta" href="#example">Try a change</a>
+        <a href="/standard/trial#author">Check your own numbers</a>
         <a href="#write">Write a result</a>
         <a href={base + "spec.md"}>Read the specification</a>
         <a href="/standard/kit.zip" download>Download the kit</a>

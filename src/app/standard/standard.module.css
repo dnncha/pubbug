@@ -45,3 +45,6 @@
 .papers small {display:block; color:var(--dim); font:13px/1.6 var(--mono); margin-bottom:4px}
 .papers p {margin:6px 0}
 .page .trial {padding-left:16px; border-left:3px solid var(--blue); margin:28px 0; font-size:16px}
+.editor details {scroll-margin-top:94px}
+.editor pre {white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px}
+.editor textarea {width:100%; min-width:0; font-size:16px}

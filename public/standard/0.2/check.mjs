@@ -1,3 +1,4 @@
+import { fisher, pFromF } from "./statistics.mjs"
 import { check, fingerprint } from "../0.1/check.mjs"
 
 function requireThat(value, reason) {
@@ -24,7 +25,8 @@ function div([a,b],[c,d]) {
 }
 const less = (a,b) => sub(a,b)[0] < 0n
 const display = ([a,b]) => {
-  const value = Number(a)/Number(b)
+  const value = Number.isFinite(Number(a)) && Number.isFinite(Number(b)) ? Number(a)/Number(b) :
+    Number(a*10n**30n/b)/1e30
   requireThat(Number.isFinite(value), "Outside display range")
   return value
 }
@@ -32,12 +34,13 @@ const zero = [0n,1n]
 const two = [2n,1n]
 const hundred = [100n,1n]
 
-function printed(recipe, source) {
-  fields(recipe, ["operation","reported","unit"])
+export function printed(recipe, source) {
+  const extra = recipe?.operation === "F" ? ["places","operator"] : ["ppv","npv"].includes(recipe?.operation) ? ["places"] : []
+  fields(recipe, ["operation","reported","unit",...extra])
   const { operation, reported, unit } = recipe
   requireThat(typeof reported === "string" && /^-?\d+(?:\.\d+)?$/.test(reported) && typeof unit === "string" && unit.trim(), "Supply the printed value and unit")
   const entries = source.series?.entries
-  const arity = new Map([["product",2],["ratio",2],["percent",2],["oddsRatio2x2",4],["ciBound",2],["accuracyRange",3],["f1Bound",3]])
+  const arity = new Map([["product",2],["ratio",2],["percent",2],["oddsRatio2x2",4],["ciBound",2],["accuracyRange",3],["f1Bound",3],["frequency",1],["fisher2x2",4],["F",3],["ppv",3],["npv",3]])
   requireThat(arity.has(operation) && entries?.length === arity.get(operation), "Unknown operation or wrong input count")
   const xs = entries.map(e => e.value)
   requireThat(xs.every(x => Math.abs(x) <= Number.MAX_SAFE_INTEGER), "Use safe numeric inputs")
@@ -45,6 +48,47 @@ function printed(recipe, source) {
   const target = decimal(reported)
   const half = [1n,2n*target[1]]
   let low, high
+  if (operation === "frequency") {
+    requireThat(unit === "%" && Number.isSafeInteger(xs[0]) && xs[0]>0 && !less(target,zero) && !less(hundred,target), "Use a positive whole group size and a percentage from 0 to 100")
+    const [n,d] = div(mul(a,target),hundred)
+    const k = n/d + (2n*(n%d) >= d ? 1n : 0n)
+    low = high = div(mul([k,1n],hundred),a)
+  }
+  if (operation === "fisher2x2" || operation === "F") {
+    requireThat(unit==="p" && !less(target,zero) && !less([1n,1n],target), "Use a p value from 0 to 1")
+    if (operation === "fisher2x2") low = high = fisher(...xs)
+    else {
+      const [f,df1,df2]=xs
+      requireThat(f>=0 && [df1,df2].every(v => Number.isInteger(v) && v>0 && v<=100000)
+        && Number.isInteger(recipe.places) && recipe.places>=0 && recipe.places<=10 && ["<","="].includes(recipe.operator), "Check F, degrees of freedom, decimal places and operator")
+      const radius=0.5*10**(-recipe.places)
+      low=decimal(String(pFromF(f+radius,df1,df2)))
+      high=decimal(String(pFromF(Math.max(0,f-radius),df1,df2)))
+      requireThat(low[0]>0n && !less(high,low), "F tail outside numerical range")
+      if (recipe.operator==="<") {
+        const status = less(high,target) ? "compatible" : less(low,target) ? "uncertain" : "outside"
+        return {status,evidence:"transcription",low:display(low),high:display(high),reported,unit}
+      }
+    }
+  }
+  if (operation === "ppv" || operation === "npv") {
+    requireThat(["fraction","%"].includes(unit) && Array.isArray(recipe.places) && recipe.places.length===3
+      && recipe.places.every(n=>Number.isInteger(n) && n>=0 && n<=10), "Give a scale and three input precisions")
+    const max = unit==="%" ? hundred : [1n,1n]
+    const range = (x,i) => {
+      requireThat(!less(x,zero) && !less(max,x),"All rates must use the same scale")
+      const half=[1n,2n*10n**BigInt(recipe.places[i])]
+      return [less(x,half) ? zero : sub(x,half), less(max,add(x,half)) ? max : add(x,half)]
+    }
+    const value=(sensitivity,specificity,prevalence)=>{
+      const yes=mul(sensitivity,prevalence), no=mul(specificity,sub(max,prevalence))
+      const fp=mul(sub(max,specificity),sub(max,prevalence)), fn=mul(sub(max,sensitivity),prevalence)
+      return operation==="ppv" ? div(mul(max,yes),add(yes,fp)) : div(mul(max,no),add(no,fn))
+    }
+    const [s0,s1]=range(a,0), [t0,t1]=range(b,1), [p0,p1]=range(c,2)
+    low=value(s0,t0,operation==="ppv" ? p0 : p1)
+    high=value(s1,t1,operation==="ppv" ? p1 : p0)
+  }
   if (operation === "product") low = high = mul(a,b)
   if (operation === "ratio") low = high = div(a,b)
   if (operation === "percent" || operation === "oddsRatio2x2") {
@@ -124,6 +168,14 @@ export function inspect(bundle) {
   const input = record.sources.find(s => s.id === source)
   requireThat(target?.kind === "calculation" && target.sources.includes(source) && input && !target.replay, "Choose one directly sourced calculation without a built-in replay")
   if (recipe?.operation === "columns") return columns(recipe,input)
+  if (recipe?.operation === "drawing") {
+    fields(recipe,["operation","page","left","right","points","offset","limit"])
+    const {left,right,points,page,offset,limit}=recipe
+    requireThat(Number.isSafeInteger(page) && page>0 && [left,right].every(list=>Array.isArray(list) && list.length
+      && list.every(i=>Number.isSafeInteger(i) && i>=0)) && new Set([...left,...right]).size===left.length+right.length, "Specify unique drawing operations")
+    const run=columns({operation:"columns",sheet:"drawing",pairs:["A/B"],start:1,end:points,scale:"1",offset,limit},input)
+    return cells=>({...run(cells),evidence:"drawing"})
+  }
   return printed(recipe,input)
 }
 
@@ -134,8 +186,9 @@ export async function replay(bytes, workbook, extract) {
   if (typeof run !== "function") return {...receipt,...run}
   const source = bundle.record.sources.find(s => s.id === bundle.source)
   const blocked = reason => ({...receipt,status:"blocked",evidence:"none",reason})
-  if (!workbook) return blocked("Supply the cited workbook")
-  if (await fingerprint(workbook) !== source.sha256) return blocked("Workbook fingerprint differs")
+  const drawing = bundle.recipe.operation === "drawing"
+  if (!workbook) return blocked(drawing ? "Supply the cited PDF" : "Supply the cited workbook")
+  if (await fingerprint(workbook) !== source.sha256) return blocked(drawing ? "PDF fingerprint differs" : "Workbook fingerprint differs")
   try {
     const result = run(await extract(workbook,bundle.recipe))
     return {...receipt,sourceSha256:source.sha256,...result}

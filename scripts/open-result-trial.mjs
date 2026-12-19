@@ -8,7 +8,7 @@ const rows=[]
 for (const row of sample()) {
   const {id,doi,kind,cohort,title}=row
   const test=row.recipe ? bundle(row) : row.record
-  const file=kind==="xlsx" ? readFileSync(join(process.argv[2],id+".xlsx")) : undefined
+  const file=["xlsx","pdf"].includes(kind) ? readFileSync(join(process.argv[2],id+"."+kind)) : undefined
   const result=await measure(test,file)
   if (result.after.status==="blocked") throw new Error(id+" "+result.after.reason)
   rows.push({id,doi,kind,cohort,title,test,result})

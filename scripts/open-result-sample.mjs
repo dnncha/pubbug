@@ -51,7 +51,7 @@ function workbook([id,t]) {
     uncertainty:"The columns and tolerances were chosen after inspection. Shared inputs or transformations may explain agreement.",
     wouldChange:"One pair of values outside the limit on the cited version would refute this comparison.",
   },"No search for other pairs or assessment of why values agree. No conclusion about the research.",
-  t.pdf ? null : {operation:"columns",sheet,start,end,pairs,scale,offset,limit})
+  t.pdf ? {operation:"drawing",page:6,left:[6333,5737],right:[3134,2538],points:rows,offset,limit} : {operation:"columns",sheet,start,end,pairs,scale,offset,limit})
 }
 const assumptions = {
   F:"Use the upper tail of the F distribution and the stated degrees of freedom.",
@@ -74,6 +74,8 @@ function printed(t) {
   const measure=unit[method] ?? (["PB-010","PB-017","PB-018","PB-020"].includes(t.id) ? "%" : "fraction")
   if (!roles[method] || !assumptions[method] || (method !== "F" && operator !== "=")) throw new Error("Unmapped comparison " + t.id)
   const native=method==="sum" || method==="sum4"
+  const precision = {"PB-017":[1,1,1],"PB-018":[1,1,1],"PB-019":[2,2,3]}
+  const extra = method==="F" ? {places:2,operator} : precision[t.id] ? {places:precision[t.id]} : {}
   return make(t.id,t.doi,t.paperTitle,control?"control":"print",{
     url:t.source, locator:t.location, credit:t.paperTitle+(control?" · abstract transcribed for this trial":" · PubBug "+t.id+" transcription"),
     series:{unit:native ? measure : "inputs in listed order",entries:inputs.map((value,i)=>({label:roles[method][i],value}))},
@@ -85,8 +87,7 @@ function printed(t) {
     wouldChange:"A different transcription or a different definition of the quantity requires a new calculation.",
     ...(native ? {replay:{source:"evidence",operation:"sum",expected:Number(reported),unit:measure,tolerance:0}} : {}),
   },"Manual transcription. This check cannot establish which analysis produced the reported figure.",
-  ["product","ratio","percent","f1Bound","accuracyRange","ciBound","oddsRatio2x2"].includes(method)
-    ? {operation:method,reported,unit:measure} : null)
+  native ? null : {operation:method,reported,unit:measure,...extra})
 }
 export function sample() {
   return [

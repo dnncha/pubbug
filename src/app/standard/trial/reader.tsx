@@ -17,7 +17,7 @@ export type Paper = {
       sources: [{ url: string; locator: string; series?: { entries: { value: number; label: string }[] } }]
       claims: [{ statement: string; method: string; assumptions: string[] }]
     }
-    recipe: { operation: string; reported: string; unit: string }
+    recipe: { operation: string; reported: string; unit: string; operator?: string }
   }
 }
 type Printed = { status: string; low: number; high: number; reported: string; unit: string }
@@ -34,19 +34,18 @@ function PrintCheck({ paper }: { paper: Paper }) {
   } catch {
     result = undefined
   }
-  const shown = (x: number) => Number(x.toPrecision(8)).toString()
   return <>
     <p>{test.record.claims[0].statement}</p>
     <dl className={s.labs}>{test.record.sources[0].series?.entries.map(e =>
       <div key={e.label}><dt>{e.label}</dt><dd>{e.value}</dd></div>)}</dl>
-    <label>Reported value ({test.recipe.unit})
+    <label>Reported value ({test.recipe.unit}{test.recipe.operator === "<" ? " less than" : ""})
       <input inputMode="decimal" maxLength={32} value={reported} onChange={e => setReported(e.target.value)} />
     </label>
     <div className={s.receipt} aria-live="polite">
       {changed && <strong>Hypothetical edit. </strong>}
       {result ? <>
-        {result.low === result.high ? "Calculated " + displayNumber(result.low) : "Allowed range " + displayNumber(result.low) + " to " + displayNumber(result.high)} {result.unit}.
-        {result.status === "compatible" ? " Compatible at the displayed precision." : " Outside the range, even allowing for rounding."}
+        {result.low === result.high ? (test.recipe.operation === "frequency" ? "Nearest possible percentage " : "Calculated ") + displayNumber(result.low) : "Allowed range " + displayNumber(result.low) + " to " + displayNumber(result.high)} {result.unit}.
+        {result.status === "compatible" ? " Compatible at the displayed precision." : result.status === "uncertain" ? " Input rounding could change the answer." : " Outside the range, even allowing for rounding."}
       </> : "Enter a number using the printed decimal places."}
     </div>
     {changed && <button className={s.secondary} onClick={() => setReported(paper.test.recipe.reported)}>Restore published value</button>}
@@ -107,6 +106,6 @@ export function Reader({ papers }: { papers: Paper[] }) {
     </label>
     <p><strong><a href={"https://doi.org/" + current.doi}>{current.title}</a></strong></p>
     {current.kind === "xlsx" ? <WorkbookCheck key={id} paper={current} /> : <PrintCheck key={id} paper={current} />}
-    <a download={id + ".json"} href={"data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(current.test, null, 2) + "\n")}>Save this test</a>
+    <a download={id + ".json"} href={"data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(current.test, null, 2) + "\n")}>Save the original test</a>
   </div>
 }

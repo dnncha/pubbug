@@ -49,6 +49,11 @@ def extract(workbook, recipe):
 if __name__ == "__main__":
     try:
         recipe = json.loads(sys.argv[1])
+        if recipe["operation"] == "drawing":
+            from pathlib import Path
+            sys.path.append(str(Path(__file__).resolve().parent))
+            from paths import drawing
+            extract = drawing
         print(json.dumps(extract(sys.stdin.buffer.read(), recipe)))
     except Exception as error:
         sys.exit(str(error))

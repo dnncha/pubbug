@@ -2004,53 +2004,90 @@
     "cohort": "development",
     "title": "Conductive 2D metal-organic framework for high-performance cathodes in aqueous rechargeable zinc batteries",
     "test": {
-      "format": "open-result/0.1",
-      "record": "https://pubbug.org/standard/trial#BSN-P-27B95CBB",
-      "revision": 1,
-      "question": "Do the cited values satisfy the stated comparison?",
-      "scope": "Conductive 2D metal-organic framework for high-performance cathodes in aqueous rechargeable zinc batteries · PDF page 6 · Figure 5a · drawing paths 39+38 and 35+34 · A/B · 1–1590",
-      "omissions": "No search for other pairs or assessment of why values agree. No conclusion about the research.",
-      "contributors": [
-        {
-          "name": "PubBug",
-          "role": "Retrospective format trial using AI-assisted conversion"
-        }
-      ],
-      "sources": [
-        {
-          "id": "evidence",
-          "lineage": "10.1038/s41467-019-12857-4",
-          "access": "open",
-          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6821766.1/PMC6821766.1.pdf",
-          "sha256": "e7c7dc95452dac01f6745ce2685bcfbb4475d720d35641d0c6db3944c7cb4887",
-          "locator": "PDF page 6 · Figure 5a · drawing paths 39+38 and 35+34 · A/B · 1–1590",
-          "credit": "Nam, Mirkin & Stoddart (2019) · Comparisons selected by Bunsen, PubBug BSN-P-27B95CBB at 43651bebfe9303a0d71a9b6b0608a8944784065abd0b9ec2b3f63a48b403638f"
-        }
-      ],
-      "claims": [
-        {
-          "id": "comparison",
-          "kind": "calculation",
-          "sources": [
-            "evidence"
-          ],
-          "requires": [],
-          "statement": "Each of the 1590 selected comparisons is within 0.002 of the stated relation.",
-          "method": "Compare right against left × 1 + (-25.407375). Use absolute tolerance 0.002.",
-          "assumptions": [
-            "Alignment, units, coefficients and limits follow the archived comparison."
-          ],
-          "uncertainty": "The columns and tolerances were chosen after inspection. Shared inputs or transformations may explain agreement.",
-          "wouldChange": "One pair of values outside the limit on the cited version would refute this comparison."
-        }
-      ]
+      "format": "open-result-test/0.2",
+      "record": {
+        "format": "open-result/0.1",
+        "record": "https://pubbug.org/standard/trial#BSN-P-27B95CBB",
+        "revision": 1,
+        "question": "Do the cited values satisfy the stated comparison?",
+        "scope": "Conductive 2D metal-organic framework for high-performance cathodes in aqueous rechargeable zinc batteries · PDF page 6 · Figure 5a · drawing paths 39+38 and 35+34 · A/B · 1–1590",
+        "omissions": "No search for other pairs or assessment of why values agree. No conclusion about the research.",
+        "contributors": [
+          {
+            "name": "PubBug",
+            "role": "Retrospective format trial using AI-assisted conversion"
+          }
+        ],
+        "sources": [
+          {
+            "id": "evidence",
+            "lineage": "10.1038/s41467-019-12857-4",
+            "access": "open",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6821766.1/PMC6821766.1.pdf",
+            "sha256": "e7c7dc95452dac01f6745ce2685bcfbb4475d720d35641d0c6db3944c7cb4887",
+            "locator": "PDF page 6 · Figure 5a · drawing paths 39+38 and 35+34 · A/B · 1–1590",
+            "credit": "Nam, Mirkin & Stoddart (2019) · Comparisons selected by Bunsen, PubBug BSN-P-27B95CBB at 43651bebfe9303a0d71a9b6b0608a8944784065abd0b9ec2b3f63a48b403638f"
+          }
+        ],
+        "claims": [
+          {
+            "id": "comparison",
+            "kind": "calculation",
+            "sources": [
+              "evidence"
+            ],
+            "requires": [],
+            "statement": "Each of the 1590 selected comparisons is within 0.002 of the stated relation.",
+            "method": "Compare right against left × 1 + (-25.407375). Use absolute tolerance 0.002.",
+            "assumptions": [
+              "Alignment, units, coefficients and limits follow the archived comparison."
+            ],
+            "uncertainty": "The columns and tolerances were chosen after inspection. Shared inputs or transformations may explain agreement.",
+            "wouldChange": "One pair of values outside the limit on the cited version would refute this comparison."
+          }
+        ]
+      },
+      "claim": "comparison",
+      "source": "evidence",
+      "recipe": {
+        "operation": "drawing",
+        "page": 6,
+        "left": [
+          6333,
+          5737
+        ],
+        "right": [
+          3134,
+          2538
+        ],
+        "points": 1590,
+        "offset": "-25.407375",
+        "limit": "0.002"
+      }
     },
     "result": {
       "before": "manual",
       "after": {
-        "status": "manual",
-        "sha256": "3f15bbb12923505429eca3d4f4f611e5cd7d0a6365d96367a2bb86eca3d98bd9",
-        "actual": null
+        "sha256": "aa1e2a3bb8e3030c6afba8ade0c4fd6f19a78a66df07a3a5f4e7658254a87106",
+        "record": "https://pubbug.org/standard/trial#BSN-P-27B95CBB",
+        "claim": "comparison",
+        "sourceSha256": "e7c7dc95452dac01f6745ce2685bcfbb4475d720d35641d0c6db3944c7cb4887",
+        "status": "match",
+        "evidence": "drawing",
+        "matched": 1590,
+        "exact": 0,
+        "total": 1590,
+        "counts": [
+          {
+            "pair": "A/B",
+            "count": 1590
+          }
+        ],
+        "firstDifference": null
+      },
+      "controls": {
+        "altered": "blocked",
+        "missing": "blocked"
       }
     }
   },
@@ -2061,61 +2098,77 @@
     "cohort": "development",
     "title": "Patient-reported experience in device-assisted enteroscopy: Conscious sedation vs. general anesthesia",
     "test": {
-      "format": "open-result/0.1",
-      "record": "https://pubbug.org/standard/trial#PB-003",
-      "revision": 1,
-      "question": "Do the cited values satisfy the stated comparison?",
-      "scope": "Patient-reported experience in device-assisted enteroscopy: Conscious sedation vs. general anesthesia · Results · comfort scores 0–1",
-      "omissions": "Manual transcription. This check cannot establish which analysis produced the reported figure.",
-      "contributors": [
-        {
-          "name": "PubBug",
-          "role": "Retrospective format trial using AI-assisted conversion"
-        }
-      ],
-      "sources": [
-        {
-          "id": "evidence",
-          "lineage": "10.1055/a-2870-7457",
-          "access": "open",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13289828/",
-          "locator": "Results · comfort scores 0–1",
-          "credit": "Patient-reported experience in device-assisted enteroscopy: Conscious sedation vs. general anesthesia · PubBug PB-003 transcription",
-          "series": {
-            "unit": "inputs in listed order",
-            "entries": [
-              {
-                "label": "Group size",
-                "value": 52
-              }
-            ]
+      "format": "open-result-test/0.2",
+      "record": {
+        "format": "open-result/0.1",
+        "record": "https://pubbug.org/standard/trial#PB-003",
+        "revision": 1,
+        "question": "Do the cited values satisfy the stated comparison?",
+        "scope": "Patient-reported experience in device-assisted enteroscopy: Conscious sedation vs. general anesthesia · Results · comfort scores 0–1",
+        "omissions": "Manual transcription. This check cannot establish which analysis produced the reported figure.",
+        "contributors": [
+          {
+            "name": "PubBug",
+            "role": "Retrospective format trial using AI-assisted conversion"
           }
-        }
-      ],
-      "claims": [
-        {
-          "id": "comparison",
-          "kind": "calculation",
-          "sources": [
-            "evidence"
-          ],
-          "requires": [],
-          "statement": "Transcribed comparison · 99.7% vs. 68.5%",
-          "method": "frequency · compare with = 99.7 %",
-          "assumptions": [
-            "Each person contributes one unweighted response with this denominator."
-          ],
-          "uncertainty": "Rounding, different definitions, weighting or a transcription error may affect the comparison.",
-          "wouldChange": "A different transcription or a different definition of the quantity requires a new calculation."
-        }
-      ]
+        ],
+        "sources": [
+          {
+            "id": "evidence",
+            "lineage": "10.1055/a-2870-7457",
+            "access": "open",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13289828/",
+            "locator": "Results · comfort scores 0–1",
+            "credit": "Patient-reported experience in device-assisted enteroscopy: Conscious sedation vs. general anesthesia · PubBug PB-003 transcription",
+            "series": {
+              "unit": "inputs in listed order",
+              "entries": [
+                {
+                  "label": "Group size",
+                  "value": 52
+                }
+              ]
+            }
+          }
+        ],
+        "claims": [
+          {
+            "id": "comparison",
+            "kind": "calculation",
+            "sources": [
+              "evidence"
+            ],
+            "requires": [],
+            "statement": "Transcribed comparison · 99.7% vs. 68.5%",
+            "method": "frequency · compare with = 99.7 %",
+            "assumptions": [
+              "Each person contributes one unweighted response with this denominator."
+            ],
+            "uncertainty": "Rounding, different definitions, weighting or a transcription error may affect the comparison.",
+            "wouldChange": "A different transcription or a different definition of the quantity requires a new calculation."
+          }
+        ]
+      },
+      "claim": "comparison",
+      "source": "evidence",
+      "recipe": {
+        "operation": "frequency",
+        "reported": "99.7",
+        "unit": "%"
+      }
     },
     "result": {
       "before": "manual",
       "after": {
-        "status": "manual",
-        "sha256": "9ba106c31a5d07899ecf246033a1d23856ae1cbd8e513143941775eb8da2f32e",
-        "actual": null
+        "sha256": "91b0c2d4f8d68b5d96be54cf31b41cac4ad60b360033ca2dfad9e5247f894c93",
+        "record": "https://pubbug.org/standard/trial#PB-003",
+        "claim": "comparison",
+        "status": "outside",
+        "evidence": "transcription",
+        "low": 100,
+        "high": 100,
+        "reported": "99.7",
+        "unit": "%"
       }
     }
   },
@@ -2126,69 +2179,87 @@
     "cohort": "development",
     "title": "Artificial intelligence in language instruction: impact on English learning achievement, L2 motivation, and self-regulated learning",
     "test": {
-      "format": "open-result/0.1",
-      "record": "https://pubbug.org/standard/trial#PB-002",
-      "revision": 1,
-      "question": "Do the cited values satisfy the stated comparison?",
-      "scope": "Artificial intelligence in language instruction: impact on English learning achievement, L2 motivation, and self-regulated learning · Results · self-regulation, group effect after Table 2",
-      "omissions": "Manual transcription. This check cannot establish which analysis produced the reported figure.",
-      "contributors": [
-        {
-          "name": "PubBug",
-          "role": "Retrospective format trial using AI-assisted conversion"
-        }
-      ],
-      "sources": [
-        {
-          "id": "evidence",
-          "lineage": "10.3389/fpsyg.2023.1261955",
-          "access": "open",
-          "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2023.1261955/full",
-          "locator": "Results · self-regulation, group effect after Table 2",
-          "credit": "Artificial intelligence in language instruction: impact on English learning achievement, L2 motivation, and self-regulated learning · PubBug PB-002 transcription",
-          "series": {
-            "unit": "inputs in listed order",
-            "entries": [
-              {
-                "label": "F",
-                "value": 11.36
-              },
-              {
-                "label": "Numerator df",
-                "value": 1
-              },
-              {
-                "label": "Denominator df",
-                "value": 58
-              }
-            ]
+      "format": "open-result-test/0.2",
+      "record": {
+        "format": "open-result/0.1",
+        "record": "https://pubbug.org/standard/trial#PB-002",
+        "revision": 1,
+        "question": "Do the cited values satisfy the stated comparison?",
+        "scope": "Artificial intelligence in language instruction: impact on English learning achievement, L2 motivation, and self-regulated learning · Results · self-regulation, group effect after Table 2",
+        "omissions": "Manual transcription. This check cannot establish which analysis produced the reported figure.",
+        "contributors": [
+          {
+            "name": "PubBug",
+            "role": "Retrospective format trial using AI-assisted conversion"
           }
-        }
-      ],
-      "claims": [
-        {
-          "id": "comparison",
-          "kind": "calculation",
-          "sources": [
-            "evidence"
-          ],
-          "requires": [],
-          "statement": "Transcribed comparison · F(1, 58) = 11.36, p < 0.001",
-          "method": "F · compare with < 0.001 p",
-          "assumptions": [
-            "Use the upper tail of the F distribution and the stated degrees of freedom."
-          ],
-          "uncertainty": "Rounding, different definitions, weighting or a transcription error may affect the comparison.",
-          "wouldChange": "A different transcription or a different definition of the quantity requires a new calculation."
-        }
-      ]
+        ],
+        "sources": [
+          {
+            "id": "evidence",
+            "lineage": "10.3389/fpsyg.2023.1261955",
+            "access": "open",
+            "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2023.1261955/full",
+            "locator": "Results · self-regulation, group effect after Table 2",
+            "credit": "Artificial intelligence in language instruction: impact on English learning achievement, L2 motivation, and self-regulated learning · PubBug PB-002 transcription",
+            "series": {
+              "unit": "inputs in listed order",
+              "entries": [
+                {
+                  "label": "F",
+                  "value": 11.36
+                },
+                {
+                  "label": "Numerator df",
+                  "value": 1
+                },
+                {
+                  "label": "Denominator df",
+                  "value": 58
+                }
+              ]
+            }
+          }
+        ],
+        "claims": [
+          {
+            "id": "comparison",
+            "kind": "calculation",
+            "sources": [
+              "evidence"
+            ],
+            "requires": [],
+            "statement": "Transcribed comparison · F(1, 58) = 11.36, p < 0.001",
+            "method": "F · compare with < 0.001 p",
+            "assumptions": [
+              "Use the upper tail of the F distribution and the stated degrees of freedom."
+            ],
+            "uncertainty": "Rounding, different definitions, weighting or a transcription error may affect the comparison.",
+            "wouldChange": "A different transcription or a different definition of the quantity requires a new calculation."
+          }
+        ]
+      },
+      "claim": "comparison",
+      "source": "evidence",
+      "recipe": {
+        "operation": "F",
+        "reported": "0.001",
+        "unit": "p",
+        "places": 2,
+        "operator": "<"
+      }
     },
     "result": {
       "before": "manual",
       "after": {
-        "status": "manual",
-        "sha256": "4b407073a7ebf6784914f24d4fc3c927646e832a7b197fe882e1eaaa927a799c",
-        "actual": null
+        "sha256": "47f8ce01a6a346fd15e588cc48bec2a700849f3fb4ca3b7846eff6ea4a28777c",
+        "record": "https://pubbug.org/standard/trial#PB-002",
+        "claim": "comparison",
+        "status": "outside",
+        "evidence": "transcription",
+        "low": 0.0013369959110258124,
+        "high": 0.0013430181400672595,
+        "reported": "0.001",
+        "unit": "p"
       }
     }
   },
@@ -3233,73 +3304,89 @@
     "cohort": "development",
     "title": "Left Ventricular Lead Electrical Delay Is Associated With Improved Outcomes in Cardiac Resynchronization Therapy",
     "test": {
-      "format": "open-result/0.1",
-      "record": "https://pubbug.org/standard/trial#PB-015",
-      "revision": 1,
-      "question": "Do the cited values satisfy the stated comparison?",
-      "scope": "Left Ventricular Lead Electrical Delay Is Associated With Improved Outcomes in Cardiac Resynchronization Therapy · ClinicalTrials.gov primary outcome table · Improved responders",
-      "omissions": "Manual transcription. This check cannot establish which analysis produced the reported figure.",
-      "contributors": [
-        {
-          "name": "PubBug",
-          "role": "Retrospective format trial using AI-assisted conversion"
-        }
-      ],
-      "sources": [
-        {
-          "id": "evidence",
-          "lineage": "10.1016/j.jacep.2020.04.034",
-          "access": "open",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32972554/",
-          "locator": "ClinicalTrials.gov primary outcome table · Improved responders",
-          "credit": "Left Ventricular Lead Electrical Delay Is Associated With Improved Outcomes in Cardiac Resynchronization Therapy · PubBug PB-015 transcription",
-          "series": {
-            "unit": "inputs in listed order",
-            "entries": [
-              {
-                "label": "Events A",
-                "value": 86
-              },
-              {
-                "label": "Total A",
-                "value": 128
-              },
-              {
-                "label": "Events B",
-                "value": 45
-              },
-              {
-                "label": "Total B",
-                "value": 62
-              }
-            ]
+      "format": "open-result-test/0.2",
+      "record": {
+        "format": "open-result/0.1",
+        "record": "https://pubbug.org/standard/trial#PB-015",
+        "revision": 1,
+        "question": "Do the cited values satisfy the stated comparison?",
+        "scope": "Left Ventricular Lead Electrical Delay Is Associated With Improved Outcomes in Cardiac Resynchronization Therapy · ClinicalTrials.gov primary outcome table · Improved responders",
+        "omissions": "Manual transcription. This check cannot establish which analysis produced the reported figure.",
+        "contributors": [
+          {
+            "name": "PubBug",
+            "role": "Retrospective format trial using AI-assisted conversion"
           }
-        }
-      ],
-      "claims": [
-        {
-          "id": "comparison",
-          "kind": "calculation",
-          "sources": [
-            "evidence"
-          ],
-          "requires": [],
-          "statement": "Transcribed comparison · 86 of 128 improved vs. 45 of 62 improved, reported Fisher exact P = 0.001.",
-          "method": "fisher2x2 · compare with = 0.001 p",
-          "assumptions": [
-            "Compare the printed groups using a two-sided Fisher exact test."
-          ],
-          "uncertainty": "Rounding, different definitions, weighting or a transcription error may affect the comparison.",
-          "wouldChange": "A different transcription or a different definition of the quantity requires a new calculation."
-        }
-      ]
+        ],
+        "sources": [
+          {
+            "id": "evidence",
+            "lineage": "10.1016/j.jacep.2020.04.034",
+            "access": "open",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32972554/",
+            "locator": "ClinicalTrials.gov primary outcome table · Improved responders",
+            "credit": "Left Ventricular Lead Electrical Delay Is Associated With Improved Outcomes in Cardiac Resynchronization Therapy · PubBug PB-015 transcription",
+            "series": {
+              "unit": "inputs in listed order",
+              "entries": [
+                {
+                  "label": "Events A",
+                  "value": 86
+                },
+                {
+                  "label": "Total A",
+                  "value": 128
+                },
+                {
+                  "label": "Events B",
+                  "value": 45
+                },
+                {
+                  "label": "Total B",
+                  "value": 62
+                }
+              ]
+            }
+          }
+        ],
+        "claims": [
+          {
+            "id": "comparison",
+            "kind": "calculation",
+            "sources": [
+              "evidence"
+            ],
+            "requires": [],
+            "statement": "Transcribed comparison · 86 of 128 improved vs. 45 of 62 improved, reported Fisher exact P = 0.001.",
+            "method": "fisher2x2 · compare with = 0.001 p",
+            "assumptions": [
+              "Compare the printed groups using a two-sided Fisher exact test."
+            ],
+            "uncertainty": "Rounding, different definitions, weighting or a transcription error may affect the comparison.",
+            "wouldChange": "A different transcription or a different definition of the quantity requires a new calculation."
+          }
+        ]
+      },
+      "claim": "comparison",
+      "source": "evidence",
+      "recipe": {
+        "operation": "fisher2x2",
+        "reported": "0.001",
+        "unit": "p"
+      }
     },
     "result": {
       "before": "manual",
       "after": {
-        "status": "manual",
-        "sha256": "4b4b7ff5566958e2de8fccc5f30da4dbda8058adba07a7bcfaee410882199e05",
-        "actual": null
+        "sha256": "07732001be9f3b75a8c2a830844083b2c0d6a7013246b7d844694dbf6c3605dd",
+        "record": "https://pubbug.org/standard/trial#PB-015",
+        "claim": "comparison",
+        "status": "outside",
+        "evidence": "transcription",
+        "low": 0.5059842699743154,
+        "high": 0.5059842699743154,
+        "reported": "0.001",
+        "unit": "p"
       }
     }
   },
@@ -3310,73 +3397,89 @@
     "cohort": "reserve",
     "title": "Prevalence of Delirium with Dexmedetomidine Compared with Morphine Based Therapy after Cardiac Surgery: A Randomized Controlled Trial (DEXCOM Study)",
     "test": {
-      "format": "open-result/0.1",
-      "record": "https://pubbug.org/standard/trial#PB-016",
-      "revision": 1,
-      "question": "Do the cited values satisfy the stated comparison?",
-      "scope": "Prevalence of Delirium with Dexmedetomidine Compared with Morphine Based Therapy after Cardiac Surgery: A Randomized Controlled Trial (DEXCOM Study) · Abstract and Table 2 · Delirium subgroup comparison",
-      "omissions": "Manual transcription. This check cannot establish which analysis produced the reported figure.",
-      "contributors": [
-        {
-          "name": "PubBug",
-          "role": "Retrospective format trial using AI-assisted conversion"
-        }
-      ],
-      "sources": [
-        {
-          "id": "evidence",
-          "lineage": "10.1097/aln.0b013e3181b6a783",
-          "access": "open",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19786862/",
-          "locator": "Abstract and Table 2 · Delirium subgroup comparison",
-          "credit": "Prevalence of Delirium with Dexmedetomidine Compared with Morphine Based Therapy after Cardiac Surgery: A Randomized Controlled Trial (DEXCOM Study) · PubBug PB-016 transcription",
-          "series": {
-            "unit": "inputs in listed order",
-            "entries": [
-              {
-                "label": "Events A",
-                "value": 3
-              },
-              {
-                "label": "Total A",
-                "value": 20
-              },
-              {
-                "label": "Events B",
-                "value": 9
-              },
-              {
-                "label": "Total B",
-                "value": 25
-              }
-            ]
+      "format": "open-result-test/0.2",
+      "record": {
+        "format": "open-result/0.1",
+        "record": "https://pubbug.org/standard/trial#PB-016",
+        "revision": 1,
+        "question": "Do the cited values satisfy the stated comparison?",
+        "scope": "Prevalence of Delirium with Dexmedetomidine Compared with Morphine Based Therapy after Cardiac Surgery: A Randomized Controlled Trial (DEXCOM Study) · Abstract and Table 2 · Delirium subgroup comparison",
+        "omissions": "Manual transcription. This check cannot establish which analysis produced the reported figure.",
+        "contributors": [
+          {
+            "name": "PubBug",
+            "role": "Retrospective format trial using AI-assisted conversion"
           }
-        }
-      ],
-      "claims": [
-        {
-          "id": "comparison",
-          "kind": "calculation",
-          "sources": [
-            "evidence"
-          ],
-          "requires": [],
-          "statement": "Transcribed comparison · 3 of 20 vs. 9 of 25 patients with delirium, reported P = 0.001.",
-          "method": "fisher2x2 · compare with = 0.001 p",
-          "assumptions": [
-            "Compare the printed groups using a two-sided Fisher exact test."
-          ],
-          "uncertainty": "Rounding, different definitions, weighting or a transcription error may affect the comparison.",
-          "wouldChange": "A different transcription or a different definition of the quantity requires a new calculation."
-        }
-      ]
+        ],
+        "sources": [
+          {
+            "id": "evidence",
+            "lineage": "10.1097/aln.0b013e3181b6a783",
+            "access": "open",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19786862/",
+            "locator": "Abstract and Table 2 · Delirium subgroup comparison",
+            "credit": "Prevalence of Delirium with Dexmedetomidine Compared with Morphine Based Therapy after Cardiac Surgery: A Randomized Controlled Trial (DEXCOM Study) · PubBug PB-016 transcription",
+            "series": {
+              "unit": "inputs in listed order",
+              "entries": [
+                {
+                  "label": "Events A",
+                  "value": 3
+                },
+                {
+                  "label": "Total A",
+                  "value": 20
+                },
+                {
+                  "label": "Events B",
+                  "value": 9
+                },
+                {
+                  "label": "Total B",
+                  "value": 25
+                }
+              ]
+            }
+          }
+        ],
+        "claims": [
+          {
+            "id": "comparison",
+            "kind": "calculation",
+            "sources": [
+              "evidence"
+            ],
+            "requires": [],
+            "statement": "Transcribed comparison · 3 of 20 vs. 9 of 25 patients with delirium, reported P = 0.001.",
+            "method": "fisher2x2 · compare with = 0.001 p",
+            "assumptions": [
+              "Compare the printed groups using a two-sided Fisher exact test."
+            ],
+            "uncertainty": "Rounding, different definitions, weighting or a transcription error may affect the comparison.",
+            "wouldChange": "A different transcription or a different definition of the quantity requires a new calculation."
+          }
+        ]
+      },
+      "claim": "comparison",
+      "source": "evidence",
+      "recipe": {
+        "operation": "fisher2x2",
+        "reported": "0.001",
+        "unit": "p"
+      }
     },
     "result": {
       "before": "manual",
       "after": {
-        "status": "manual",
-        "sha256": "0cea9f64a46f858fbe1e6da687c83de36b854e3d31b824fcf60cb292fdb9d5a8",
-        "actual": null
+        "sha256": "8ed433431dd99618eb5ab2cdece362cf73efe0fb5c806981f3abbf6b06d65935",
+        "record": "https://pubbug.org/standard/trial#PB-016",
+        "claim": "comparison",
+        "status": "outside",
+        "evidence": "transcription",
+        "low": 0.17677262260359253,
+        "high": 0.17677262260359253,
+        "reported": "0.001",
+        "unit": "p"
       }
     }
   },
@@ -3387,69 +3490,90 @@
     "cohort": "development",
     "title": "The product of fasting glucose and triglycerides as surrogate for identifying insulin resistance in apparently healthy subjects",
     "test": {
-      "format": "open-result/0.1",
-      "record": "https://pubbug.org/standard/trial#PB-017",
-      "revision": 1,
-      "question": "Do the cited values satisfy the stated comparison?",
-      "scope": "The product of fasting glucose and triglycerides as surrogate for identifying insulin resistance in apparently healthy subjects · Abstract · Diagnostic performance (N = 748, 241 insulin-resistant)",
-      "omissions": "Manual transcription. This check cannot establish which analysis produced the reported figure.",
-      "contributors": [
-        {
-          "name": "PubBug",
-          "role": "Retrospective format trial using AI-assisted conversion"
-        }
-      ],
-      "sources": [
-        {
-          "id": "evidence",
-          "lineage": "10.1089/met.2008.0034",
-          "access": "open",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19067533/",
-          "locator": "Abstract · Diagnostic performance (N = 748, 241 insulin-resistant)",
-          "credit": "The product of fasting glucose and triglycerides as surrogate for identifying insulin resistance in apparently healthy subjects · PubBug PB-017 transcription",
-          "series": {
-            "unit": "inputs in listed order",
-            "entries": [
-              {
-                "label": "Sensitivity",
-                "value": 84
-              },
-              {
-                "label": "Specificity",
-                "value": 45
-              },
-              {
-                "label": "Prevalence",
-                "value": 32.2
-              }
-            ]
+      "format": "open-result-test/0.2",
+      "record": {
+        "format": "open-result/0.1",
+        "record": "https://pubbug.org/standard/trial#PB-017",
+        "revision": 1,
+        "question": "Do the cited values satisfy the stated comparison?",
+        "scope": "The product of fasting glucose and triglycerides as surrogate for identifying insulin resistance in apparently healthy subjects · Abstract · Diagnostic performance (N = 748, 241 insulin-resistant)",
+        "omissions": "Manual transcription. This check cannot establish which analysis produced the reported figure.",
+        "contributors": [
+          {
+            "name": "PubBug",
+            "role": "Retrospective format trial using AI-assisted conversion"
           }
-        }
-      ],
-      "claims": [
-        {
-          "id": "comparison",
-          "kind": "calculation",
-          "sources": [
-            "evidence"
-          ],
-          "requires": [],
-          "statement": "Transcribed comparison · Prevalence 32.2% (241/748), sensitivity 84.0%, specificity 45.0%, reported PPV 81.1%.",
-          "method": "ppv · compare with = 81.1 %",
-          "assumptions": [
-            "Use sensitivity, specificity and prevalence from one population under the same definition."
-          ],
-          "uncertainty": "Rounding, different definitions, weighting or a transcription error may affect the comparison.",
-          "wouldChange": "A different transcription or a different definition of the quantity requires a new calculation."
-        }
-      ]
+        ],
+        "sources": [
+          {
+            "id": "evidence",
+            "lineage": "10.1089/met.2008.0034",
+            "access": "open",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19067533/",
+            "locator": "Abstract · Diagnostic performance (N = 748, 241 insulin-resistant)",
+            "credit": "The product of fasting glucose and triglycerides as surrogate for identifying insulin resistance in apparently healthy subjects · PubBug PB-017 transcription",
+            "series": {
+              "unit": "inputs in listed order",
+              "entries": [
+                {
+                  "label": "Sensitivity",
+                  "value": 84
+                },
+                {
+                  "label": "Specificity",
+                  "value": 45
+                },
+                {
+                  "label": "Prevalence",
+                  "value": 32.2
+                }
+              ]
+            }
+          }
+        ],
+        "claims": [
+          {
+            "id": "comparison",
+            "kind": "calculation",
+            "sources": [
+              "evidence"
+            ],
+            "requires": [],
+            "statement": "Transcribed comparison · Prevalence 32.2% (241/748), sensitivity 84.0%, specificity 45.0%, reported PPV 81.1%.",
+            "method": "ppv · compare with = 81.1 %",
+            "assumptions": [
+              "Use sensitivity, specificity and prevalence from one population under the same definition."
+            ],
+            "uncertainty": "Rounding, different definitions, weighting or a transcription error may affect the comparison.",
+            "wouldChange": "A different transcription or a different definition of the quantity requires a new calculation."
+          }
+        ]
+      },
+      "claim": "comparison",
+      "source": "evidence",
+      "recipe": {
+        "operation": "ppv",
+        "reported": "81.1",
+        "unit": "%",
+        "places": [
+          1,
+          1,
+          1
+        ]
+      }
     },
     "result": {
       "before": "manual",
       "after": {
-        "status": "manual",
-        "sha256": "2bcc3c0b3292ddbd74fa805f9cb97b55916d16f87ea3613fb1c550afdda26688",
-        "actual": null
+        "sha256": "89637ce0e86c5b04fd1e2c61dcc2d88402a79c5c483a41480d8e24ea136fb9d9",
+        "record": "https://pubbug.org/standard/trial#PB-017",
+        "claim": "comparison",
+        "status": "outside",
+        "evidence": "transcription",
+        "low": 41.94802409337075,
+        "high": 42.13294525897746,
+        "reported": "81.1",
+        "unit": "%"
       }
     }
   },
@@ -3460,69 +3584,90 @@
     "cohort": "development",
     "title": "Deep learning Radiomics of shear wave elastography significantly improved diagnostic performance for assessing liver fibrosis in chronic hepatitis B: a prospective multicentre study",
     "test": {
-      "format": "open-result/0.1",
-      "record": "https://pubbug.org/standard/trial#PB-018",
-      "revision": 1,
-      "question": "Do the cited values satisfy the stated comparison?",
-      "scope": "Deep learning Radiomics of shear wave elastography significantly improved diagnostic performance for assessing liver fibrosis in chronic hepatitis B: a prospective multicentre study · Table 3 row 36 · Significant fibrosis (≥F2), DLRE 5 images, training (n = 266)",
-      "omissions": "Manual transcription. This check cannot establish which analysis produced the reported figure.",
-      "contributors": [
-        {
-          "name": "PubBug",
-          "role": "Retrospective format trial using AI-assisted conversion"
-        }
-      ],
-      "sources": [
-        {
-          "id": "evidence",
-          "lineage": "10.1136/gutjnl-2018-316204",
-          "access": "open",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6580779/",
-          "locator": "Table 3 row 36 · Significant fibrosis (≥F2), DLRE 5 images, training (n = 266)",
-          "credit": "Deep learning Radiomics of shear wave elastography significantly improved diagnostic performance for assessing liver fibrosis in chronic hepatitis B: a prospective multicentre study · PubBug PB-018 transcription",
-          "series": {
-            "unit": "inputs in listed order",
-            "entries": [
-              {
-                "label": "Sensitivity",
-                "value": 100
-              },
-              {
-                "label": "Specificity",
-                "value": 97.7
-              },
-              {
-                "label": "Prevalence",
-                "value": 83.8
-              }
-            ]
+      "format": "open-result-test/0.2",
+      "record": {
+        "format": "open-result/0.1",
+        "record": "https://pubbug.org/standard/trial#PB-018",
+        "revision": 1,
+        "question": "Do the cited values satisfy the stated comparison?",
+        "scope": "Deep learning Radiomics of shear wave elastography significantly improved diagnostic performance for assessing liver fibrosis in chronic hepatitis B: a prospective multicentre study · Table 3 row 36 · Significant fibrosis (≥F2), DLRE 5 images, training (n = 266)",
+        "omissions": "Manual transcription. This check cannot establish which analysis produced the reported figure.",
+        "contributors": [
+          {
+            "name": "PubBug",
+            "role": "Retrospective format trial using AI-assisted conversion"
           }
-        }
-      ],
-      "claims": [
-        {
-          "id": "comparison",
-          "kind": "calculation",
-          "sources": [
-            "evidence"
-          ],
-          "requires": [],
-          "statement": "Transcribed comparison · Sensitivity 100.0%, specificity 97.7%, prevalence 83.8% (223/266), reported NPV 51.2% (95% CI 48.5–53.9).",
-          "method": "npv · compare with = 51.2 %",
-          "assumptions": [
-            "Use sensitivity, specificity and prevalence from one population under the same definition."
-          ],
-          "uncertainty": "Rounding, different definitions, weighting or a transcription error may affect the comparison.",
-          "wouldChange": "A different transcription or a different definition of the quantity requires a new calculation."
-        }
-      ]
+        ],
+        "sources": [
+          {
+            "id": "evidence",
+            "lineage": "10.1136/gutjnl-2018-316204",
+            "access": "open",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6580779/",
+            "locator": "Table 3 row 36 · Significant fibrosis (≥F2), DLRE 5 images, training (n = 266)",
+            "credit": "Deep learning Radiomics of shear wave elastography significantly improved diagnostic performance for assessing liver fibrosis in chronic hepatitis B: a prospective multicentre study · PubBug PB-018 transcription",
+            "series": {
+              "unit": "inputs in listed order",
+              "entries": [
+                {
+                  "label": "Sensitivity",
+                  "value": 100
+                },
+                {
+                  "label": "Specificity",
+                  "value": 97.7
+                },
+                {
+                  "label": "Prevalence",
+                  "value": 83.8
+                }
+              ]
+            }
+          }
+        ],
+        "claims": [
+          {
+            "id": "comparison",
+            "kind": "calculation",
+            "sources": [
+              "evidence"
+            ],
+            "requires": [],
+            "statement": "Transcribed comparison · Sensitivity 100.0%, specificity 97.7%, prevalence 83.8% (223/266), reported NPV 51.2% (95% CI 48.5–53.9).",
+            "method": "npv · compare with = 51.2 %",
+            "assumptions": [
+              "Use sensitivity, specificity and prevalence from one population under the same definition."
+            ],
+            "uncertainty": "Rounding, different definitions, weighting or a transcription error may affect the comparison.",
+            "wouldChange": "A different transcription or a different definition of the quantity requires a new calculation."
+          }
+        ]
+      },
+      "claim": "comparison",
+      "source": "evidence",
+      "recipe": {
+        "operation": "npv",
+        "reported": "51.2",
+        "unit": "%",
+        "places": [
+          1,
+          1,
+          1
+        ]
+      }
     },
     "result": {
       "before": "manual",
       "after": {
-        "status": "manual",
-        "sha256": "a869a157f7f41480e02cd304176477ad0b99442cbb64f9c00f1fa6f1fcd83a2d",
-        "actual": null
+        "sha256": "e4b9a6e8570b37a3ce448125ea6b692188b8e17e1e45247f6f6db5eb6f6368e4",
+        "record": "https://pubbug.org/standard/trial#PB-018",
+        "claim": "comparison",
+        "status": "outside",
+        "evidence": "transcription",
+        "low": 99.73485998330425,
+        "high": 100,
+        "reported": "51.2",
+        "unit": "%"
       }
     }
   },
@@ -3533,69 +3678,90 @@
     "cohort": "development",
     "title": "Sensitivity and specificity of the Eating Assessment Tool and the Volume-Viscosity Swallow Test for clinical evaluation of oropharyngeal dysphagia",
     "test": {
-      "format": "open-result/0.1",
-      "record": "https://pubbug.org/standard/trial#PB-019",
-      "revision": 1,
-      "question": "Do the cited values satisfy the stated comparison?",
-      "scope": "Sensitivity and specificity of the Eating Assessment Tool and the Volume-Viscosity Swallow Test for clinical evaluation of oropharyngeal dysphagia · Table 2 · EAT-10 ≥ 3 · Oropharyngeal dysphagia (n = 131, VFS prevalence 87.0%)",
-      "omissions": "Manual transcription. This check cannot establish which analysis produced the reported figure.",
-      "contributors": [
-        {
-          "name": "PubBug",
-          "role": "Retrospective format trial using AI-assisted conversion"
-        }
-      ],
-      "sources": [
-        {
-          "id": "evidence",
-          "lineage": "10.1111/nmo.12382",
-          "access": "open",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4282313/",
-          "locator": "Table 2 · EAT-10 ≥ 3 · Oropharyngeal dysphagia (n = 131, VFS prevalence 87.0%)",
-          "credit": "Sensitivity and specificity of the Eating Assessment Tool and the Volume-Viscosity Swallow Test for clinical evaluation of oropharyngeal dysphagia · PubBug PB-019 transcription",
-          "series": {
-            "unit": "inputs in listed order",
-            "entries": [
-              {
-                "label": "Sensitivity",
-                "value": 0.85
-              },
-              {
-                "label": "Specificity",
-                "value": 0.82
-              },
-              {
-                "label": "Prevalence",
-                "value": 0.87
-              }
-            ]
+      "format": "open-result-test/0.2",
+      "record": {
+        "format": "open-result/0.1",
+        "record": "https://pubbug.org/standard/trial#PB-019",
+        "revision": 1,
+        "question": "Do the cited values satisfy the stated comparison?",
+        "scope": "Sensitivity and specificity of the Eating Assessment Tool and the Volume-Viscosity Swallow Test for clinical evaluation of oropharyngeal dysphagia · Table 2 · EAT-10 ≥ 3 · Oropharyngeal dysphagia (n = 131, VFS prevalence 87.0%)",
+        "omissions": "Manual transcription. This check cannot establish which analysis produced the reported figure.",
+        "contributors": [
+          {
+            "name": "PubBug",
+            "role": "Retrospective format trial using AI-assisted conversion"
           }
-        }
-      ],
-      "claims": [
-        {
-          "id": "comparison",
-          "kind": "calculation",
-          "sources": [
-            "evidence"
-          ],
-          "requires": [],
-          "statement": "Transcribed comparison · Sensitivity 0.85, specificity 0.82, cohort prevalence 0.870 (114/131), reported NPV 0.847.",
-          "method": "npv · compare with = 0.847 fraction",
-          "assumptions": [
-            "Use sensitivity, specificity and prevalence from one population under the same definition."
-          ],
-          "uncertainty": "Rounding, different definitions, weighting or a transcription error may affect the comparison.",
-          "wouldChange": "A different transcription or a different definition of the quantity requires a new calculation."
-        }
-      ]
+        ],
+        "sources": [
+          {
+            "id": "evidence",
+            "lineage": "10.1111/nmo.12382",
+            "access": "open",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4282313/",
+            "locator": "Table 2 · EAT-10 ≥ 3 · Oropharyngeal dysphagia (n = 131, VFS prevalence 87.0%)",
+            "credit": "Sensitivity and specificity of the Eating Assessment Tool and the Volume-Viscosity Swallow Test for clinical evaluation of oropharyngeal dysphagia · PubBug PB-019 transcription",
+            "series": {
+              "unit": "inputs in listed order",
+              "entries": [
+                {
+                  "label": "Sensitivity",
+                  "value": 0.85
+                },
+                {
+                  "label": "Specificity",
+                  "value": 0.82
+                },
+                {
+                  "label": "Prevalence",
+                  "value": 0.87
+                }
+              ]
+            }
+          }
+        ],
+        "claims": [
+          {
+            "id": "comparison",
+            "kind": "calculation",
+            "sources": [
+              "evidence"
+            ],
+            "requires": [],
+            "statement": "Transcribed comparison · Sensitivity 0.85, specificity 0.82, cohort prevalence 0.870 (114/131), reported NPV 0.847.",
+            "method": "npv · compare with = 0.847 fraction",
+            "assumptions": [
+              "Use sensitivity, specificity and prevalence from one population under the same definition."
+            ],
+            "uncertainty": "Rounding, different definitions, weighting or a transcription error may affect the comparison.",
+            "wouldChange": "A different transcription or a different definition of the quantity requires a new calculation."
+          }
+        ]
+      },
+      "claim": "comparison",
+      "source": "evidence",
+      "recipe": {
+        "operation": "npv",
+        "reported": "0.847",
+        "unit": "fraction",
+        "places": [
+          2,
+          2,
+          3
+        ]
+      }
     },
     "result": {
       "before": "manual",
       "after": {
-        "status": "manual",
-        "sha256": "a92ad66c3306d81a9df60b6c62c75f3d42cc594b2c12f8a39cb16f7f66bf4773",
-        "actual": null
+        "sha256": "f31a5ca8025f29944d3e62c46178531f12ab0f133f0717b3455aa2032c496abe",
+        "record": "https://pubbug.org/standard/trial#PB-019",
+        "claim": "comparison",
+        "status": "outside",
+        "evidence": "transcription",
+        "low": 0.4389009023994677,
+        "high": 0.46060794044665015,
+        "reported": "0.847",
+        "unit": "fraction"
       }
     }
   },

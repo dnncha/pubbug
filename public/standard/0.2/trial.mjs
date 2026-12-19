@@ -25,6 +25,7 @@ export async function measure(test, file) {
   if (!cells || after.status === "blocked") return result
   const altered = await replay(bytes,file.subarray(0,file.length-1),extract)
   const missing = await replay(bytes)
+  if(test.recipe.operation==="drawing") return {...result,controls:{altered:altered.status,missing:missing.status}}
   let shiftedMatches=0, detectedChanges=0
   for (const pair of test.recipe.pairs) {
     const variant=structuredClone(test)
@@ -45,8 +46,8 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   const rows=JSON.parse(readFileSync(new URL("./trial.json",import.meta.url),"utf8"))
   let reproduced=0, blocked=0, different=0
   for (const row of rows) {
-    const path=join(process.argv[2] ?? ".",row.id+".xlsx")
-    const file=row.kind==="xlsx" && existsSync(path) ? readFileSync(path) : undefined
+    const path=join(process.argv[2] ?? ".",row.id+"."+row.kind)
+    const file=["xlsx","pdf"].includes(row.kind) && existsSync(path) ? readFileSync(path) : undefined
     const result=await measure(row.test,file)
     if (result.after.status==="blocked") blocked++
     else if (isDeepStrictEqual(result,row.result)) reproduced++

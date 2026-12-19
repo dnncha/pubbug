@@ -10,7 +10,7 @@ const copy=id=>structuredClone(rows.find(row=>row.id===id).test)
 
 test("The frozen trial keeps 42 distinct cases and three separate checks on rounding", async () => {
   assert.equal(new Set(rows.map(r=>r.doi.toLowerCase())).size,45)
-  for(const [cohort,n,oldCount,newCount] of [["development",31,2,24],["reserve",11,0,10],["control",3,0,3]]) {
+  for(const [cohort,n,oldCount,newCount] of [["development",31,2,31],["reserve",11,0,11],["control",3,0,3]]) {
     const group=rows.filter(r=>r.cohort===cohort)
     assert.equal(group.length,n)
     assert.equal(group.filter(r=>r.result.before!=="manual").length,oldCount)
@@ -19,7 +19,7 @@ test("The frozen trial keeps 42 distinct cases and three separate checks on roun
   for(const row of rows) {
     const {after}=row.result
     assert.equal(after.sha256,await fingerprint(Buffer.from(serialize(row.test))))
-    if(row.kind!=="xlsx") assert.deepEqual(await measure(row.test),row.result)
+    if(!["xlsx","pdf"].includes(row.kind)) assert.deepEqual(await measure(row.test),row.result)
     if(row.kind==="control") assert.equal(after.status,"compatible")
   }
 })
@@ -111,4 +111,41 @@ test("Unrelated sources, unknown fields, wrong recipes and invalid ranges fail c
   assert.throws(()=>inspect({...t,source:"other"}))
   assert.throws(()=>inspect({...t,claim:"other"}))
   assert.throws(()=>inspect({...t,format:"open-result-test/0.1"}))
+})
+
+test("The second pass checks the drawing separately from the original observations",async () => {
+  const row=rows.find(r=>r.kind==="pdf")
+  assert.equal(row.result.after.evidence,"drawing")
+  assert.equal(row.result.after.matched,1590)
+  assert.equal((await replay(Buffer.from(serialize(row.test)))).status,"blocked")
+  assert.deepEqual(row.result.controls,{altered:"blocked",missing:"blocked"})
+})
+
+test("Rounded inputs, strict thresholds and distinct study designs matter", () => {
+  const t=copy("PB-002")
+  assert.equal(inspect(t).status,"outside")
+  t.recipe.reported="0.00134"
+  assert.equal(inspect(t).status,"uncertain")
+  t.recipe.reported="0.05"
+  assert.equal(inspect(t).status,"compatible")
+  assert.equal(inspect(copy("PB-003")).low,100)
+  assert.ok(Math.abs(inspect(copy("PB-016")).low-0.17677262260359253)<1e-14)
+  const fisher=copy("PB-015")
+  fisher.record.sources[0].series.entries[0].value=129
+  assert.throws(()=>inspect(fisher))
+  for (const id of ["PB-017","PB-018","PB-019"]) {
+    const t=copy(id)
+    assert.equal(inspect(t).status,"outside")
+    const {low,high}=inspect(t)
+    t.recipe.reported=((low+high)/2).toFixed(4)
+    assert.equal(inspect(t).status,"compatible")
+  }
+})
+
+test("Pasted numbers preserve denominators and displayed precision", async () => {
+  const {counts}=await import("./counts.mjs")
+  const rows=counts("13 of 21 (62%), 13/21 (62.0%) and 1,200 out of 2,400 (50%).")
+  assert.deepEqual(rows.map(r=>r.status),["compatible","outside","compatible"])
+  assert.equal(rows[2].total,2400)
+  assert.deepEqual(counts("13/0 (0%), 15/10 (150%), 3.5/14 (38%), p < 0.05"),[])
 })

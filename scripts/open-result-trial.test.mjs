@@ -5,7 +5,7 @@ import { zipSync, strToU8 } from "fflate"
 import { extract } from "../public/standard/0.2/run.mjs"
 
 test("Only complete literal numeric workbook ranges count as source evidence", () => {
-  const recipe = { sheet: "Panel 1", pairs: ["A/B"], start: 5, end: 5 }
+  const recipe = { operation: "columns", sheet: "Panel 1", pairs: ["A/B"], start: 5, end: 5 }
   const parse = xml => extract(zipSync({
     "xl/workbook.xml": strToU8('<workbook xmlns:r="urn:id"><sheets><sheet name="Panel 1" r:id="r1"/></sheets></workbook>'),
     "xl/_rels/workbook.xml.rels": strToU8('<Relationships><Relationship Id="r1" Type="urn:office/worksheet" Target="/xl/worksheets/sheet2.xml"/></Relationships>'),
