@@ -9,3 +9,15 @@ test("Downloadable schemas, review and MIRA export match the reference implement
     assert.deepEqual(JSON.parse(readFileSync(new URL("../public/standard/0.1/" + file, import.meta.url))), value)
   }
 })
+
+test("The starter kit distinguishes a hypothetical source update from a changed local calculation", async () => {
+  const { read, check, compare, dependencies } = await import("../public/standard/0.1/check.mjs")
+  const bytes = file => readFileSync(new URL("../public/standard/0.1/" + file, import.meta.url))
+  const original = bytes("example.json")
+  const simulation = bytes("simulation.json")
+  const derivative = read(bytes("derivative.json"))
+  assert.deepEqual((await compare(original, read(simulation))).revisit, ["largest", "weighting"])
+  assert.deepEqual((await dependencies(derivative, original)).revisit, [])
+  assert.deepEqual((await dependencies(derivative, simulation)).revisit, ["largest", "half"])
+  assert.equal(check(derivative).some(row => row.status === "mismatch"), false)
+})

@@ -56,7 +56,7 @@ For adjacent versions, verify the revision link first. Compare sources and claim
 
 ## Implement and test
 
-Download [check.mjs](https://pubbug.org/standard/0.1/check.mjs), [run.mjs](https://pubbug.org/standard/0.1/run.mjs), [conformance.mjs](https://pubbug.org/standard/0.1/conformance.mjs), [example.json](https://pubbug.org/standard/0.1/example.json) and [review.json](https://pubbug.org/standard/0.1/review.json) together. No package installation is needed with Node.js 22 or later.
+Download [the complete starter kit](https://pubbug.org/standard/kit.zip) or get [check.mjs](https://pubbug.org/standard/0.1/check.mjs), [run.mjs](https://pubbug.org/standard/0.1/run.mjs), [conformance.mjs](https://pubbug.org/standard/0.1/conformance.mjs), [example.json](https://pubbug.org/standard/0.1/example.json) and [review.json](https://pubbug.org/standard/0.1/review.json) together. No package installation is needed with Node.js 22 or later.
 
 ```sh
 node --test conformance.mjs
@@ -65,7 +65,7 @@ node run.mjs revised.json --previous example.json
 node run.mjs derivative.json --upstream example.json
 ```
 
-The last two commands take your own revision or derivative. Exit 0 means the supplied checks completed without a numerical mismatch. Exit 1 means at least one mismatch. Exit 2 covers malformed records, invalid links and input errors. Inspect the individual results and review flags in every case. The checker does not verify identities, fetch source files, authenticate reviews or assess the quality of prose.
+The last two commands take your own revision or derivative. See README.md in the kit for an exercise using simulation.json and derivative.json. Exit 0 means the supplied checks completed without a numerical mismatch. Exit 1 means at least one mismatch. Exit 2 covers malformed records, invalid links and input errors. Inspect the individual results and review flags in every case. The checker does not verify identities, fetch source files, authenticate reviews or assess the quality of prose.
 
 The [MIRA projection](https://pubbug.org/standard/0.1/mira.mjs) maps questions, claims, evidence and source documents into [MIRA](https://github.com/MIRA-science/schema) JSON-LD. It maps declared support, including required premises, to mira:supports. Readers cannot infer necessity from that projection. The original Open Result file retains the numerical recipe, exact dependency semantics, lineage, attribution and revision history. Preserve it alongside the export. No project endorsement is implied.
 

@@ -4,6 +4,13 @@ const base = process.env.PUBBUG_API_URL || "https://pubbug.org";
 
 async function checkOpenResult(page) {
   await page.goto(base + "/standard", { waitUntil: "networkidle" });
+  const kitDownload = page.waitForEvent("download");
+  await page.getByRole("link", {name: "Download the kit"}).click();
+  const kit = await kitDownload;
+  assert.equal(kit.suggestedFilename(), "open-result-0.1.zip");
+  const { unzipSync, strFromU8 } = require("fflate");
+  const files = unzipSync(require("node:fs").readFileSync(await kit.path()));
+  assert.equal(JSON.parse(strFromU8(files["open-result-0.1/example.json"])).format, "open-result/0.1");
   await page.getByRole("button", {name: "Try a hypothetical edit"}).click();
   await page.getByText(/weighting argument needs another look/).waitFor();
   await page.getByRole("button", {name: "Published estimates"}).click();

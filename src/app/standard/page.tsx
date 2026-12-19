@@ -37,6 +37,7 @@ export default function StandardPage() {
         <a className="cta" href="#example">Try a change</a>
         <a href="#write">Write a result</a>
         <a href={base + "spec.md"}>Read the specification</a>
+        <a href="/standard/kit.zip" download>Download the kit</a>
       </div>
       <section>
         <h2>One question can outlive a paper.</h2>
@@ -82,7 +83,7 @@ export default function StandardPage() {
       <section id="files">
         <h2>Build your own implementation.</h2>
         <p>The draft is open under the <a href="https://github.com/dnncha/pubbug/blob/main/LICENSE">MIT license</a>.
-          Download the checker and command line together, then run them locally with Node.js 22 or later.</p>
+          The <a href="/standard/kit.zip" download>starter kit</a> includes the checker, tests and a simulated correction that affects a second result. Unzip it and run this command with Node.js 22 or later.</p>
         <pre>node run.mjs example.json --review review.json</pre>
         <div className={s.files}>
           {materials.map(([label, file]) => <a key={file} href={base + file} download={file}>{label}<small>{file}</small></a>)}
