@@ -1,9 +1,17 @@
 import s from "./record.module.css";
 
+function segments(text: string, parts: string[]) {
+  let cursor = 0;
+  return parts.map(part => {
+    const offset = text.indexOf(part, cursor);
+    cursor = offset + part.length;
+    return { part, offset };
+  });
+}
+
 function inline(text: string) {
-  return text
-    .split(/(\b[a-f\d]{64}\b)/i)
-    .map((part, i) => (i % 2 ? <code key={i}>{part}</code> : part));
+  return segments(text, text.split(/(\b[a-f\d]{64}\b)/i))
+    .map(({part, offset}, i) => (i % 2 ? <code key={offset}>{part}</code> : part));
 }
 
 export function RecordText({ text }: { text: string }) {
@@ -14,16 +22,16 @@ export function RecordText({ text }: { text: string }) {
     : paragraphs;
   return (
     <div className={s.text}>
-      {blocks.map((block, i) => {
+      {segments(text, blocks).map(({part: block, offset}) => {
         const heading =
           numbered && block.match(/^(\(\d{1,2}\)\s+[^:\n]{2,78}:)\s+/);
         return heading ? (
-          <div key={i}>
+          <div key={offset}>
             <h3>{heading[1]}</h3>
             <p>{inline(block.slice(heading[0].length))}</p>
           </div>
         ) : (
-          <p key={i}>{inline(block)}</p>
+          <p key={offset}>{inline(block)}</p>
         );
       })}
     </div>

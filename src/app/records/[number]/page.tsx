@@ -117,11 +117,11 @@ export default async function Page({ params }: Props) {
     r.label;
   const excerpt = e.comment?.excerpt || e.draft?.excerpt;
   const ids = new Set([e.number]);
-  const replies = (await getCommunity()).comments
+  const replies = data.comments
     .toSorted((a, b) => a.number - b.number)
-    .filter((item) => {
-      if (!item.comment.replyTo || !ids.has(item.comment.replyTo)) return false;
-      ids.add(item.number);
+    .filter((reply) => {
+      if (!reply.comment.replyTo || !ids.has(reply.comment.replyTo)) return false;
+      ids.add(reply.number);
       return true;
     });
   const date = new Date(r.date).toISOString().slice(0, 10);
@@ -320,7 +320,7 @@ export default async function Page({ params }: Props) {
                 <h2>{methods[proof.method][0]}</h2>
                 <dl className={s.values}>
                   {proof.inputs.map((value, i) => (
-                    <div key={i}>
+                    <div key={methods[proof.method][i + 1]}>
                       <dt>{methods[proof.method][i + 1]}</dt>
                       <dd>{value}</dd>
                     </div>
