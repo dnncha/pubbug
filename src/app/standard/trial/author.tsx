@@ -109,9 +109,11 @@ export function Author() {
     </div>
     <div aria-live="polite">
       {text && !found.length && <p>No count, total and percentage in this format. You can enter the numbers below.</p>}
-      {found.map((row,i) => <div key={i} className={s.receipt}>
+      {found.map(row => <div key={row.position} className={s.receipt}>
         <strong>{row.excerpt}</strong>
-        <p>{displayNumber(row.calculated)}% by simple division. {row.status === "compatible" ? "Agrees after rounding." : "Check the denominator or weighting."}</p>
+        {row.calculated === null ? <p>This wording gives a bound or approximation. Find the exact counts before checking a percentage.</p> : <>
+        <p>{displayNumber(row.calculated)}% by simple division. {row.status === "compatible" ? "Agrees after rounding." :
+          row.truncated ? "The printed number fits if the extra digits were dropped. Check the rounding convention." : "Check the denominator or weighting."}</p>
         <button type="button" className={s.secondary} onClick={() => {
           clear()
           setOp("percent")
@@ -121,6 +123,7 @@ export function Author() {
             form.current.scrollIntoView({block:"start"})
           }
         }}>Use these counts</button>
+        </>}
       </div>)}
     </div>
     <details ref={form} id="compose">

@@ -99,6 +99,11 @@ async function checkOpenResult(page) {
       await page.getByText(/Outside the range, even allowing/).waitFor();
       await page.getByRole("button", {name:"Restore published value"}).click();
       await page.getByText(/Compatible at the displayed precision/).waitFor();
+      await page.getByLabel("Paste a sentence or abstract").fill("More than 9 out of 10 (94%).");
+      await page.getByText(/This wording gives a bound/).waitFor();
+      assert.equal(await page.getByRole("button", {name:"Use these counts"}).count(), 0);
+      await page.getByLabel("Paste a sentence or abstract").fill("38 out of 53 (71.6%).");
+      await page.getByText(/extra digits were dropped/).waitFor();
       await page.getByRole("button", {name:"Try a sample sentence"}).click();
       await page.getByText(/Agrees after rounding/).waitFor();
       await page.getByText(/Check the denominator or weighting/).waitFor();

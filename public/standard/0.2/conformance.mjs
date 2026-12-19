@@ -149,3 +149,15 @@ test("Pasted numbers preserve denominators and displayed precision", async () =>
   assert.equal(rows[2].total,2400)
   assert.deepEqual(counts("13/0 (0%), 15/10 (150%), 3.5/14 (38%), p < 0.05"),[])
 })
+
+test("A quoted bound or approximation cannot become an exact count", async () => {
+  const {counts}=await import("./counts.mjs")
+  for(const text of ["more than 9 out of 10 (94%)","fewer than 3 of 10 (25%)","approximately 2/5 (41%)","at least 1 of 5 (25%)","≥2/5 (42%)","Less THAN 3/7 (29%)"]) {
+    const [row]=counts(text)
+    assert.equal(row.status,"context",text)
+    assert.equal(row.excerpt,text)
+    assert.equal(row.calculated,null)
+  }
+  for(const text of ["38 out of 53 (71.6%)","33 out of 446 (7.39%)"]) assert.equal(counts(text)[0].truncated,true)
+  assert.equal(counts("5/14 (38%)")[0].truncated,false)
+})

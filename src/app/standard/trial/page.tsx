@@ -110,6 +110,9 @@ export default function Trial() {
       <p>Pick one calculation from a paper. Keep the claim, its assumptions and the exact numbers together
         so someone else can repeat the check. Your entries and files stay on this device.</p>
       <Author />
+      <p className={s.note}>A qualifier can change the whole check. “More than 9 out of 10” can mean
+        94%. We found that wording in an <a href="https://pubmed.ncbi.nlm.nih.gov/39229785/">abstract outside the trial</a>.
+        The first parser dropped “more than” and flagged a difference. It now asks for exact counts.</p>
     </section>
     <section>
       <h2>Keep the evidence with the test.</h2>
