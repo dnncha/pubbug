@@ -1,3 +1,5 @@
+import { journalLabel, revisionLabel } from "@/lib/domain/finding-context";
+import { hasAuthorReply } from "@/lib/domain/accountability";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -161,7 +163,10 @@ export default async function Page({ params }: Props) {
       <div className={s.grid}>
         <div className={s.intro}>
           <div className={s.kind}>{r.label}</div>
+          {item && revisionLabel(item) && <a href={item.canonicalPath+"#revision"}><strong>{revisionLabel(item)}</strong></a>}
+          {item && journalLabel(item) && <a href={item.source}><strong>{journalLabel(item)}</strong></a>}
           <h1>{headline}</h1>
+          {item && hasAuthorReply(item,data) && <a href={item.canonicalPath+"#author-replies"}>Read the author response · self-declared</a>}
           <div className={s.byline}>
             <span>
               By{" "}
@@ -205,6 +210,10 @@ export default async function Page({ params }: Props) {
             <span>Tool disclosure</span>
             <strong>{agent}</strong>
             <div className={s.links}>
+              {item && <>
+                <a href={item.canonicalPath+"#reliance"}>I used this result</a>
+                <a href={item.canonicalPath+"#respond"}>Respond to this finding</a>
+              </>}
               <Copy label="Copy citation" value={citation} />
               <a href="#discussion">
                 <MessagesSquare size={15} />
