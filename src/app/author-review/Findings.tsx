@@ -1,3 +1,4 @@
+import { rows } from "./rows";
 import { useState } from "react";
 import { locate, type Issue, type Version } from "@/lib/author-review";
 import styles from "./review.module.css";
@@ -111,19 +112,21 @@ export default function Findings({ v, update, rebut, connected }: Props) {
       <div className={styles.split}>
         {!!v.issues.length && (
           <aside>
-            {v.issues.map((item, n) => (
-              <button
-                type="button"
-                aria-pressed={index === n}
-                onClick={() => select(n)}
-                key={item.title + n}
-              >
-                <small>
-                  {item.priority} · {item.state}
-                </small>
-                {item.title}
-              </button>
-            ))}
+            {rows(v.issues, (item) => item.title).map(
+              ({ value: item, key }, n) => (
+                <button
+                  type="button"
+                  aria-pressed={index === n}
+                  onClick={() => select(n)}
+                  key={key}
+                >
+                  <small>
+                    {item.priority} · {item.state}
+                  </small>
+                  {item.title}
+                </button>
+              ),
+            )}
           </aside>
         )}
         {i && (
@@ -161,11 +164,11 @@ function IssueView({
   return (
     <section>
       <h2>{i.title}</h2>
-      {i.evidence.map((e, n) => {
+      {rows(i.evidence, (e) => e.quote).map(({ value: e, key }, n) => {
         const span = locate(v.files, e);
         if (!span) return null;
         return (
-          <details key={e.quote + n} className={styles.quote} open={n === 0}>
+          <details key={key} className={styles.quote} open={n === 0}>
             <summary>
               {span.where}
               {!span.unique ? " · first of several matches" : ""}
@@ -268,8 +271,8 @@ function IssueView({
       )}
       <details className={styles.box} open={!!i.replies.length}>
         <summary>Challenge this concern</summary>
-        {i.replies.map((r, n) => (
-          <div key={r.answer + n}>
+        {rows(i.replies, (r) => r.answer).map(({ value: r, key }) => (
+          <div key={key}>
             <p>{r.author}</p>
             <b>{r.decision}</b>
             <p>{r.answer}</p>

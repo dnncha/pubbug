@@ -1,5 +1,6 @@
 "use client";
 
+import { rows } from "./rows";
 import { useEffect, useRef, useState } from "react";
 import { LockKeyhole, Files, ArrowRight, FileText } from "lucide-react";
 import { ZodError } from "zod";
@@ -72,7 +73,7 @@ export default function AuthorReview() {
   const [prepared, confirmStudy] = useState(false);
   const [api, switchApi] = useState(false);
   const [model, choose] = useState(meta.defaultModel);
-  const [key, setKey] = useState("");
+  const [apiKey, setKey] = useState("");
   const [code, setCode] = useState("");
   const [token, connect] = useState("");
   const [consent, allow] = useState(false);
@@ -84,7 +85,7 @@ export default function AuthorReview() {
   const top = useRef<HTMLDivElement>(null);
   const picker = useRef<HTMLInputElement>(null);
   const manuscript = files[0] ?? empty;
-  const connected = consent && Boolean(api ? key.trim() : token);
+  const connected = consent && Boolean(api ? apiKey.trim() : token);
   const packet = { files, journal, focus, study };
   const size = files.reduce((n, f) => n + f.text.length, 0);
   const engine = api ? "OpenAI · " + model : "Companion · Codex";
@@ -188,7 +189,7 @@ export default function AuthorReview() {
     return async (prompt: string) => {
       signal.throwIfAborted();
       if (!connected) throw Error("Allow sharing first.");
-      const text = await send(api, api ? key : token, model, prompt, signal);
+      const text = await send(api, api ? apiKey : token, model, prompt, signal);
       signal.throwIfAborted();
       return text;
     };
@@ -343,7 +344,7 @@ export default function AuthorReview() {
             <input
               type="password"
               autoComplete="off"
-              value={key}
+              value={apiKey}
               onChange={(e) => {
                 setKey(e.target.value);
                 reset();
@@ -474,11 +475,13 @@ export default function AuthorReview() {
                   value={index}
                   onChange={(e) => show(history, +e.target.value)}
                 >
-                  {history.map((h, n) => (
-                    <option key={h.engine + n} value={n}>
-                      Draft {n + 1} · {h.files[0]?.name}
-                    </option>
-                  ))}
+                  {rows(history, (h) => h.engine).map(
+                    ({ value: h, key }, n) => (
+                      <option key={key} value={n}>
+                        Draft {n + 1} · {h.files[0]?.name}
+                      </option>
+                    ),
+                  )}
                 </select>
               </label>
               <small>{v.engine}</small>
@@ -512,8 +515,11 @@ export default function AuthorReview() {
                 {checks.matches.length} matches
               </summary>
               <p>{checks.coverage} Confirm each assumption before revising.</p>
-              {[...checks.flags, ...checks.matches].map((f, n) => (
-                <p key={f.where + n}>
+              {rows(
+                [...checks.flags, ...checks.matches],
+                (f) => f.where + f.label,
+              ).map(({ value: f, key }, n) => (
+                <p key={key}>
                   <b>
                     {n < checks.flags.length ? "Check" : "Match"} · {f.where} ·{" "}
                     {f.label}
@@ -543,8 +549,8 @@ export default function AuthorReview() {
                     </p>
                   ),
               )}
-              {v.files.map((f, n) => (
-                <details key={f.name + n}>
+              {rows(v.files, (f) => f.name).map(({ value: f, key }) => (
+                <details key={key}>
                   <summary>
                     {f.name} · {f.coverage}
                   </summary>
@@ -713,22 +719,24 @@ export default function AuthorReview() {
                   {manuscript.coverage} · {size.toLocaleString()} / 160,000
                   characters across all files
                 </small>
-                {files.slice(1).map((f, n) => (
-                  <details className={s.box} key={f.name + n}>
-                    <summary>
-                      {f.name} · {f.coverage}
-                    </summary>
-                    <pre>{f.text}</pre>
-                    <button
-                      className={s.soft}
-                      onClick={() =>
-                        replace(files.filter((_, j) => j !== n + 1))
-                      }
-                    >
-                      Remove file
-                    </button>
-                  </details>
-                ))}
+                {rows(files.slice(1), (f) => f.name).map(
+                  ({ value: f, key }, n) => (
+                    <details className={s.box} key={key}>
+                      <summary>
+                        {f.name} · {f.coverage}
+                      </summary>
+                      <pre>{f.text}</pre>
+                      <button
+                        className={s.soft}
+                        onClick={() =>
+                          replace(files.filter((_, j) => j !== n + 1))
+                        }
+                      >
+                        Remove file
+                      </button>
+                    </details>
+                  ),
+                )}
                 <label>
                   Add supporting files
                   <input
