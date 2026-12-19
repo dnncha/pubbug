@@ -53,6 +53,29 @@ const base = process.env.PUBBUG_API_URL || "https://pubbug.org";
       await page.getByRole("button",{name:"Copy review instructions"}).click();
       await page.waitForFunction(async () => (await navigator.clipboard.readText()).includes("/second-reading/BSN-P-20055E30"));
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page.goto(base + "/standard", { waitUntil: "networkidle" });
+      await page.getByRole("button", {name: "Try a hypothetical edit"}).click();
+      await page.getByText(/weighting argument needs another look/).waitFor();
+      await page.getByRole("button", {name: "Published estimates"}).click();
+      await page.getByText(/giving one lab all the weight/).waitFor();
+      await page.getByRole("button", {name: "Check JSON"}).click();
+      await page.getByRole("button", {name: "Run checks"}).click();
+      await page.getByText(/largest .* Calculation matches/).waitFor();
+      const download = page.waitForEvent("download");
+      await page.getByRole("button", {name: "Download MIRA graph"}).click();
+      assert.equal((await download).suggestedFilename(), "result.jsonld");
+      const editor = page.getByLabel("Open Result JSON");
+      await editor.fill("{}");
+      await page.getByRole("button", {name: "Run checks"}).click();
+      await page.getByText("record needs format").waitFor();
+      await page.getByRole("button", {name: "New observation"}).click();
+      const fields = page.locator("form:visible fieldset input");
+      for (const field of await fields.all()) {
+        await field.fill(await field.getAttribute("type") === "url" ? "https://example.org/observation" : "Example");
+      }
+      await page.getByRole("button", {name: "Check my record"}).click();
+      await page.getByText(/finding .* Needs human review/).waitFor();
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await page.close();
       console.log("Workbench comparison round trip passed", width);
     }
