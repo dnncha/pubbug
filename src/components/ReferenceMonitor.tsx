@@ -21,6 +21,7 @@ export function ReferenceMonitor({ids}:{ids?:string[]}) {
       if (!hasSessionHint()) { setAccount({handle:null,library:null}); return; }
       void api().then(res=>{
         if (live) setAccount({handle:res.handle as string|null,library:res.library as Library|null});
+        return res;
       }).catch(()=>{if (live) setError("Couldn’t load your monitoring settings. Reload to try again.");});
     };
     sync();
@@ -55,7 +56,7 @@ export function ReferenceMonitor({ids}:{ids?:string[]}) {
       <p>{list.ids.length} identifiers on @{account.handle}. {list.checked ? "Last lookup "+date(list.checked)+"." : "Waiting for the first successful lookup."}</p>
       {list.attempted>list.checked ? <p role="status">Last attempt failed. We kept your earlier results and will retry.</p>
         : list.checked>0 && list.missing>0 ? <p role="status">Some records were unavailable for {list.missing} references. We’ll retry those checks.</p> : null}
-      {list.due>0 && <p>{list.due<Date.now() ? "Next check due." : "Next check due "+date(list.due)+"."}</p>}
+      {list.due>0 && <p>Next check due {date(list.due)}.</p>}
       <details><summary>View monitored references</summary>{list.ids.map(id=><p key={id}><a href={paperLink(id)}>{id}</a></p>)}</details>
       <p>{list.alerts.length ? "Updates to review" : list.checked ? "No unread updates. A missing notice doesn’t rule out a correction." : "Come back here for updates."}</p>
       {list.alerts.map(item=><p key={item.id+item.time}><a href={paperLink(item.id)}>{item.id}</a> · {date(item.time)}<br/>{item.changes.join(" · ")}</p>)}

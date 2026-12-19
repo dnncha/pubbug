@@ -10,7 +10,7 @@ export async function GET(req:Request) {
   if (id && !data.cases.length) return Response.json({error:"Case unavailable"},{headers,status:data.available?404:503});
   if (catalogue) return Response.json({
     available:data.available, scans:data.scans,replayed:data.replayed,
-    cases:data.cases.map(({id,doi,state})=>({id,doi,state}))
+    cases:data.cases.map(c=>({id:c.id,doi:c.doi,state:c.state}))
   },{headers});
   return Response.json(data,{headers});
 }

@@ -17,6 +17,7 @@ const tabs = {all:"Follow up",later:"Later papers",method:"Methods",changes:"Cha
 const kinds = {method:"Check an assumption",later:"Trace a citation",review:"Independent review",update:"New detector version"};
 const labels:Record<string,string> = {baseline:"Monitoring started",revision:"Claim revised",status:"Review status changed",decision:"Decision changed",assessment:"Assessment changed",activity:"Case activity changed",replay:"Calculation changed",method:"Method changed",detector:"Detector changed",passages:"Later papers changed",tasks:"Follow-up work changed"};
 
+const caseLink=(key:string)=>"/monitoring?case="+encodeURIComponent(key);
 export default async function Page({searchParams}:{searchParams:Promise<{case?:string;view?:string;q?:string;page?:string}>}) {
   const params=await searchParams;
   const id=params.case || "";
@@ -33,7 +34,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{case?:s
   const tasks=cases.flatMap(c=>c.tasks.map(task=>({c,task})));
   const matches = tasks.filter(({c,task})=>(!id || c.id===id) && (view==="all" || task.kind===view || view==="method" && task.kind==="update") &&
     (!term || [c.title,c.id,c.slug,c.doi,c.location,task.question,task.reason,task.related].join(" ").toLowerCase().includes(term)))
-    .sort((a,b)=>a.task.priority-b.task.priority || a.task.reports.length-b.task.reports.length || a.c.id.localeCompare(b.c.id));
+    .toSorted((a,b)=>a.task.priority-b.task.priority || a.task.reports.length-b.task.reports.length || a.c.id.localeCompare(b.c.id));
   const history=(await localLog || (id?null:log))?.events ?? [];
   const page=Math.min(Math.max(1,Math.ceil(matches.length/10)),Math.max(1,Math.floor(Number(params.page)||1)));
   function link(next:string, index=1) {
@@ -43,8 +44,8 @@ export default async function Page({searchParams}:{searchParams:Promise<{case?:s
     if (index>1) query.set("page",String(index));
     return "/monitoring?"+query;
   }
-  const caseLink=(key:string)=>"/monitoring?case="+encodeURIComponent(key);
-  const delays=cases.flatMap(c=>c.reviewDays===null?[]:[c.reviewDays]).sort((a,b)=>a-b);
+
+  const delays=cases.flatMap(c=>c.reviewDays===null?[]:[c.reviewDays]).toSorted((a,b)=>a-b);
   const checks=tasks.filter(t=>t.task.kind==="later");
   const reports=checks.flatMap(t=>t.task.reports);
   return <div className="monitor">

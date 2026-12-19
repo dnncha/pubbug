@@ -67,9 +67,9 @@ export type MonitorLog = {
 export function buildMonitoring(cases:UnifiedCase[], data:CommunitySnapshot|null, scans:{c:UnifiedCase;scan:Literature}[]|null) {
   const byId = new Map(scans?.map(r=>[r.c.caseId,r.scan]));
   const groups = buildSharedSourceIndex(cases);
-  const registry = DETECTOR_CALIBRATIONS.map(rule=>({
-    ...rule, uses:cases.filter(c=>c.proofStandard?.calibration.detectorId===rule.detectorId).map(c=>c.caseId)
-  }));
+  const registry = DETECTOR_CALIBRATIONS.map(rule=>Object.assign({},rule,{
+    uses:cases.filter(c=>c.proofStandard?.calibration.detectorId===rule.detectorId).map(c=>c.caseId)
+  })));
   const items = cases.map(c=>{
     const scan = byId.get(c.caseId);
     const detector = c.proofStandard?.calibration;
@@ -99,7 +99,7 @@ export function buildMonitoring(cases:UnifiedCase[], data:CommunitySnapshot|null
       const lesson = triggers.map(r=>lessons[r.caseId]).find(Boolean);
       schedule("method",lesson?0:3,lesson?.question || "Does this check apply to the way the authors collected and analysed the data?",
         "Another finding using "+label(method)+" changed. Check whether the same assumptions hold here.",
-        triggers.map(t=>t.caseId).sort().join(","),evidence,"",hash(triggers.map(t=>[t.caseId,t.claimRevisionHash,t.baseStatus,t.answer,lessons[t.caseId]?.version]).sort()));
+        triggers.map(t=>t.caseId).toSorted().join(","),evidence,"",hash(triggers.map(t=>[t.caseId,t.claimRevisionHash,t.baseStatus,t.answer,lessons[t.caseId]?.version]).toSorted()));
     }
     if (current && detector?.detectorVersion && current.version!==detector.detectorVersion && active)
       schedule("update",1,"Would the new version give the same result?","Detector changed from "+detector.detectorVersion+" to "+current.version,current.detectorId,evidence,"",current.version);
@@ -117,15 +117,15 @@ export function buildMonitoring(cases:UnifiedCase[], data:CommunitySnapshot|null
       if (use.kind==="depends" && !tasks.some(t=>t.kind==="later" && t.evidence===use.link))
         schedule("later",1,"Does the later conclusion change when you replace or remove the input?","A reader proposed this dependency. Check the original passage.","Record "+use.number,use.link);
     }
-    const first = independent.map(a=>a.entry.publishedAt??a.entry.created).filter((t):t is number=>Boolean(t)).sort((a,b)=>a-b)[0];
+    const first = independent.map(a=>a.entry.publishedAt??a.entry.created).filter((t):t is number=>Boolean(t)).toSorted((a,b)=>a-b)[0];
     const published = Date.parse(c.publishedAt||"");
     const sources = groups.sharedGroups.filter(g=>g.papers.some(p=>p.case_ids.includes(c.caseId))).map(g=>g.canonicalKey);
     return {
       id:c.caseId,slug:c.slug,doi:c.doi,path:c.canonicalPath,title:caseReading(c).title,location:c.location,evidence,
       state:{revision,status:c.status,decision:c.baseStatus,activity:hash(subscription(c).version),
-        assessment:hash(assessments.map(a=>[a.entry.number,a.outcome,a.entry.reviewLabel]).sort()),
-        method,detector:current?.version || "",replay:replayStatus,passages:scan?hash(later.map(e=>e.work).sort()):null,
-        tasks:hash(tasks.map(t=>t.key).sort())},
+        assessment:hash(assessments.map(a=>[a.entry.number,a.outcome,a.entry.reviewLabel]).toSorted()),
+        method,detector:current?.version || "",replay:replayStatus,passages:scan?hash(later.map(e=>e.work).toSorted()):null,
+        tasks:hash(tasks.map(t=>t.key).toSorted())},
       checked:scan?.checked??null,indexed:scan?.indexed??null,possible:scan?.candidates??null,partial:scan?.partial??null,updated:scan?.updated??null,
       reviewDays:first && first>=published ? Math.floor((first-published)/86400000) : null,
       tasks,sources,uses,peers:peers.map(p=>p.caseId),detector:detector?.detectorId || null,
@@ -135,6 +135,6 @@ export function buildMonitoring(cases:UnifiedCase[], data:CommunitySnapshot|null
   });
   return {schema:"pubbug.monitoring.v1",available:Boolean(data),scans:byId.size,
     replayed:items.filter(i=>["Difference reproduced","No difference detected","Inconclusive"].includes(i.state.replay)).length,
-    cases:items,registry,shared:groups.sharedGroups,controls:controls(),lessons:Object.entries(lessons).map(([id,l])=>({id,...l}))};
+    cases:items,registry,shared:groups.sharedGroups,controls:controls(),lessons:Object.entries(lessons).map(([id,l])=>Object.assign({id},l))};
 }
 export type Monitored = ReturnType<typeof buildMonitoring>["cases"][number];
