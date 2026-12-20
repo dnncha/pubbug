@@ -2,9 +2,19 @@
 
 import { rows } from "./rows";
 import { useEffect, useRef, useState } from "react";
-import { LockKeyhole, Files, ArrowRight, FileText } from "lucide-react";
+import {
+  LockKeyhole,
+  Upload,
+  ArrowRight,
+  FileText,
+  FolderOpen,
+  ArrowUpRight,
+  Download,
+  FilePlus2,
+} from "lucide-react";
 import { ZodError } from "zod";
 import {
+  assessment,
   blank,
   locate,
   fields,
@@ -14,24 +24,35 @@ import {
   challenge,
   report,
   restore,
-  roles,
   track,
   type Issue,
   type Version,
   type Source,
   type Brief,
 } from "@/lib/author-review";
+import { formattedReview, manuscriptTitle } from "@/lib/author-report";
 import { getByokMeta } from "@/lib/byok";
 import { inspect } from "../notebook/check";
-import { read, pair, send, accepted } from "./connection";
+import {
+  read,
+  pair,
+  send,
+  accepted,
+  approveCompanion,
+  activeCompanion,
+} from "./connection";
 import { example } from "./example";
+import { Recovery } from "./Recovery";
+import Summary from "./Summary";
+import Arithmetic from "./Arithmetic";
+import Progress from "./Progress";
 import Findings from "./Findings";
 import s from "./review.module.css";
 
-function download(name: string, text: string) {
+function download(name: string, text: string, mime = "text/plain") {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(
-    new Blob([text], { type: "text/plain;charset=utf-8" }),
+    new Blob([text], { type: mime + ";charset=utf-8" }),
   );
   a.download = name;
   a.click();
@@ -64,6 +85,9 @@ const empty = { name: "Pasted manuscript", text: "", coverage: "Plain text" };
 const meta = getByokMeta("openai");
 export default function AuthorReview() {
   const [history, save] = useState<Version[]>([]);
+  const [clearId, cleared] = useState(0);
+  const [copied, copy] = useState(false);
+  const pairingEpoch = useRef(0);
   const [index, select] = useState(-1);
   const v = history[index];
   const last = history.at(-1);
@@ -82,8 +106,19 @@ export default function AuthorReview() {
   const [error, warn] = useState("");
   const [checks, checked] = useState<ReturnType<typeof local>>();
   const controller = useRef<AbortController | null>(null);
-  const cache = useRef(new Map<string, string>());
+  const [cache, setCache] = useState(new Map<string, string>());
+  function session(value: string) {
+    pairingEpoch.current++;
+    connect(value);
+    try {
+      if (value) sessionStorage.setItem("pubbug-companion-session", value);
+      else sessionStorage.removeItem("pubbug-companion-session");
+    } catch {}
+  }
   const top = useRef<HTMLDivElement>(null);
+  const historyPicker = useRef<HTMLInputElement>(null);
+  const supplementPicker = useRef<HTMLInputElement>(null);
+  const [drag, dragging] = useState(false);
   const picker = useRef<HTMLInputElement>(null);
   const manuscript = files[0] ?? empty;
   const connected = consent && Boolean(api ? apiKey.trim() : token);
@@ -92,11 +127,21 @@ export default function AuthorReview() {
   const engine = api ? "OpenAI · " + model : "Companion · Codex";
   const ready = !!manuscript.text.trim() && size <= 160000;
   useEffect(() => {
+    const check = new AbortController();
+    const epoch = pairingEpoch.current;
     try {
       const saved = sessionStorage.getItem("pubbug-companion-session");
-      if (saved) queueMicrotask(() => connect(saved));
+      if (saved)
+        void activeCompanion(saved, check.signal).then((valid) => {
+          if (valid && !check.signal.aborted && epoch === pairingEpoch.current)
+            connect(saved);
+          return valid;
+        });
     } catch {}
-    return () => controller.current?.abort();
+    return () => {
+      check.abort();
+      controller.current?.abort();
+    };
   }, []);
   useEffect(() => {
     if (!history.length && !files.some((f) => f.text) && !busy) return;
@@ -107,9 +152,9 @@ export default function AuthorReview() {
     window.addEventListener("beforeunload", leave);
     return () => window.removeEventListener("beforeunload", leave);
   }, [history, files, busy]);
-  function reset() {
+  function reset(clear = true) {
     allow(false);
-    cache.current.clear();
+    if (clear) setCache(new Map());
     warn("");
   }
   function show(items: Version[], n: number) {
@@ -190,7 +235,24 @@ export default function AuthorReview() {
     return async (prompt: string) => {
       signal.throwIfAborted();
       if (!connected) throw Error("Allow sharing first.");
-      const text = await send(api, api ? apiKey : token, model, prompt, signal);
+      const text = await send(
+        api,
+        api ? apiKey : token,
+        model,
+        prompt,
+        signal,
+      ).catch(async (err: unknown) => {
+        if (
+          !api &&
+          !signal.aborted &&
+          !(await activeCompanion(token, signal))
+        ) {
+          session("");
+          allow(false);
+          confirmStudy(false);
+        }
+        throw err;
+      });
       signal.throwIfAborted();
       return text;
     };
@@ -225,14 +287,20 @@ export default function AuthorReview() {
             { ...packet, files: sources },
             previous,
             async (prompt) => {
-              const cached = cache.current.get(prompt);
+              const digest = await crypto.subtle.digest(
+                "SHA-256",
+                new TextEncoder().encode(engine + "\n" + prompt),
+              );
+              const id = Array.from(new Uint8Array(digest)).join(".");
+              const cached = cache.get(id);
               if (cached) return cached;
               const response = await reviewer(signal)(prompt);
               if (
                 !prompt.includes("Adjudicate the independent reports") &&
                 response.trim()
-              )
-                cache.current.set(prompt, response);
+              ) {
+                setCache((old) => new Map(old).set(id, response));
+              }
               return response;
             },
             progress,
@@ -243,8 +311,12 @@ export default function AuthorReview() {
           )
         : {
             letter: result.flags.length
-              ? result.flags.length + " local checks need a closer look."
-              : "No flags from the local checks.",
+              ? result.flags.length === 1
+                ? "1 local check needs a closer look."
+                : result.flags.length + " local checks need a closer look."
+              : result.matches.length
+                ? "No flags among the calculations that matched."
+                : "No calculations matched the local checks.",
             limitations:
               "Only the manuscript text was scanned. These checks cover selected numbers and phrases. They cannot establish that the study is sound. Review all matches below.",
             readings: [],
@@ -289,9 +361,11 @@ export default function AuthorReview() {
           item,
           text,
           reviewer(signal),
+          assessment(v).summary,
         );
         update(n, {
           ...item,
+          draftReply: "",
           state:
             reply.decision === "Withdraw"
               ? "Withdrawn by reviewer"
@@ -317,12 +391,20 @@ export default function AuthorReview() {
     target("");
     setKey("");
     setCode("");
-    connect("");
+    session("");
+    switchApi(false);
+    cleared((n) => n + 1);
     checked(undefined);
   }
+  const primaryFile = v?.files[0];
+  const title = primaryFile ? manuscriptTitle(primaryFile) : undefined;
+  const noChecks = !checks?.matches.length && !checks?.flags.length;
+  const onDevice = v?.engine === "On-device checks";
+  const evaluation = v ? assessment(v) : undefined;
+  const command = "npx -y https://pubbug.org/companion.tgz";
   const connection = (
     <div className={s.box}>
-      <h3>Choose who reads your files</h3>
+      <h3>Choose a connection</h3>
       <div className={s.actions}>
         {["Codex via Companion", "OpenAI API"].map((label, n) => (
           <button
@@ -331,7 +413,7 @@ export default function AuthorReview() {
             className={api === !!n ? "" : s.soft}
             onClick={() => {
               switchApi(!!n);
-              reset();
+              reset(false);
             }}
           >
             {label}
@@ -348,7 +430,7 @@ export default function AuthorReview() {
               value={apiKey}
               onChange={(e) => {
                 setKey(e.target.value);
-                reset();
+                reset(false);
               }}
             />
           </label>
@@ -358,7 +440,7 @@ export default function AuthorReview() {
               value={model}
               onChange={(e) => {
                 choose(e.target.value);
-                reset();
+                reset(false);
               }}
             >
               {meta.models.map((m) => (
@@ -375,8 +457,8 @@ export default function AuthorReview() {
           <button
             className={s.soft}
             onClick={() => {
-              connect("");
-              reset();
+              session("");
+              reset(false);
             }}
           >
             Pair again
@@ -385,37 +467,74 @@ export default function AuthorReview() {
       ) : (
         <>
           <p>
-            Open{" "}
-            <a href="/companion" target="_blank" rel="noreferrer">
-              PubBug Companion
-            </a>{" "}
-            and sign in to Codex. Copy the code from{" "}
-            <a href="http://127.0.0.1:3976" target="_blank" rel="noreferrer">
-              your local Companion
-            </a>
-            .
+            Use your signed-in Codex account on this computer. Approve the
+            connection in the Companion window. Your manuscript stays here until
+            you allow sharing.
           </p>
-          <div className={s.actions}>
-            <input
-              aria-label="Pairing code"
-              autoComplete="off"
-              placeholder="Six-digit code"
-              inputMode="numeric"
-              value={code}
-              onChange={(e) => setCode(e.target.value)}
-            />
-            <button
-              disabled={!/^\d{6}$/.test(code)}
-              onClick={() =>
-                run("Pairing", async () => {
-                  connect(await pair(code));
-                  setCode("");
-                })
-              }
-            >
-              Pair Companion
-            </button>
-          </div>
+          <button
+            onClick={() =>
+              run("Approve the connection in Companion", async (signal) => {
+                const value = await approveCompanion(signal);
+                signal.throwIfAborted();
+                session(value);
+                setCode("");
+              })
+            }
+          >
+            Connect to Companion
+          </button>
+          <details className={s.setup}>
+            <summary>First time here or can’t connect?</summary>
+            <p>
+              Start Companion in a terminal with Node 22.13 or later and Codex
+              signed in. Leave it running while you review.
+            </p>
+            <code>{command}</code>
+            <div className={s.actions}>
+              <button
+                className={s.soft}
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(command);
+                    copy(true);
+                  } catch {
+                    warn("Select the command above to copy it.");
+                  }
+                }}
+              >
+                {copied ? "Copied" : "Copy command"}
+              </button>
+              <a href="/companion" target="_blank" rel="noreferrer">
+                Setup guide
+              </a>
+            </div>
+            <p>
+              Then connect above or enter the six-digit code from the terminal.
+            </p>
+            <div className={s.actions}>
+              <input
+                aria-label="Pairing code"
+                autoComplete="off"
+                placeholder="Six-digit code"
+                inputMode="numeric"
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+              />
+              <button
+                disabled={!/^\d{6}$/.test(code)}
+                onClick={() =>
+                  run("Pairing", async (signal) => {
+                    const value = await pair(code);
+                    signal.throwIfAborted();
+                    session(value);
+                    setCode("");
+                  })
+                }
+              >
+                Pair Companion
+              </button>
+            </div>
+          </details>
         </>
       )}
       <p>
@@ -424,7 +543,7 @@ export default function AuthorReview() {
           : "Codex uses your connected account."}{" "}
         {v
           ? "One request per challenge."
-          : "One request to reconstruct the study, then seven independent readings and one editorial review."}{" "}
+          : "Eleven requests cover the study summary, six readings, reanalysis, a challenge, an assessment and follow-up questions."}{" "}
         Provider limits and retention policies apply. Remove personal data and
         secrets first.
       </p>
@@ -442,21 +561,42 @@ export default function AuthorReview() {
   return (
     <div ref={top} className={s.root}>
       <div className={s.row}>
-        <strong>
-          <LockKeyhole size={15} /> PubBug Review
-        </strong>
-        <small>Private · Nothing posted to PubBug</small>
+        <strong>PubBug Review</strong>
+        <span>
+          <LockKeyhole size={14} /> Private workspace
+        </span>
+        <Recovery
+          clearId={clearId}
+          disabled={!!busy}
+          data={{
+            history,
+            index,
+            files,
+            journal,
+            focus,
+            study,
+            prepared,
+            cached: Array.from(cache.entries()),
+          }}
+          load={(snapshot) => {
+            reset();
+            setCode("");
+            setKey("");
+            save(snapshot.history);
+            select(snapshot.index);
+            put(snapshot.files);
+            target(snapshot.journal);
+            ask(snapshot.focus);
+            describe(snapshot.study);
+            confirmStudy(false);
+            setCache(new Map(snapshot.cached));
+            const draft = snapshot.history[snapshot.index];
+            checked(draft ? local(draft.files) : undefined);
+          }}
+        />
       </div>
       {busy && (
-        <div role="status" className={s.notice}>
-          {busy}{" "}
-          <button
-            className={s.soft}
-            onClick={() => controller.current?.abort()}
-          >
-            Stop
-          </button>
-        </div>
+        <Progress label={busy} stop={() => controller.current?.abort()} />
       )}
       {error && (
         <div className={s.notice} role="alert">
@@ -469,213 +609,350 @@ export default function AuthorReview() {
       <fieldset disabled={!!busy}>
         {v && checks ? (
           <div>
-            <div className={s.actions}>
-              <label>
-                Review
-                <select
-                  value={index}
-                  onChange={(e) => show(history, +e.target.value)}
+            <div className={s.reportBar}>
+              <div>
+                {history.length > 1 ? (
+                  <select
+                    aria-label="Select a draft"
+                    value={index}
+                    onChange={(e) => show(history, +e.target.value)}
+                  >
+                    {rows(history, (h) => h.engine).map(
+                      ({ value: h, key }, n) => (
+                        <option key={key} value={n}>
+                          Draft {n + 1} · {h.files[0]?.name}
+                        </option>
+                      ),
+                    )}
+                  </select>
+                ) : (
+                  <span>Draft 1</span>
+                )}
+                <small>{v.engine}</small>
+              </div>
+              <div>
+                <button
+                  className={s.textButton}
+                  onClick={() =>
+                    download(
+                      "pubbug-review.html",
+                      formattedReview(
+                        v,
+                        history[index - 1]?.issues ?? [],
+                        index + 1,
+                      ),
+                      "text/html",
+                    )
+                  }
                 >
-                  {rows(history, (h) => h.engine).map(
-                    ({ value: h, key }, n) => (
-                      <option key={key} value={n}>
-                        Draft {n + 1} · {h.files[0]?.name}
-                      </option>
-                    ),
-                  )}
-                </select>
-              </label>
-              <small>{v.engine}</small>
+                  <FileText size={15} /> Download review
+                </button>
+                <button
+                  className={s.textButton}
+                  onClick={() =>
+                    download(
+                      "pubbug-review.json",
+                      JSON.stringify({ format: "pubbug.author.v1", history }),
+                    )
+                  }
+                >
+                  <Download size={15} /> Save private history
+                </button>
+              </div>
             </div>
-            <h1 className={s.letter}>{v.letter}</h1>
-            <p>{v.limitations}</p>
+            <h1 className={s.reportTitle} data-long={(title?.length ?? 0) > 90}>
+              {title}
+            </h1>
+            {!!evaluation?.updates.length && (
+              <section className={s.reassessment}>
+                <strong>After reassessment</strong>
+                <p>{evaluation.summary}</p>
+                {rows(evaluation.updates, (r) => r.title).map(
+                  ({ key, value: r }) => (
+                    <details key={key} open={evaluation.updates.length === 1}>
+                      <summary>
+                        {r.decision} · {r.title}
+                      </summary>
+                      <p>{r.answer}</p>
+                    </details>
+                  ),
+                )}
+              </section>
+            )}
+            {onDevice && noChecks ? (
+              <div className={s.coverage}>
+                <h2>No calculations matched the local checks</h2>
+                <p>
+                  The scan couldn’t verify any results. It looks for specific
+                  number formats and phrases. An AI review can compare your
+                  tables with the claims in the text.
+                </p>
+              </div>
+            ) : (
+              <>
+                {evaluation?.updates.length || v.letter.length > 330 ? (
+                  <details className={s.overview}>
+                    <summary>
+                      {evaluation?.updates.length
+                        ? "Original assessment before replies"
+                        : "Read the editor’s assessment"}
+                    </summary>
+                    <p>{v.letter}</p>
+                  </details>
+                ) : (
+                  <p className={s.lead}>{v.letter}</p>
+                )}
+                {v.issues.length > 0 && (
+                  <div className={s.breakdown}>
+                    {["Conclusion", "Analysis", "Clarity"].map((kind) => {
+                      const count = (evaluation?.current ?? v.issues).filter(
+                        (i) => i.priority === kind,
+                      ).length;
+                      return (
+                        count > 0 && (
+                          <span key={kind}>
+                            <b>{count}</b>{" "}
+                            {kind === "Conclusion"
+                              ? "Conclusion"
+                              : kind === "Analysis"
+                                ? "Analysis"
+                                : "Clarity"}
+                          </span>
+                        )
+                      );
+                    })}
+                  </div>
+                )}
+              </>
+            )}
+            <details className={s.overview}>
+              <summary>What this review could verify</summary>
+              <p>{v.limitations}</p>
+            </details>
+            {onDevice && index === history.length - 1 && (
+              <button
+                onClick={() => {
+                  nextDraft();
+                  requestAnimationFrame(() =>
+                    document.getElementById("ai-setup")?.scrollIntoView(),
+                  );
+                }}
+              >
+                Continue to AI review <ArrowRight size={16} />
+              </button>
+            )}
+            <Arithmetic v={v} />
+            {!!v.questions?.length && (
+              <details className={s.changes}>
+                <summary>
+                  <span>Prepare for peer review</span>
+                  <span>{v.questions.length} questions</span>
+                </summary>
+                <p>
+                  These are additional questions a reviewer might ask. They are
+                  separate from the findings.
+                </p>
+                {rows(v.questions, (q) => q.question).map(
+                  ({ key, value: q }) => (
+                    <details key={key}>
+                      <summary>{q.question}</summary>
+                      <p>{q.why}</p>
+                      <blockquote>
+                        <small>{locate(v.files, q.evidence)?.where}</small>
+                        {q.evidence.quote}
+                      </blockquote>
+                      <strong>What to prepare</strong>
+                      <p>{q.prepare}</p>
+                    </details>
+                  ),
+                )}
+              </details>
+            )}
             {!!v.comparisons.length && (
-              <section className={s.box}>
-                <h2>Since draft {index}</h2>
+              <details key={"changes-" + index} className={s.changes}>
+                <summary>
+                  <span>Since draft {index}</span>
+                  <span>
+                    {
+                      v.comparisons.filter((c) => c.status === "Resolved")
+                        .length
+                    }{" "}
+                    of {v.comparisons.length} resolved
+                  </span>
+                </summary>
                 {v.comparisons.map((c) => (
-                  <p key={c.index}>
-                    <b>
-                      {history[index - 1]?.issues[c.index]?.title} · {c.status}
-                    </b>
-                    <br />
-                    {c.reason}
+                  <details key={c.index}>
+                    <summary>
+                      <span>{c.status}</span>
+                      {history[index - 1]?.issues[c.index]?.title}
+                    </summary>
+                    <p>{c.reason}</p>
                     {c.evidence && (
                       <small>
                         {locate(v.files, c.evidence)?.where} · “
                         {c.evidence.quote}”
                       </small>
                     )}
-                  </p>
+                  </details>
                 ))}
-              </section>
+              </details>
             )}
             <Findings
               key={index}
               v={v}
               connected={connected}
+              connection={connection}
               update={update}
               rebut={rebut}
             />
-            <details className={s.box}>
-              <summary>
-                Local checks · {checks.flags.length} flags,{" "}
-                {checks.matches.length} matches
-              </summary>
-              <p>{checks.coverage} Confirm each assumption before revising.</p>
-              {rows(
-                [...checks.flags, ...checks.matches],
-                (f) => f.where + f.label,
-              ).map(({ value: f, key }, n) => (
-                <p key={key}>
-                  <b>
-                    {n < checks.flags.length ? "Check" : "Match"} · {f.where} ·{" "}
-                    {f.label}
-                  </b>
-                  <br />
-                  {f.quote}
-                  <br />
-                  {f.reason} {f.advice}
+            <div className={s.resources}>
+              <h2>Review record</h2>
+              <details className={s.box}>
+                <summary>
+                  Local checks · {checks.flags.length} flags,{" "}
+                  {checks.matches.length} matches
+                </summary>
+                <p>
+                  {checks.coverage}{" "}
+                  {noChecks
+                    ? "No calculations matched. This does not confirm the numbers."
+                    : "Confirm each assumption before revising."}
                 </p>
-              ))}
-            </details>
-            <details className={s.box}>
-              <summary>
-                Study, source files and independent readings (
-                {v.readings.length})
-              </summary>
-              <p>
-                {v.journal} {v.focus}
-              </p>
-              {Object.entries(v.study).map(
-                ([k, t]) =>
-                  t && (
-                    <p key={k}>
-                      <b>{fields[k as keyof Brief]}</b>
-                      <br />
-                      {t}
-                    </p>
-                  ),
-              )}
-              {rows(v.files, (f) => f.name).map(({ value: f, key }) => (
-                <details key={key}>
-                  <summary>
-                    {f.name} · {f.coverage}
-                  </summary>
-                  <pre>{f.text}</pre>
-                </details>
-              ))}
-              {v.readings.map((r) => (
-                <details key={r.role}>
-                  <summary>{r.role} · preliminary notes</summary>
-                  <p>{r.report}</p>
-                </details>
-              ))}
-            </details>
-            <details className={s.box} open={connected}>
-              <summary>Connect a reviewer for challenges</summary>
-              {connection}
-            </details>
-            <h2>Take the review back to your team</h2>
-            <div className={s.actions}>
-              <button
-                onClick={() =>
-                  download(
-                    "review.txt",
-                    report(v, history[index - 1]?.issues || []) +
-                      "\n\nLocal checks\n" +
-                      [...checks.flags, ...checks.matches]
-                        .map((f) =>
-                          [f.where, f.quote, f.reason, f.advice].join(" · "),
+                {rows(
+                  [...checks.flags, ...checks.matches],
+                  (f) => f.where + f.label,
+                ).map(({ value: f, key }, n) => (
+                  <p key={key}>
+                    <b>
+                      {n < checks.flags.length ? "Check" : "Match"} · {f.where}{" "}
+                      · {f.label}
+                    </b>
+                    <br />
+                    {f.quote}
+                    <br />
+                    {f.reason} {f.advice}
+                  </p>
+                ))}
+              </details>
+              <details className={s.box}>
+                <summary>
+                  Study, files and preliminary AI readings ({v.readings.length})
+                </summary>
+                <p>
+                  {v.journal} {v.focus}
+                </p>
+                {Object.entries(v.study).map(
+                  ([k, t]) =>
+                    t && (
+                      <p key={k}>
+                        <b>{fields[k as keyof Brief]}</b>
+                        <br />
+                        {t}
+                      </p>
+                    ),
+                )}
+                {rows(v.files, (f) => f.name).map(({ value: f, key }) => (
+                  <details key={key}>
+                    <summary>
+                      {f.name} · {f.coverage}
+                    </summary>
+                    <pre>{f.text}</pre>
+                  </details>
+                ))}
+                {v.readings.map((r) => (
+                  <details key={r.role}>
+                    <summary>{r.role} · preliminary notes</summary>
+                    <p>{r.report}</p>
+                  </details>
+                ))}
+              </details>
+              <h2>Downloads</h2>
+              <div className={s.actions}>
+                <button
+                  onClick={() =>
+                    download(
+                      "review.txt",
+                      report(v, history[index - 1]?.issues || []) +
+                        (onDevice
+                          ? "\n\nLocal checks\n" +
+                            [...checks.flags, ...checks.matches]
+                              .map((f) =>
+                                [f.where, f.quote, f.reason, f.advice].join(
+                                  " · ",
+                                ),
+                              )
+                              .join("\n")
+                          : ""),
+                    )
+                  }
+                >
+                  Plain text report
+                </button>
+                <button
+                  className={s.soft}
+                  onClick={() => download("manuscript.txt", edited(v))}
+                >
+                  Revised text
+                </button>
+                <button
+                  className={s.soft}
+                  onClick={() =>
+                    download(
+                      "tasks.txt",
+                      (evaluation?.current ?? v.issues)
+                        .filter((i) => i.state !== "Addressed by author")
+                        .map((i) =>
+                          [
+                            i.owner || "Unassigned",
+                            i.state,
+                            i.title,
+                            i.replies.at(-1)?.answer ?? i.action,
+                          ].join(" · "),
                         )
-                        .join("\n"),
-                  )
-                }
-              >
-                Download report
-              </button>
-              <button
-                className={s.soft}
-                onClick={() => download("manuscript.txt", edited(v))}
-              >
-                Revised text
-              </button>
-              <button
-                className={s.soft}
-                onClick={() =>
-                  download(
-                    "tasks.txt",
-                    v.issues
-                      .map((i) =>
-                        [
-                          i.owner || "Unassigned",
-                          i.state,
-                          i.title,
-                          i.action,
-                        ].join(" · "),
-                      )
-                      .join("\n\n"),
-                  )
-                }
-              >
-                Coauthor tasks
-              </button>
-              <button
-                className={s.soft}
-                onClick={() =>
-                  download(
-                    "pubbug-review.json",
-                    JSON.stringify({ format: "pubbug.author.v1", history }),
-                  )
-                }
-              >
-                Save private history
-              </button>
+                        .join("\n\n"),
+                    )
+                  }
+                >
+                  Coauthor tasks
+                </button>
+              </div>
             </div>
             <small>
-              Keep downloads private. History includes all extracted text and
-              replies in plain text. Revised text excludes formatting and
-              figures.
+              Open the downloaded review in a browser to print it or save a PDF.
+              It includes manuscript excerpts. Private history also contains the
+              extracted text, preliminary notes, drafts and replies. Revised
+              text excludes formatting and figures.
             </small>
             <div className={s.actions}>
               <button onClick={nextDraft}>
                 Start draft {history.length + 1} from latest review{" "}
                 <ArrowRight size={16} />
               </button>
-              <button className={s.soft} onClick={abandon}>
+              <button className={s.textButton} onClick={abandon}>
                 Clear review
               </button>
             </div>
           </div>
         ) : (
           <>
-            <h1>
-              {last
-                ? "What changed in draft " + (history.length + 1) + "?"
-                : "What might a reviewer question?"}
-            </h1>
-            <p className={s.intro}>
-              {last
-                ? "Uploading replaces all files. If you edit the text instead, check the existing supplements before comparing drafts."
-                : "Bring your manuscript and the evidence behind it. Check the numbers here, then ask independent AI readers to test your main conclusion."}
-            </p>
             <div
-              className={s.drop}
-              onDragOver={(e) => e.preventDefault()}
+              className={s.start}
+              data-ready={!!manuscript.text}
+              data-drag={drag}
+              onDragOver={(e) => {
+                e.preventDefault();
+                dragging(true);
+              }}
+              onDragLeave={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null))
+                  dragging(false);
+              }}
               onDrop={(e) => {
                 e.preventDefault();
+                dragging(false);
                 if (!busy) void load(e.dataTransfer.files);
               }}
             >
-              <Files size={32} />
-              <h2>
-                {manuscript.text
-                  ? manuscript.name
-                  : "Drop your manuscript here"}
-              </h2>
-              <p>
-                PDF, Word, LaTeX or text first. Add the protocol, tables, code,
-                references or journal guidance alongside it.
-              </p>
               <input
                 hidden
                 ref={picker}
@@ -688,16 +965,86 @@ export default function AuthorReview() {
                   e.target.value = "";
                 }}
               />
-              <button onClick={() => picker.current?.click()}>
-                {manuscript.text ? "Replace all files" : "Choose files"}
-              </button>
-              {!manuscript.text && !last && (
-                <button className={s.soft} onClick={() => show([example], 0)}>
-                  Explore a sample review
-                </button>
+
+              {!manuscript.text && !last ? (
+                <div className={s.hero}>
+                  <div>
+                    <h1>Review your manuscript.</h1>
+                    <p>
+                      Check the numbers on your device or ask AI to test your
+                      conclusions against the evidence before you submit.
+                    </p>
+                    <div className={s.actions}>
+                      <button onClick={() => picker.current?.click()}>
+                        <Upload size={17} /> Choose files
+                      </button>
+                      <button
+                        className={s.textButton}
+                        onClick={() => {
+                          const input = document.getElementById("manuscript");
+                          if (
+                            input?.parentElement instanceof HTMLDetailsElement
+                          ) {
+                            input.parentElement.open = true;
+                            input.focus();
+                          }
+                        }}
+                      >
+                        Paste text
+                      </button>
+                    </div>
+                    <small>
+                      Drop a PDF, Word, LaTeX or text file here. If you include
+                      supporting files, put the manuscript first.
+                    </small>
+                  </div>
+                  <button
+                    aria-label="Explore a sample review"
+                    className={s.preview}
+                    onClick={() => show([example], 0)}
+                  >
+                    <span className={s.samplePaper}>
+                      <span>Abstract · Fictional study</span>
+                      <span>
+                        Tutoring <mark>increased the proportion of pupils</mark>{" "}
+                        reaching the reading target by 14 percentage points.
+                      </span>
+                      <span className={s.annotation}>
+                        <b>Who took the final test?</b>All 20 missing scores
+                        came from the tutoring group.
+                      </span>
+                    </span>
+                    <span>
+                      Explore a sample review <ArrowUpRight size={17} />
+                    </span>
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <h1>
+                    {last
+                      ? "Review draft " + (history.length + 1)
+                      : "Your manuscript"}
+                  </h1>
+                  <div className={s.fileRow}>
+                    <FileText size={22} />
+                    <strong>{manuscript.name}</strong>
+                    <button
+                      className={s.textButton}
+                      onClick={() => picker.current?.click()}
+                    >
+                      Replace all files
+                    </button>
+                  </div>
+                </>
+              )}
+              {drag && (
+                <div className={s.overlay}>
+                  Drop your manuscript and supporting files
+                </div>
               )}
             </div>
-            <details className={s.box} open={!!last && !prepared}>
+            <details className={s.paste} open={!!last && !prepared}>
               <summary>
                 <FileText size={15} />{" "}
                 {manuscript.text
@@ -706,6 +1053,7 @@ export default function AuthorReview() {
               </summary>
               <textarea
                 aria-label="Manuscript text"
+                id="manuscript"
                 rows={9}
                 value={manuscript.text}
                 onChange={(e) =>
@@ -722,6 +1070,21 @@ export default function AuthorReview() {
             </details>
             {manuscript.text && (
               <>
+                {!prepared && (
+                  <Summary
+                    append={(text) =>
+                      replace([
+                        ...files,
+                        {
+                          text,
+                          name: "Local data summary",
+                          coverage:
+                            "Author-selected aggregates only. Original rows withheld.",
+                        },
+                      ])
+                    }
+                  />
+                )}
                 <small>
                   {manuscript.coverage} · {size.toLocaleString()} / 160,000
                   characters across all files
@@ -744,18 +1107,24 @@ export default function AuthorReview() {
                     </details>
                   ),
                 )}
-                <label>
-                  Add supporting files
-                  <input
-                    type="file"
-                    multiple
-                    accept={accepted}
-                    onChange={(e) => {
-                      void load(e.target.files, true);
-                      e.target.value = "";
-                    }}
-                  />
-                </label>
+                <button
+                  className={s.textButton}
+                  onClick={() => supplementPicker.current?.click()}
+                >
+                  <FilePlus2 size={16} /> Add supporting files
+                </button>
+                <input
+                  hidden
+                  ref={supplementPicker}
+                  aria-label="Add supporting files"
+                  type="file"
+                  multiple
+                  accept={accepted}
+                  onChange={(e) => {
+                    void load(e.target.files, true);
+                    e.target.value = "";
+                  }}
+                />
                 <p>
                   <small>
                     Preview the extracted text. Images are excluded. Scripts are
@@ -763,44 +1132,79 @@ export default function AuthorReview() {
                     checks use only supplied material.
                   </small>
                 </p>
-                <div className={s.actions}>
-                  <button onClick={() => review(false)} disabled={!ready}>
-                    Check numbers and wording on this device
-                  </button>
-                </div>
-                <h2>Request a full AI review</h2>
-                <label>
-                  Target journal (optional)
-                  <input
-                    value={journal}
-                    onChange={(e) => target(e.target.value)}
-                  />
-                </label>
-                <label>
-                  What are you most worried a reviewer will challenge?
-                  (optional)
-                  <textarea
-                    value={focus}
-                    rows={2}
-                    onChange={(e) => ask(e.target.value)}
-                  />
-                </label>
-                {connection}
+                {size > 160000 && (
+                  <p role="alert">
+                    Remove {(size - 160000).toLocaleString()} characters to fit
+                    this review.
+                  </p>
+                )}
+                {!prepared && (
+                  <>
+                    <div className={s.local}>
+                      <button
+                        className={s.soft}
+                        onClick={() => review(false)}
+                        disabled={!ready}
+                      >
+                        Check numbers and wording on this device
+                      </button>
+                    </div>
+                    <h2 id="ai-setup">Ask for an AI review</h2>
+                    {!!cache.size && (
+                      <p>
+                        {cache.size} completed readings saved. Reconnect and
+                        confirm your study to reuse unchanged readings.
+                      </p>
+                    )}
+                    <label>
+                      Target journal (optional)
+                      <input
+                        value={journal}
+                        onChange={(e) => target(e.target.value)}
+                      />
+                    </label>
+                    <label>
+                      What are you most worried a reviewer will challenge?
+                      (optional)
+                      <textarea
+                        value={focus}
+                        rows={2}
+                        onChange={(e) => ask(e.target.value)}
+                      />
+                    </label>
+                    {connection}
+                  </>
+                )}
                 {!prepared ? (
-                  <button
-                    disabled={!ready || !connected}
-                    onClick={() =>
-                      run("Reconstructing your study", async (signal) => {
-                        describe(await reconstruct(files, reviewer(signal)));
-                        confirmStudy(true);
-                      })
-                    }
-                  >
-                    Send files for a study summary
-                  </button>
+                  <div className={s.actions}>
+                    {study.question && (
+                      <button
+                        disabled={!connected || !ready}
+                        onClick={() => confirmStudy(true)}
+                      >
+                        Continue with saved summary
+                      </button>
+                    )}
+                    <button
+                      disabled={!ready || !connected}
+                      onClick={() =>
+                        run("Reconstructing your study", async (signal) => {
+                          describe(await reconstruct(files, reviewer(signal)));
+                          confirmStudy(true);
+                          requestAnimationFrame(() =>
+                            document
+                              .getElementById("summary")
+                              ?.scrollIntoView(),
+                          );
+                        })
+                      }
+                    >
+                      Send files for a study summary
+                    </button>
+                  </div>
                 ) : (
                   <>
-                    <h2>Did we understand your study?</h2>
+                    <h2 id="summary">Did we understand your study?</h2>
                     <p>
                       Correct any misunderstandings before the reviewers start.
                     </p>
@@ -816,7 +1220,16 @@ export default function AuthorReview() {
                         />
                       </label>
                     ))}
-                    <p>{Object.keys(roles).join(" · ")}</p>
+                    <p>
+                      Ten more requests will check the paper and prepare
+                      follow-up questions using {engine}. Allow a few minutes.
+                    </p>
+                    <button
+                      className={s.textButton}
+                      onClick={() => confirmStudy(false)}
+                    >
+                      Change setup
+                    </button>
                     <button
                       disabled={!connected || !ready}
                       onClick={() => review(true)}
@@ -837,9 +1250,17 @@ export default function AuthorReview() {
                 </button>
               ) : (
                 !manuscript.text && (
-                  <label className={s.restore}>
-                    Resume from a private history file
+                  <>
+                    <button
+                      className={s.textButton}
+                      onClick={() => historyPicker.current?.click()}
+                    >
+                      <FolderOpen size={17} /> Resume a saved review
+                    </button>{" "}
                     <input
+                      hidden
+                      ref={historyPicker}
+                      aria-label="Resume from a private history file"
                       type="file"
                       accept=".json"
                       onChange={(e) => {
@@ -853,7 +1274,7 @@ export default function AuthorReview() {
                           });
                       }}
                     />
-                  </label>
+                  </>
                 )
               )}
               {!!manuscript.text && (
@@ -863,9 +1284,8 @@ export default function AuthorReview() {
               )}
             </div>
             <small>
-              Files stay in this tab until you choose to send them. Download
-              your history before closing. For a single calculation, use the{" "}
-              <a href="/notebook">private notebook</a>.
+              Files stay on this device until you approve sharing. For a single
+              calculation, use the <a href="/notebook">private notebook</a>.
             </small>
           </>
         )}
