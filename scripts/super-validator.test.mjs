@@ -148,3 +148,19 @@ test("Super Validator API routes validate payloads and expose MCP tools/prompts"
   assert.ok(mcpJson.tools.some((t) => t.name === "screen_collaborator"));
   assert.ok(mcpJson.prompts.some((p) => p.name === "super_validate"));
 });
+
+test("deep review shares the source prefix and keeps evidence across the pass boundary", () => {
+  const input = {
+    mode: "draft",
+    title: "Test",
+    deterministicSummary: "Limits",
+    sourceText: "A".repeat(21997) + "3 of 8 (75%)" + "B".repeat(21000),
+  };
+  const first = buildSuperValidatorPass1Prompt(input);
+  const second = buildSuperValidatorChallengePrompt(input, "Recalculate");
+  assert.ok(first.includes(input.sourceText.slice(0, 42000)));
+  assert.ok(second.startsWith(first.slice(0, first.indexOf("AAA") + 22000)));
+  assert.match(second, /Only the opening 22000/);
+  assert.match(second, /Private draft/);
+  assert.doesNotMatch(second, /75%/);
+});
