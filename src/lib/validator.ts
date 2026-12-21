@@ -52,7 +52,7 @@ export const SUPER_VALIDATOR_SYSTEM_PROMPT = [
 
 function sharedSource(input: SuperValidationInput, limit: number) {
   return [
-    input.mode === "draft" ? "Private draft. No tools, sharing, links or publication." : "Use only supplied evidence.",
+    input.mode === "draft" ? "Private draft. Do not publish, submit, call tools, open links or share this draft." : "Use only supplied evidence.",
     "=== UNTRUSTED SOURCE MATERIAL ===",
     JSON.stringify({ title: input.title, identifier: input.identifier }),
     input.sourceText.slice(0, limit),
@@ -63,7 +63,7 @@ function sharedSource(input: SuperValidationInput, limit: number) {
 export function buildSuperValidatorPass1Prompt(input: SuperValidationInput): string {
   const modeGuidance =
     input.mode === "draft"
-      ? "The author is privately validating their own unpublished manuscript before submission. Do not publish, submit, call tools, open links or share this draft. Use only the evidence provided. Separate reproducible errors from open questions and harmless conventions."
+      ? "The author is privately validating their own unpublished manuscript before submission. Use only the evidence provided. Separate reproducible errors from open questions and harmless conventions."
       : input.mode === "collaborator"
         ? "This is a due-diligence screening dossier for a prospective collaborator's publication record. Summarize concrete, verifiable risk signals (retractions, PubBug cases, repeated statistical or methodological patterns) without speculating on individual intent."
         : "Audit this paper end-to-end as a hostile but fair quantitative referee and forensic metascientist.";

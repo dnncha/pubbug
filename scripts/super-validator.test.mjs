@@ -6,6 +6,7 @@ const { NextRequest } = require("next/server");
 const { runLogicChecks } = require("../src/lib/forensics/logic-checks.ts");
 const { parseCollaboratorQuery } = require("../src/lib/forensics/collaborator.ts");
 const {
+  buildSinglePromptForExternalAgent,
   buildSuperValidatorChallengePrompt,
   buildSuperValidatorPass1Prompt,
   formatSuperValidationMarkdown,
@@ -164,3 +165,10 @@ test("deep review shares the source prefix and keeps evidence across the pass bo
   assert.match(second, /Private draft/);
   assert.doesNotMatch(second, /75%/);
 });
+
+for (const build of [buildSuperValidatorPass1Prompt, buildSuperValidatorChallengePrompt, buildSinglePromptForExternalAgent]) {
+  test(`${build.name} protects drafts before showing the source`, () => {
+    const prompt = build({ mode: "draft", title: "Draft", sourceText: "PRIVATE-TWO-PASS", deterministicSummary: "" }, "Review");
+    assert.match(prompt, /Do not publish, submit, call tools, open links or share this draft\.[\s\S]*PRIVATE-TWO-PASS/);
+  });
+}
