@@ -41,27 +41,70 @@ export default async function Page({ searchParams }: {
   const cases = unifiedCases(snapshot);
   const picks = ["BSN-P-18D730A1", "PB-001", "BSN-P-3F1D3400", "BSN-P-8DE30EA2", "PB-004", "PB-003", "PB-007"];
   const rank = (id: string) => picks.includes(id) ? picks.indexOf(id) : picks.length;
-  function sharing(c: (typeof cases)[number]) {
+  const findings = cases.map((c) => {
+    const { title: readingTitle, lead: readingLead } = caseReading(c);
     const { context, caution, inactive, impactWithdrawn } = scopeOfFinding(c);
+    const change = revisionLabel(c);
+    const jLabel = journalLabel(c);
+    const authorReply = hasAuthorReply(c, snapshot);
+    const retired = inactive || impactWithdrawn;
+    const title = retired ? caution : readingTitle;
+    const lead = retired ? "" : readingLead;
+    const invitation = retired
+      ? caution
+      : [change || jLabel, readingTitle, context?.limit || caution]
+          .filter(Boolean)
+          .join(" · ");
+    const film = filmFor(c);
+    const trace = traceFor(c);
+    const standing = reviewStanding(c, snapshot);
+    const walkthrough =
+      !film &&
+      Boolean(
+        findingVisual(c) ||
+          (trace && !["withdrawn", "overturned", "retracted"].includes(c.baseStatus)),
+      );
     return {
-      boundary: context?.limit,
-      change: revisionLabel(c),
-      authorReply: hasAuthorReply(c, snapshot),
-      ...(inactive || impactWithdrawn ? { title: caution, lead: "" } : {}),
-      invitation: inactive || impactWithdrawn ? caution : [revisionLabel(c) || journalLabel(c), caseReading(c).title, context?.limit || caution].filter(Boolean).join(" · "),
+      title,
+      lead,
+      ...(context?.limit ? { boundary: context.limit } : {}),
+      ...(change ? { change } : {}),
+      ...(authorReply ? { authorReply: true } : {}),
+      ...(invitation && invitation !== title ? { invitation } : {}),
+      ...(standing ? { standing } : {}),
+      ...(walkthrough ? { walkthrough: true } : {}),
+      ...(film ? { film: film.slug, caption: film.caption, aspect: film.aspect } : {}),
+      ...(c.proof ? { assumption: c.assumption ?? "", proof: c.proof } : {}),
+      ...subscription(c),
+      paper: c.paperTitle,
+      year: c.year,
+      status:
+        !snapshot && c.status === "open"
+          ? "Review unavailable"
+          : jLabel || STATUS_LABELS[c.status],
+      caseId: c.caseId,
+      ...(c.claimRevisionHash ? { hash: c.claimRevisionHash } : {}),
+      community: c.origin === "community",
+      id: c.pbId || c.caseId,
+      ...(c.response ? { response: c.response } : {}),
+      ...(c.revisionNote ? { revision: c.revisionNote } : {}),
+      eligible: ["open", "reproduced", "disputed"].includes(c.status) && !c.corrected,
+      impact: impactTarget(c),
+      open: c.status === "open" && !c.corrected,
+      slug: c.slug,
+      reviews: c.reproductions,
+      challenges: c.challenges,
+      comments: c.commentCount,
+      target: trace ? "#replay" : c.proof ? "#calculation" : "#repeat",
+      source: c.source,
+      location: c.location,
+      question: c.question,
     };
+  }).toSorted((a, b) => rank(a.film ? a.caseId : a.id) - rank(b.film ? b.caseId : b.id) || b.year - a.year);
+  const rows = paperDirectory(cases, snapshot, observationCatalog().papers);
+  for (const row of rows) {
+    row.caseIds = [...new Set(row.caseIds.filter(Boolean))];
   }
-  const findings = cases.map(c => ({
-    ...caseReading(c), ...sharing(c), standing: reviewStanding(c,snapshot), walkthrough: !filmFor(c) && Boolean(findingVisual(c) || (traceFor(c) && !["withdrawn","overturned","retracted"].includes(c.baseStatus))), film: filmFor(c)?.slug, caption: filmFor(c)?.caption, aspect:filmFor(c)?.aspect, assumption: c.proof ? c.assumption : "", ...subscription(c), paper: c.paperTitle,
-    year: c.year, status: !snapshot && c.status === "open" ? "Review unavailable" : journalLabel(c) || STATUS_LABELS[c.status],
-    caseId: c.caseId, hash: c.claimRevisionHash, community: c.origin==="community",
-    id: c.pbId || c.caseId, response: c.response, revision: c.revisionNote,
-    eligible: ["open","reproduced","disputed"].includes(c.status) && !c.corrected, impact:impactTarget(c),
-    open: c.status === "open" && !c.corrected, proof: c.proof, slug: c.slug,
-    reviews: c.reproductions, challenges: c.challenges, comments: c.commentCount,
-    target: traceFor(c) ? "#replay" : c.proof ? "#calculation" : "#repeat",
-    source: c.source, location: c.location, question: c.question,
-  })).toSorted((a,b) => rank(a.film ? a.caseId : a.id) - rank(b.film ? b.caseId : b.id) || b.year - a.year);
   const weekly = leads.find(item => item.slug === scheduled(currentWeek()));
-  return <PaperDirectory checkClaim={params.claim==="1"} browsePapers={params.papers==="1"} coverage={<Coverage published={cases.length} corrected={cases.filter(c=>c.baseStatus==="corrected").length} retracted={cases.filter(c=>c.baseStatus==="retracted").length}/>} weekly={weekly ? {slug:weekly.slug, question:weekly.question} : null} following={params.following==="1"} findings={findings} rows={paperDirectory(cases, snapshot, observationCatalog().papers)} live={Boolean(snapshot)} initial={filters.get("q") || ""} />;
+  return <PaperDirectory checkClaim={params.claim==="1"} browsePapers={params.papers==="1"} coverage={<Coverage published={cases.length} corrected={cases.filter(c=>c.baseStatus==="corrected").length} retracted={cases.filter(c=>c.baseStatus==="retracted").length}/>} weekly={weekly ? {slug:weekly.slug, question:weekly.question} : null} following={params.following==="1"} findings={findings} rows={rows} live={Boolean(snapshot)} initial={filters.get("q") || ""} />;
 }

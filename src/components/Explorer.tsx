@@ -1,6 +1,6 @@
 "use client";
 import { reviewLine } from "@/lib/domain/result-check";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { FollowOptions, followingKey, QuickFollowButton, syncFollowingUnread, useList } from "./Following";
 import { openedEvent, readOpened } from "./Discovery";
 import { count as recordCount } from "@/lib/participation";
@@ -206,12 +206,157 @@ function statusDotClass(status: CaseStatus) {
   return "tracker-dot dot-open";
 }
 
+const PAGE_SIZE = 24;
+
+export type ExplorerInitialFilters = {
+  q?: string | undefined;
+  journal?: string | undefined;
+  status?: string | undefined;
+  impact?: string | undefined;
+  group?: string | undefined;
+  preset?: string | undefined;
+  sort?: string | undefined;
+  kind?: string | undefined;
+  method?: string | undefined;
+  review?: string | undefined;
+};
+
+const VALID_GROUPS = new Set<string>([
+  "executable_math",
+  "data_workbook",
+  "figure_image",
+  "methods_text",
+  "stats",
+  "diagnostic",
+  "counts",
+  "ci",
+  "comments",
+]);
+
+const VALID_SORTS = new Set<string>([
+  "impact",
+  "unread",
+  "citations",
+  "velocity",
+  "newest",
+  "year",
+  "verified",
+  "open",
+]);
+
+const VALID_IMPACTS = new Set<string>(["high", "major", "bounded", "core"]);
+
+function resolveInitialFilters(initial?: ExplorerInitialFilters) {
+  const rawGroup = initial?.group ?? "";
+  const group: GroupKey = VALID_GROUPS.has(rawGroup)
+    ? (rawGroup as GroupKey)
+    : "all";
+  const isComments = group === "comments";
+  const rawPreset = initial?.preset ?? "";
+  const preset: TriagePresetId =
+    !isComments && VALID_PRESETS.has(rawPreset)
+      ? (rawPreset as TriagePresetId)
+      : "all";
+  const rawSort = initial?.sort ?? "";
+  const sortBy: SortMode = VALID_SORTS.has(rawSort)
+    ? (rawSort as SortMode)
+    : "impact";
+  const rawImpact = initial?.impact ?? "";
+  const impactFilter: ImpactFilter =
+    !isComments && VALID_IMPACTS.has(rawImpact)
+      ? (rawImpact as ImpactFilter)
+      : "all";
+  const query = initial?.q ?? "";
+  const journalFilter = initial?.journal ?? "";
+  const rawKind = initial?.kind ?? "";
+  const kind: "all" | EpistemicClass =
+    !isComments && rawKind && Object.hasOwn(EPISTEMIC_LABELS, rawKind)
+      ? (rawKind as EpistemicClass)
+      : "all";
+  const rawMethod = initial?.method ?? "";
+  const method =
+    !isComments && rawMethod && Object.hasOwn(methods, rawMethod)
+      ? rawMethod
+      : "";
+  const rawReview = initial?.review ?? "";
+  const review =
+    !isComments && rawReview && Object.hasOwn(reviewLabels, rawReview)
+      ? rawReview
+      : "";
+  const rawStatus = initial?.status ?? "";
+  const mappedStatus =
+    rawStatus === "verified"
+      ? "reproduced"
+      : rawStatus === "challenged"
+        ? "disputed"
+        : rawStatus;
+  const statusFilter: StatusFilter =
+    !isComments &&
+    (mappedStatus === "unresolved" ||
+      (mappedStatus && Object.hasOwn(STATUS_LABELS, mappedStatus)))
+      ? (mappedStatus as StatusFilter)
+      : "all";
+  const expanded = Boolean(
+    initial &&
+      (initial.review ||
+        initial.method ||
+        initial.kind ||
+        initial.status ||
+        initial.impact ||
+        initial.journal ||
+        initial.sort ||
+        initial.preset),
+  );
+  return {
+    group,
+    preset,
+    sortBy,
+    impactFilter,
+    query,
+    journalFilter,
+    kind,
+    method,
+    review,
+    statusFilter,
+    expanded,
+  };
+}
+
+function paginationPages(
+  current: number,
+  total: number,
+): Array<number | string> {
+  if (total <= 12) {
+    return Array.from({ length: total }, (_, idx) => idx + 1);
+  }
+  const pages = new Set<number>([1, total]);
+  for (
+    let pageNum = Math.max(1, current - 2);
+    pageNum <= Math.min(total, current + 2);
+    pageNum++
+  ) {
+    pages.add(pageNum);
+  }
+  const sorted = [...pages].toSorted((a, b) => a - b);
+  const out: Array<number | string> = [];
+  for (const pageNum of sorted) {
+    const prev = out.at(-1);
+    if (typeof prev === "number" && pageNum - prev > 1) out.push(`gap-${prev}`);
+    out.push(pageNum);
+  }
+  return out;
+}
+
 export function Explorer({
   cases: allCases,
   comments,
+  initialPage = 1,
+  initialFilters,
 }: {
   cases: ExplorerCase[];
   comments: ExplorerComment[];
+  initialPage?: number;
+  initialFilters?: ExplorerInitialFilters;
 }) {
   const following = useList();
   const [followingUnread, setFollowingUnread] = useState(0);
@@ -240,118 +385,34 @@ export function Explorer({
       window.removeEventListener(openedEvent, sync);
     };
   }, [openedTargets]);
+  const init = resolveInitialFilters(initialFilters);
   const [copy,setCopy] = useState({key:"",message:""});
-  const [expanded, setExpanded] = useState(false);
-  const [ready, setReady] = useState(false);
-  const [kind, setKind] = useState<"all" | EpistemicClass>("all");
-  const [method,setMethod] = useState("");
-  const [review,setReview] = useState("");
+  const [expanded, setExpanded] = useState(init.expanded);
+  const [kind, setKind] = useState<"all" | EpistemicClass>(init.kind);
+  const [method,setMethod] = useState(init.method);
+  const [review,setReview] = useState(init.review);
   const available = useMemo(()=>Object.entries(methods).flatMap(([key,[label]])=>{
     const count = allCases.filter(c=>c.proofMethod===key).length;
     return count ? [{key,label,count}] : [];
   }).toSorted((a,b)=>a.label.localeCompare(b.label)),[allCases]);
-  const [query, set] = useState("");
-  const [group, setGroup] = useState<GroupKey>("all");
-  const [preset, setPreset] = useState<TriagePresetId>("all");
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
-  const [impactFilter, setImpactFilter] = useState<ImpactFilter>("all");
-  const [journalFilter, setJournalFilter] = useState("");
-  const [sortBy, setSortBy] = useState<SortMode>("impact");
+  const [query, set] = useState(init.query);
+  const [group, setGroup] = useState<GroupKey>(init.group);
+  const [preset, setPreset] = useState<TriagePresetId>(init.preset);
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>(init.statusFilter);
+  const [impactFilter, setImpactFilter] = useState<ImpactFilter>(init.impactFilter);
+  const [journalFilter, setJournalFilter] = useState(init.journalFilter);
+  const [sortBy, setSortBy] = useState<SortMode>(init.sortBy);
   const searchKey = JSON.stringify([method,review,kind,group,preset,impactFilter,journalFilter,sortBy,statusFilter,query]);
-  const [page,setPage] = useState({key:"",limit:24});
-  const limit = page.key === searchKey ? page.limit : 24;
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      const params = new URLSearchParams(window.location.search);
-      const qParam = params.get("q");
-      const jParam = params.get("journal");
-      const sParam = params.get("status");
-      const impactParam = params.get("impact");
-      const category = params.get("group");
-      const presetParam = params.get("preset");
-      const sort = params.get("sort");
-      if (
-        category &&
-        [
-          "executable_math",
-          "data_workbook",
-          "figure_image",
-          "methods_text",
-          "stats",
-          "diagnostic",
-          "counts",
-          "ci",
-          "comments",
-        ].includes(category)
-      ) {
-        setGroup(category as GroupKey);
-      }
-      if (presetParam && VALID_PRESETS.has(presetParam)) {
-        setPreset(presetParam as TriagePresetId);
-      }
-      if (
-        sort === "impact" ||
-        sort === "unread" ||
-        sort === "citations" ||
-        sort === "velocity" ||
-        sort === "newest" ||
-        sort === "year" ||
-        sort === "verified" ||
-        sort === "open"
-      ) {
-        setSortBy(sort);
-      }
-      if (
-        impactParam === "high" ||
-        impactParam === "major" ||
-        impactParam === "bounded" ||
-        impactParam === "core"
-      ) {
-        setImpactFilter(impactParam);
-      }
-      if (qParam) set(qParam);
-      if (jParam) setJournalFilter(jParam);
-      const kindParam = params.get("kind");
-      if (category !== "comments") {
-        const check = params.get("method");
-        const record = params.get("review");
-        if (check && Object.hasOwn(methods,check)) setMethod(check);
-        if (record && Object.hasOwn(reviewLabels,record)) setReview(record);
-        if (kindParam && Object.hasOwn(EPISTEMIC_LABELS, kindParam)) setKind(kindParam as EpistemicClass);
-        const status = sParam === "verified" ? "reproduced" : sParam === "challenged" ? "disputed" : sParam;
-        if (status === "unresolved" || (status && Object.hasOwn(STATUS_LABELS, status))) setStatusFilter(status as CaseStatus);
-      } else {
-        setPreset("all");
-        setImpactFilter("all");
-      }
-      setExpanded(["review", "method", "kind", "status", "impact", "journal", "sort", "preset"].some(key => params.has(key)));
-      setReady(true);
-    }, 0);
-    return () => clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    if (!ready) return;
-    const url = new URL(location.href);
-    const filters = {
-      method, review,
-      kind: kind === "all" ? "" : kind,
-      group: group === "all" ? "" : group,
-      preset: preset === "all" ? "" : preset,
-      impact: impactFilter === "all" ? "" : impactFilter,
-      journal: journalFilter,
-      status: statusFilter === "all" ? "" : statusFilter,
-      sort: sortBy === "impact" ? "" : sortBy,
-    };
-    for (const [key, value] of Object.entries(filters)) {
-      if (value) url.searchParams.set(key, value);
-      else url.searchParams.delete(key);
-    }
-    if (query) url.searchParams.set("q", query);
-    else url.searchParams.delete("q");
-    if (location.href !== url.href) history.replaceState(history.state, "", url);
-  }, [ready, method, review, kind, group, preset, impactFilter, journalFilter, sortBy, statusFilter, query]);
+  const safeInitialPage =
+    Number.isFinite(initialPage) && initialPage >= 1
+      ? Math.floor(initialPage)
+      : 1;
+  const [pageState, setPageState] = useState(() => ({
+    key: searchKey,
+    page: safeInitialPage,
+    limit: PAGE_SIZE,
+  }));
+  const mounted = useRef(false);
 
   const journals = useMemo(() => {
     const setJ = new Set<string>();
@@ -477,9 +538,75 @@ export function Explorer({
       group !== "all" ||
       preset !== "all",
   );
-  const visibleCases =
-    matchingCases.slice(0, limit);
   const totalMatches = matchingCases.length + matchingComments.length;
+  const totalPages = Math.max(1, Math.ceil(totalMatches / PAGE_SIZE));
+  const activePage =
+    pageState.key === searchKey
+      ? Math.min(totalPages, Math.max(1, pageState.page))
+      : 1;
+  const activeLimit =
+    pageState.key === searchKey ? pageState.limit : PAGE_SIZE;
+  const startIndex = (activePage - 1) * PAGE_SIZE;
+  const endIndex = startIndex + activeLimit;
+  const visibleCases = matchingCases.slice(startIndex, endIndex);
+  const visibleComments = matchingComments.slice(startIndex, endIndex);
+
+  useEffect(() => {
+    if (!mounted.current) {
+      mounted.current = true;
+      return;
+    }
+    const url = new URL(location.href);
+    const filters = {
+      method,
+      review,
+      kind: kind === "all" ? "" : kind,
+      group: group === "all" ? "" : group,
+      preset: preset === "all" ? "" : preset,
+      impact: impactFilter === "all" ? "" : impactFilter,
+      journal: journalFilter,
+      status: statusFilter === "all" ? "" : statusFilter,
+      sort: sortBy === "impact" ? "" : sortBy,
+      page: activePage > 1 ? String(activePage) : "",
+    };
+    for (const [key, value] of Object.entries(filters)) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    if (query) url.searchParams.set("q", query);
+    else url.searchParams.delete("q");
+    if (location.href !== url.href) history.replaceState(history.state, "", url);
+  }, [
+    method,
+    review,
+    kind,
+    group,
+    preset,
+    impactFilter,
+    journalFilter,
+    sortBy,
+    statusFilter,
+    query,
+    activePage,
+  ]);
+
+  function pageHref(targetPage: number) {
+    const params = new URLSearchParams();
+    if (method) params.set("method", method);
+    if (review) params.set("review", review);
+    if (kind !== "all") params.set("kind", kind);
+    if (group !== "all") params.set("group", group);
+    if (preset !== "all") params.set("preset", preset);
+    if (impactFilter !== "all") params.set("impact", impactFilter);
+    if (journalFilter) params.set("journal", journalFilter);
+    if (statusFilter !== "all") params.set("status", statusFilter);
+    if (sortBy !== "impact") params.set("sort", sortBy);
+    if (query) params.set("q", query);
+    if (targetPage > 1) params.set("page", String(targetPage));
+    const qs = params.toString();
+    return qs ? `/cases?${qs}` : "/cases";
+  }
+
   const journalKey = journalFilter ? "Journal · " + journalFilter : "";
   const journalFollowed = Boolean(journalKey && following.list[journalKey]);
 
@@ -570,8 +697,12 @@ export function Explorer({
               <div className="tracker-summary" role="status">
                 <span>
                   {group === "comments"
-                    ? `${Math.min(limit,totalMatches)} of ${totalMatches} discussion posts`
-                    : `${visibleCases.length} of ${matchingCases.length} ${matchingCases.length === 1 ? "case" : "cases"}`}
+                    ? startIndex > 0 && visibleComments.length > 0
+                      ? `${startIndex + 1}–${startIndex + visibleComments.length} of ${totalMatches} discussion posts`
+                      : `${visibleComments.length} of ${totalMatches} discussion posts`
+                    : startIndex > 0 && visibleCases.length > 0
+                      ? `${startIndex + 1}–${startIndex + visibleCases.length} of ${matchingCases.length} ${matchingCases.length === 1 ? "case" : "cases"}`
+                      : `${visibleCases.length} of ${matchingCases.length} ${matchingCases.length === 1 ? "case" : "cases"}`}
                 </span>
                 {hasFilters && (
                   <button
@@ -588,6 +719,7 @@ export function Explorer({
                       setReview("");
                       setStatusFilter("all");
                       setJournalFilter("");
+                      setPageState({ key: "", page: 1, limit: PAGE_SIZE });
                     }}
                   >
                     Clear filters
@@ -869,7 +1001,7 @@ export function Explorer({
               );
             })}
 
-            {matchingComments.slice(0,limit).map(
+            {visibleComments.map(
               ({ number, comment, handle, created, score }) => {
                 const isAuthor =
                   comment.kind === "author-response" || comment.authorDeclared;
@@ -950,16 +1082,131 @@ export function Explorer({
             )}
           </div>
 
-          {totalMatches > limit && (
+          {endIndex < totalMatches && (
             <div className="tracker-more">
               <button
                 type="button"
                 className="run"
-                onClick={() => setPage({key:searchKey,limit:limit+24})}
+                onClick={() =>
+                  setPageState({
+                    key: searchKey,
+                    page: activePage,
+                    limit: activeLimit + PAGE_SIZE,
+                  })
+                }
               >
-                Show {Math.min(24,totalMatches-limit)} more {group==="comments" ? "posts" : "findings"}
+                Show {Math.min(PAGE_SIZE, totalMatches - endIndex)} more{" "}
+                {group === "comments" ? "posts" : "findings"}
               </button>
             </div>
+          )}
+          {totalPages > 1 && (
+            <nav
+              aria-label="Case pages"
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "6px",
+                padding: "12px 16px",
+                borderTop: "1px solid var(--line)",
+                maxWidth: "100%",
+                boxSizing: "border-box",
+              }}
+            >
+              {activePage > 1 && (
+                <a
+                  href={pageHref(activePage - 1)}
+                  rel="prev"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    minHeight: "34px",
+                    padding: "4px 10px",
+                    borderRadius: "6px",
+                    border: "1px solid var(--line)",
+                    background: "var(--surface)",
+                    color: "var(--ink)",
+                    fontSize: "13px",
+                    fontWeight: 500,
+                    textDecoration: "none",
+                  }}
+                >
+                  ← Previous
+                </a>
+              )}
+              {paginationPages(activePage, totalPages).map((entry) =>
+                typeof entry === "string" ? (
+                  <span
+                    key={entry}
+                    aria-hidden="true"
+                    style={{
+                      padding: "4px 6px",
+                      color: "var(--dim)",
+                      fontSize: "13px",
+                    }}
+                  >
+                    …
+                  </span>
+                ) : (
+                  <a
+                    key={entry}
+                    href={pageHref(entry)}
+                    aria-current={entry === activePage ? "page" : undefined}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      minWidth: "34px",
+                      minHeight: "34px",
+                      padding: "4px 10px",
+                      borderRadius: "6px",
+                      border:
+                        entry === activePage
+                          ? "1px solid var(--action)"
+                          : "1px solid var(--line)",
+                      background:
+                        entry === activePage
+                          ? "var(--action)"
+                          : "var(--surface)",
+                      color:
+                        entry === activePage
+                          ? "var(--action-ink)"
+                          : "var(--ink)",
+                      fontSize: "13px",
+                      fontWeight: entry === activePage ? 600 : 500,
+                      textDecoration: "none",
+                    }}
+                  >
+                    {entry}
+                  </a>
+                ),
+              )}
+              {activePage < totalPages && (
+                <a
+                  href={pageHref(activePage + 1)}
+                  rel="next"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    minHeight: "34px",
+                    padding: "4px 10px",
+                    borderRadius: "6px",
+                    border: "1px solid var(--line)",
+                    background: "var(--surface)",
+                    color: "var(--ink)",
+                    fontSize: "13px",
+                    fontWeight: 500,
+                    textDecoration: "none",
+                  }}
+                >
+                  Next →
+                </a>
+              )}
+            </nav>
           )}
         </div>
 
