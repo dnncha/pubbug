@@ -6,6 +6,7 @@ import { HomeChecker } from "./HomeChecker";
 import { TitleLookup } from "./TitleLookup";
 import { publicSource } from "@/lib/domain/audit-desk";
 import { Following, Investigation } from "./Investigation";
+import type { FindingObservation } from "@/lib/domain/finding-types";
 import { Findings, type Finding } from "./Findings";
 import { AssessmentsExplorer } from "./AssessmentsExplorer";
 import type { AssessmentItem } from "@/lib/domain/assessments";
@@ -25,9 +26,10 @@ const AuthorReview = dynamic(() => import("@/app/author-review/AuthorReview"), {
   loading: () => <p role="status">Opening your private manuscript checker…</p>,
 });
 
+const EMPTY_OBSERVATIONS: FindingObservation[] = [];
 const EMPTY_ASSESSMENTS: AssessmentItem[] = [];
 
-export function PaperDirectory({ checkClaim, browsePapers, coverage, weekly, following, findings, assessments = EMPTY_ASSESSMENTS, rows, initial, live }: { checkClaim:boolean; browsePapers:boolean; coverage:React.ReactNode; weekly:{slug:string;question:string}|null; following:boolean; findings: Finding[]; assessments?: AssessmentItem[]; rows: PaperRow[]; initial: string; live: boolean }) {
+export function PaperDirectory({ checkClaim, browsePapers, coverage, weekly, following, findings, observations = EMPTY_OBSERVATIONS, assessments = EMPTY_ASSESSMENTS, rows, initial, live }: { checkClaim:boolean; browsePapers:boolean; coverage:React.ReactNode; weekly:{slug:string;question:string}|null; following:boolean; findings: Finding[]; observations?: FindingObservation[]; assessments?: AssessmentItem[]; rows: PaperRow[]; initial: string; live: boolean }) {
   const [start, launch] = useState<Start>();
   const [audit,show] = useState(checkClaim);
   const [query, setQuery] = useState(initial);
@@ -182,7 +184,7 @@ export function PaperDirectory({ checkClaim, browsePapers, coverage, weekly, fol
         </section>
       </div>}
       {!searching ? following ? <Following items={findings} live={live}/> : <>
-        <Findings weekly={weekly} items={findings} live={live}/>
+        <Findings weekly={weekly} items={findings} observations={observations} live={live}/>
         {coverage}
         <Investigation items={findings} live={live}/>
       </> : <section id="papers" tabIndex={-1} aria-label="Paper records">
