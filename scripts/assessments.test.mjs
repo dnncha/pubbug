@@ -29,11 +29,12 @@ const sampleEntries = [
       location: "Table 3",
       excerpt: "Elasticity -0.0520, ECI -0.0817, contribution -0.0042",
       assumption: "Product should be positive +0.0042.",
+      agent: "codex",
       proof: {
         method: "product",
-        values: [-0.052, -0.0817],
-        reported: -0.0042,
-        decimals: 4,
+        inputs: [-0.052, -0.0817],
+        reported: "-0.0042",
+        operator: "=",
       },
       meta: {
         paperTitle: "Socioeconomic Inequality in Knowledge About HIV",
@@ -108,11 +109,12 @@ const sampleEntries = [
       location: "Table 3",
       excerpt: "PR = 2/6 (64%)",
       assumption: "2/6 = 33.3%, not 64%.",
+      agent: "codex",
       proof: {
         method: "percent",
-        values: [2, 6],
-        reported: 64,
-        decimals: 1,
+        inputs: [2, 6],
+        reported: "64.0",
+        operator: "=",
       },
       meta: {
         paperTitle: "177Lu-DOTATATE response outcomes",
