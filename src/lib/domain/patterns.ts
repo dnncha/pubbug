@@ -701,7 +701,7 @@ export function buildPatternsReport(
         .map(([awardId, dois]) => ({
           awardId,
           workCount: dois.size,
-          dois: [...dois].sort(),
+          dois: [...dois].toSorted(),
         }))
         .toSorted((a, b) => b.workCount - a.workCount || a.awardId.localeCompare(b.awardId));
       return {

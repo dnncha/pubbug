@@ -501,7 +501,7 @@ export default async function Page({ params }: Props) {
             {graphContext && graphContext.authorships.length > 0 ? (
               <p>
                 {graphContext.authorships.map((a, idx) => (
-                  <span key={a.researcher.id + "-" + idx}>
+                  <span key={`${a.researcher.id}-${a.position}-${a.researcher.name}`}>
                     {idx > 0 && ", "}
                     <a href={"/patterns?tab=researcher&researcher=" + encodeURIComponent(a.researcher.orcid || a.researcher.id)}>
                       {a.researcher.name}

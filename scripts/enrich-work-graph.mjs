@@ -40,7 +40,7 @@ function collectDois() {
     const rows = JSON.parse(fs.readFileSync(full, "utf8"));
     for (const row of rows) add(row.doi);
   }
-  return [...dois].sort();
+  return [...dois].toSorted();
 }
 
 async function fetchJson(url, retries = 2) {
@@ -101,7 +101,7 @@ async function fetchOpenAlexWorks(dois) {
 
 async function fetchOpenAlexEntities(endpoint, ids, select) {
   const map = new Map();
-  const unique = [...new Set(ids.filter(Boolean))].sort();
+  const unique = [...new Set(ids.filter(Boolean))].toSorted();
   for (let i = 0; i < unique.length; i += 40) {
     const chunk = unique.slice(i, i + 40);
     const filter = "openalex:" + chunk.join("|");
@@ -177,6 +177,12 @@ function pickPublisher(rawSource, crPublisher) {
   return crPublisher || null;
 }
 
+function sortRecord(obj) {
+  return Object.fromEntries(
+    Object.entries(obj).toSorted(([a], [b]) => a.localeCompare(b)),
+  );
+}
+
 async function main() {
   const dois = collectDois();
   console.log(`Enriching ${dois.length} unique DOIs from OpenAlex + Crossref...`);
@@ -241,7 +247,7 @@ async function main() {
     if (ror && !cur.ror) cur.ror = ror;
     if (crossrefId && !cur.crossrefId) cur.crossrefId = crossrefId;
     if (countryCode && !cur.countryCode) cur.countryCode = countryCode;
-    if (typeof worksCount === "number" && cur.worksCount == null) cur.worksCount = worksCount;
+    if (typeof worksCount === "number" && cur.worksCount === null) cur.worksCount = worksCount;
     funders[key] = cur;
     funderByName.set(norm, key);
     if (cur.crossrefId) funderByCrossref.set(cur.crossrefId.toLowerCase(), key);
@@ -438,9 +444,6 @@ async function main() {
       updates: cr?.updates || [],
     };
   }
-
-  const sortRecord = (obj) =>
-    Object.fromEntries(Object.entries(obj).sort(([a], [b]) => a.localeCompare(b)));
 
   const payload = {
     schema: "pubbug.work-graph.v1",

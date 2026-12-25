@@ -205,7 +205,7 @@ export function workContextForDoi(
         .map((i) => i.countryCode)
         .filter((c): c is string => Boolean(c)),
     ),
-  ].sort();
+  ].toSorted();
 
   return {
     work,

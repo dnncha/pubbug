@@ -13,14 +13,14 @@ type TabId = "modes" | "fields" | "venues" | "funders" | "software" | "researche
 
 type Props = {
   report: PatternsReport;
-  initialTab?: string;
-  initialMode?: string;
-  initialField?: string;
-  initialPublisher?: string;
-  initialVenue?: string;
-  initialFunder?: string;
-  initialResearcher?: string;
-  initialResearcherResults?: ResearcherContext[];
+  initialTab?: string | undefined;
+  initialMode?: string | undefined;
+  initialField?: string | undefined;
+  initialPublisher?: string | undefined;
+  initialVenue?: string | undefined;
+  initialFunder?: string | undefined;
+  initialResearcher?: string | undefined;
+  initialResearcherResults?: ResearcherContext[] | undefined;
 };
 
 const TABS: ReadonlyArray<{ id: TabId; label: string }> = [
@@ -44,7 +44,7 @@ function remLabel(bucket: RemediationBucket): { text: string; className: string 
 }
 
 function fmtCompact(n: number | null): string {
-  if (n == null) return "—";
+  if (n === null) return "—";
   if (n >= 1_000_000) return (n / 1_000_000).toFixed(1) + "M";
   if (n >= 1_000) return Math.round(n / 1_000) + "k";
   return n.toLocaleString("en");
@@ -424,10 +424,11 @@ export function PatternsExplorer({
               <tbody>
                 {matrixFields.map((f) => (
                   <tr key={f.fieldId}>
-                    <td>
+                    <th scope="row">
                       <button
                         type="button"
                         className="matrix-field-btn"
+                        aria-label={`Filter by ${f.name}`}
                         onClick={() => {
                           clearFilters();
                           setFilterField(f.fieldId);
@@ -436,7 +437,7 @@ export function PatternsExplorer({
                         <span>{f.name}</span>
                         <span className="matrix-domain">{f.domain}</span>
                       </button>
-                    </td>
+                    </th>
                     <td>
                       <strong>{f.recordCount}</strong>
                     </td>
@@ -449,6 +450,7 @@ export function PatternsExplorer({
                               type="button"
                               className="matrix-cell-btn"
                               style={{ background: cellTint(count, matrixMax) }}
+                              aria-label={`${f.name}, ${m.meta.label}: ${count}`}
                               title={`${f.name} · ${m.meta.label}: ${count}`}
                               onClick={() => {
                                 clearFilters();
@@ -588,7 +590,7 @@ export function PatternsExplorer({
                   </div>
                   <div className="entity-meta">
                     {v.publisher && <span>{v.publisher}</span>}
-                    {v.totalPublishedWorks != null && (
+                    {v.totalPublishedWorks !== null && (
                       <span>{fmtCompact(v.totalPublishedWorks)} total indexed works</span>
                     )}
                     {v.issn && <span>ISSN {v.issn}</span>}
@@ -671,7 +673,7 @@ export function PatternsExplorer({
                 </div>
                 <div className="entity-meta">
                   {f.countryCode && <span>{f.countryCode}</span>}
-                  {f.totalFundedWorks != null && (
+                  {f.totalFundedWorks !== null && (
                     <span>{fmtCompact(f.totalFundedWorks)} funded works in OpenAlex</span>
                   )}
                   {f.distinctAwards > 0 && (
@@ -879,7 +881,7 @@ export function PatternsExplorer({
                     )}
                     {r.journal && <span>{r.journal}</span>}
                     {r.year > 0 && <span>{r.year}</span>}
-                    {r.citations != null && r.citations > 0 && (
+                    {r.citations !== null && r.citations > 0 && (
                       <span>{r.citations.toLocaleString("en")} citations</span>
                     )}
                   </div>
