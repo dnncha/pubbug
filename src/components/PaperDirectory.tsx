@@ -25,7 +25,9 @@ const AuthorReview = dynamic(() => import("@/app/author-review/AuthorReview"), {
   loading: () => <p role="status">Opening your private manuscript checker…</p>,
 });
 
-export function PaperDirectory({ checkClaim, browsePapers, coverage, weekly, following, findings, assessments = [], rows, initial, live }: { checkClaim:boolean; browsePapers:boolean; coverage:React.ReactNode; weekly:{slug:string;question:string}|null; following:boolean; findings: Finding[]; assessments?: AssessmentItem[]; rows: PaperRow[]; initial: string; live: boolean }) {
+const EMPTY_ASSESSMENTS: AssessmentItem[] = [];
+
+export function PaperDirectory({ checkClaim, browsePapers, coverage, weekly, following, findings, assessments = EMPTY_ASSESSMENTS, rows, initial, live }: { checkClaim:boolean; browsePapers:boolean; coverage:React.ReactNode; weekly:{slug:string;question:string}|null; following:boolean; findings: Finding[]; assessments?: AssessmentItem[]; rows: PaperRow[]; initial: string; live: boolean }) {
   const [start, launch] = useState<Start>();
   const [audit,show] = useState(checkClaim);
   const [query, setQuery] = useState(initial);
