@@ -9401,6 +9401,13 @@ button.idea-tag.active {
   .footer-col {gap:3px}
 }
 
+@media (min-width: 761px) and (max-width: 920px) {
+  header nav { gap: 2px }
+  nav > a:not(.brand):not(.cta) { padding: 7px 6px }
+  nav .nav-more summary { padding: 7px 6px }
+  nav .cta { padding-inline: 10px }
+}
+
 @media (min-width: 390px) and (max-width: 760px) {
   nav > a.nav-main[href="/map"]:not(.cta) { display:inline-flex; padding-inline:4px }
 }
