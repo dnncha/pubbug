@@ -497,7 +497,7 @@ export default async function Page({ params }: Props) {
             Read original <ExternalLink size={13} aria-hidden="true"/>
           </a>
           <details>
-            <summary>Authors, funders and paper IDs</summary>
+            <summary>Authors and paper IDs</summary>
             {graphContext && graphContext.authorships.length > 0 ? (
               <p>
                 {graphContext.authorships.map((a, idx) => (
