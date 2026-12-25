@@ -7,6 +7,8 @@ import { TitleLookup } from "./TitleLookup";
 import { publicSource } from "@/lib/domain/audit-desk";
 import { Following, Investigation } from "./Investigation";
 import { Findings, type Finding } from "./Findings";
+import { AssessmentsExplorer } from "./AssessmentsExplorer";
+import type { AssessmentItem } from "@/lib/domain/assessments";
 import { count } from "@/lib/participation";
 import { useEffect, useRef, useState } from "react";
 import { Search, X, ChevronRight, ArrowLeft } from "lucide-react";
@@ -23,7 +25,7 @@ const AuthorReview = dynamic(() => import("@/app/author-review/AuthorReview"), {
   loading: () => <p role="status">Opening your private manuscript checker…</p>,
 });
 
-export function PaperDirectory({ checkClaim, browsePapers, coverage, weekly, following, findings, rows, initial, live }: { checkClaim:boolean; browsePapers:boolean; coverage:React.ReactNode; weekly:{slug:string;question:string}|null; following:boolean; findings: Finding[]; rows: PaperRow[]; initial: string; live: boolean }) {
+export function PaperDirectory({ checkClaim, browsePapers, coverage, weekly, following, findings, assessments = [], rows, initial, live }: { checkClaim:boolean; browsePapers:boolean; coverage:React.ReactNode; weekly:{slug:string;question:string}|null; following:boolean; findings: Finding[]; assessments?: AssessmentItem[]; rows: PaperRow[]; initial: string; live: boolean }) {
   const [start, launch] = useState<Start>();
   const [audit,show] = useState(checkClaim);
   const [query, setQuery] = useState(initial);
@@ -146,6 +148,7 @@ export function PaperDirectory({ checkClaim, browsePapers, coverage, weekly, fol
           <button className={styles.searchAction} type="submit">{action}</button>
         </form>
         {!searching && !following && <div className={styles.tools}>
+          <a href="#evidence-assessments">Evidence assessments{assessments.length > 0 ? ` (${assessments.length})` : ""}</a>
           <a href="/observations">Statistical observations</a>
           <button type="button" onClick={()=>review(draft || "")}>{draft !== null ? "Resume review" : "Check a claim"}</button>
           <button type="button" onClick={browseResults}>All papers</button>
@@ -162,6 +165,9 @@ export function PaperDirectory({ checkClaim, browsePapers, coverage, weekly, fol
           </details>
         </div>}
       </section>
+      {!following && !searching && (
+        <AssessmentsExplorer items={assessments} mode="home" live={live} />
+      )}
       {!following && <div hidden={searching}>
         <section className={styles.author} aria-labelledby="draft-check">
           <h2 id="draft-check">Check a results section</h2>
