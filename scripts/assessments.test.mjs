@@ -181,8 +181,11 @@ test("filterAssessments searches, filters by tag/topic/journal/year, and sorts d
   const byNumber = filterAssessments(items, { ...DEFAULT_ASSESSMENT_QUERY, q: "#515" });
   assert.deepEqual(byNumber.map((i) => i.number), [515]);
 
-  const byTag = filterAssessments(items, { ...DEFAULT_ASSESSMENT_QUERY, tag: "Multiplication" });
-  assert.deepEqual(byTag.map((i) => i.number), [512]);
+  const byTag = filterAssessments(items, { ...DEFAULT_ASSESSMENT_QUERY, tag: "Percentage" });
+  assert.deepEqual(byTag.map((i) => i.number), [530]);
+
+  const bySharedTag = filterAssessments(items, { ...DEFAULT_ASSESSMENT_QUERY, tag: "Multiplication" });
+  assert.deepEqual(bySharedTag.map((i) => i.number), [512, 359]);
 
   const byTopicAndYear = filterAssessments(items, {
     ...DEFAULT_ASSESSMENT_QUERY,
