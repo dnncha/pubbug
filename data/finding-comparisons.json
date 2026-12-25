@@ -792,7 +792,7 @@
     "note": "Combined events give an exact p-value near 0.001, yet deaths ran higher on colchicine. Survival claims need a separate timing analysis."
   },
   "BSN-P-2680D016": {
-    "revision": "59c6ce58242786bf94512b3ba58376cc832ff93455a21a7b5058f12c6096f133",
+    "revision": "881486c385227bb254c81ec5a5d1a903170eaf4ea28ab2f1950605b77ec16117",
     "leftLabel": "Control start and omega-3",
     "left": "22 of 25 labs match",
     "rightLabel": "One-month survival counts",
