@@ -66,7 +66,7 @@ test("failure mode copy and sampling caveat pass neutral evidence-language check
 });
 
 test("classifyFailureModes separates orthogonal modes on curated examples", () => {
-  const protox = STATIC_CASES.find((c) => c.slug === "banerjee-2024-protox-3-0");
+  const protox = STATIC_CASES.find((c) => c.pbId === "PB-010" || c.caseId === "BSN-P-B9643B96");
   assert.ok(protox);
   const protoxModes = classifyFailureModes({
     slug: protox.slug,
@@ -84,7 +84,7 @@ test("classifyFailureModes separates orthogonal modes on curated examples", () =
   assert.ok(protoxModes.includes("impossible-metric-bound"));
   assert.ok(protoxModes.includes("ml-evaluation-or-leakage"));
 
-  const tyg = STATIC_CASES.find((c) => c.slug === "simental-mendia-2008-tyg-index");
+  const tyg = STATIC_CASES.find((c) => c.pbId === "PB-017" || c.caseId === "BSN-P-FFA42054");
   assert.ok(tyg);
   const tygModes = classifyFailureModes({
     slug: tyg.slug,

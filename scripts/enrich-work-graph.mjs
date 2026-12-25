@@ -211,7 +211,7 @@ async function main() {
     fetchOpenAlexEntities(
       "sources",
       sourceIds,
-      "id,display_name,issn_l,host_organization_name,host_organization_lineage_names,works_count,type",
+      "id,display_name,issn_l,host_organization_name,works_count,type",
     ),
     fetchOpenAlexEntities("funders", oaFunderIds, "id,display_name,country_code,works_count,ids"),
   ]);
