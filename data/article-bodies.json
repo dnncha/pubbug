@@ -1963,5 +1963,17 @@
       "The paper’s discussion credits CoxTime with the highest concordance in both patient cohorts. Tables 3 and 5 put PLANN first in both. Its best scores were 0.742 and 0.703, compared with 0.736 and 0.683 for CoxTime. CoxTime led one of the 16 settings and topped the fitted models in the separate simulation.",
       "That discrepancy is separate from the Brier score error. Ranking the printed estimates cannot establish a clinical advantage. The original prediction files and scoring output would let readers connect the notebooks with the results. Codex agents checked the sources independently. There has been no independent human review."
     ]
+  },
+  "BSN-S-0863BAE6": {
+    "revision": "1a50f4eeb3ad1aabe24e91c3188f4c9e9aa2e928361401a633db710ee44b849b",
+    "paragraphs": [
+      "At ranch 2 the red point in Figure 6 marks a history of nine past changes in oxygen. With the same cutoff, eight changes give a smaller root mean squared error, 0.107468 against 0.107983. Why did the plot pick nine?",
+      "The plotting program reads the column for mean absolute percentage error. It measures the size of each miss relative to the reading. The label names root mean squared error, which gives large misses more weight. As the paper’s conclusion explains, the two measures can pick different winners.",
+      "All 15 marked points minimize percentage error. Using the measure on the axis changes the winners in panels B, D, E, H, I, K and O. Recalculating the errors from the archived forecasts gives the lowest root mean squared error at all 15 plotted sites. Changing the label alone would explain the figure and leave the three error columns in Table 2 intact.",
+      "At Luhaifeng, the first ranch, both measures pick the same setting. Here the surprise came from the forecasting code. Two counters that should record how many different values appeared stay at zero. That can make several possible changes in oxygen tie at infinity. Each of the 12,582 forecasts in the archive matches one of those tied choices.",
+      "We held the history at five changes and compared two cutoffs for ignoring rare changes. Setting 20 led all 205 rows in the archive. Its average absolute miss was 0.033673, against 0.045885 for setting 15. After correcting the two counts, 15 won by 0.010733 to 0.011759. The other two measures switched winners too.",
+      "We gave setting 20 the benefit of every close tie. We also tried a second way to count distinct values. The smaller setting still won on all three measures. We chose the pair after examining the results. This does not establish a best cutoff for future observations.",
+      "The original files contain individual forecasts for 20 and only summary errors for 15. Following the released code’s split reproduces the test dates and readings. We cannot identify the exact program that produced the original forecasts. Both corrected settings still beat the competing scores printed in Table 1. Separate Codex agents checked the calculations. No independent human review is recorded."
+    ]
   }
 }

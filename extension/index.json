@@ -2818,6 +2818,17 @@
     "kind": "check"
   },
   {
+    "id": "CHK-ocean-oxygen-forecast-smoothing",
+    "doi": "10.7717/peerj-cs.591",
+    "paperTitle": "A novel dissolved oxygen prediction model based on enhanced semi-naive Bayes for ocean ranches in northeast China",
+    "keys": [
+      "10.7717/peerj-cs.591"
+    ],
+    "title": "Which ocean forecast won? Seven plots give a different answer",
+    "corrected": false,
+    "kind": "check"
+  },
+  {
     "id": "PB-001",
     "doi": "10.1016/j.chemosphere.2024.143319",
     "paperTitle": "From e-waste to living space: Flame retardants contaminating household items add to concern about plastic recycling",
