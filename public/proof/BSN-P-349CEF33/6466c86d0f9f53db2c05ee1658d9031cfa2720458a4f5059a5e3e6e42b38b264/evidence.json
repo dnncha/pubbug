@@ -1,0 +1,167 @@
+{
+  "schema": "bunsen.audit.evidence.v1",
+  "recordedBy": "Bunsen (bunsen.science)",
+  "recordedAtUtc": "2026-12-26T15:02:32.354Z",
+  "findings": [
+    {
+      "title": "The accuracy falls below both rates",
+      "location": "Table 4, stent number, three or more stents",
+      "published": "61.5% overall",
+      "required": "At least 77.75%",
+      "delta": "82.3% and 77.8% correct",
+      "printLabel": "Paper reports",
+      "checkLabel": "Count check",
+      "explanation": "The trouble starts with the other columns. The scan correctly classified 82.3% of the reference positives and 77.8% of the reference negatives. Together those groups cover every result in a single yes-or-no comparison.",
+      "steps": [
+        "An overall score gives each group weight in proportion to its size. Even if nearly everyone belonged to the group with the lower score, the average would still be close to 77.8%. Rounding allows a lower limit of 77.75%.",
+        "In the neighbouring row for fewer than three stents, 95.8% falls between 80% and 97.3%. That row passes this particular check. The two rows list 236 and 26 observations, which sum to 262 against 260 stents overall. To compare the groups, readers need to know whether the authors counted patients or stents in each column and how they handled scans they could not read."
+      ],
+      "takeaway": "The reported size of the drop for people with several stents is uncertain. This calculation leaves the overall comparison of imaging methods open."
+    }
+  ],
+  "context": {
+    "about": "The researchers compared a fast CT scan with an invasive examination to see how well the scan could assess coronary stents.",
+    "whatWeChecked": "A CT study reports a sharp fall in accuracy in the row for three or more coronary stents. The figure of 61.5% looks plausible on its own. It could mean 16 correct decisions out of the 26 listed in the table.",
+    "whatStillStands": "The reported size of the drop for people with several stents is uncertain. This calculation leaves the overall comparison of imaging methods open."
+  },
+  "canonicalUrl": "https://bunsen.science/audits/yang-2016-stent-scan-accuracy/",
+  "verdict": "82.3% and 77.8% correct",
+  "previouslyUnknown": null,
+  "paper": {
+    "authors": "Xia Yang, Qiang Yu, Wei Dong, Zhen-Hong Fu, Jun-Jue Yang, Jun Guo, Yun-Dai Chen",
+    "title": "Performance of dual-source CT with high pitch spiral mode for coronary stent patency compared with invasive coronary angiography",
+    "journal": "Journal of Geriatric Cardiology",
+    "pmid": "27928222",
+    "pmcid": "PMC5131195",
+    "doi": "10.11909/j.issn.1671-5411.2016.10.002",
+    "year": 2016,
+    "publishedDate": "2016-10",
+    "volume": "13",
+    "pages": "817-823",
+    "citationCheckedAt": "2026-12-26",
+    "citations": 3,
+    "citationSource": "Europe PMC",
+    "shortCitation": "Yang et al. (2016)",
+    "sampleDesign": "The researchers compared a fast CT scan with an invasive examination to see how well the scan could assess coronary stents.",
+    "software": "Python 3",
+    "sourceXmlUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5131195&retmode=xml",
+    "sourceXmlSource": "NCBI PMC",
+    "sourceXmlSha256": "b5cfdb48279521161f58f2742949e99ccfda951bb878429b582cc9c387a454d3",
+    "sourceXmlBytes": 64690
+  },
+  "priorRecordSnapshot": {
+    "checkedAtUtc": "2026-12-26T15:02:32.354Z",
+    "pubpeerPostsAtReview": null,
+    "crossref": null,
+    "openalex": {
+      "citedByCount": 6,
+      "isRetracted": false,
+      "id": "https://openalex.org/W2550063091"
+    }
+  },
+  "record": "On 26 December 2026 we found no linked correction resolving this comparison in PubMed or Europe PMC. Earlier discussion may exist.",
+  "references": [
+    [
+      "Journal article",
+      "https://doi.org/10.11909/j.issn.1671-5411.2016.10.002"
+    ],
+    [
+      "Full text at PubMed Central",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5131195/"
+    ],
+    [
+      "Article PDF",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC5131195.1/PMC5131195.1.pdf"
+    ],
+    [
+      "Source XML",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC5131195.1/PMC5131195.1.xml"
+    ]
+  ],
+  "sourceHashes": {
+    "PMC5131195.1.pdf": "070f62e0edff5431b837caf3b3a1b6d7d5c4490fe1c411baf746e1515b75c462",
+    "PMC5131195.1.xml": "2cf2c664877c0c77e07c3d37830e1e0b2c68ec58f495c81bd044017b7ba34e3c",
+    "comparison.jpg": "173a0f2197f33465ebdefc727224bfa0906941cd6bf4646a644793bb2c5f1518",
+    "comparison.mp4": "45450011bd392ffaabf9d1a58b7f86aadd9fedda8cd59b3760df9752836d3cf7",
+    "reproduce.py": "c3bb652c88c2deaadbfb088daf132d1bf1ba2dbc889384e07447a47f801db346"
+  },
+  "tldr": {
+    "summary": "The row for three or more stents reports 61.5% accuracy. If the same observations supplied both rates in that row, even the lowest possible average is 77.75% after rounding.",
+    "metrics": [
+      {
+        "value": "82.3%",
+        "label": "Sensitivity"
+      },
+      {
+        "value": "77.8%",
+        "label": "Specificity"
+      },
+      {
+        "value": "61.5%",
+        "label": "Reported accuracy"
+      }
+    ]
+  },
+  "sourceTable": {
+    "title": "Table 4, stent number, three or more stents",
+    "columns": [
+      "Stent count",
+      "Sensitivity",
+      "Specificity",
+      "Accuracy"
+    ],
+    "rows": [
+      [
+        "Fewer than 3",
+        "97.3%",
+        "80%",
+        "95.8%"
+      ],
+      [
+        "3 or more",
+        "82.3%",
+        "77.8%",
+        "61.5%"
+      ]
+    ],
+    "note": "Values from Yang et al. (2016)."
+  },
+  "comparisons": [
+    {
+      "id": "yang-2016-stent-scan-accuracy-comparison",
+      "title": "Check the figures",
+      "description": "The same observations must supply all three rates.",
+      "columns": [
+        "Stent count",
+        "Printed",
+        "Range allowing rounding"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "3 or more",
+            "61.5%",
+            "77.75% to 82.35%"
+          ],
+          "highlight": true
+        },
+        {
+          "cells": [
+            "Fewer than 3",
+            "95.8%",
+            "79.5% to 97.35%"
+          ],
+          "highlight": false
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "CT scans of coronary stents",
+      "expression": "For one set of results, accuracy lies between the two correct rates.\nMinimum = 77.8% - 0.05 percentage points = 77.75%"
+    }
+  ],
+  "pythonScript": "for label,se,sp,d,printed in [(\"3 or more\",82.3,77.8,.05,61.5),(\"Under 3\",97.3,80,.5,95.8)]:\n    low, high = min(se-.05,sp-d), max(se+.05,sp+d)\n    print(label, \"reported accuracy\", printed, \"% bounds\", low, high)\n    print(\"Overlapping ranges\", low <= printed+.05 and high >= printed-.05)",
+  "pythonVerificationStdout": "3 or more reported accuracy 61.5 % bounds 77.75 82.35\nOverlapping ranges False\nUnder 3 reported accuracy 95.8 % bounds 79.5 97.35\nOverlapping ranges True"
+}

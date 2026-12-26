@@ -1,0 +1,171 @@
+{
+  "schema": "bunsen.audit.evidence.v1",
+  "recordedBy": "Bunsen (bunsen.science)",
+  "recordedAtUtc": "2026-12-26T15:03:03.793Z",
+  "findings": [
+    {
+      "title": "The other three rates imply about 80%",
+      "location": "Table 5, group 1b, CK-MB above 80.0 ng/ml",
+      "published": "8.5% in print",
+      "required": "About 80% implied",
+      "delta": "One marker in group 1b",
+      "printLabel": "Paper reports",
+      "checkLabel": "Count check",
+      "explanation": "Take the threshold above 80 nanograms per millilitre for group 1b. The paper gives 24.1% sensitivity, 97.8% specificity and 77.8% positive predictive value. For a single group, those three numbers also constrain the share of negative results that were correct.",
+      "steps": [
+        "To see why, try a set of counts that fits all three. Seven detections among 29 cases give 24.1%. Clearing 91 of 93 others gives 97.8%. Seven correct results among nine positives give 77.8%. That leaves 91 correct negatives and 22 missed cases. Divide 91 by 113 to get 80.5%.",
+        "That example illustrates the arithmetic. It cannot restore the original records. Across the full rounding range the implied value stays between 79.65% and 80.58%. The methods describe sensitivity and specificity in reverse. Exchanging the labels leaves that range unchanged because the calculation multiplies their odds."
+      ],
+      "takeaway": "A missing digit could explain the gap. The counts for this marker in group 1b could settle it. These results concern postmortem testing only."
+    }
+  ],
+  "context": {
+    "about": "The authors studied whether rapid tests after death could help identify a cardiac cause. One subgroup had cardiac deaths with signs of congestive heart failure.",
+    "whatWeChecked": "In a study of tests used after death, one number stands out. For a marker called CK-MB, the table gives a negative result an 8.5% chance of being right. A reconstruction from the same row puts it much closer to 80%.",
+    "whatStillStands": "A missing digit could explain the gap. The counts for this marker in group 1b could settle it. These results concern postmortem testing only."
+  },
+  "canonicalUrl": "https://bunsen.science/audits/federspiel-2025-postmortem-heart-marker/",
+  "verdict": "One marker in group 1b",
+  "previouslyUnknown": null,
+  "paper": {
+    "authors": "Jan Michael Federspiel, Mattias Kettner, Stefan Potente, Sara Heinbuch, Constantin Lux, Marcel A. Verhoff, Frank Ramsthaler",
+    "title": "Assessment of cardiac biomarker “point-of-care” testing as postmortem diagnostic tool",
+    "journal": "International Journal of Legal Medicine",
+    "pmid": "40439936",
+    "pmcid": "PMC12354503",
+    "doi": "10.1007/s00414-025-03517-y",
+    "year": 2025,
+    "publishedDate": "2025-05-29",
+    "volume": "139",
+    "pages": "2577-2591",
+    "citationCheckedAt": "2026-12-26",
+    "citations": 0,
+    "citationSource": "Europe PMC",
+    "shortCitation": "Federspiel et al. (2025)",
+    "sampleDesign": "The authors studied whether rapid tests after death could help identify a cardiac cause. One subgroup had cardiac deaths with signs of congestive heart failure.",
+    "software": "Python 3",
+    "sourceXmlUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12354503&retmode=xml",
+    "sourceXmlSource": "NCBI PMC",
+    "sourceXmlSha256": "5035c49d84bf01100555a1c7c6554f2acb4a1d2ff24ca35b5777f6198e5254e7",
+    "sourceXmlBytes": 211326
+  },
+  "priorRecordSnapshot": {
+    "checkedAtUtc": "2026-12-26T15:03:03.793Z",
+    "pubpeerPostsAtReview": null,
+    "crossref": {
+      "citedByCount": 0,
+      "updateTo": null,
+      "updatedBy": null
+    },
+    "openalex": {
+      "citedByCount": 0,
+      "isRetracted": false,
+      "id": "https://openalex.org/W4410808080"
+    }
+  },
+  "record": "On 26 December 2026 we found no linked correction resolving this comparison in PubMed or Europe PMC. Earlier discussion may exist.",
+  "references": [
+    [
+      "Journal article",
+      "https://doi.org/10.1007/s00414-025-03517-y"
+    ],
+    [
+      "Full text at PubMed Central",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12354503/"
+    ],
+    [
+      "Article PDF",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC12354503.1/PMC12354503.1.pdf"
+    ],
+    [
+      "Source XML",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC12354503.1/PMC12354503.1.xml"
+    ]
+  ],
+  "sourceHashes": {
+    "PMC12354503.1.pdf": "8f32ba44fd107f8a766c5ad4df01d0360f7f703cb27cff8f02e8641aaff2140e",
+    "PMC12354503.1.xml": "75de216345f1532b12e7323655da721e0edf729b4c8ec5b058974389c92b0d90",
+    "comparison.jpg": "4ca83dd574ba42dd7ad523415d90282602c4457963a0946559970f8147ea91a6",
+    "comparison.mp4": "1fdf987aa78e20abd660f4905001bdc85db7f48a7044305ffaee8a256a2f38bb",
+    "reproduce.py": "28c6b142bb6ab39216350ff548c2a773d154dc30874695d4b06210078199d86d"
+  },
+  "tldr": {
+    "summary": "The study says just 8.5% of negative results were right for one heart marker. The other three percentages in that row imply 79.65% to 80.58% under the usual definitions.",
+    "metrics": [
+      {
+        "value": "8.5%",
+        "label": "Reported negative value"
+      },
+      {
+        "value": "79.65%",
+        "label": "Lower bound implied"
+      },
+      {
+        "value": "80.58%",
+        "label": "Upper bound implied"
+      }
+    ]
+  },
+  "sourceTable": {
+    "title": "Table 5, group 1b, CK-MB above 80.0 ng/ml",
+    "columns": [
+      "Marker",
+      "Sensitivity",
+      "Specificity",
+      "Positive value",
+      "Negative value"
+    ],
+    "rows": [
+      [
+        "CK-MB",
+        "24.1%",
+        "97.8%",
+        "77.8%",
+        "8.5%"
+      ]
+    ],
+    "note": "Values from Federspiel et al. (2025)."
+  },
+  "comparisons": [
+    {
+      "id": "federspiel-2025-postmortem-heart-marker-comparison",
+      "title": "Check the figures",
+      "description": "The other three rates imply this value for the same cases.",
+      "columns": [
+        "Negative predictive value",
+        "Result"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Printed",
+            "8.5%"
+          ],
+          "highlight": false
+        },
+        {
+          "cells": [
+            "Range from three other rates",
+            "79.65% to 80.58%"
+          ],
+          "highlight": true
+        },
+        {
+          "cells": [
+            "One illustration",
+            "91/113 = 80.5%"
+          ],
+          "highlight": false
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Heart markers after death",
+      "expression": "Odds(x) = x / (1 - x) for a proportion x\nOdds(NPV) = Odds(sensitivity) × Odds(specificity) / Odds(PPV)\nExample only: 91 / (91 + 22) = 80.5%"
+    }
+  ],
+  "pythonScript": "se, sp, ppv, npv = 24.1, 97.8, 77.8, 8.5\ndef odds(p):\n    return p/(100-p)\ndef implied(a,b,c):\n    ratio = odds(a)*odds(b)/odds(c)\n    return 100*ratio/(1+ratio)\nd = 0.05\nlow = implied(se-d, sp-d, ppv+d)\nhigh = implied(se+d, sp+d, ppv-d)\nprint(\"Reported NPV\", npv, \"%\")\nprint(\"Implied NPV range %.6f to %.6f percent\" % (low, high))\nprint(\"Diagnostic odds ratio from sensitivity and specificity\", odds(se)*odds(sp))\nprint(\"Diagnostic odds ratio from predictive values\", odds(ppv)*odds(npv))\nassert high < npv-d or low > npv+d\nprint(\"Example only\", [round(100*x,1) for x in (7/29,91/93,7/9,91/113)])",
+  "pythonVerificationStdout": "Reported NPV 8.5 %\nImplied NPV range 79.650571 to 80.570468 percent\nDiagnostic odds ratio from sensitivity and specificity 14.115343154868828\nDiagnostic odds ratio from predictive values 0.32555506325998124\nExample only [24.1, 97.8, 77.8, 80.5]"
+}

@@ -1,0 +1,174 @@
+{
+  "schema": "bunsen.audit.evidence.v1",
+  "recordedBy": "Bunsen (bunsen.science)",
+  "recordedAtUtc": "2026-12-26T15:01:06.981Z",
+  "findings": [
+    {
+      "title": "Seven fewer events in two groups of 40",
+      "location": "Abstract, in-hospital outcomes and Figures 1 and 2",
+      "published": "Reported p = 0.02",
+      "required": "Pearson p = 0.084",
+      "delta": "8 of 40 vs 15 of 40",
+      "printLabel": "Paper reports",
+      "checkLabel": "Count check",
+      "explanation": "Eight out of 40 is 20%. Fifteen out of 40 is 37.5%. The gap of 17.5 percentage points is easy to check. The harder question is how often chance alone might produce a gap at least this large if the two groups had the same risk.",
+      "steps": [
+        "Put the 8 events beside 32 patients without an event, then the 15 beside 25. Figure 1 gives p = 0.02. A two-sided Pearson chi-square test gives 0.084 and Fisher's exact test gives 0.137. A one-sided calculation in the favoured direction gives about 0.042 with Pearson's method. Even that falls short of explaining 0.02.",
+        "Neither two-sided test reaches 0.05 for any of the five in-hospital outcomes in Figure 2. One result makes the difficulty easy to see. Just one patient developed heart failure. With 40 people on each side, that one case was equally likely to land in either group under the null hypothesis. The text reports p below 0.05. The two-sided exact test gives 1."
+      ],
+      "takeaway": "The original test output could identify the population and method behind Figure 1. These comparisons leave the separate measurements of heart muscle injury open."
+    }
+  ],
+  "context": {
+    "about": "Researchers gave older patients with coronary artery disease trimetazidine or a placebo before surgery unrelated to the heart.",
+    "whatWeChecked": "The trial gives each group the same starting point, 40 patients. During the hospital stay, 8 in the trimetazidine group and 15 in the placebo group had a cardiovascular event. The paper reports that the difference met its threshold for statistical significance.",
+    "whatStillStands": "The original test output could identify the population and method behind Figure 1. These comparisons leave the separate measurements of heart muscle injury open."
+  },
+  "canonicalUrl": "https://bunsen.science/audits/dai-2021-surgery-heart-events/",
+  "verdict": "8 of 40 vs 15 of 40",
+  "previouslyUnknown": null,
+  "paper": {
+    "authors": "Zhong-Liang Dai, Yi-Feng Song, Ya Tian, Yin Li, Miao Lin, Juan Lin, Qi Wang, Ping Wang, Wen-Li Gao",
+    "title": "Trimetazidine offers myocardial protection in elderly coronary artery disease patients undergoing non-cardiac surgery: a randomized, double-blind, placebo-controlled trial",
+    "journal": "BMC Cardiovascular Disorders",
+    "pmid": "34598676",
+    "pmcid": "PMC8485575",
+    "doi": "10.1186/s12872-021-02287-w",
+    "year": 2021,
+    "publishedDate": "2021-10-01",
+    "volume": "21",
+    "pages": "473",
+    "citationCheckedAt": "2026-12-26",
+    "citations": 4,
+    "citationSource": "Europe PMC",
+    "shortCitation": "Dai et al. (2021)",
+    "sampleDesign": "Researchers gave older patients with coronary artery disease trimetazidine or a placebo before surgery unrelated to the heart.",
+    "software": "Python 3",
+    "sourceXmlUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8485575&retmode=xml",
+    "sourceXmlSource": "NCBI PMC",
+    "sourceXmlSha256": "26736dd3ff455709f4062120ccd73fcee335d1de54b0c6870b58fa0a4583435a",
+    "sourceXmlBytes": 84175
+  },
+  "priorRecordSnapshot": {
+    "checkedAtUtc": "2026-12-26T15:01:06.981Z",
+    "pubpeerPostsAtReview": null,
+    "crossref": {
+      "citedByCount": 7,
+      "updateTo": null,
+      "updatedBy": null
+    },
+    "openalex": {
+      "citedByCount": 10,
+      "isRetracted": false,
+      "id": "https://openalex.org/W3203190535"
+    }
+  },
+  "record": "On 26 December 2026 we found no linked correction resolving this comparison in PubMed or Europe PMC. Earlier discussion may exist.",
+  "references": [
+    [
+      "Journal article",
+      "https://doi.org/10.1186/s12872-021-02287-w"
+    ],
+    [
+      "Full text at PubMed Central",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485575/"
+    ],
+    [
+      "Article PDF",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC8485575.1/PMC8485575.1.pdf"
+    ],
+    [
+      "Source XML",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC8485575.1/PMC8485575.1.xml"
+    ]
+  ],
+  "sourceHashes": {
+    "PMC8485575.1.pdf": "7c38f3da40dea7537c3e31e51b4e1f3e79683c5ff96240085bc2e9858958b7aa",
+    "PMC8485575.1.xml": "bd12ccb69fd3d8805749ddeb134fa985dada4fd49f011ec42c23ac55a5bb366b",
+    "comparison.jpg": "b218f7f29cb150110d943eff9094e33df0c4c8bb4628d2f2195d6be3ffbcfc3b",
+    "comparison.mp4": "d5e1b16f9b47f17d8854821f03b32315588f1b3892d7784a35fc8c301f2d4be2",
+    "reproduce.py": "bc2ff712a35edf7b73db4804778f14c80e0d3f48a095a2a1b6c01a453c136a81"
+  },
+  "tldr": {
+    "summary": "The trial reports p = 0.02 for its main comparison. The two standard tests named in the methods give 0.084 and 0.137. The drug group still had fewer events.",
+    "metrics": [
+      {
+        "value": "8 of 40",
+        "label": "Drug group"
+      },
+      {
+        "value": "15 of 40",
+        "label": "Placebo group"
+      },
+      {
+        "value": "17.5",
+        "label": "Gap in percentage points"
+      }
+    ]
+  },
+  "sourceTable": {
+    "title": "Abstract, in-hospital outcomes and Figures 1 and 2",
+    "columns": [
+      "In hospital",
+      "Trimetazidine",
+      "Placebo",
+      "Reported p"
+    ],
+    "rows": [
+      [
+        "Cardiovascular events",
+        "8/40",
+        "15/40",
+        "0.02"
+      ],
+      [
+        "Heart failure",
+        "0/40",
+        "1/40",
+        "<0.05"
+      ]
+    ],
+    "note": "Values from Dai et al. (2021)."
+  },
+  "comparisons": [
+    {
+      "id": "dai-2021-surgery-heart-events-comparison",
+      "title": "Check the figures",
+      "description": "The drug group had fewer events. The two-sided test leaves uncertainty.",
+      "columns": [
+        "Outcome",
+        "Reported p",
+        "Pearson p",
+        "Fisher p"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Cardiovascular events",
+            "0.02",
+            "0.0838",
+            "0.1374"
+          ],
+          "highlight": true
+        },
+        {
+          "cells": [
+            "Heart failure",
+            "<0.05",
+            "0.3143",
+            "1.0000"
+          ],
+          "highlight": true
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Heart protection during surgery",
+      "expression": "8 / 40 = 20%     15 / 40 = 37.5%\n37.5% - 20% = 17.5 percentage points"
+    }
+  ],
+  "pythonScript": "from math import comb, erfc, sqrt\ndef check(label, a, n, b, m, printed):\n    total = n + m\n    cases = a + b\n    chi2 = total * (a*m-b*n)**2 / (n*m*cases*(total-cases))\n    def weight(x):\n        return comb(n,x)*comb(m,cases-x)\n    possible = range(max(0,cases-m), min(cases,n)+1)\n    exact = sum(weight(x) for x in possible if weight(x) <= weight(a))\n    print(label, f\"{a}/{n} vs {b}/{m}\", \"reported\", printed)\n    print(\"Pearson %.6f\" % erfc(sqrt(chi2/2)), \"Fisher %.6f\" % (exact/comb(total,cases)))\ncheck('Cardiovascular events', 8, 40, 15, 40, '0.02')\ncheck('Heart failure', 0, 40, 1, 40, '<0.05')\ncheck('Arrhythmia in hospital', 7, 40, 14, 40, '<0.05')\ncheck('Acute coronary events', 4, 40, 8, 40, '<0.05')\ncheck('Troponin I elevation', 1, 40, 4, 40, '<0.01')\ncheck('Ischaemia', 6, 40, 13, 40, '<0.01')",
+  "pythonVerificationStdout": "Cardiovascular events 8/40 vs 15/40 reported 0.02\nPearson 0.083776 Fisher 0.137430\nHeart failure 0/40 vs 1/40 reported <0.05\nPearson 0.314267 Fisher 1.000000\nArrhythmia in hospital 7/40 vs 14/40 reported <0.05\nPearson 0.075286 Fisher 0.126277\nAcute coronary events 4/40 vs 8/40 reported <0.05\nPearson 0.210406 Fisher 0.348206\nTroponin I elevation 1/40 vs 4/40 reported <0.01\nPearson 0.165857 Fisher 0.358869\nIschaemia 6/40 vs 13/40 reported <0.01\nPearson 0.065903 Fisher 0.113585"
+}

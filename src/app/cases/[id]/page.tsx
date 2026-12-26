@@ -26,6 +26,7 @@ import { filmFor } from "@/lib/domain/films";
 import { ProofFilm } from "@/components/ProofFilm";
 import { blotStageFor } from "@/lib/domain/blot-stage";
 import { BlotStage } from "@/components/BlotStage";
+import cardiology from "../../../../data/cardiology.json";
 import { caseReading } from "@/lib/domain/case-reading";
 import { caseParticipation } from "@/lib/review-scope";
 import { IMPACT_OUTCOME_LABELS } from "@/lib/impact";
@@ -514,6 +515,7 @@ export default async function Page({ params }: Props) {
                 </a>
               )}
             </div>
+            {cardiology.includes(c.slug) && <p><a href="/reports/cardiology">Cardiology · {cardiology.indexOf(c.slug) + 1} of {cardiology.length}</a> · Published <time dateTime={c.publishedAt}>26 December 2026</time></p>}
             <h1 id="case-title">{reading.title}</h1>
             {c.answer && !bounds.inactive && !bounds.impactWithdrawn && (
               <section id="answer" className="card">

@@ -1,0 +1,167 @@
+{
+  "schema": "bunsen.audit.evidence.v1",
+  "recordedBy": "Bunsen (bunsen.science)",
+  "recordedAtUtc": "2026-12-26T15:02:41.890Z",
+  "findings": [
+    {
+      "title": "Four percentages cannot describe the same test",
+      "location": "Table 4, spatial QRS-T angle at 50.8 degrees",
+      "published": "50.9% in print",
+      "required": "About 85% implied",
+      "delta": "One angle at 50.8 degrees",
+      "printLabel": "Paper reports",
+      "checkLabel": "Count check",
+      "explanation": "Suppose all four percentages came from a single table of positive and negative readings. Imagine 100 positive readings. A positive predictive value of 53.6% gives 53.6 true positives and 46.4 false alarms. Fractions here describe proportions on a common scale.",
+      "steps": [
+        "At 30% sensitivity, those 53.6 detections imply about 125 missed cases. At 94% specificity, the 46.4 false alarms imply about 727 correct negatives. Among all the negative readings, about 727 out of 852 would therefore be correct. Allow for rounding in the original percentages and the result lies between 85.15% and 85.49%.",
+        "The figure of 85% only tests consistency. With equal groups, the printed sensitivity and specificity would imply a negative predictive value near 57%. The paper compares the odds ratios for two angles. The two predictive values support its odds ratio of about 1.2 for this angle. Sensitivity and specificity instead imply about 6.7. That difference affects the reported 34-fold comparison with the other angle."
+      ],
+      "takeaway": "The four counts at the 50.8 degree cutoff would show which figures belong together. The inconsistency alone cannot identify the correct odds ratio or predictive value."
+    }
+  ],
+  "context": {
+    "about": "The study tested whether angles measured on an electrocardiogram could help identify a disease of the right side of the heart.",
+    "whatWeChecked": "The researchers matched 66 patients with a heart muscle disease to 66 controls of similar age and the same sex. For the spatial QRS-T angle, about half the negative readings were right according to Table 4. Three other entries in that row point to about five in six.",
+    "whatStillStands": "The four counts at the 50.8 degree cutoff would show which figures belong together. The inconsistency alone cannot identify the correct odds ratio or predictive value."
+  },
+  "canonicalUrl": "https://bunsen.science/audits/cortez-2017-ecg-angle/",
+  "verdict": "One angle at 50.8 degrees",
+  "previouslyUnknown": null,
+  "paper": {
+    "authors": "Daniel Cortez, Anneli Svensson, Jonas Carlson, Sharon Graw, Nandita Sharma, Francesca Brun, Anita Spezzacatene, Luisa Mestroni, Pyotr G. Platonov",
+    "title": "Right precordial-directed electrocardiographical markers identify arrhythmogenic right ventricular cardiomyopathy in the absence of conventional depolarization or repolarization abnormalities",
+    "journal": "BMC Cardiovascular Disorders",
+    "pmid": "29029613",
+    "pmcid": "PMC5640940",
+    "doi": "10.1186/s12872-017-0696-x",
+    "year": 2017,
+    "publishedDate": "2017-10-13",
+    "volume": "17",
+    "pages": "261",
+    "citationCheckedAt": "2026-12-26",
+    "citations": 5,
+    "citationSource": "Europe PMC",
+    "shortCitation": "Cortez et al. (2017)",
+    "sampleDesign": "The study tested whether angles measured on an electrocardiogram could help identify a disease of the right side of the heart.",
+    "software": "Python 3",
+    "sourceXmlUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5640940&retmode=xml",
+    "sourceXmlSource": "NCBI PMC",
+    "sourceXmlSha256": "217ac0a4788b9d88e3e761a2d05facd571816c53d82dbfcf4ff280fa300c2c73",
+    "sourceXmlBytes": 90922
+  },
+  "priorRecordSnapshot": {
+    "checkedAtUtc": "2026-12-26T15:02:41.890Z",
+    "pubpeerPostsAtReview": null,
+    "crossref": {
+      "citedByCount": 5,
+      "updateTo": null,
+      "updatedBy": null
+    },
+    "openalex": {
+      "citedByCount": 5,
+      "isRetracted": false,
+      "id": "https://openalex.org/W2761563691"
+    }
+  },
+  "record": "On 26 December 2026 we found no linked correction resolving this comparison in PubMed or Europe PMC. Earlier discussion may exist.",
+  "references": [
+    [
+      "Journal article",
+      "https://doi.org/10.1186/s12872-017-0696-x"
+    ],
+    [
+      "Full text at PubMed Central",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5640940/"
+    ],
+    [
+      "Article PDF",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC5640940.1/PMC5640940.1.pdf"
+    ],
+    [
+      "Source XML",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC5640940.1/PMC5640940.1.xml"
+    ]
+  ],
+  "sourceHashes": {
+    "PMC5640940.1.pdf": "4ef5398b5837bbc0c078c37e93063b20ee130ed87d81fd8470399381fc1ec0b1",
+    "PMC5640940.1.xml": "911df7a714bd6289f8bbab545b82d89b95bde00531bcaac41299dd5704f60486",
+    "comparison.jpg": "1e0a35b9b900256cbc9129e6af9a12000c7fbe9fba38bc15ac3d85bc5e135e83",
+    "comparison.mp4": "2c30c05152c64c8b38919f6035920e168f615fa79afe73005b46c640dada1823",
+    "reproduce.py": "8c7e58ae344c86379a04f7381bce3f976b8323df3b53a62d2a3c89c11d090a61"
+  },
+  "tldr": {
+    "summary": "The table says 50.9% of negative results were correct for one angle. The other three percentages imply a figure near 85% if they describe the same people and cutoff.",
+    "metrics": [
+      {
+        "value": "50.9%",
+        "label": "Negative value in print"
+      },
+      {
+        "value": "85.15%",
+        "label": "Lower bound implied"
+      },
+      {
+        "value": "85.49%",
+        "label": "Upper bound implied"
+      }
+    ]
+  },
+  "sourceTable": {
+    "title": "Table 4, spatial QRS-T angle at 50.8 degrees",
+    "columns": [
+      "Angle",
+      "Sensitivity",
+      "Specificity",
+      "Positive value",
+      "Negative value"
+    ],
+    "rows": [
+      [
+        "SPQRS-T, 50.8°",
+        "30.0%",
+        "94.0%",
+        "53.6%",
+        "50.9%"
+      ]
+    ],
+    "note": "Values from Cortez et al. (2017)."
+  },
+  "comparisons": [
+    {
+      "id": "cortez-2017-ecg-angle-comparison",
+      "title": "Check the figures",
+      "description": "A consistency check only. Equal groups give a different estimate.",
+      "columns": [
+        "Measure",
+        "Reported",
+        "Implied by other columns"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Negative predictive value",
+            "50.9%",
+            "85.15% to 85.49%"
+          ],
+          "highlight": true
+        },
+        {
+          "cells": [
+            "Diagnostic odds ratio",
+            "1.2",
+            "6.71 from sensitivity and specificity"
+          ],
+          "highlight": true
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Heart muscle disease on an ECG",
+      "expression": "Odds(x) = x / (1 - x) for a proportion x\nOdds(NPV) = Odds(sensitivity) × Odds(specificity) / Odds(PPV)\nDiagnostic odds ratio = Odds(sensitivity) × Odds(specificity)"
+    }
+  ],
+  "pythonScript": "se, sp, ppv, npv = 30.0, 94.0, 53.6, 50.9\ndef odds(p):\n    return p/(100-p)\ndef implied(a,b,c):\n    ratio = odds(a)*odds(b)/odds(c)\n    return 100*ratio/(1+ratio)\nd = 0.05\nlow = implied(se-d, sp-d, ppv+d)\nhigh = implied(se+d, sp+d, ppv-d)\nprint(\"Reported NPV\", npv, \"%\")\nprint(\"Implied NPV range %.6f to %.6f percent\" % (low, high))\nprint(\"Diagnostic odds ratio from sensitivity and specificity\", odds(se)*odds(sp))\nprint(\"Diagnostic odds ratio from predictive values\", odds(ppv)*odds(npv))\nassert high < npv-d or low > npv+d\nprint(\"NPV for equally sized groups\",94/(94+70))\nprint(\"Reported comparison of odds ratios\",41.3/1.2)",
+  "pythonVerificationStdout": "Reported NPV 50.9 %\nImplied NPV range 85.154422 to 85.486484 percent\nDiagnostic odds ratio from sensitivity and specificity 6.7142857142857135\nDiagnostic odds ratio from predictive values 1.19752089332116\nNPV for equally sized groups 0.573170731707317\nReported comparison of odds ratios 34.416666666666664"
+}

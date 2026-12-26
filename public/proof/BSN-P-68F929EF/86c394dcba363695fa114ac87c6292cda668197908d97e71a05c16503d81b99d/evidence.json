@@ -1,0 +1,174 @@
+{
+  "schema": "bunsen.audit.evidence.v1",
+  "recordedBy": "Bunsen (bunsen.science)",
+  "recordedAtUtc": "2026-12-26T15:00:33.454Z",
+  "findings": [
+    {
+      "title": "Which patients belong in the denominator?",
+      "location": "Hit-PoinT, Table 2 and six-month mortality results",
+      "published": "Reported p = 0.04",
+      "required": "Pearson p = 0.310",
+      "delta": "11 of 123 vs 7 of 125",
+      "printLabel": "Paper reports",
+      "checkLabel": "Count check",
+      "explanation": "Start with everyone assigned to each group. Cardiovascular causes accounted for 11 deaths among 123 people in routine care and 7 among 125 offered extra follow-up. Those risks were 8.9% and 5.6%. A two-sided Pearson test gives p = 0.310. Fisher's exact test gives 0.338. Neither meets the usual 0.05 threshold. The methods also mention a test of proportions. A pooled t-test on the death indicators gives about 0.312.",
+      "steps": [
+        "Now keep the 11 and the 7 but count only people who died. There were 13 deaths in routine care and 15 with extra follow-up. The fractions become 11 of 13 and 7 of 15, or 84.6% and 46.7%. Those are the percentages in the text. Pearson's test gives 0.0366, which rounds to 0.04.",
+        "Deaths from other causes can change that second comparison even when the risk of a cardiovascular death stays the same. The match gives a possible explanation for the printed number. Only the original analysis can show which comparison produced it."
+      ],
+      "takeaway": "Fewer people died of cardiovascular causes in the follow-up group. The counts for all participants leave the size and even the direction of the underlying effect uncertain."
+    }
+  ],
+  "context": {
+    "about": "The Hit-PoinT trial asked whether extra education and follow-up after discharge could help people with heart failure.",
+    "whatWeChecked": "Of 248 people in a heart failure trial, 28 died within six months. The paper gives the same p-value, 0.04, for two comparisons. One asks who died of cardiovascular causes. The other starts with the people who died and asks what killed them.",
+    "whatStillStands": "Fewer people died of cardiovascular causes in the follow-up group. The counts for all participants leave the size and even the direction of the underlying effect uncertain."
+  },
+  "canonicalUrl": "https://bunsen.science/audits/cavusoglu-2017-heart-failure-follow-up/",
+  "verdict": "11 of 123 vs 7 of 125",
+  "previouslyUnknown": null,
+  "paper": {
+    "authors": "Yüksel Çavuşoğlu, Mehdi Zoghi, Mehmet Eren, Evin Bozçalı, Güliz Kozdağ, Tunay Şentürk, Güray Alicik, Korhan Soylu, İbrahim Sarı, Rida Berilgen, Ahmet Temizhan, Erkan Gencer, Ahmet Lütfü Orhan, Veli Polat, Aysel Aydın Kaderli, Meryem Aktoz, Halit Zengin, Mehmet Aksoy, Mehmet Timur Selçuk, Oktay Ergene, Özlem Soran",
+    "title": "Post-discharge heart failure monitoring program in Turkey: Hit-PoinT",
+    "journal": "Anatolian Journal of Cardiology",
+    "pmid": "27488754",
+    "pmcid": "PMC5336747",
+    "doi": "10.14744/AnatolJCardiol.2016.6812",
+    "year": 2017,
+    "publishedDate": "2017-02",
+    "volume": "17",
+    "pages": "107-112",
+    "citationCheckedAt": "2026-12-26",
+    "citations": 11,
+    "citationSource": "Europe PMC",
+    "shortCitation": "Çavuşoğlu et al. (2017)",
+    "sampleDesign": "The Hit-PoinT trial asked whether extra education and follow-up after discharge could help people with heart failure.",
+    "software": "Python 3",
+    "sourceXmlUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5336747&retmode=xml",
+    "sourceXmlSource": "NCBI PMC",
+    "sourceXmlSha256": "5d525dcfdbc6c5e9e8eaa2ddb2ead1b6e6d2773839a2c0aeca9e3ed7bb22c3bd",
+    "sourceXmlBytes": 75561
+  },
+  "priorRecordSnapshot": {
+    "checkedAtUtc": "2026-12-26T15:00:33.454Z",
+    "pubpeerPostsAtReview": null,
+    "crossref": {
+      "citedByCount": 5,
+      "updateTo": null,
+      "updatedBy": null
+    },
+    "openalex": {
+      "citedByCount": 27,
+      "isRetracted": false,
+      "id": "https://openalex.org/W2480260508"
+    }
+  },
+  "record": "On 26 December 2026 we found no linked correction resolving this comparison in PubMed or Europe PMC. Earlier discussion may exist.",
+  "references": [
+    [
+      "Journal article",
+      "https://doi.org/10.14744/AnatolJCardiol.2016.6812"
+    ],
+    [
+      "Full text at PubMed Central",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5336747/"
+    ],
+    [
+      "Article PDF",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC5336747.1/PMC5336747.1.pdf"
+    ],
+    [
+      "Source XML",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC5336747.1/PMC5336747.1.xml"
+    ]
+  ],
+  "sourceHashes": {
+    "PMC5336747.1.pdf": "9561410dc2de4333fbddd15feb724cc51adc8381a00353d99354fd8bdbfd98f2",
+    "PMC5336747.1.xml": "1884260e0b7b33dff4c9dafab20cd777b5f1669221dcef60a793f986089cfc40",
+    "comparison.jpg": "97d8e6c32404920bd3b8187aac20431df225fe64209429b465154852000c3d6d",
+    "comparison.mp4": "3c0b70a98a5b9f33de2f484dee67f594058c451862b693c8dc2a94a1270c6856",
+    "reproduce.py": "f9da1870468bffbc0231a6f59b9af6b3d6d8baa367039504e2db68da248493e0"
+  },
+  "tldr": {
+    "summary": "The trial reports a statistically significant drop in cardiovascular deaths. We can reproduce its number by comparing causes of death among the 28 people who died. Comparing the risks for all 248 participants gives a different result.",
+    "metrics": [
+      {
+        "value": "248",
+        "label": "People assigned"
+      },
+      {
+        "value": "28",
+        "label": "Deaths from all causes"
+      },
+      {
+        "value": "18",
+        "label": "Cardiovascular deaths"
+      }
+    ]
+  },
+  "sourceTable": {
+    "title": "Hit-PoinT, Table 2 and six-month mortality results",
+    "columns": [
+      "Outcome",
+      "Routine care",
+      "Extra follow-up",
+      "Reported p"
+    ],
+    "rows": [
+      [
+        "Cardiovascular deaths",
+        "11 of 123",
+        "7 of 125",
+        "0.04"
+      ],
+      [
+        "All deaths",
+        "13 of 123",
+        "15 of 125",
+        "0.75"
+      ]
+    ],
+    "note": "Values from Çavuşoğlu et al. (2017)."
+  },
+  "comparisons": [
+    {
+      "id": "cavusoglu-2017-heart-failure-follow-up-comparison",
+      "title": "Check the figures",
+      "description": "Among the 28 who died, Pearson gives 0.04 after rounding.",
+      "columns": [
+        "Who counts?",
+        "Routine care",
+        "Extra follow-up",
+        "Pearson p"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Everyone assigned",
+            "11/123",
+            "7/125",
+            "0.3103"
+          ],
+          "highlight": true
+        },
+        {
+          "cells": [
+            "Only those who died",
+            "11/13",
+            "7/15",
+            "0.0366"
+          ],
+          "highlight": false
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Heart failure follow-up",
+      "expression": "Risk in each arm = cardiovascular deaths / everyone assigned\nShare of deaths = cardiovascular deaths / all deaths in that arm"
+    }
+  ],
+  "pythonScript": "from math import comb, erfc, sqrt\ndef check(label, a, n, b, m, printed):\n    total = n + m\n    cases = a + b\n    chi2 = total * (a*m-b*n)**2 / (n*m*cases*(total-cases))\n    def weight(x):\n        return comb(n,x)*comb(m,cases-x)\n    possible = range(max(0,cases-m), min(cases,n)+1)\n    exact = sum(weight(x) for x in possible if weight(x) <= weight(a))\n    print(label, f\"{a}/{n} vs {b}/{m}\", \"reported\", printed)\n    print(\"Pearson %.6f\" % erfc(sqrt(chi2/2)), \"Fisher %.6f\" % (exact/comb(total,cases)))\ncheck('All participants', 11, 123, 7, 125, '0.04')\ncheck('Deaths only', 11, 13, 7, 15, '0.04')",
+  "pythonVerificationStdout": "All participants 11/123 vs 7/125 reported 0.04\nPearson 0.310312 Fisher 0.338088\nDeaths only 11/13 vs 7/15 reported 0.04\nPearson 0.036613 Fisher 0.054571"
+}

@@ -141,6 +141,7 @@ export default async function Page() {
       <div className={styles.directory}>
         <h1>Browse findings</h1>
         <p className={styles.lead}>Each finding examines one result. Follow the evidence back to the paper or add your own check.</p>
+        <p><a href="/reports/cardiology">15 cardiology papers, checked one result at a time</a> · <time dateTime="2026-12-26">26 December 2026</time></p>
         {!data && <SyncStatus state="static-ledger" label="Showing saved cases. Community reviews are unavailable."/>}
         <div className={styles.outcomes} role="group" aria-label="Case outcomes">
           <a href="/cases?status=unresolved">{counts.outstanding} unresolved</a>

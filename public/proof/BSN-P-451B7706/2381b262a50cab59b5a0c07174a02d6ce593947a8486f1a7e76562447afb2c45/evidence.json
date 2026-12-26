@@ -1,0 +1,177 @@
+{
+  "schema": "bunsen.audit.evidence.v1",
+  "recordedBy": "Bunsen (bunsen.science)",
+  "recordedAtUtc": "2026-12-26T15:02:10.567Z",
+  "findings": [
+    {
+      "title": "Two perfect rates and 78.5% accuracy",
+      "location": "Table IV, overall accuracy for heart attacks and unstable angina",
+      "published": "78.5% overall",
+      "required": "At least 99.5%",
+      "delta": "Both groups score 100%",
+      "printLabel": "Paper reports",
+      "checkLabel": "Count check",
+      "explanation": "The row is labelled STEMI, a heart attack with a characteristic change on an electrocardiogram. Imagine sorting the patients into two piles by whether they had that diagnosis. If the test made no mistakes in either pile, it made no mistakes when the piles were put together.",
+      "steps": [
+        "Rounding cannot explain the difference. Even if each printed 100% stands for a value as low as 99.5%, their weighted average cannot fall below 99.5%. Change the proportion of cases as much as you like and that lower bound stays put.",
+        "The row for a heart attack without that change, NSTEMI, has the same problem. The table lists 100% and 98.84% for the two groups and 90.8% overall. The third row, for unstable angina, goes the other way. Its accuracy of 87.5% exceeds both 86.24% and 76.98%. Classification counts for each row would show whether the authors used different cutoffs or a different definition of accuracy."
+      ],
+      "takeaway": "The table alone cannot establish the true accuracy of the blood test for any of these diagnoses. These rows concern classification, separate from the study of later outcomes."
+    }
+  ],
+  "context": {
+    "about": "The study assessed a blood marker called B-type natriuretic peptide in patients with acute coronary syndromes.",
+    "whatWeChecked": "The heart attack study lists three numbers for one diagnosis. The blood test identified 100% of the people with the condition and correctly cleared 100% of those without it. The table puts its overall accuracy at 78.5%.",
+    "whatStillStands": "The table alone cannot establish the true accuracy of the blood test for any of these diagnoses. These rows concern classification, separate from the study of later outcomes."
+  },
+  "canonicalUrl": "https://bunsen.science/audits/sadiq-2022-heart-attack-blood-test/",
+  "verdict": "Both groups score 100%",
+  "previouslyUnknown": null,
+  "paper": {
+    "authors": "Sidra Sadiq, Aamir Ijaz, Mirza Muhammad Dawood, Tayyaba Sadiq",
+    "title": "B-type natriuretic peptide as diagnostic and prognostic marker in various forms of acute coronary syndrome",
+    "journal": "Pakistan Journal of Medical Sciences",
+    "pmid": "35634594",
+    "pmcid": "PMC9121926",
+    "doi": "10.12669/pjms.38.4.4910",
+    "year": 2022,
+    "publishedDate": "2022",
+    "volume": "38",
+    "pages": "970-975",
+    "citationCheckedAt": "2026-12-26",
+    "citations": 7,
+    "citationSource": "Europe PMC",
+    "shortCitation": "Sadiq et al. (2022)",
+    "sampleDesign": "The study assessed a blood marker called B-type natriuretic peptide in patients with acute coronary syndromes.",
+    "software": "Python 3",
+    "sourceXmlUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9121926&retmode=xml",
+    "sourceXmlSource": "NCBI PMC",
+    "sourceXmlSha256": "9bff0ce685721c4b15a47c7d891937fd5668ad9f5c723f218996377bea3d283c",
+    "sourceXmlBytes": 64703
+  },
+  "priorRecordSnapshot": {
+    "checkedAtUtc": "2026-12-26T15:02:10.567Z",
+    "pubpeerPostsAtReview": null,
+    "crossref": {
+      "citedByCount": 5,
+      "updateTo": null,
+      "updatedBy": null
+    },
+    "openalex": {
+      "citedByCount": 12,
+      "isRetracted": false,
+      "id": "https://openalex.org/W4221003831"
+    }
+  },
+  "record": "On 26 December 2026 we found no linked correction resolving this comparison in PubMed or Europe PMC. Earlier discussion may exist.",
+  "references": [
+    [
+      "Journal article",
+      "https://doi.org/10.12669/pjms.38.4.4910"
+    ],
+    [
+      "Full text at PubMed Central",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9121926/"
+    ],
+    [
+      "Article PDF",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC9121926.1/PMC9121926.1.pdf"
+    ],
+    [
+      "Source XML",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC9121926.1/PMC9121926.1.xml"
+    ]
+  ],
+  "sourceHashes": {
+    "PMC9121926.1.pdf": "34bbb94d2e81e9bbd2003fe420101007a97870884e9bbbbb6b1ec8ae2245facc",
+    "PMC9121926.1.xml": "f4dc78f34760dfdb773878a4f390fb20ac97fcdc84dd31df085543594091d9f4",
+    "comparison.jpg": "5a3df0784525dfc0e36aa16cd7257878c3a138fe594e102181040a19b3a38c92",
+    "comparison.mp4": "9917da22f3ce445369f0544b30ad1e2402bdc36ed4447dcb981cdf446c4c1dc6",
+    "reproduce.py": "3d6553c6398b3b320c7fe61a4170f8e03b5f465a73fa8df9cb291c45a1af2061"
+  },
+  "tldr": {
+    "summary": "For one type of heart attack the table gives the test full marks both for finding cases and for ruling them out. Those two figures cannot yield 78.5% overall accuracy on the same people.",
+    "metrics": [
+      {
+        "value": "100%",
+        "label": "Cases identified"
+      },
+      {
+        "value": "100%",
+        "label": "Non-cases identified"
+      },
+      {
+        "value": "78.5%",
+        "label": "Overall accuracy in print"
+      }
+    ]
+  },
+  "sourceTable": {
+    "title": "Table IV, overall accuracy for heart attacks and unstable angina",
+    "columns": [
+      "Diagnosis",
+      "Sensitivity",
+      "Specificity",
+      "Accuracy"
+    ],
+    "rows": [
+      [
+        "STEMI",
+        "100%",
+        "100%",
+        "78.5%"
+      ],
+      [
+        "NSTEMI",
+        "100%",
+        "98.84%",
+        "90.8%"
+      ],
+      [
+        "Unstable angina",
+        "86.24%",
+        "76.98%",
+        "87.5%"
+      ]
+    ],
+    "note": "Values from Sadiq et al. (2022)."
+  },
+  "comparisons": [
+    {
+      "id": "sadiq-2022-heart-attack-blood-test-comparison",
+      "title": "Check the figures",
+      "description": "The bound allows for rounding if both rates use the same test.",
+      "columns": [
+        "Diagnosis",
+        "Reported accuracy",
+        "Lower bound with rounding"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "STEMI",
+            "78.5%",
+            "99.5%"
+          ],
+          "highlight": true
+        },
+        {
+          "cells": [
+            "NSTEMI",
+            "90.8%",
+            "98.835%"
+          ],
+          "highlight": true
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "A blood test for heart attacks",
+      "expression": "Accuracy = case fraction × sensitivity + other fraction × specificity\nLower bound = smaller of the two lower rounding limits"
+    }
+  ],
+  "pythonScript": "for group,sp,precision,printed in [(\"STEMI\",100,.5,78.5),(\"NSTEMI\",98.84,.005,90.8)]:\n    low = min(100-.5,sp-precision)\n    print(group,\"reported accuracy\",printed,\"% lower bound\",low,\"%\")\n    assert printed+.05 < low\nprint('Unstable angina, reported accuracy 87.5%, upper bound',max(86.24,76.98)+.005,'%')",
+  "pythonVerificationStdout": "STEMI reported accuracy 78.5 % lower bound 99.5 %\nNSTEMI reported accuracy 90.8 % lower bound 98.83500000000001 %\nUnstable angina, reported accuracy 87.5%, upper bound 86.24499999999999 %"
+}

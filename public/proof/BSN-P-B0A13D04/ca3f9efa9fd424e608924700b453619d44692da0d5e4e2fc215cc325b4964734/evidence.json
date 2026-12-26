@@ -1,0 +1,173 @@
+{
+  "schema": "bunsen.audit.evidence.v1",
+  "recordedBy": "Bunsen (bunsen.science)",
+  "recordedAtUtc": "2026-12-26T15:01:06.981Z",
+  "findings": [
+    {
+      "title": "The trial reports 0.040 for 4 cases versus 9",
+      "location": "Table 4, occurrence of delirium in intensive care and the test footnote",
+      "published": "Reported p = 0.040",
+      "required": "Pearson p = 0.133",
+      "delta": "9 of 44 vs 4 of 44",
+      "printLabel": "Paper reports",
+      "checkLabel": "Count check",
+      "explanation": "The comparison needs all four cells in Table 4. In the placebo group, 9 patients developed delirium and 35 did not. In the sedative group the counts were 4 and 40. If both groups had the same risk, we would expect the 13 cases to split evenly on average, 6.5 per group.",
+      "steps": [
+        "The usual Pearson chi-square test compares each observed count with that expectation. It gives p = 0.133 against the printed 0.040. A two-sided Fisher test gives 0.229. Neither falls below 0.05.",
+        "Li and colleagues had already used these same counts in a 2021 review. Their Figure 3 gives this trial an odds ratio of 0.39 with a 95% confidence interval from 0.11 to 1.37. The interval includes 1, the value for equal odds. The review combines several trials and reaches a separate pooled result."
+      ],
+      "takeaway": "The observed difference of five cases remains. The trial output for the occurrence row could explain the reported probability. Severity of delirium was a separate question."
+    }
+  ],
+  "context": {
+    "about": "The study tested whether the sedative dexmedetomidine reduced delirium after coronary bypass surgery.",
+    "whatWeChecked": "Nine of 44 people receiving placebo developed delirium after bypass surgery. Four of 44 who received dexmedetomidine did. The trial calls the difference statistically significant. The test listed below the table does not reach that threshold.",
+    "whatStillStands": "The observed difference of five cases remains. The trial output for the occurrence row could explain the reported probability. Severity of delirium was a separate question."
+  },
+  "canonicalUrl": "https://bunsen.science/audits/massoumi-2019-bypass-delirium/",
+  "verdict": "9 of 44 vs 4 of 44",
+  "previouslyUnknown": null,
+  "paper": {
+    "authors": "Gholamreza Massoumi, Mojtaba Mansouri, Shima Khamesipour",
+    "title": "Comparison of the incidence and severity of delirium and biochemical factors after coronary artery bypass grafting with dexmedetomidine: A randomized double-blind placebo-controlled clinical trial study",
+    "journal": "ARYA Atherosclerosis",
+    "pmid": "31440280",
+    "pmcid": "PMC6597799",
+    "doi": "10.22122/arya.v15i1.1748",
+    "year": 2019,
+    "publishedDate": "2019-01",
+    "volume": "15",
+    "pages": "14-21",
+    "citationCheckedAt": "2026-12-26",
+    "citations": 19,
+    "citationSource": "Europe PMC",
+    "shortCitation": "Massoumi et al. (2019)",
+    "sampleDesign": "The study tested whether the sedative dexmedetomidine reduced delirium after coronary bypass surgery.",
+    "software": "Python 3",
+    "sourceXmlUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6597799&retmode=xml",
+    "sourceXmlSource": "NCBI PMC",
+    "sourceXmlSha256": "03c52a7eaed193376e3ef5f0bd9a7846ffe37e4fff88f9e74dd9a9fbf3ce7d43",
+    "sourceXmlBytes": 72568
+  },
+  "priorRecordSnapshot": {
+    "checkedAtUtc": "2026-12-26T15:01:06.981Z",
+    "pubpeerPostsAtReview": null,
+    "crossref": null,
+    "openalex": {
+      "citedByCount": 28,
+      "isRetracted": false,
+      "id": "https://openalex.org/W2942015774"
+    }
+  },
+  "record": "On 26 December 2026 we found no linked correction resolving this comparison in PubMed or Europe PMC. Earlier discussion may exist. Li and colleagues reported the trial odds ratio in 2021. We found no explicit challenge there to the printed p-value.",
+  "references": [
+    [
+      "Journal article",
+      "https://doi.org/10.22122/arya.v15i1.1748"
+    ],
+    [
+      "Full text at PubMed Central",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6597799/"
+    ],
+    [
+      "Article PDF",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC6597799.1/PMC6597799.1.pdf"
+    ],
+    [
+      "Source XML",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC6597799.1/PMC6597799.1.xml"
+    ],
+    [
+      "Li et al. (2021), Figure 3",
+      "https://link.springer.com/article/10.1186/s12871-021-01370-1/figures/3"
+    ]
+  ],
+  "sourceHashes": {
+    "PMC6597799.1.pdf": "bb35a0a5c7ab1b4be99f128a98866e9ed0c1eeb3bf4eaa455ac78d4a789df4e1",
+    "PMC6597799.1.xml": "16c6e43f19fe624ae94e3bc59838b48f7c5742335b2f22126d30aac2b4ce536b",
+    "comparison.jpg": "3960dfee6c3b0d25e215b055b2a3267c057d6dab9927c4b58b72605d8c0958db",
+    "comparison.mp4": "84fb68089a3a63014fa5f2e99c851178f97f22f168adc1ed6d132f7167cdce82",
+    "reproduce.py": "a1afdc403c01388b3c8c08b289d1250739ecbb067504442caf99b6861d1cc530"
+  },
+  "tldr": {
+    "summary": "The trial reports that delirium occurred significantly less often with the sedative. The chi-square test named under the table gives p = 0.133. The paper prints 0.040.",
+    "metrics": [
+      {
+        "value": "9 of 44",
+        "label": "Placebo"
+      },
+      {
+        "value": "4 of 44",
+        "label": "Sedative"
+      },
+      {
+        "value": "5",
+        "label": "Fewer observed cases"
+      }
+    ]
+  },
+  "sourceTable": {
+    "title": "Table 4, occurrence of delirium in intensive care and the test footnote",
+    "columns": [
+      "Delirium",
+      "Placebo",
+      "Sedative"
+    ],
+    "rows": [
+      [
+        "Yes",
+        "9",
+        "4"
+      ],
+      [
+        "No",
+        "35",
+        "40"
+      ],
+      [
+        "Total",
+        "44",
+        "44"
+      ]
+    ],
+    "note": "Values from Massoumi et al. (2019)."
+  },
+  "comparisons": [
+    {
+      "id": "massoumi-2019-bypass-delirium-comparison",
+      "title": "Check the figures",
+      "description": "Five fewer cases with the sedative. The test concerns occurrence only.",
+      "columns": [
+        "Test",
+        "Reported p",
+        "Recalculated p"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Pearson chi-square",
+            "0.040",
+            "0.1331"
+          ],
+          "highlight": true
+        },
+        {
+          "cells": [
+            "Fisher, two-sided",
+            "No separate value",
+            "0.2288"
+          ],
+          "highlight": true
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Delirium after bypass surgery",
+      "expression": "Expected cases per group = (9 + 4) / 2 = 6.5\nExpected non-cases per group = (35 + 40) / 2 = 37.5"
+    }
+  ],
+  "pythonScript": "from math import comb, erfc, sqrt\ndef check(label, a, n, b, m, printed):\n    total = n + m\n    cases = a + b\n    chi2 = total * (a*m-b*n)**2 / (n*m*cases*(total-cases))\n    def weight(x):\n        return comb(n,x)*comb(m,cases-x)\n    possible = range(max(0,cases-m), min(cases,n)+1)\n    exact = sum(weight(x) for x in possible if weight(x) <= weight(a))\n    print(label, f\"{a}/{n} vs {b}/{m}\", \"reported\", printed)\n    print(\"Pearson %.6f\" % erfc(sqrt(chi2/2)), \"Fisher %.6f\" % (exact/comb(total,cases)))\ncheck('Delirium', 9, 44, 4, 44, '0.040')\nfrom math import exp, log\nratio = 4*35/(40*9)\nse = (1/4 + 1/35 + 1/40 + 1/9)**0.5\nprint(\"Odds ratio and 95% interval\", ratio, exp(log(ratio)-1.96*se), exp(log(ratio)+1.96*se))",
+  "pythonVerificationStdout": "Delirium 9/44 vs 4/44 reported 0.040\nPearson 0.133062 Fisher 0.228770\nOdds ratio and 95% interval 0.3888888888888889 0.11007203613604641 1.3739599376022469"
+}

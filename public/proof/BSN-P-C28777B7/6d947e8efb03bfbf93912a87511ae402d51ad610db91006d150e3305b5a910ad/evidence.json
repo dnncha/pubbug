@@ -1,0 +1,180 @@
+{
+  "schema": "bunsen.audit.evidence.v1",
+  "recordedBy": "Bunsen (bunsen.science)",
+  "recordedAtUtc": "2026-12-26T15:02:01.189Z",
+  "findings": [
+    {
+      "title": "No clot found in 156 negative scans",
+      "location": "Tables 2 and 3 and the text describing the 156 negative scans",
+      "published": "91.8% in print",
+      "required": "156 of 156 is 100%",
+      "delta": "156 clear scans, no misses",
+      "printLabel": "Paper reports",
+      "checkLabel": "Count check",
+      "explanation": "Table 3 labels both rows as positive scans. The text identifies the row of 156 as the negative scans. Read that way, the row contains 156 correct negatives and no missed clots. The fraction of negative scans that were right is 156 divided by 156.",
+      "steps": [
+        "Change the starting group to all 170 people whose ultrasound showed no clot. CT flagged 14 of them. The other 156 had a clear scan. Divide 156 by 170 and you get 91.8%. That is specificity, which Table 2 also lists as 91.8%.",
+        "The two tests agreed on two clots as well. Across all patients that makes 158 agreements in 172 tests, or 91.86%. The text gives 96.2% accuracy. The original cross-tabulation could settle both the duplicated label and the denominators."
+      ],
+      "takeaway": "Only two patients had a clot on the reference test. A perfect count among these negative scans offers limited evidence about how often CT might miss a clot elsewhere."
+    }
+  ],
+  "context": {
+    "about": "Doctors compared a CT scan with an ultrasound examination through the oesophagus to look for clots in a small pouch of the heart.",
+    "whatWeChecked": "Before a procedure for an irregular heartbeat, 172 people had two tests for a clot. The authors say that all 156 people whose CT scan looked clear also had a clear ultrasound. Why, then, does the paper give negative scans a predictive value of 91.8%?",
+    "whatStillStands": "Only two patients had a clot on the reference test. A perfect count among these negative scans offers limited evidence about how often CT might miss a clot elsewhere."
+  },
+  "canonicalUrl": "https://bunsen.science/audits/saucedo-2014-heart-clot-scans/",
+  "verdict": "156 clear scans, no misses",
+  "previouslyUnknown": null,
+  "paper": {
+    "authors": "Jason Saucedo, Shaun Martinho, Dianne Frankel, Ahmad M. Slim, Robert E. Eckart",
+    "title": "Exclusion of Left Atrial Appendage Thrombus Using Single Phase Coronary Computed Tomography as Compared to Transesophageal Echocardiography in Patients Undergoing Pulmonary Vein Isolation",
+    "journal": "ISRN Cardiology",
+    "pmid": "24701362",
+    "pmcid": "PMC3950652",
+    "doi": "10.1155/2014/838727",
+    "year": 2014,
+    "publishedDate": "2014-02-20",
+    "volume": "2014",
+    "pages": "838727",
+    "citationCheckedAt": "2026-12-26",
+    "citations": 4,
+    "citationSource": "Europe PMC",
+    "shortCitation": "Saucedo et al. (2014)",
+    "sampleDesign": "Doctors compared a CT scan with an ultrasound examination through the oesophagus to look for clots in a small pouch of the heart.",
+    "software": "Python 3",
+    "sourceXmlUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3950652&retmode=xml",
+    "sourceXmlSource": "NCBI PMC",
+    "sourceXmlSha256": "c95119336fc3cc13c9559313aa61e04a05903dce2ab706b645eaead2301a74c0",
+    "sourceXmlBytes": 28477
+  },
+  "priorRecordSnapshot": {
+    "checkedAtUtc": "2026-12-26T15:02:01.189Z",
+    "pubpeerPostsAtReview": null,
+    "crossref": {
+      "citedByCount": 4,
+      "updateTo": null,
+      "updatedBy": null
+    },
+    "openalex": {
+      "citedByCount": 5,
+      "isRetracted": false,
+      "id": "https://openalex.org/W1998870943"
+    }
+  },
+  "record": "On 26 December 2026 we found no linked correction resolving this comparison in PubMed or Europe PMC. Earlier discussion may exist.",
+  "references": [
+    [
+      "Journal article",
+      "https://doi.org/10.1155/2014/838727"
+    ],
+    [
+      "Full text at PubMed Central",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950652/"
+    ],
+    [
+      "Article PDF",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC3950652.1/PMC3950652.1.pdf"
+    ],
+    [
+      "Source XML",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC3950652.1/PMC3950652.1.xml"
+    ]
+  ],
+  "sourceHashes": {
+    "PMC3950652.1.pdf": "d9f01bdcc74d8676d1dda799cb56ddd7fb29a63f14c3d304f06bbe4118a3d1b5",
+    "PMC3950652.1.xml": "cdc8137315106a8753a317294852cfb59b4a7cad3b962a9a2fd29bc1b1fbbe83",
+    "comparison.jpg": "0ca1fde873f55e6ae7269578659552f244e7692358d10aba7e759b6ec241f643",
+    "comparison.mp4": "19c8487855da52ce7911b261b1798fa4683fe0c74a33ed6e8c903c1fc059ae11",
+    "reproduce.py": "7bb68cf9683f248616533ce5d8d3ebf4dd6533ffe22812ac3353b2fd7f15d42e"
+  },
+  "tldr": {
+    "summary": "The paper says ultrasound confirmed every negative CT scan. That gives 100% agreement among the 156 negatives in this sample. The printed 91.8% answers a different question.",
+    "metrics": [
+      {
+        "value": "156",
+        "label": "Negative scans"
+      },
+      {
+        "value": "0",
+        "label": "Clots among those scans"
+      },
+      {
+        "value": "2",
+        "label": "Clots in the whole study"
+      }
+    ]
+  },
+  "sourceTable": {
+    "title": "Tables 2 and 3 and the text describing the 156 negative scans",
+    "columns": [
+      "CT result from text",
+      "Clot on ultrasound",
+      "No clot on ultrasound"
+    ],
+    "rows": [
+      [
+        "Positive",
+        "2",
+        "14"
+      ],
+      [
+        "Negative",
+        "0",
+        "156"
+      ]
+    ],
+    "note": "The text identifies the second row as negative. The original table repeats the positive label."
+  },
+  "comparisons": [
+    {
+      "id": "saucedo-2014-heart-clot-scans-comparison",
+      "title": "Check the figures",
+      "description": "Only two people in the study had a clot on ultrasound.",
+      "columns": [
+        "Question",
+        "Printed",
+        "Calculation",
+        "Result"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Correct among negative scans",
+            "91.8%",
+            "156/156",
+            "100%"
+          ],
+          "highlight": true
+        },
+        {
+          "cells": [
+            "Specificity",
+            "91.8%",
+            "156/170",
+            "91.8%"
+          ],
+          "highlight": false
+        },
+        {
+          "cells": [
+            "Overall accuracy",
+            "96.2%",
+            "158/172",
+            "91.86%"
+          ],
+          "highlight": true
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Heart scans before ablation",
+      "expression": "Negative predictive value = 156 / (156 + 0)\nSpecificity = 156 / (156 + 14)\nAccuracy = (156 + 2) / 172"
+    }
+  ],
+  "pythonScript": "tp, fp, fn, tn = 2, 14, 0, 156\nprint(\"Negative predictive value, printed 91.8%, calculated\",100*tn/(tn+fn),\"%\")\nprint(\"Specificity, printed 91.8%, calculated\",100*tn/(tn+fp),\"%\")\nprint(\"Accuracy, printed 96.2%, calculated\",100*(tp+tn)/(tp+fp+fn+tn),\"%\")",
+  "pythonVerificationStdout": "Negative predictive value, printed 91.8%, calculated 100.0 %\nSpecificity, printed 91.8%, calculated 91.76470588235294 %\nAccuracy, printed 96.2%, calculated 91.86046511627907 %"
+}

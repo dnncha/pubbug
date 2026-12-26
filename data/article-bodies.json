@@ -1795,5 +1795,140 @@
       "The four column averages round to the values on page 3 of the paper. The two methods average 2.67 and 2.13 angstroms in regions with secondary structure, and 2.80 and 2.48 elsewhere. For that second comparison, a paired test gives P = 0.0461. Leaving out row 46 gives P = 0.0404. The difference still points in the same direction. Omitting a row cannot tell us the correct value.",
       "An illustrative export or a column containing a different kind of score could explain the discrepancy. Readers need the original regional scores and the calculation that produced the table to check the comparison. The numerical match alone cannot establish how the two methods were evaluated."
     ]
+  },
+  "BSN-P-68F929EF": {
+    "revision": "86c394dcba363695fa114ac87c6292cda668197908d97e71a05c16503d81b99d",
+    "paragraphs": [
+      "Start with everyone assigned to each group. Cardiovascular causes accounted for 11 deaths among 123 people in routine care and 7 among 125 offered extra follow-up. Those risks were 8.9% and 5.6%. A two-sided Pearson test gives p = 0.310. Fisher's exact test gives 0.338. Neither meets the usual 0.05 threshold. The methods also mention a test of proportions. A pooled t-test on the death indicators gives about 0.312.",
+      "Now keep the 11 and the 7 but count only people who died. There were 13 deaths in routine care and 15 with extra follow-up. The fractions become 11 of 13 and 7 of 15, or 84.6% and 46.7%. Those are the percentages in the text. Pearson's test gives 0.0366, which rounds to 0.04.",
+      "Deaths from other causes can change that second comparison even when the risk of a cardiovascular death stays the same. The match gives a possible explanation for the printed number. Only the original analysis can show which comparison produced it.",
+      "The follow-up group had fewer cardiovascular deaths. To judge whether the programme reduced risk, keep all 248 people in the comparison."
+    ]
+  },
+  "BSN-P-F66AEBE6": {
+    "revision": "05f839c147ad80ac663ee8e52802d8319196d5eb4a110b8538f7a3300a0048a9",
+    "paragraphs": [
+      "Eight out of 40 is 20%. Fifteen out of 40 is 37.5%. The gap of 17.5 percentage points is easy to check. The harder question is how often chance alone might produce a gap at least this large if the two groups had the same risk.",
+      "Put the 8 events beside 32 patients without an event, then the 15 beside 25. Figure 1 gives p = 0.02. A two-sided Pearson chi-square test gives 0.084 and Fisher's exact test gives 0.137. A one-sided calculation in the favoured direction gives about 0.042 with Pearson's method. Even that falls short of explaining 0.02.",
+      "Neither two-sided test reaches 0.05 for any of the five in-hospital outcomes in Figure 2. One result makes the difficulty easy to see. Just one patient developed heart failure. With 40 people on each side, that one case was equally likely to land in either group under the null hypothesis. The text reports p below 0.05. The two-sided exact test gives 1.",
+      "The seven-event gap remains. The analysis behind Figure 1 would show how the investigators tested it. The separate results for troponin levels need their own assessment."
+    ]
+  },
+  "BSN-P-A2C87CEB": {
+    "revision": "35348bfa62ec4d86eb5ad94eade14173830d56bd1a78a2e47232039a545c3043",
+    "paragraphs": [
+      "Table 3 gives group sizes of 186 and 188. Treating the counts as people with at least one event gives rates of 10.8% and 5.3%. Pearson's two-sided test gives p = 0.0531. Fisher's exact test gives 0.0586. The table gives 0.007.",
+      "The methods also mention a log-rank test. That test asks when events happened and who was still under observation at each point. Summing different kinds of events could also count a person twice. The text beside the survival plot refers to zero versus three, a different comparison. If the log-rank statistic of 5.613 in Figure 2 has one degree of freedom, it gives p = 0.0178. The figure pairs it with 0.028.",
+      "One row lets us make a narrower check. Three patients in the control group and one in the guided group had a clot in a stent. For small counts the paper specifies Fisher's exact test. That test gives 0.370 for the two groups, well above the printed 0.032. Breathlessness, also named in the primary endpoint, affected 24 of 186 and 34 of 188. Pearson gives 0.166 against the printed 0.019.",
+      "The event counts still favour guided dosing. To check the month of follow-up, a reader would need the first event for each patient, the time observation ended and the test behind each row."
+    ]
+  },
+  "BSN-P-B0A13D04": {
+    "revision": "ca3f9efa9fd424e608924700b453619d44692da0d5e4e2fc215cc325b4964734",
+    "paragraphs": [
+      "The comparison needs all four cells in Table 4. In the placebo group, 9 patients developed delirium and 35 did not. In the sedative group the counts were 4 and 40. If both groups had the same risk, we would expect the 13 cases to split evenly on average, 6.5 per group.",
+      "The usual Pearson chi-square test compares each observed count with that expectation. It gives p = 0.133 against the printed 0.040. A two-sided Fisher test gives 0.229. Neither falls below 0.05.",
+      "Li and colleagues had already used these same counts in a 2021 review. Their Figure 3 gives this trial an odds ratio of 0.39 with a 95% confidence interval from 0.11 to 1.37. The interval includes 1, the value for equal odds. The review combines several trials and reaches a separate pooled result.",
+      "Five fewer patients developed delirium with the sedative. The test output for that row would help explain the difference in p-values. How severe the episodes were is a separate question."
+    ]
+  },
+  "BSN-P-7151231A": {
+    "revision": "ca622af107b15382e2b686925edb65e1f21606ee75fdaedc84cecb29d9ae7c21",
+    "paragraphs": [
+      "Start with the bipolar column in Table 4. The rows for infection, implant failure, nerve stimulation and a lead that moved or failed to capture list 5, 2, 4 and 4 cases. Together they add to 15. If those four rows cover every complication, at most 15 people could have had one. Overlap can only reduce the count.",
+      "The table reports 23. The entries under the nerve and lead problems add another 4 and 4. Including those entries gives exactly 23. The same calculation in the quadripolar column takes the total from 18 to 26. Extra complications omitted from the table could also explain a gap.",
+      "Even the implant failure row raises a separate question. The table reports p = 0.039 for 2 of 31 versus 3 of 62. Comparing those proportions gives 0.745 with Pearson's test and 1 with a two-sided Fisher test.",
+      "To recover a patient rate, count each person once even if they had several problems or needed more than one procedure. The published totals leave that count uncertain."
+    ]
+  },
+  "BSN-P-86095DCE": {
+    "revision": "ed986f3feec126cf2eb5dec6454673ad900e506fc201dea862b485d5cfe7493d",
+    "paragraphs": [
+      "The researchers divided the neutrophil count by the lymphocyte count and drew the line at 5.4. They say all four patients who died exceeded it. For the 96 survivors they report 72.9% specificity, the share who tested negative. Only 70 of 96 rounds to 72.9%. That leaves 26 survivors above the line.",
+      "Add those 26 to the four deaths. Of 30 people above the cutoff, 4 died. That gives a positive predictive value of 13.3%. It also gives 74 correct classifications out of 100, versus the reported 86.",
+      "A second cutoff, above 5.5, was meant to identify complex disease in the coronary arteries. All seven patients with a SYNTAX score of at least 33 tested positive. A specificity of 77.4% among the other 93 implies 21 false alarms. Seven of 28 is 25%. The paper gives 75%.",
+      "The authors caution that the cutoffs are exploratory. In this sample the test picked up all four deaths. What readers need for the other side of that result is a count of the survivors who also tested positive."
+    ]
+  },
+  "BSN-P-D7F1B64A": {
+    "revision": "75c51d69e1a2ddd384c10ec9aab0342286c58fdb5577285ede8faff354c5498f",
+    "paragraphs": [
+      "Start in the column for negative exercise electrocardiograms. The study set its threshold at 50% narrowing of a coronary artery. Of those with a negative exercise tracing, 99 fell below that threshold and 16 met it. Of 115 negative results, 99 were correct. That gives a negative predictive value of 86.09%. Part B prints 46.919%, the same number it lists under specificity. The counts give 99 of 212, or 46.70%, for specificity itself.",
+      "The ultrasound column contains 186 correct negatives and 34 misses. That makes 186 out of 220, or 84.55%. The paper gives 82.199%. Both individual tests cover 278 people.",
+      "The row combining the two tests offers a useful check. Its 86 correct negatives and 10 misses give 89.58%, in agreement with the table. But that row covers only 135 people. A fair comparison with the other tests would require the results for the same patients.",
+      "The arithmetic changes which test comes first on this measure. A difference of about 1.5 percentage points in one sample tells us little about which test would perform better elsewhere."
+    ]
+  },
+  "BSN-P-C28777B7": {
+    "revision": "6d947e8efb03bfbf93912a87511ae402d51ad610db91006d150e3305b5a910ad",
+    "paragraphs": [
+      "Table 3 labels both rows as positive scans. The text identifies the row of 156 as the negative scans. Read that way, the row contains 156 correct negatives and no missed clots. The fraction of negative scans that were right is 156 divided by 156.",
+      "Change the starting group to all 170 people whose ultrasound showed no clot. CT flagged 14 of them. The other 156 had a clear scan. Divide 156 by 170 and you get 91.8%. That is specificity, which Table 2 also lists as 91.8%.",
+      "The two tests agreed on two clots as well. Across all patients that makes 158 agreements in 172 tests, or 91.86%. The text gives 96.2% accuracy. The original cross-tabulation could settle both the duplicated label and the denominators.",
+      "The ultrasound found only two clots in the entire study. That makes it hard to estimate how often a clear scan might miss a clot in a new group of patients."
+    ]
+  },
+  "BSN-P-88029D27": {
+    "revision": "1cafd41edb19eb06f67bc510e8f677a14c39b3e72d6c34fda19a309cbd31b573",
+    "paragraphs": [
+      "Use the highest test reading in the first 24 hours after surgery and the cutoff of 0.4. Of the 26 patients who developed kidney injury, the reported sensitivity of 0.92 implies that 24 tested positive. Two slipped through. Among the 24 without injury, a specificity of 0.67 implies 16 correct negatives.",
+      "The 16 correct negatives and the two missed injuries make 18 negative tests. Divide 16 by 18 to get 88.9%. The positive results check out. There were 24 true positives and eight false alarms, giving 24 of 32, or 75%, just as the table says.",
+      "Time matters here. At the same cutoff, the separate reading at 12 hours gives a negative predictive value of 0.75 that fits its row. The problem concerns the highest reading across the first day. A count of patients on either side of that cutoff would resolve it.",
+      "For this cutoff, the distinction is between missing about one injury in a hundred negative tests and missing one in nine. Other cutoffs and other sampling times need separate checks."
+    ]
+  },
+  "BSN-P-451B7706": {
+    "revision": "2381b262a50cab59b5a0c07174a02d6ce593947a8486f1a7e76562447afb2c45",
+    "paragraphs": [
+      "The row is labelled STEMI, a heart attack with a characteristic change on an electrocardiogram. Imagine sorting the patients into two piles by whether they had that diagnosis. If the test made no mistakes in either pile, it made no mistakes when the piles were put together.",
+      "Rounding cannot explain the difference. Even if each printed 100% stands for a value as low as 99.5%, their weighted average cannot fall below 99.5%. Change the proportion of cases as much as you like and that lower bound stays put.",
+      "The row for a heart attack without that change, NSTEMI, has the same problem. The table lists 100% and 98.84% for the two groups and 90.8% overall. The third row, for unstable angina, goes the other way. Its accuracy of 87.5% exceeds both 86.24% and 76.98%. Classification counts for each row would show whether the authors used different cutoffs or a different definition of accuracy.",
+      "Until those counts are available, the table gives no single reliable figure for accuracy. The question of how the marker relates to later outcomes remains separate."
+    ]
+  },
+  "BSN-P-349CEF33": {
+    "revision": "6466c86d0f9f53db2c05ee1658d9031cfa2720458a4f5059a5e3e6e42b38b264",
+    "paragraphs": [
+      "The trouble starts with the other columns. The scan correctly classified 82.3% of the reference positives and 77.8% of the reference negatives. Together those groups cover every result in a single yes-or-no comparison.",
+      "An overall score gives each group weight in proportion to its size. Even if nearly everyone belonged to the group with the lower score, the average would still be close to 77.8%. Rounding allows a lower limit of 77.75%.",
+      "In the neighbouring row for fewer than three stents, 95.8% falls between 80% and 97.3%. That row passes this particular check. The two rows list 236 and 26 observations, which sum to 262 against 260 stents overall. To compare the groups, readers need to know whether the authors counted patients or stents in each column and how they handled scans they could not read.",
+      "Without a common counting rule, the figures cannot establish how far accuracy fell in the group with more stents."
+    ]
+  },
+  "BSN-P-FF234941": {
+    "revision": "6ce2714af95e3b1c1eb52dbc08ce23aa7070b469ed66be0b2b8b07c1c7402d23",
+    "paragraphs": [
+      "Follow the row marked LM under any stenosis for patients with a history of bypass surgery. The sensitivity is 0.8 and the specificity is 0.98. They describe the share correctly classified among people with and without narrowing. The table prints 0.58 for the two groups together.",
+      "The column headings say percent, though the entries look like fractions. Take all three on the printed scale. An average cannot fall below the lower of the two rates. Even allowing 0.8 to stand for a value as low as 0.75 leaves a wide gap. Converting all three values to percentages would preserve the gap.",
+      "Could a zero be missing? Table 2 lists 223 people with narrowing and 283 without. Suppose the test detected 18 cases and correctly cleared 276 others. Sensitivity would round to 0.08, specificity to 0.98 and accuracy to 0.58. But the share of positive results that were right would be 0.72, short of the printed 0.73. This illustration leaves part of the row unexplained.",
+      "The original counts at a score of 120 would let readers check the decimal point and the other entries together. This question concerns one artery in the group with prior bypass surgery."
+    ]
+  },
+  "BSN-P-E13CCF71": {
+    "revision": "b16a50215bccf8a01c855f918353e79fabd2b1c5b8e65a5212189bda18546fe3",
+    "paragraphs": [
+      "Suppose all four percentages came from a single table of positive and negative readings. Imagine 100 positive readings. A positive predictive value of 53.6% gives 53.6 true positives and 46.4 false alarms. Fractions here describe proportions on a common scale.",
+      "At 30% sensitivity, those 53.6 detections imply about 125 missed cases. At 94% specificity, the 46.4 false alarms imply about 727 correct negatives. Among all the negative readings, about 727 out of 852 would therefore be correct. Allow for rounding in the original percentages and the result lies between 85.15% and 85.49%.",
+      "The figure of 85% only tests consistency. With equal groups, the printed sensitivity and specificity would imply a negative predictive value near 57%. The paper compares the odds ratios for two angles. The two predictive values support its odds ratio of about 1.2 for this angle. Sensitivity and specificity instead imply about 6.7. That difference affects the reported 34-fold comparison with the other angle.",
+      "A count of true and false results on either side of 50.8 degrees would distinguish the competing estimates. Picking one percentage to replace would go beyond the evidence."
+    ]
+  },
+  "BSN-P-B1B97D62": {
+    "revision": "9f2acaa068aaf3ebe06a4f90d669772de702a1403f64890361a02cdc3dcf5a11",
+    "paragraphs": [
+      "Take the threshold above 80 nanograms per millilitre for group 1b. The paper gives 24.1% sensitivity, 97.8% specificity and 77.8% positive predictive value. For a single group, those three numbers also constrain the share of negative results that were correct.",
+      "To see why, try a set of counts that fits all three. Seven detections among 29 cases give 24.1%. Clearing 91 of 93 others gives 97.8%. Seven correct results among nine positives give 77.8%. That leaves 91 correct negatives and 22 missed cases. Divide 91 by 113 to get 80.5%.",
+      "That example illustrates the arithmetic. It cannot restore the original records. Across the full rounding range the implied value stays between 79.65% and 80.58%. The methods describe sensitivity and specificity in reverse. Exchanging the labels leaves that range unchanged because the calculation multiplies their odds.",
+      "A lost zero is one possibility. The original classification counts at this threshold would settle it. The study deals with findings after death, so the numbers cannot guide the use of this test in living patients."
+    ]
+  },
+  "BSN-P-66649A9D": {
+    "revision": "74db5ec4e0d0c505e3dd654a6555d45871f2610d733a743779cae71d9c0ff86a",
+    "paragraphs": [
+      "For the ratio of neutrophils to lymphocytes, Table 1 lists 79, 80 and 81 men. That adds to 240. For the platelet ratio the counts are 87, 74 and 79. Again the sum is 240.",
+      "The monocyte ratio gives 17, 10 and 14, a total of 41. Subtract each count from its group size and the answers are 77, 84 and 79. Those add to 240. A row showing women under the label for men would explain the pattern.",
+      "The reported statistical test cannot settle which label is right. Exchanging the two categories leaves the chi-square result unchanged. Other rows offer a useful check on the population. For example, each grouping contains 111 current smokers.",
+      "A check of the table labels would be a useful first step. Whether the same coding entered the outcome models is a separate question for the analysis file."
+    ]
   }
 }

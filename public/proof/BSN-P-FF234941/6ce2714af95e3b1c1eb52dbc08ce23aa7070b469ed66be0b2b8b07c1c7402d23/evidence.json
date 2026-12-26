@@ -1,0 +1,159 @@
+{
+  "schema": "bunsen.audit.evidence.v1",
+  "recordedBy": "Bunsen (bunsen.science)",
+  "recordedAtUtc": "2026-12-26T15:02:32.610Z",
+  "findings": [
+    {
+      "title": "The lowest possible average is 0.75",
+      "location": "Table 3, previous bypass surgery, any narrowing in the left main artery, cutoff 120",
+      "published": "0.58 overall",
+      "required": "At least 0.75",
+      "delta": "Two rates of 0.8 and 0.98",
+      "printLabel": "Paper reports",
+      "checkLabel": "Count check",
+      "explanation": "Follow the row marked LM under any stenosis for patients with a history of bypass surgery. The sensitivity is 0.8 and the specificity is 0.98. They describe the share correctly classified among people with and without narrowing. The table prints 0.58 for the two groups together.",
+      "steps": [
+        "The column headings say percent, though the entries look like fractions. Take all three on the printed scale. An average cannot fall below the lower of the two rates. Even allowing 0.8 to stand for a value as low as 0.75 leaves a wide gap. Converting all three values to percentages would preserve the gap.",
+        "Could a zero be missing? Table 2 lists 223 people with narrowing and 283 without. Suppose the test detected 18 cases and correctly cleared 276 others. Sensitivity would round to 0.08, specificity to 0.98 and accuracy to 0.58. But the share of positive results that were right would be 0.72, short of the printed 0.73. This illustration leaves part of the row unexplained."
+      ],
+      "takeaway": "The classification table for the 506 patients with prior bypass surgery could distinguish a decimal error from a different analysis. The check concerns one artery and cutoff."
+    }
+  ],
+  "context": {
+    "about": "The paper asks how well a calcium score can identify narrowing in individual coronary arteries.",
+    "whatWeChecked": "After bypass surgery, how well does a calcium score pick up narrowing of the left main coronary artery? The answer in Table 3 depends on which column you read.",
+    "whatStillStands": "The classification table for the 506 patients with prior bypass surgery could distinguish a decimal error from a different analysis. The check concerns one artery and cutoff."
+  },
+  "canonicalUrl": "https://bunsen.science/audits/motevalli-2014-calcium-score/",
+  "verdict": "Two rates of 0.8 and 0.98",
+  "previouslyUnknown": null,
+  "paper": {
+    "authors": "Marzieh Motevalli, Hossein Ghanaati, Kavous Firouznia, Jalal Kargar, Mounes Aliyari Ghasabeh, Mona Shahriari, Amir Hosein Jalali, Madjid Shakiba",
+    "title": "Diagnostic Efficacy of Vessel Specific Coronary Calcium Score in Detection of Coronary Artery Stenosis",
+    "journal": "Iranian Red Crescent Medical Journal",
+    "pmid": "25763246",
+    "pmcid": "PMC4341255",
+    "doi": "10.5812/ircmj.26010",
+    "year": 2014,
+    "publishedDate": "2014-12-30",
+    "volume": "16",
+    "pages": "e26010",
+    "citationCheckedAt": "2026-12-26",
+    "citations": 3,
+    "citationSource": "Europe PMC",
+    "shortCitation": "Motevalli et al. (2014)",
+    "sampleDesign": "The paper asks how well a calcium score can identify narrowing in individual coronary arteries.",
+    "software": "Python 3",
+    "sourceXmlUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4341255&retmode=xml",
+    "sourceXmlSource": "NCBI PMC",
+    "sourceXmlSha256": "e0dd627568606325eda7a0b9a09d09072afb8bb64ee91dc62f77931274f6364a",
+    "sourceXmlBytes": 113330
+  },
+  "priorRecordSnapshot": {
+    "checkedAtUtc": "2026-12-26T15:02:32.610Z",
+    "pubpeerPostsAtReview": null,
+    "crossref": {
+      "citedByCount": 5,
+      "updateTo": null,
+      "updatedBy": null
+    },
+    "openalex": {
+      "citedByCount": 7,
+      "isRetracted": false,
+      "id": "https://openalex.org/W2131942750"
+    }
+  },
+  "record": "On 26 December 2026 we found no linked correction resolving this comparison in PubMed or Europe PMC. Earlier discussion may exist.",
+  "references": [
+    [
+      "Journal article",
+      "https://doi.org/10.5812/ircmj.26010"
+    ],
+    [
+      "Full text at PubMed Central",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4341255/"
+    ],
+    [
+      "Article PDF",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC4341255.1/PMC4341255.1.pdf"
+    ],
+    [
+      "Source XML",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC4341255.1/PMC4341255.1.xml"
+    ]
+  ],
+  "sourceHashes": {
+    "PMC4341255.1.pdf": "ae85f053122127484bd7fbf11f9ccabe031f05c6cfd10b1ba33666fa5763880e",
+    "PMC4341255.1.xml": "1affb462e35257a69331007c0910c2ce119a5429f365f8e681cdafed97fc9e0f",
+    "comparison.jpg": "031429b04e5f411305a8e6d9f9dc57a1ff4ff77d70cf35f8bb2287ed35ddf963",
+    "comparison.mp4": "a566482ae97965b6a5b51424a13d02d466057c2c76fe9dc5ce5c3166054dea22",
+    "reproduce.py": "c6ffcbeee23ceb7169d7c06ad8634d7d5dc0fe42ebc132237dd18443de2b055d"
+  },
+  "tldr": {
+    "summary": "At a calcium score cutoff of 120, the paper gives 0.8 and 0.98 for the two correct classification rates. The overall accuracy of 0.58 is too low for any mix of those groups.",
+    "metrics": [
+      {
+        "value": "0.8",
+        "label": "Sensitivity"
+      },
+      {
+        "value": "0.98",
+        "label": "Specificity"
+      },
+      {
+        "value": "0.58",
+        "label": "Reported accuracy"
+      }
+    ]
+  },
+  "sourceTable": {
+    "title": "Table 3, previous bypass surgery, any narrowing in the left main artery, cutoff 120",
+    "columns": [
+      "Left main artery",
+      "Cutoff",
+      "Sensitivity",
+      "Specificity",
+      "Accuracy"
+    ],
+    "rows": [
+      [
+        "Any narrowing after bypass",
+        "120",
+        "0.8",
+        "0.98",
+        "0.58"
+      ]
+    ],
+    "note": "The headings use percent signs. Values here retain the printed scale."
+  },
+  "comparisons": [
+    {
+      "id": "motevalli-2014-calcium-score-comparison",
+      "title": "Check the figures",
+      "description": "Changing 0.8 to 0.08 still leaves a discrepancy.",
+      "columns": [
+        "Scale as printed",
+        "Reported",
+        "With rounding"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Overall accuracy",
+            "0.58",
+            "At least 0.75"
+          ],
+          "highlight": true
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Coronary calcium after bypass",
+      "expression": "Lower bound = min(0.8 - 0.05, 0.98 - 0.005) = 0.75\nIllustration only: (18 + 276) / 506 = 0.5810"
+    }
+  ],
+  "pythonScript": "low = min(.8-.05,.98-.005)\nprint(\"Reported accuracy 0.58. Lower bound\",low)\nassert .58+.005 < low\ntp,fn,fp,tn = 18,205,7,276\nrates = [tp/(tp+fn),tn/(tn+fp),tp/(tp+fp),tn/(tn+fn),(tp+tn)/(tp+tn+fp+fn)]\nprint(\"Illustration only, sensitivity, specificity, PPV, NPV, accuracy\")\nprint([round(x,2) for x in rates])",
+  "pythonVerificationStdout": "Reported accuracy 0.58. Lower bound 0.75\nIllustration only, sensitivity, specificity, PPV, NPV, accuracy\n[0.08, 0.98, 0.72, 0.57, 0.58]"
+}

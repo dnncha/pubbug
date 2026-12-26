@@ -1,0 +1,177 @@
+{
+  "schema": "bunsen.audit.evidence.v1",
+  "recordedBy": "Bunsen (bunsen.science)",
+  "recordedAtUtc": "2026-12-26T15:01:38.047Z",
+  "findings": [
+    {
+      "title": "The figures imply 13.3% among positive tests",
+      "location": "Results for Figures 1 and 2, PDF pages 6 and 7",
+      "published": "73.3% in print",
+      "required": "4 of 30 is 13.3%",
+      "delta": "Above cutoff, 4 deaths and 26 survivors implied",
+      "printLabel": "Paper reports",
+      "checkLabel": "Count check",
+      "explanation": "The researchers divided the neutrophil count by the lymphocyte count and drew the line at 5.4. They say all four patients who died exceeded it. For the 96 survivors they report 72.9% specificity, the share who tested negative. Only 70 of 96 rounds to 72.9%. That leaves 26 survivors above the line.",
+      "steps": [
+        "Add those 26 to the four deaths. Of 30 people above the cutoff, 4 died. That gives a positive predictive value of 13.3%. It also gives 74 correct classifications out of 100, versus the reported 86.",
+        "A second cutoff, above 5.5, was meant to identify complex disease in the coronary arteries. All seven patients with a SYNTAX score of at least 33 tested positive. A specificity of 77.4% among the other 93 implies 21 false alarms. Seven of 28 is 25%. The paper gives 75%."
+      ],
+      "takeaway": "The authors describe the cutoffs as exploratory. Both caught all the reported cases in this small sample. The original classification counts could show whether the percentages refer to different groups or thresholds."
+    }
+  ],
+  "context": {
+    "about": "The researchers studied whether the ratio of two white blood cell counts could identify patients at higher risk after an acute coronary syndrome.",
+    "whatWeChecked": "The study reports that 73.3% of patients above a blood count threshold died within 30 days. Yet there were only four deaths. To check the percentage, we need to know how many people crossed the threshold.",
+    "whatStillStands": "The authors describe the cutoffs as exploratory. Both caught all the reported cases in this small sample. The original classification counts could show whether the percentages refer to different groups or thresholds."
+  },
+  "canonicalUrl": "https://bunsen.science/audits/tohamy-2025-blood-count-risk/",
+  "verdict": "Above cutoff, 4 deaths and 26 survivors implied",
+  "previouslyUnknown": null,
+  "paper": {
+    "authors": "Mohamed Mabrouk Tohamy, Paula Derias, Dina Hassan Eldahshan, Hesham Boushra Mahmoud",
+    "title": "Neutrophil-to-Lymphocyte Ratio Correlation With the Synergy Between Percutaneous Coronary Intervention With Taxus and Cardiac Surgery (SYNTAX) Score in Patients With Non-ST-Segment Elevation Acute Coronary Syndrome",
+    "journal": "Cureus",
+    "pmid": "41523462",
+    "pmcid": "PMC12790255",
+    "doi": "10.7759/cureus.98890",
+    "year": 2025,
+    "publishedDate": "2025-12-10",
+    "volume": "17",
+    "pages": "e98890",
+    "citationCheckedAt": "2026-12-26",
+    "citations": 0,
+    "citationSource": "Europe PMC",
+    "shortCitation": "Tohamy et al. (2025)",
+    "sampleDesign": "The researchers studied whether the ratio of two white blood cell counts could identify patients at higher risk after an acute coronary syndrome.",
+    "software": "Python 3",
+    "sourceXmlUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12790255&retmode=xml",
+    "sourceXmlSource": "NCBI PMC",
+    "sourceXmlSha256": "2a4f6378c50d18a9256638a0957a13a4df1f8d1a65ef64575a7d2880086a5a73",
+    "sourceXmlBytes": 71909
+  },
+  "priorRecordSnapshot": {
+    "checkedAtUtc": "2026-12-26T15:01:38.047Z",
+    "pubpeerPostsAtReview": null,
+    "crossref": {
+      "citedByCount": 0,
+      "updateTo": null,
+      "updatedBy": null
+    },
+    "openalex": {
+      "citedByCount": 0,
+      "isRetracted": false,
+      "id": "https://openalex.org/W4417195320"
+    }
+  },
+  "record": "On 26 December 2026 we found no linked correction resolving this comparison in PubMed or Europe PMC. Earlier discussion may exist.",
+  "references": [
+    [
+      "Journal article",
+      "https://doi.org/10.7759/cureus.98890"
+    ],
+    [
+      "Full text at PubMed Central",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12790255/"
+    ],
+    [
+      "Article PDF",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC12790255.1/PMC12790255.1.pdf"
+    ],
+    [
+      "Source XML",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC12790255.1/PMC12790255.1.xml"
+    ]
+  ],
+  "sourceHashes": {
+    "PMC12790255.1.pdf": "9af40bc2da064ed6b3440caa6e6a274b49b047f4a00918453588374e211d466c",
+    "PMC12790255.1.xml": "6c2575cc9f81b6e0e0549a452a8a56803cf31fb78870b2d4e1345f8b1a4a20fb",
+    "comparison.jpg": "1791c49562b1db1f40af3ba2b1cff1229f5dfc52f945f3051e40cfef91468d77",
+    "comparison.mp4": "0399a630627ea31439bff6eeb496f325f1aeedb605ffcd78daaaeae171a84c14",
+    "reproduce.py": "4c3cd08430c5d201626c0f2522e72924b1457514342cf1941d91edd7c580bd42"
+  },
+  "tldr": {
+    "summary": "Four of 100 patients died within 30 days. The paper says its blood test identified all four. Its other figures imply that 26 survivors also tested positive. That puts the share who died at 13.3% of positive tests.",
+    "metrics": [
+      {
+        "value": "4",
+        "label": "Deaths by day 30"
+      },
+      {
+        "value": "26",
+        "label": "Survivors above cutoff"
+      },
+      {
+        "value": "13.3%",
+        "label": "Share who died above cutoff"
+      }
+    ]
+  },
+  "sourceTable": {
+    "title": "Results for Figures 1 and 2, PDF pages 6 and 7",
+    "columns": [
+      "Outcome",
+      "Cases",
+      "Sensitivity",
+      "Specificity",
+      "Positive predictive value"
+    ],
+    "rows": [
+      [
+        "Death by day 30",
+        "4",
+        "100%",
+        "72.9%",
+        "73.3%"
+      ],
+      [
+        "High SYNTAX score",
+        "7",
+        "100%",
+        "77.4%",
+        "75%"
+      ]
+    ],
+    "note": "Values from Tohamy et al. (2025)."
+  },
+  "comparisons": [
+    {
+      "id": "tohamy-2025-blood-count-risk-comparison",
+      "title": "Check the figures",
+      "description": "The count follows from the reported rates in this group of 100.",
+      "columns": [
+        "Outcome",
+        "Positive tests implied",
+        "Reported share",
+        "Counted share"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Death",
+            "4 + 26",
+            "73.3%",
+            "13.3%"
+          ],
+          "highlight": true
+        },
+        {
+          "cells": [
+            "High score",
+            "7 + 21",
+            "75%",
+            "25%"
+          ],
+          "highlight": true
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Blood counts and heart disease",
+      "expression": "Death = 4 / (4 + 26) = 13.3%     Accuracy = (4 + 70) / 100 = 74%\nHigh score = 7 / (7 + 21) = 25%"
+    }
+  ],
+  "pythonScript": "for label, cases, sp, ppv, acc in [(\"Death\",4,72.9,73.3,86), (\"High score\",7,77.4,75,88)]:\n    controls = 100 - cases\n    tables = [(tp,tn) for tp in range(cases+1) for tn in range(controls+1)\n              if 100*tp/cases >= 99.5 and abs(100*tn/controls-sp) <= 0.05]\n    (tp,tn), = tables\n    fp = controls - tn\n    print(label, \"reported PPV and accuracy\", ppv, acc)\n    print(\"TP FP FN TN\",tp,fp,cases-tp,tn)\n    print(\"PPV %.3f%%, accuracy %d%%\" % (100*tp/(tp+fp),tp+tn))",
+  "pythonVerificationStdout": "Death reported PPV and accuracy 73.3 86\nTP FP FN TN 4 26 0 70\nPPV 13.333%, accuracy 74%\nHigh score reported PPV and accuracy 75 88\nTP FP FN TN 7 21 0 72\nPPV 25.000%, accuracy 79%"
+}

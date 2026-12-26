@@ -1,0 +1,177 @@
+{
+  "schema": "bunsen.audit.evidence.v1",
+  "recordedBy": "Bunsen (bunsen.science)",
+  "recordedAtUtc": "2026-12-26T15:02:01.196Z",
+  "findings": [
+    {
+      "title": "Two missed cases change 99% to about 89%",
+      "location": "Table 3, composite time, cutoff 0.4, and the 12-hour comparison",
+      "published": "99% in print",
+      "required": "16 of 18 is 88.9%",
+      "delta": "16 correct and 2 missed",
+      "printLabel": "Paper reports",
+      "checkLabel": "Count check",
+      "explanation": "Use the highest test reading in the first 24 hours after surgery and the cutoff of 0.4. Of the 26 patients who developed kidney injury, the reported sensitivity of 0.92 implies that 24 tested positive. Two slipped through. Among the 24 without injury, a specificity of 0.67 implies 16 correct negatives.",
+      "steps": [
+        "The 16 correct negatives and the two missed injuries make 18 negative tests. Divide 16 by 18 to get 88.9%. The positive results check out. There were 24 true positives and eight false alarms, giving 24 of 32, or 75%, just as the table says.",
+        "Time matters here. At the same cutoff, the separate reading at 12 hours gives a negative predictive value of 0.75 that fits its row. The problem concerns the highest reading across the first day. A count of patients on either side of that cutoff would resolve it."
+      ],
+      "takeaway": "This check changes how reassuring one negative result looks in this cohort. It leaves the broader question of early detection open."
+    }
+  ],
+  "context": {
+    "about": "The study measured two proteins in urine to see how early a test could detect kidney injury after cardiac surgery.",
+    "whatWeChecked": "A study of 50 patients reports that a negative urine test was right 99% of the time at one cutoff. In a group this small, even one wrong answer matters. A single miss among 50 negatives would already bring the figure down to 98%.",
+    "whatStillStands": "This check changes how reassuring one negative result looks in this cohort. It leaves the broader question of early detection open."
+  },
+  "canonicalUrl": "https://bunsen.science/audits/meersch-2014-kidney-injury/",
+  "verdict": "16 correct and 2 missed",
+  "previouslyUnknown": null,
+  "paper": {
+    "authors": "Melanie Meersch, Christoph Schmidt, Hugo Van Aken, Sven Martens, Jan Rossaint, Kai Singbartl, Dennis Görlich, John A. Kellum, Alexander Zarbock",
+    "title": "Urinary TIMP-2 and IGFBP7 as Early Biomarkers of Acute Kidney Injury and Renal Recovery following Cardiac Surgery",
+    "journal": "PLoS ONE",
+    "pmid": "24675717",
+    "pmcid": "PMC3968141",
+    "doi": "10.1371/journal.pone.0093460",
+    "year": 2014,
+    "publishedDate": "2014-03-27",
+    "volume": "9",
+    "pages": "e93460",
+    "citationCheckedAt": "2026-12-26",
+    "citations": 321,
+    "citationSource": "Europe PMC",
+    "shortCitation": "Meersch et al. (2014)",
+    "sampleDesign": "The study measured two proteins in urine to see how early a test could detect kidney injury after cardiac surgery.",
+    "software": "Python 3",
+    "sourceXmlUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3968141&retmode=xml",
+    "sourceXmlSource": "NCBI PMC",
+    "sourceXmlSha256": "0c71d917401ceef67b126799cc9d5cd6a1c10cbf6618bc737afc10c8b24074ab",
+    "sourceXmlBytes": 101016
+  },
+  "priorRecordSnapshot": {
+    "checkedAtUtc": "2026-12-26T15:02:01.196Z",
+    "pubpeerPostsAtReview": null,
+    "crossref": {
+      "citedByCount": 391,
+      "updateTo": null,
+      "updatedBy": null
+    },
+    "openalex": {
+      "citedByCount": 486,
+      "isRetracted": false,
+      "id": "https://openalex.org/W2168729190"
+    }
+  },
+  "record": "On 26 December 2026 we found no linked correction resolving this comparison in PubMed or Europe PMC. Earlier discussion may exist.",
+  "references": [
+    [
+      "Journal article",
+      "https://doi.org/10.1371/journal.pone.0093460"
+    ],
+    [
+      "Full text at PubMed Central",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3968141/"
+    ],
+    [
+      "Article PDF",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC3968141.1/PMC3968141.1.pdf"
+    ],
+    [
+      "Source XML",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC3968141.1/PMC3968141.1.xml"
+    ]
+  ],
+  "sourceHashes": {
+    "PMC3968141.1.pdf": "72bbcbc968c6accea86a9a0b409ce863254923cd844c7ee08b86e5936f16a7f2",
+    "PMC3968141.1.xml": "3914d91265ccc78169dd7c1ad9d229f8c72da0d3ce22a30e9c7cf2b548822137",
+    "comparison.jpg": "7e1ae1d3ec6390144439efe07ab85ab6aed3d47fb5237aa234c983484b8100c4",
+    "comparison.mp4": "dcc21b1a358dcf42e3fa8a12b075cec9a8a2c7f51865a8397f9525f351bec2e2",
+    "reproduce.py": "bc9c26fab16cb61c063c919cef66a924d8371d07a172d6cbf655d5f28a96cbe5"
+  },
+  "tldr": {
+    "summary": "The paper gives a negative result a 99% chance of being right at one cutoff. Its figures imply that two of 18 negative tests missed an injury. That leaves 16 correct results, about 89%.",
+    "metrics": [
+      {
+        "value": "50",
+        "label": "Surgical patients"
+      },
+      {
+        "value": "18",
+        "label": "Negative tests implied"
+      },
+      {
+        "value": "16",
+        "label": "Correct negatives implied"
+      }
+    ]
+  },
+  "sourceTable": {
+    "title": "Table 3, composite time, cutoff 0.4, and the 12-hour comparison",
+    "columns": [
+      "Cutoff 0.4",
+      "Sensitivity",
+      "Specificity",
+      "Positive value",
+      "Negative value"
+    ],
+    "rows": [
+      [
+        "First-day maximum",
+        "0.92",
+        "0.67",
+        "0.75",
+        "0.99"
+      ],
+      [
+        "At 12 hours",
+        "0.77",
+        "0.75",
+        "0.77",
+        "0.75"
+      ]
+    ],
+    "note": "Values from Meersch et al. (2014)."
+  },
+  "comparisons": [
+    {
+      "id": "meersch-2014-kidney-injury-comparison",
+      "title": "Check the figures",
+      "description": "The counts follow from one cutoff for the first 24 hours.",
+      "columns": [
+        "First-day maximum",
+        "Printed",
+        "Reconstructed",
+        "Fraction"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Negative predictive value",
+            "0.99",
+            "0.889",
+            "16/18"
+          ],
+          "highlight": true
+        },
+        {
+          "cells": [
+            "Positive predictive value",
+            "0.75",
+            "0.75",
+            "24/32"
+          ],
+          "highlight": false
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Kidney injury after heart surgery",
+      "expression": "24 / 26 rounds to 0.92     16 / 24 rounds to 0.67\n16 / (16 + 2) = 0.889     24 / (24 + 8) = 0.75"
+    }
+  ],
+  "pythonScript": "for time,se,sp,ppv,npv in [(\"Maximum\",.92,.67,.75,.99),(\"12 hours\",.77,.75,.77,.75)]:\n    tp, = [x for x in range(27) if abs(x/26-se)<=.005]\n    tn, = [x for x in range(25) if abs(x/24-sp)<=.005]\n    print(time, \"reported PPV and NPV\", ppv, npv)\n    print(\"TP, TN, FP, FN\", tp,tn,24-tn,26-tp)\n    print(\"Calculated PPV and NPV\",tp/(tp+24-tn),tn/(tn+26-tp))",
+  "pythonVerificationStdout": "Maximum reported PPV and NPV 0.75 0.99\nTP, TN, FP, FN 24 16 8 2\nCalculated PPV and NPV 0.75 0.8888888888888888\n12 hours reported PPV and NPV 0.77 0.75\nTP, TN, FP, FN 20 18 6 6\nCalculated PPV and NPV 0.7692307692307693 0.75"
+}

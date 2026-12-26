@@ -189,16 +189,16 @@
     }
   ],
   "summary": {
-    "totalCases": 216,
-    "paperCases": 194,
+    "totalCases": 231,
+    "paperCases": 209,
     "softwareCases": 22,
     "p0Cases": 61,
-    "p1Cases": 119,
-    "p2Cases": 36,
+    "p1Cases": 120,
+    "p2Cases": 50,
     "p3Cases": 0,
-    "withOpenScript": 216,
-    "withExactCoordinates": 212,
-    "withStamps": 194,
+    "withOpenScript": 231,
+    "withExactCoordinates": 227,
+    "withStamps": 209,
     "revisedCases": 82,
     "unstampedCases": 22,
     "driftedRevisionStamps": 0
@@ -46318,6 +46318,3561 @@
           "detail": "none",
           "revision": "5aeca9aa8039c2e47fa150e303fe02f4a399ac0a00d872ee6a85c75342dbd5ff",
           "date": "2026-12-26T13:56:09.240668+00:00"
+        }
+      ]
+    },
+    {
+      "caseId": "BSN-P-68F929EF",
+      "type": "paper",
+      "slug": "cavusoglu-2017-heart-failure-follow-up",
+      "publicSlug": "cavusoglu-2017-heart-failure-follow-up",
+      "canonicalUrl": "https://bunsen.science/audits/cavusoglu-2017-heart-failure-follow-up/",
+      "aliases": [
+        "/audits/cavusoglu-2017-heart-failure-follow-up/"
+      ],
+      "doi": "10.14744/AnatolJCardiol.2016.6812",
+      "pmcid": "PMC5336747",
+      "works": [
+        {
+          "role": "primary",
+          "doi": "10.14744/AnatolJCardiol.2016.6812",
+          "pmcid": "PMC5336747",
+          "pmid": "27488754",
+          "shortCitation": "Çavuşoğlu et al. (2017)",
+          "title": "Post-discharge heart failure monitoring program in Turkey: Hit-PoinT",
+          "journal": "Anatolian Journal of Cardiology",
+          "year": 2017,
+          "citations": 11,
+          "issn": null,
+          "funders": [],
+          "openAccessUrls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC5336747/",
+            "https://pubmed.ncbi.nlm.nih.gov/27488754/"
+          ]
+        }
+      ],
+      "publishedAt": "2026-12-26",
+      "status": "reproduced",
+      "epistemicClass": "artifact-anomaly",
+      "auditKind": "data-reanalysis",
+      "headline": "Which patients belong in the denominator?",
+      "summary": "The trial reports a statistically significant drop in cardiovascular deaths. We can reproduce its number by comparing causes of death among the 28 people who died. Comparing the risks for all 248 participants gives a different result.",
+      "claimRevisionHash": "86c394dcba363695fa114ac87c6292cda668197908d97e71a05c16503d81b99d",
+      "revised": false,
+      "revisionNote": null,
+      "grandfathered": false,
+      "evidenceBlocks": [
+        {
+          "kind": "executable_math",
+          "formulas": [
+            "Heart failure follow-up"
+          ],
+          "hasStdlibReproducer": true
+        }
+      ],
+      "triage": {
+        "structuralSeverity": "panel-or-table-integrity",
+        "downstreamImpact": {
+          "domainRisk": "drug-or-diagnostics",
+          "guidelineOrTrialRefs": 0,
+          "metaAnalysisCitations": 0,
+          "totalCitations": 11,
+          "citationsPerYear": 1.1
+        },
+        "priorityTier": "P2",
+        "impactTier": "bounded",
+        "impactRank": 0.566,
+        "impactOutcome": "untestable-without-raw-data",
+        "coreOverturn": false,
+        "impactNote": "Fewer people died of cardiovascular causes in the follow-up group. The counts for all participants leave the size and even the direction of the underlying effect uncertain.",
+        "xEligible": false,
+        "rationale": "panel-or-table-integrity in drug-or-diagnostics (11 citations) -> P2"
+      },
+      "proofStandard": {
+        "openScript": {
+          "present": true,
+          "url": "https://pubbug.org/proof/BSN-P-68F929EF/86c394dcba363695fa114ac87c6292cda668197908d97e71a05c16503d81b99d/reproduce.py",
+          "runtime": "python3-stdlib",
+          "reproducibleOffline": true
+        },
+        "coordinates": {
+          "present": true,
+          "items": [
+            {
+              "artifactName": "PMC5336747.1.pdf",
+              "artifactSha256": "9561410dc2de4333fbddd15feb724cc51adc8381a00353d99354fd8bdbfd98f2",
+              "artifactType": "pdf",
+              "location": "Hit-PoinT, Table 2 and six-month mortality results",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": "Table 2",
+              "figurePanel": null,
+              "member": null
+            }
+          ]
+        },
+        "calibration": {
+          "present": false,
+          "detectorId": "manual_source_check",
+          "detectorVersion": null,
+          "benchmarkCorpusId": "uncalibrated",
+          "benchmarkRef": null,
+          "negativeControlsTested": 0,
+          "empiricalFpr": null,
+          "fprUpper95Ci": null,
+          "status": "uncalibrated"
+        },
+        "impactTest": {
+          "present": true,
+          "outcome": "untestable-without-raw-data",
+          "counterfactualSummary": "Fewer people died of cardiovascular causes in the follow-up group. The counts for all participants leave the size and even the direction of the underlying effect uncertain.",
+          "whatStillStands": "Fewer people died of cardiovascular causes in the follow-up group. The counts for all participants leave the size and even the direction of the underlying effect uncertain.",
+          "scriptTested": false
+        },
+        "clusterCheck": {
+          "present": false,
+          "scope": "not-yet-screened",
+          "firstAuthorPapersChecked": null,
+          "firstAuthorMatches": null,
+          "seniorAuthorPapersChecked": null,
+          "seniorAuthorMatches": null,
+          "linkedCaseIds": []
+        },
+        "completeness": {
+          "score": 3,
+          "total": 5,
+          "complete": false,
+          "missing": [
+            "calibration",
+            "clusterCheck"
+          ]
+        }
+      },
+      "investigationPacket": {
+        "question": "Which patients belong in the denominator?",
+        "location": "Hit-PoinT, Table 2 and six-month mortality results",
+        "whatStillStands": "Fewer people died of cardiovascular causes in the follow-up group. The counts for all participants leave the size and even the direction of the underlying effect uncertain.",
+        "sourceArtifacts": [
+          {
+            "name": "source.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5336747&retmode=xml",
+            "sha256": "5d525dcfdbc6c5e9e8eaa2ddb2ead1b6e6d2773839a2c0aeca9e3ed7bb22c3bd"
+          },
+          {
+            "name": "PMC5336747.1.pdf",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5336747.1/PMC5336747.1.pdf",
+            "sha256": "9561410dc2de4333fbddd15feb724cc51adc8381a00353d99354fd8bdbfd98f2"
+          },
+          {
+            "name": "PMC5336747.1.xml",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5336747.1/PMC5336747.1.xml",
+            "sha256": "1884260e0b7b33dff4c9dafab20cd777b5f1669221dcef60a793f986089cfc40"
+          },
+          {
+            "name": "comparison.jpg",
+            "url": "https://bunsen.science/audits/cavusoglu-2017-heart-failure-follow-up/comparison.jpg",
+            "sha256": "97d8e6c32404920bd3b8187aac20431df225fe64209429b465154852000c3d6d"
+          },
+          {
+            "name": "comparison.mp4",
+            "url": "https://bunsen.science/audits/cavusoglu-2017-heart-failure-follow-up/comparison.mp4",
+            "sha256": "3c0b70a98a5b9f33de2f484dee67f594058c451862b693c8dc2a94a1270c6856"
+          },
+          {
+            "name": "reproduce.py",
+            "url": "https://bunsen.science/audits/cavusoglu-2017-heart-failure-follow-up/reproduce.py",
+            "sha256": "f9da1870468bffbc0231a6f59b9af6b3d6d8baa367039504e2db68da248493e0"
+          }
+        ],
+        "reproducerUrl": "https://pubbug.org/proof/BSN-P-68F929EF/86c394dcba363695fa114ac87c6292cda668197908d97e71a05c16503d81b99d/reproduce.py",
+        "evidenceUrl": "https://pubbug.org/proof/BSN-P-68F929EF/86c394dcba363695fa114ac87c6292cda668197908d97e71a05c16503d81b99d/evidence.json"
+      },
+      "tiers": {
+        "sourceAnchored": true,
+        "stamped": true,
+        "revisionNotarized": true,
+        "ogApproved": true,
+        "waybackArchived": false,
+        "pubbugSynced": false,
+        "reviewReceipted": true,
+        "editorialPassed": true,
+        "magazineGrade": true,
+        "editorialReceipted": true,
+        "proofStandardComplete": false,
+        "xEligible": false
+      },
+      "editorial": {
+        "grade": "magazine",
+        "editorialHash": "b09f41f8e56a72ed7804bd98184e625a34f85f09a0eac44135f6010feaa9552a",
+        "blockers": 0,
+        "warnings": 0,
+        "beatsPassed": 8,
+        "beatsTotal": 8,
+        "beats": {
+          "physicalOpener": true,
+          "stakesContext": true,
+          "noRelayEcho": true,
+          "plainMetrics": true,
+          "segregatedProse": true,
+          "breathableParagraphs": true,
+          "whatStillStands": true,
+          "datedPublicRecord": true
+        }
+      },
+      "correspondence": false,
+      "dialogue": {
+        "status": "none",
+        "office": null,
+        "eventCount": 0,
+        "lastEventDate": null,
+        "postCorrectionCount": 0
+      },
+      "postCorrections": [],
+      "drift": [
+        "pubbug-unsynced"
+      ],
+      "publication": {
+        "discoveredAt": null,
+        "archive": "https://pubbug.org/proof/BSN-P-68F929EF/86c394dcba363695fa114ac87c6292cda668197908d97e71a05c16503d81b99d/proof.zip",
+        "sha256": "a6e55a5423c8184f539c8ffd4e43175bea3fe6587979ed7e223d0869387067b7"
+      },
+      "history": [],
+      "journalEvents": [
+        {
+          "kind": "Claim deposited",
+          "detail": "Which patients belong in the denominator?",
+          "revision": "86c394dcba363695fa114ac87c6292cda668197908d97e71a05c16503d81b99d",
+          "date": "2026-12-26T15:04:49.571788+00:00"
+        },
+        {
+          "kind": "Source status recorded",
+          "detail": "reproduced",
+          "revision": "86c394dcba363695fa114ac87c6292cda668197908d97e71a05c16503d81b99d",
+          "date": "2026-12-26T15:04:49.571788+00:00"
+        },
+        {
+          "kind": "Journal correspondence updated",
+          "detail": "none",
+          "revision": "86c394dcba363695fa114ac87c6292cda668197908d97e71a05c16503d81b99d",
+          "date": "2026-12-26T15:04:49.571788+00:00"
+        }
+      ]
+    },
+    {
+      "caseId": "BSN-P-E13CCF71",
+      "type": "paper",
+      "slug": "cortez-2017-ecg-angle",
+      "publicSlug": "cortez-2017-ecg-angle",
+      "canonicalUrl": "https://bunsen.science/audits/cortez-2017-ecg-angle/",
+      "aliases": [
+        "/audits/cortez-2017-ecg-angle/"
+      ],
+      "doi": "10.1186/s12872-017-0696-x",
+      "pmcid": "PMC5640940",
+      "works": [
+        {
+          "role": "primary",
+          "doi": "10.1186/s12872-017-0696-x",
+          "pmcid": "PMC5640940",
+          "pmid": "29029613",
+          "shortCitation": "Cortez et al. (2017)",
+          "title": "Right precordial-directed electrocardiographical markers identify arrhythmogenic right ventricular cardiomyopathy in the absence of conventional depolarization or repolarization abnormalities",
+          "journal": "BMC Cardiovascular Disorders",
+          "year": 2017,
+          "citations": 5,
+          "issn": null,
+          "funders": [],
+          "openAccessUrls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC5640940/",
+            "https://pubmed.ncbi.nlm.nih.gov/29029613/"
+          ]
+        }
+      ],
+      "publishedAt": "2026-12-26",
+      "status": "reproduced",
+      "epistemicClass": "artifact-anomaly",
+      "auditKind": "data-reanalysis",
+      "headline": "Four percentages cannot describe the same test",
+      "summary": "The table says 50.9% of negative results were correct for one angle. The other three percentages imply a figure near 85% if they describe the same people and cutoff.",
+      "claimRevisionHash": "b16a50215bccf8a01c855f918353e79fabd2b1c5b8e65a5212189bda18546fe3",
+      "revised": false,
+      "revisionNote": null,
+      "grandfathered": false,
+      "evidenceBlocks": [
+        {
+          "kind": "executable_math",
+          "formulas": [
+            "Heart muscle disease on an ECG"
+          ],
+          "hasStdlibReproducer": true
+        }
+      ],
+      "triage": {
+        "structuralSeverity": "panel-or-table-integrity",
+        "downstreamImpact": {
+          "domainRisk": "drug-or-diagnostics",
+          "guidelineOrTrialRefs": 0,
+          "metaAnalysisCitations": 0,
+          "totalCitations": 5,
+          "citationsPerYear": 0.5
+        },
+        "priorityTier": "P2",
+        "impactTier": "bounded",
+        "impactRank": 0.427,
+        "impactOutcome": "untestable-without-raw-data",
+        "coreOverturn": false,
+        "impactNote": "The four counts at the 50.8 degree cutoff would show which figures belong together. The inconsistency alone cannot identify the correct odds ratio or predictive value.",
+        "xEligible": false,
+        "rationale": "panel-or-table-integrity in drug-or-diagnostics (5 citations) -> P2"
+      },
+      "proofStandard": {
+        "openScript": {
+          "present": true,
+          "url": "https://pubbug.org/proof/BSN-P-E13CCF71/b16a50215bccf8a01c855f918353e79fabd2b1c5b8e65a5212189bda18546fe3/reproduce.py",
+          "runtime": "python3-stdlib",
+          "reproducibleOffline": true
+        },
+        "coordinates": {
+          "present": true,
+          "items": [
+            {
+              "artifactName": "PMC5640940.1.pdf",
+              "artifactSha256": "4ef5398b5837bbc0c078c37e93063b20ee130ed87d81fd8470399381fc1ec0b1",
+              "artifactType": "pdf",
+              "location": "Table 4, spatial QRS-T angle at 50.8 degrees",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": "Table 4",
+              "figurePanel": null,
+              "member": null
+            }
+          ]
+        },
+        "calibration": {
+          "present": false,
+          "detectorId": "manual_source_check",
+          "detectorVersion": null,
+          "benchmarkCorpusId": "uncalibrated",
+          "benchmarkRef": null,
+          "negativeControlsTested": 0,
+          "empiricalFpr": null,
+          "fprUpper95Ci": null,
+          "status": "uncalibrated"
+        },
+        "impactTest": {
+          "present": true,
+          "outcome": "untestable-without-raw-data",
+          "counterfactualSummary": "The four counts at the 50.8 degree cutoff would show which figures belong together. The inconsistency alone cannot identify the correct odds ratio or predictive value.",
+          "whatStillStands": "The four counts at the 50.8 degree cutoff would show which figures belong together. The inconsistency alone cannot identify the correct odds ratio or predictive value.",
+          "scriptTested": false
+        },
+        "clusterCheck": {
+          "present": false,
+          "scope": "not-yet-screened",
+          "firstAuthorPapersChecked": null,
+          "firstAuthorMatches": null,
+          "seniorAuthorPapersChecked": null,
+          "seniorAuthorMatches": null,
+          "linkedCaseIds": []
+        },
+        "completeness": {
+          "score": 3,
+          "total": 5,
+          "complete": false,
+          "missing": [
+            "calibration",
+            "clusterCheck"
+          ]
+        }
+      },
+      "investigationPacket": {
+        "question": "Four percentages cannot describe the same test",
+        "location": "Table 4, spatial QRS-T angle at 50.8 degrees",
+        "whatStillStands": "The four counts at the 50.8 degree cutoff would show which figures belong together. The inconsistency alone cannot identify the correct odds ratio or predictive value.",
+        "sourceArtifacts": [
+          {
+            "name": "source.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5640940&retmode=xml",
+            "sha256": "217ac0a4788b9d88e3e761a2d05facd571816c53d82dbfcf4ff280fa300c2c73"
+          },
+          {
+            "name": "PMC5640940.1.pdf",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5640940.1/PMC5640940.1.pdf",
+            "sha256": "4ef5398b5837bbc0c078c37e93063b20ee130ed87d81fd8470399381fc1ec0b1"
+          },
+          {
+            "name": "PMC5640940.1.xml",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5640940.1/PMC5640940.1.xml",
+            "sha256": "911df7a714bd6289f8bbab545b82d89b95bde00531bcaac41299dd5704f60486"
+          },
+          {
+            "name": "comparison.jpg",
+            "url": "https://bunsen.science/audits/cortez-2017-ecg-angle/comparison.jpg",
+            "sha256": "1e0a35b9b900256cbc9129e6af9a12000c7fbe9fba38bc15ac3d85bc5e135e83"
+          },
+          {
+            "name": "comparison.mp4",
+            "url": "https://bunsen.science/audits/cortez-2017-ecg-angle/comparison.mp4",
+            "sha256": "2c30c05152c64c8b38919f6035920e168f615fa79afe73005b46c640dada1823"
+          },
+          {
+            "name": "reproduce.py",
+            "url": "https://bunsen.science/audits/cortez-2017-ecg-angle/reproduce.py",
+            "sha256": "8c7e58ae344c86379a04f7381bce3f976b8323df3b53a62d2a3c89c11d090a61"
+          }
+        ],
+        "reproducerUrl": "https://pubbug.org/proof/BSN-P-E13CCF71/b16a50215bccf8a01c855f918353e79fabd2b1c5b8e65a5212189bda18546fe3/reproduce.py",
+        "evidenceUrl": "https://pubbug.org/proof/BSN-P-E13CCF71/b16a50215bccf8a01c855f918353e79fabd2b1c5b8e65a5212189bda18546fe3/evidence.json"
+      },
+      "tiers": {
+        "sourceAnchored": true,
+        "stamped": true,
+        "revisionNotarized": true,
+        "ogApproved": true,
+        "waybackArchived": false,
+        "pubbugSynced": false,
+        "reviewReceipted": true,
+        "editorialPassed": true,
+        "magazineGrade": true,
+        "editorialReceipted": true,
+        "proofStandardComplete": false,
+        "xEligible": false
+      },
+      "editorial": {
+        "grade": "magazine",
+        "editorialHash": "9d0a8071a5c6e801543a76c014595a616ecb9d7c69c1c1d1f2fa292b42492d0d",
+        "blockers": 0,
+        "warnings": 0,
+        "beatsPassed": 8,
+        "beatsTotal": 8,
+        "beats": {
+          "physicalOpener": true,
+          "stakesContext": true,
+          "noRelayEcho": true,
+          "plainMetrics": true,
+          "segregatedProse": true,
+          "breathableParagraphs": true,
+          "whatStillStands": true,
+          "datedPublicRecord": true
+        }
+      },
+      "correspondence": false,
+      "dialogue": {
+        "status": "none",
+        "office": null,
+        "eventCount": 0,
+        "lastEventDate": null,
+        "postCorrectionCount": 0
+      },
+      "postCorrections": [],
+      "drift": [
+        "pubbug-unsynced"
+      ],
+      "publication": {
+        "discoveredAt": null,
+        "archive": "https://pubbug.org/proof/BSN-P-E13CCF71/b16a50215bccf8a01c855f918353e79fabd2b1c5b8e65a5212189bda18546fe3/proof.zip",
+        "sha256": "137db2a60e7e0b0b8447bc54c164ba84b2ab2c1fdc43cbebee3b0f958c9590be"
+      },
+      "history": [],
+      "journalEvents": [
+        {
+          "kind": "Claim deposited",
+          "detail": "Four percentages cannot describe the same test",
+          "revision": "b16a50215bccf8a01c855f918353e79fabd2b1c5b8e65a5212189bda18546fe3",
+          "date": "2026-12-26T15:04:49.573805+00:00"
+        },
+        {
+          "kind": "Source status recorded",
+          "detail": "reproduced",
+          "revision": "b16a50215bccf8a01c855f918353e79fabd2b1c5b8e65a5212189bda18546fe3",
+          "date": "2026-12-26T15:04:49.573805+00:00"
+        },
+        {
+          "kind": "Journal correspondence updated",
+          "detail": "none",
+          "revision": "b16a50215bccf8a01c855f918353e79fabd2b1c5b8e65a5212189bda18546fe3",
+          "date": "2026-12-26T15:04:49.573805+00:00"
+        }
+      ]
+    },
+    {
+      "caseId": "BSN-P-F66AEBE6",
+      "type": "paper",
+      "slug": "dai-2021-surgery-heart-events",
+      "publicSlug": "dai-2021-surgery-heart-events",
+      "canonicalUrl": "https://bunsen.science/audits/dai-2021-surgery-heart-events/",
+      "aliases": [
+        "/audits/dai-2021-surgery-heart-events/"
+      ],
+      "doi": "10.1186/s12872-021-02287-w",
+      "pmcid": "PMC8485575",
+      "works": [
+        {
+          "role": "primary",
+          "doi": "10.1186/s12872-021-02287-w",
+          "pmcid": "PMC8485575",
+          "pmid": "34598676",
+          "shortCitation": "Dai et al. (2021)",
+          "title": "Trimetazidine offers myocardial protection in elderly coronary artery disease patients undergoing non-cardiac surgery: a randomized, double-blind, placebo-controlled trial",
+          "journal": "BMC Cardiovascular Disorders",
+          "year": 2021,
+          "citations": 4,
+          "issn": null,
+          "funders": [],
+          "openAccessUrls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC8485575/",
+            "https://pubmed.ncbi.nlm.nih.gov/34598676/"
+          ]
+        }
+      ],
+      "publishedAt": "2026-12-26",
+      "status": "reproduced",
+      "epistemicClass": "artifact-anomaly",
+      "auditKind": "data-reanalysis",
+      "headline": "Seven fewer events in two groups of 40",
+      "summary": "The trial reports p = 0.02 for its main comparison. The two standard tests named in the methods give 0.084 and 0.137. The drug group still had fewer events.",
+      "claimRevisionHash": "05f839c147ad80ac663ee8e52802d8319196d5eb4a110b8538f7a3300a0048a9",
+      "revised": false,
+      "revisionNote": null,
+      "grandfathered": false,
+      "evidenceBlocks": [
+        {
+          "kind": "executable_math",
+          "formulas": [
+            "Heart protection during surgery"
+          ],
+          "hasStdlibReproducer": true
+        }
+      ],
+      "triage": {
+        "structuralSeverity": "panel-or-table-integrity",
+        "downstreamImpact": {
+          "domainRisk": "drug-or-diagnostics",
+          "guidelineOrTrialRefs": 0,
+          "metaAnalysisCitations": 0,
+          "totalCitations": 4,
+          "citationsPerYear": 0.7
+        },
+        "priorityTier": "P2",
+        "impactTier": "bounded",
+        "impactRank": 0.42,
+        "impactOutcome": "untestable-without-raw-data",
+        "coreOverturn": false,
+        "impactNote": "The original test output could identify the population and method behind Figure 1. These comparisons leave the separate measurements of heart muscle injury open.",
+        "xEligible": false,
+        "rationale": "panel-or-table-integrity in drug-or-diagnostics (4 citations) -> P2"
+      },
+      "proofStandard": {
+        "openScript": {
+          "present": true,
+          "url": "https://pubbug.org/proof/BSN-P-F66AEBE6/05f839c147ad80ac663ee8e52802d8319196d5eb4a110b8538f7a3300a0048a9/reproduce.py",
+          "runtime": "python3-stdlib",
+          "reproducibleOffline": true
+        },
+        "coordinates": {
+          "present": true,
+          "items": [
+            {
+              "artifactName": "PMC8485575.1.pdf",
+              "artifactSha256": "7c38f3da40dea7537c3e31e51b4e1f3e79683c5ff96240085bc2e9858958b7aa",
+              "artifactType": "pdf",
+              "location": "Abstract, in-hospital outcomes and Figures 1 and 2",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": null,
+              "figurePanel": "Figures 1 and 2",
+              "member": null
+            }
+          ]
+        },
+        "calibration": {
+          "present": false,
+          "detectorId": "manual_source_check",
+          "detectorVersion": null,
+          "benchmarkCorpusId": "uncalibrated",
+          "benchmarkRef": null,
+          "negativeControlsTested": 0,
+          "empiricalFpr": null,
+          "fprUpper95Ci": null,
+          "status": "uncalibrated"
+        },
+        "impactTest": {
+          "present": true,
+          "outcome": "untestable-without-raw-data",
+          "counterfactualSummary": "The original test output could identify the population and method behind Figure 1. These comparisons leave the separate measurements of heart muscle injury open.",
+          "whatStillStands": "The original test output could identify the population and method behind Figure 1. These comparisons leave the separate measurements of heart muscle injury open.",
+          "scriptTested": false
+        },
+        "clusterCheck": {
+          "present": false,
+          "scope": "not-yet-screened",
+          "firstAuthorPapersChecked": null,
+          "firstAuthorMatches": null,
+          "seniorAuthorPapersChecked": null,
+          "seniorAuthorMatches": null,
+          "linkedCaseIds": []
+        },
+        "completeness": {
+          "score": 3,
+          "total": 5,
+          "complete": false,
+          "missing": [
+            "calibration",
+            "clusterCheck"
+          ]
+        }
+      },
+      "investigationPacket": {
+        "question": "Seven fewer events in two groups of 40",
+        "location": "Abstract, in-hospital outcomes and Figures 1 and 2",
+        "whatStillStands": "The original test output could identify the population and method behind Figure 1. These comparisons leave the separate measurements of heart muscle injury open.",
+        "sourceArtifacts": [
+          {
+            "name": "source.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8485575&retmode=xml",
+            "sha256": "26736dd3ff455709f4062120ccd73fcee335d1de54b0c6870b58fa0a4583435a"
+          },
+          {
+            "name": "PMC8485575.1.pdf",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8485575.1/PMC8485575.1.pdf",
+            "sha256": "7c38f3da40dea7537c3e31e51b4e1f3e79683c5ff96240085bc2e9858958b7aa"
+          },
+          {
+            "name": "PMC8485575.1.xml",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8485575.1/PMC8485575.1.xml",
+            "sha256": "bd12ccb69fd3d8805749ddeb134fa985dada4fd49f011ec42c23ac55a5bb366b"
+          },
+          {
+            "name": "comparison.jpg",
+            "url": "https://bunsen.science/audits/dai-2021-surgery-heart-events/comparison.jpg",
+            "sha256": "b218f7f29cb150110d943eff9094e33df0c4c8bb4628d2f2195d6be3ffbcfc3b"
+          },
+          {
+            "name": "comparison.mp4",
+            "url": "https://bunsen.science/audits/dai-2021-surgery-heart-events/comparison.mp4",
+            "sha256": "d5e1b16f9b47f17d8854821f03b32315588f1b3892d7784a35fc8c301f2d4be2"
+          },
+          {
+            "name": "reproduce.py",
+            "url": "https://bunsen.science/audits/dai-2021-surgery-heart-events/reproduce.py",
+            "sha256": "bc2ff712a35edf7b73db4804778f14c80e0d3f48a095a2a1b6c01a453c136a81"
+          }
+        ],
+        "reproducerUrl": "https://pubbug.org/proof/BSN-P-F66AEBE6/05f839c147ad80ac663ee8e52802d8319196d5eb4a110b8538f7a3300a0048a9/reproduce.py",
+        "evidenceUrl": "https://pubbug.org/proof/BSN-P-F66AEBE6/05f839c147ad80ac663ee8e52802d8319196d5eb4a110b8538f7a3300a0048a9/evidence.json"
+      },
+      "tiers": {
+        "sourceAnchored": true,
+        "stamped": true,
+        "revisionNotarized": true,
+        "ogApproved": true,
+        "waybackArchived": false,
+        "pubbugSynced": false,
+        "reviewReceipted": true,
+        "editorialPassed": true,
+        "magazineGrade": true,
+        "editorialReceipted": true,
+        "proofStandardComplete": false,
+        "xEligible": false
+      },
+      "editorial": {
+        "grade": "magazine",
+        "editorialHash": "326c01385db4d1f53fc387d250d5ecfdcaa847902f404bb581b9e9bd9c49cfad",
+        "blockers": 0,
+        "warnings": 0,
+        "beatsPassed": 8,
+        "beatsTotal": 8,
+        "beats": {
+          "physicalOpener": true,
+          "stakesContext": true,
+          "noRelayEcho": true,
+          "plainMetrics": true,
+          "segregatedProse": true,
+          "breathableParagraphs": true,
+          "whatStillStands": true,
+          "datedPublicRecord": true
+        }
+      },
+      "correspondence": false,
+      "dialogue": {
+        "status": "none",
+        "office": null,
+        "eventCount": 0,
+        "lastEventDate": null,
+        "postCorrectionCount": 0
+      },
+      "postCorrections": [],
+      "drift": [
+        "pubbug-unsynced"
+      ],
+      "publication": {
+        "discoveredAt": null,
+        "archive": "https://pubbug.org/proof/BSN-P-F66AEBE6/05f839c147ad80ac663ee8e52802d8319196d5eb4a110b8538f7a3300a0048a9/proof.zip",
+        "sha256": "a28d9e3b5410282eb1156034ba8c03298dcd594ffe330d568bae051089ccfb42"
+      },
+      "history": [],
+      "journalEvents": [
+        {
+          "kind": "Claim deposited",
+          "detail": "Seven fewer events in two groups of 40",
+          "revision": "05f839c147ad80ac663ee8e52802d8319196d5eb4a110b8538f7a3300a0048a9",
+          "date": "2026-12-26T15:04:49.575760+00:00"
+        },
+        {
+          "kind": "Source status recorded",
+          "detail": "reproduced",
+          "revision": "05f839c147ad80ac663ee8e52802d8319196d5eb4a110b8538f7a3300a0048a9",
+          "date": "2026-12-26T15:04:49.575760+00:00"
+        },
+        {
+          "kind": "Journal correspondence updated",
+          "detail": "none",
+          "revision": "05f839c147ad80ac663ee8e52802d8319196d5eb4a110b8538f7a3300a0048a9",
+          "date": "2026-12-26T15:04:49.575760+00:00"
+        }
+      ]
+    },
+    {
+      "caseId": "BSN-P-66649A9D",
+      "type": "paper",
+      "slug": "dang-2024-heart-attack-patient-counts",
+      "publicSlug": "dang-2024-heart-attack-patient-counts",
+      "canonicalUrl": "https://bunsen.science/audits/dang-2024-heart-attack-patient-counts/",
+      "aliases": [
+        "/audits/dang-2024-heart-attack-patient-counts/"
+      ],
+      "doi": "10.3389/fcvm.2024.1401634",
+      "pmcid": "PMC11272454",
+      "works": [
+        {
+          "role": "primary",
+          "doi": "10.3389/fcvm.2024.1401634",
+          "pmcid": "PMC11272454",
+          "pmid": "39070559",
+          "shortCitation": "Dang et al. (2024)",
+          "title": "Prognostic potential of neutrophil-to-lymphocyte ratio, platelet to lymphocyte ratio, and monocyte to lymphocyte ratio in acute myocardial infarction patients combined with chronic obstructive pulmonary disease",
+          "journal": "Frontiers in Cardiovascular Medicine",
+          "year": 2024,
+          "citations": 6,
+          "issn": null,
+          "funders": [],
+          "openAccessUrls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272454/",
+            "https://pubmed.ncbi.nlm.nih.gov/39070559/"
+          ]
+        }
+      ],
+      "publishedAt": "2026-12-26",
+      "status": "reproduced",
+      "epistemicClass": "artifact-anomaly",
+      "auditKind": "data-reanalysis",
+      "headline": "One group of patients, two counts of men",
+      "summary": "Sorting the same patients three ways should leave the total number of men unchanged. Two sets of columns give 240. The last gives 41, exactly the number left over.",
+      "claimRevisionHash": "74db5ec4e0d0c505e3dd654a6555d45871f2610d733a743779cae71d9c0ff86a",
+      "revised": false,
+      "revisionNote": null,
+      "grandfathered": false,
+      "evidenceBlocks": [
+        {
+          "kind": "executable_math",
+          "formulas": [
+            "Heart attacks and lung disease"
+          ],
+          "hasStdlibReproducer": true
+        }
+      ],
+      "triage": {
+        "structuralSeverity": "panel-or-table-integrity",
+        "downstreamImpact": {
+          "domainRisk": "drug-or-diagnostics",
+          "guidelineOrTrialRefs": 0,
+          "metaAnalysisCitations": 0,
+          "totalCitations": 6,
+          "citationsPerYear": 2
+        },
+        "priorityTier": "P2",
+        "impactTier": "bounded",
+        "impactRank": 0.53,
+        "impactOutcome": "untestable-without-raw-data",
+        "coreOverturn": false,
+        "impactNote": "The table used to build the last three columns could resolve the label. This discrepancy leaves open how the researchers coded sex in their analysis of outcomes.",
+        "xEligible": false,
+        "rationale": "panel-or-table-integrity in drug-or-diagnostics (6 citations) -> P2"
+      },
+      "proofStandard": {
+        "openScript": {
+          "present": true,
+          "url": "https://pubbug.org/proof/BSN-P-66649A9D/74db5ec4e0d0c505e3dd654a6555d45871f2610d733a743779cae71d9c0ff86a/reproduce.py",
+          "runtime": "python3-stdlib",
+          "reproducibleOffline": true
+        },
+        "coordinates": {
+          "present": true,
+          "items": [
+            {
+              "artifactName": "PMC11272454.1.pdf",
+              "artifactSha256": "c6e689553133120f02075c873fe97b660c1684ed597926aa8653ea425b4f46b0",
+              "artifactType": "pdf",
+              "location": "Table 1, male row across the three blood cell ratios",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": "Table 1",
+              "figurePanel": null,
+              "member": null
+            }
+          ]
+        },
+        "calibration": {
+          "present": false,
+          "detectorId": "manual_source_check",
+          "detectorVersion": null,
+          "benchmarkCorpusId": "uncalibrated",
+          "benchmarkRef": null,
+          "negativeControlsTested": 0,
+          "empiricalFpr": null,
+          "fprUpper95Ci": null,
+          "status": "uncalibrated"
+        },
+        "impactTest": {
+          "present": true,
+          "outcome": "untestable-without-raw-data",
+          "counterfactualSummary": "The table used to build the last three columns could resolve the label. This discrepancy leaves open how the researchers coded sex in their analysis of outcomes.",
+          "whatStillStands": "The table used to build the last three columns could resolve the label. This discrepancy leaves open how the researchers coded sex in their analysis of outcomes.",
+          "scriptTested": false
+        },
+        "clusterCheck": {
+          "present": false,
+          "scope": "not-yet-screened",
+          "firstAuthorPapersChecked": null,
+          "firstAuthorMatches": null,
+          "seniorAuthorPapersChecked": null,
+          "seniorAuthorMatches": null,
+          "linkedCaseIds": []
+        },
+        "completeness": {
+          "score": 3,
+          "total": 5,
+          "complete": false,
+          "missing": [
+            "calibration",
+            "clusterCheck"
+          ]
+        }
+      },
+      "investigationPacket": {
+        "question": "One group of patients, two counts of men",
+        "location": "Table 1, male row across the three blood cell ratios",
+        "whatStillStands": "The table used to build the last three columns could resolve the label. This discrepancy leaves open how the researchers coded sex in their analysis of outcomes.",
+        "sourceArtifacts": [
+          {
+            "name": "source.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11272454&retmode=xml",
+            "sha256": "b1370e53a21281aabc9068ec12de965803809297fae12f9e97066068ee49d26e"
+          },
+          {
+            "name": "PMC11272454.1.pdf",
+            "url": "https://www.frontiersin.org/journals/cardiovascular-medicine/articles/10.3389/fcvm.2024.1401634/pdf",
+            "sha256": "c6e689553133120f02075c873fe97b660c1684ed597926aa8653ea425b4f46b0"
+          },
+          {
+            "name": "PMC11272454.1.xml",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11272454.1/PMC11272454.1.xml",
+            "sha256": "4218acc162acbfbea85ae3da1086e47568891a7011d4184cbc8997d175298634"
+          },
+          {
+            "name": "comparison.jpg",
+            "url": "https://bunsen.science/audits/dang-2024-heart-attack-patient-counts/comparison.jpg",
+            "sha256": "3cc2739d4909bf953e4ed70cc8df5c731e10cd767030b29153d298dcf46b5415"
+          },
+          {
+            "name": "comparison.mp4",
+            "url": "https://bunsen.science/audits/dang-2024-heart-attack-patient-counts/comparison.mp4",
+            "sha256": "32545c569244da083aee05b360ab6f55d91fd19d90d7bea693bd4cb653ce1896"
+          },
+          {
+            "name": "reproduce.py",
+            "url": "https://bunsen.science/audits/dang-2024-heart-attack-patient-counts/reproduce.py",
+            "sha256": "641366cb0b13d9dcd89c8cbd7f9e79cd4ba88ac22a8bd9e4267e48c059c7a446"
+          }
+        ],
+        "reproducerUrl": "https://pubbug.org/proof/BSN-P-66649A9D/74db5ec4e0d0c505e3dd654a6555d45871f2610d733a743779cae71d9c0ff86a/reproduce.py",
+        "evidenceUrl": "https://pubbug.org/proof/BSN-P-66649A9D/74db5ec4e0d0c505e3dd654a6555d45871f2610d733a743779cae71d9c0ff86a/evidence.json"
+      },
+      "tiers": {
+        "sourceAnchored": true,
+        "stamped": true,
+        "revisionNotarized": true,
+        "ogApproved": true,
+        "waybackArchived": false,
+        "pubbugSynced": false,
+        "reviewReceipted": true,
+        "editorialPassed": true,
+        "magazineGrade": true,
+        "editorialReceipted": true,
+        "proofStandardComplete": false,
+        "xEligible": false
+      },
+      "editorial": {
+        "grade": "magazine",
+        "editorialHash": "a781277d264c6b35cd53c9fee3f65fff5c37182a0fe53b18dad0482651020919",
+        "blockers": 0,
+        "warnings": 0,
+        "beatsPassed": 8,
+        "beatsTotal": 8,
+        "beats": {
+          "physicalOpener": true,
+          "stakesContext": true,
+          "noRelayEcho": true,
+          "plainMetrics": true,
+          "segregatedProse": true,
+          "breathableParagraphs": true,
+          "whatStillStands": true,
+          "datedPublicRecord": true
+        }
+      },
+      "correspondence": false,
+      "dialogue": {
+        "status": "none",
+        "office": null,
+        "eventCount": 0,
+        "lastEventDate": null,
+        "postCorrectionCount": 0
+      },
+      "postCorrections": [],
+      "drift": [
+        "pubbug-unsynced"
+      ],
+      "publication": {
+        "discoveredAt": null,
+        "archive": "https://pubbug.org/proof/BSN-P-66649A9D/74db5ec4e0d0c505e3dd654a6555d45871f2610d733a743779cae71d9c0ff86a/proof.zip",
+        "sha256": "a9f257745669db17073b32108645f55f129b04e61221d3add1de30bff6aa68bb"
+      },
+      "history": [],
+      "journalEvents": [
+        {
+          "kind": "Claim deposited",
+          "detail": "One group of patients, two counts of men",
+          "revision": "74db5ec4e0d0c505e3dd654a6555d45871f2610d733a743779cae71d9c0ff86a",
+          "date": "2026-12-26T15:04:49.577693+00:00"
+        },
+        {
+          "kind": "Source status recorded",
+          "detail": "reproduced",
+          "revision": "74db5ec4e0d0c505e3dd654a6555d45871f2610d733a743779cae71d9c0ff86a",
+          "date": "2026-12-26T15:04:49.577693+00:00"
+        },
+        {
+          "kind": "Journal correspondence updated",
+          "detail": "none",
+          "revision": "74db5ec4e0d0c505e3dd654a6555d45871f2610d733a743779cae71d9c0ff86a",
+          "date": "2026-12-26T15:04:49.577693+00:00"
+        }
+      ]
+    },
+    {
+      "caseId": "BSN-P-B1B97D62",
+      "type": "paper",
+      "slug": "federspiel-2025-postmortem-heart-marker",
+      "publicSlug": "federspiel-2025-postmortem-heart-marker",
+      "canonicalUrl": "https://bunsen.science/audits/federspiel-2025-postmortem-heart-marker/",
+      "aliases": [
+        "/audits/federspiel-2025-postmortem-heart-marker/"
+      ],
+      "doi": "10.1007/s00414-025-03517-y",
+      "pmcid": "PMC12354503",
+      "works": [
+        {
+          "role": "primary",
+          "doi": "10.1007/s00414-025-03517-y",
+          "pmcid": "PMC12354503",
+          "pmid": "40439936",
+          "shortCitation": "Federspiel et al. (2025)",
+          "title": "Assessment of cardiac biomarker “point-of-care” testing as postmortem diagnostic tool",
+          "journal": "International Journal of Legal Medicine",
+          "year": 2025,
+          "citations": 0,
+          "issn": null,
+          "funders": [],
+          "openAccessUrls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC12354503/",
+            "https://pubmed.ncbi.nlm.nih.gov/40439936/"
+          ]
+        }
+      ],
+      "publishedAt": "2026-12-26",
+      "status": "reproduced",
+      "epistemicClass": "artifact-anomaly",
+      "auditKind": "data-reanalysis",
+      "headline": "The other three rates imply about 80%",
+      "summary": "The study says just 8.5% of negative results were right for one heart marker. The other three percentages in that row imply 79.65% to 80.58% under the usual definitions.",
+      "claimRevisionHash": "9f2acaa068aaf3ebe06a4f90d669772de702a1403f64890361a02cdc3dcf5a11",
+      "revised": false,
+      "revisionNote": null,
+      "grandfathered": false,
+      "evidenceBlocks": [
+        {
+          "kind": "executable_math",
+          "formulas": [
+            "Heart markers after death"
+          ],
+          "hasStdlibReproducer": true
+        }
+      ],
+      "triage": {
+        "structuralSeverity": "panel-or-table-integrity",
+        "downstreamImpact": {
+          "domainRisk": "drug-or-diagnostics",
+          "guidelineOrTrialRefs": 0,
+          "metaAnalysisCitations": 0,
+          "totalCitations": 0,
+          "citationsPerYear": 0
+        },
+        "priorityTier": "P2",
+        "impactTier": "bounded",
+        "impactRank": 0.165,
+        "impactOutcome": "untestable-without-raw-data",
+        "coreOverturn": false,
+        "impactNote": "A missing digit could explain the gap. The counts for this marker in group 1b could settle it. These results concern postmortem testing only.",
+        "xEligible": false,
+        "rationale": "panel-or-table-integrity in drug-or-diagnostics (0 citations) -> P2"
+      },
+      "proofStandard": {
+        "openScript": {
+          "present": true,
+          "url": "https://pubbug.org/proof/BSN-P-B1B97D62/9f2acaa068aaf3ebe06a4f90d669772de702a1403f64890361a02cdc3dcf5a11/reproduce.py",
+          "runtime": "python3-stdlib",
+          "reproducibleOffline": true
+        },
+        "coordinates": {
+          "present": true,
+          "items": [
+            {
+              "artifactName": "PMC12354503.1.pdf",
+              "artifactSha256": "8f32ba44fd107f8a766c5ad4df01d0360f7f703cb27cff8f02e8641aaff2140e",
+              "artifactType": "pdf",
+              "location": "Table 5, group 1b, CK-MB above 80.0 ng/ml",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": "Table 5",
+              "figurePanel": null,
+              "member": null
+            }
+          ]
+        },
+        "calibration": {
+          "present": false,
+          "detectorId": "manual_source_check",
+          "detectorVersion": null,
+          "benchmarkCorpusId": "uncalibrated",
+          "benchmarkRef": null,
+          "negativeControlsTested": 0,
+          "empiricalFpr": null,
+          "fprUpper95Ci": null,
+          "status": "uncalibrated"
+        },
+        "impactTest": {
+          "present": true,
+          "outcome": "untestable-without-raw-data",
+          "counterfactualSummary": "A missing digit could explain the gap. The counts for this marker in group 1b could settle it. These results concern postmortem testing only.",
+          "whatStillStands": "A missing digit could explain the gap. The counts for this marker in group 1b could settle it. These results concern postmortem testing only.",
+          "scriptTested": false
+        },
+        "clusterCheck": {
+          "present": false,
+          "scope": "not-yet-screened",
+          "firstAuthorPapersChecked": null,
+          "firstAuthorMatches": null,
+          "seniorAuthorPapersChecked": null,
+          "seniorAuthorMatches": null,
+          "linkedCaseIds": []
+        },
+        "completeness": {
+          "score": 3,
+          "total": 5,
+          "complete": false,
+          "missing": [
+            "calibration",
+            "clusterCheck"
+          ]
+        }
+      },
+      "investigationPacket": {
+        "question": "The other three rates imply about 80%",
+        "location": "Table 5, group 1b, CK-MB above 80.0 ng/ml",
+        "whatStillStands": "A missing digit could explain the gap. The counts for this marker in group 1b could settle it. These results concern postmortem testing only.",
+        "sourceArtifacts": [
+          {
+            "name": "source.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12354503&retmode=xml",
+            "sha256": "5035c49d84bf01100555a1c7c6554f2acb4a1d2ff24ca35b5777f6198e5254e7"
+          },
+          {
+            "name": "PMC12354503.1.pdf",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12354503.1/PMC12354503.1.pdf",
+            "sha256": "8f32ba44fd107f8a766c5ad4df01d0360f7f703cb27cff8f02e8641aaff2140e"
+          },
+          {
+            "name": "PMC12354503.1.xml",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12354503.1/PMC12354503.1.xml",
+            "sha256": "75de216345f1532b12e7323655da721e0edf729b4c8ec5b058974389c92b0d90"
+          },
+          {
+            "name": "comparison.jpg",
+            "url": "https://bunsen.science/audits/federspiel-2025-postmortem-heart-marker/comparison.jpg",
+            "sha256": "4ca83dd574ba42dd7ad523415d90282602c4457963a0946559970f8147ea91a6"
+          },
+          {
+            "name": "comparison.mp4",
+            "url": "https://bunsen.science/audits/federspiel-2025-postmortem-heart-marker/comparison.mp4",
+            "sha256": "1fdf987aa78e20abd660f4905001bdc85db7f48a7044305ffaee8a256a2f38bb"
+          },
+          {
+            "name": "reproduce.py",
+            "url": "https://bunsen.science/audits/federspiel-2025-postmortem-heart-marker/reproduce.py",
+            "sha256": "28c6b142bb6ab39216350ff548c2a773d154dc30874695d4b06210078199d86d"
+          }
+        ],
+        "reproducerUrl": "https://pubbug.org/proof/BSN-P-B1B97D62/9f2acaa068aaf3ebe06a4f90d669772de702a1403f64890361a02cdc3dcf5a11/reproduce.py",
+        "evidenceUrl": "https://pubbug.org/proof/BSN-P-B1B97D62/9f2acaa068aaf3ebe06a4f90d669772de702a1403f64890361a02cdc3dcf5a11/evidence.json"
+      },
+      "tiers": {
+        "sourceAnchored": true,
+        "stamped": true,
+        "revisionNotarized": true,
+        "ogApproved": true,
+        "waybackArchived": false,
+        "pubbugSynced": false,
+        "reviewReceipted": true,
+        "editorialPassed": true,
+        "magazineGrade": true,
+        "editorialReceipted": true,
+        "proofStandardComplete": false,
+        "xEligible": false
+      },
+      "editorial": {
+        "grade": "magazine",
+        "editorialHash": "696691c5066d57ed720b935d422419622ca54a24c786b168ea965892692ea61d",
+        "blockers": 0,
+        "warnings": 0,
+        "beatsPassed": 8,
+        "beatsTotal": 8,
+        "beats": {
+          "physicalOpener": true,
+          "stakesContext": true,
+          "noRelayEcho": true,
+          "plainMetrics": true,
+          "segregatedProse": true,
+          "breathableParagraphs": true,
+          "whatStillStands": true,
+          "datedPublicRecord": true
+        }
+      },
+      "correspondence": false,
+      "dialogue": {
+        "status": "none",
+        "office": null,
+        "eventCount": 0,
+        "lastEventDate": null,
+        "postCorrectionCount": 0
+      },
+      "postCorrections": [],
+      "drift": [
+        "pubbug-unsynced"
+      ],
+      "publication": {
+        "discoveredAt": null,
+        "archive": "https://pubbug.org/proof/BSN-P-B1B97D62/9f2acaa068aaf3ebe06a4f90d669772de702a1403f64890361a02cdc3dcf5a11/proof.zip",
+        "sha256": "126a285e11b9651c6ddc1f0054387ff21b435e795dfc334caf020d0c5a1276f3"
+      },
+      "history": [],
+      "journalEvents": [
+        {
+          "kind": "Claim deposited",
+          "detail": "The other three rates imply about 80%",
+          "revision": "9f2acaa068aaf3ebe06a4f90d669772de702a1403f64890361a02cdc3dcf5a11",
+          "date": "2026-12-26T15:04:49.579466+00:00"
+        },
+        {
+          "kind": "Source status recorded",
+          "detail": "reproduced",
+          "revision": "9f2acaa068aaf3ebe06a4f90d669772de702a1403f64890361a02cdc3dcf5a11",
+          "date": "2026-12-26T15:04:49.579466+00:00"
+        },
+        {
+          "kind": "Journal correspondence updated",
+          "detail": "none",
+          "revision": "9f2acaa068aaf3ebe06a4f90d669772de702a1403f64890361a02cdc3dcf5a11",
+          "date": "2026-12-26T15:04:49.579466+00:00"
+        }
+      ]
+    },
+    {
+      "caseId": "BSN-P-D7F1B64A",
+      "type": "paper",
+      "slug": "huang-2021-exercise-heart-tests",
+      "publicSlug": "huang-2021-exercise-heart-tests",
+      "canonicalUrl": "https://bunsen.science/audits/huang-2021-exercise-heart-tests/",
+      "aliases": [
+        "/audits/huang-2021-exercise-heart-tests/"
+      ],
+      "doi": "10.3892/etm.2020.9562",
+      "pmcid": "PMC7751467",
+      "works": [
+        {
+          "role": "primary",
+          "doi": "10.3892/etm.2020.9562",
+          "pmcid": "PMC7751467",
+          "pmid": "33376512",
+          "shortCitation": "Huang et al. (2021)",
+          "title": "Exercise electrocardiography combined with stress echocardiography for predicting myocardial ischemia in adults",
+          "journal": "Experimental and Therapeutic Medicine",
+          "year": 2021,
+          "citations": 2,
+          "issn": null,
+          "funders": [],
+          "openAccessUrls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC7751467/",
+            "https://pubmed.ncbi.nlm.nih.gov/33376512/"
+          ]
+        }
+      ],
+      "publishedAt": "2026-12-26",
+      "status": "reproduced",
+      "epistemicClass": "artifact-anomaly",
+      "auditKind": "data-reanalysis",
+      "headline": "The two stress tests switch places",
+      "summary": "The table ranks stress ultrasound ahead of the exercise tracing on one measure. Count the negative tests that correctly ruled out artery narrowing and the tracing comes out slightly ahead, 86.1% to 84.5%.",
+      "claimRevisionHash": "75c51d69e1a2ddd384c10ec9aab0342286c58fdb5577285ede8faff354c5498f",
+      "revised": false,
+      "revisionNote": null,
+      "grandfathered": false,
+      "evidenceBlocks": [
+        {
+          "kind": "executable_math",
+          "formulas": [
+            "Stress tests for narrowed arteries"
+          ],
+          "hasStdlibReproducer": true
+        }
+      ],
+      "triage": {
+        "structuralSeverity": "panel-or-table-integrity",
+        "downstreamImpact": {
+          "domainRisk": "drug-or-diagnostics",
+          "guidelineOrTrialRefs": 0,
+          "metaAnalysisCitations": 0,
+          "totalCitations": 2,
+          "citationsPerYear": 0.3
+        },
+        "priorityTier": "P2",
+        "impactTier": "bounded",
+        "impactRank": 0.319,
+        "impactOutcome": "untestable-without-raw-data",
+        "coreOverturn": false,
+        "impactNote": "The reversal concerns one measure in this sample. The small gap between the individual tests does not establish that one works better in other patients.",
+        "xEligible": false,
+        "rationale": "panel-or-table-integrity in drug-or-diagnostics (2 citations) -> P2"
+      },
+      "proofStandard": {
+        "openScript": {
+          "present": true,
+          "url": "https://pubbug.org/proof/BSN-P-D7F1B64A/75c51d69e1a2ddd384c10ec9aab0342286c58fdb5577285ede8faff354c5498f/reproduce.py",
+          "runtime": "python3-stdlib",
+          "reproducibleOffline": true
+        },
+        "coordinates": {
+          "present": true,
+          "items": [
+            {
+              "artifactName": "PMC7751467.1.pdf",
+              "artifactSha256": "1b8f0a2d392a771f9d5824e47e0f84678dd33b1d92aa3bf272036f08d7bf96c2",
+              "artifactType": "pdf",
+              "location": "Table II, patient counts in part A and negative predictive values in part B",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": "Table II",
+              "figurePanel": null,
+              "member": null
+            }
+          ]
+        },
+        "calibration": {
+          "present": false,
+          "detectorId": "manual_source_check",
+          "detectorVersion": null,
+          "benchmarkCorpusId": "uncalibrated",
+          "benchmarkRef": null,
+          "negativeControlsTested": 0,
+          "empiricalFpr": null,
+          "fprUpper95Ci": null,
+          "status": "uncalibrated"
+        },
+        "impactTest": {
+          "present": true,
+          "outcome": "untestable-without-raw-data",
+          "counterfactualSummary": "The reversal concerns one measure in this sample. The small gap between the individual tests does not establish that one works better in other patients.",
+          "whatStillStands": "The reversal concerns one measure in this sample. The small gap between the individual tests does not establish that one works better in other patients.",
+          "scriptTested": false
+        },
+        "clusterCheck": {
+          "present": false,
+          "scope": "not-yet-screened",
+          "firstAuthorPapersChecked": null,
+          "firstAuthorMatches": null,
+          "seniorAuthorPapersChecked": null,
+          "seniorAuthorMatches": null,
+          "linkedCaseIds": []
+        },
+        "completeness": {
+          "score": 3,
+          "total": 5,
+          "complete": false,
+          "missing": [
+            "calibration",
+            "clusterCheck"
+          ]
+        }
+      },
+      "investigationPacket": {
+        "question": "The two stress tests switch places",
+        "location": "Table II, patient counts in part A and negative predictive values in part B",
+        "whatStillStands": "The reversal concerns one measure in this sample. The small gap between the individual tests does not establish that one works better in other patients.",
+        "sourceArtifacts": [
+          {
+            "name": "source.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7751467&retmode=xml",
+            "sha256": "e17c70a3cd7c3ac5e1240410d74fca294f1de8fffad90a664df9e7dc601475d7"
+          },
+          {
+            "name": "PMC7751467.1.pdf",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7751467.1/PMC7751467.1.pdf",
+            "sha256": "1b8f0a2d392a771f9d5824e47e0f84678dd33b1d92aa3bf272036f08d7bf96c2"
+          },
+          {
+            "name": "PMC7751467.1.xml",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7751467.1/PMC7751467.1.xml",
+            "sha256": "fe61fd76b4158e6ed26627c2360cf6e776d6437a9c07a91c5e03565183b3e92c"
+          },
+          {
+            "name": "comparison.jpg",
+            "url": "https://bunsen.science/audits/huang-2021-exercise-heart-tests/comparison.jpg",
+            "sha256": "770e290a162fe73cb9af796950fb96659951004cf06b403cfced5950f0df8ab2"
+          },
+          {
+            "name": "comparison.mp4",
+            "url": "https://bunsen.science/audits/huang-2021-exercise-heart-tests/comparison.mp4",
+            "sha256": "19cd18bca47cd6998b28aa4cb0ff0d514d1dbf50ba9197166774e3a809ca1a27"
+          },
+          {
+            "name": "reproduce.py",
+            "url": "https://bunsen.science/audits/huang-2021-exercise-heart-tests/reproduce.py",
+            "sha256": "849074ea53d7d20133653307c702062e32e5e8ed94683cd4364d95061d55a220"
+          }
+        ],
+        "reproducerUrl": "https://pubbug.org/proof/BSN-P-D7F1B64A/75c51d69e1a2ddd384c10ec9aab0342286c58fdb5577285ede8faff354c5498f/reproduce.py",
+        "evidenceUrl": "https://pubbug.org/proof/BSN-P-D7F1B64A/75c51d69e1a2ddd384c10ec9aab0342286c58fdb5577285ede8faff354c5498f/evidence.json"
+      },
+      "tiers": {
+        "sourceAnchored": true,
+        "stamped": true,
+        "revisionNotarized": true,
+        "ogApproved": true,
+        "waybackArchived": false,
+        "pubbugSynced": false,
+        "reviewReceipted": true,
+        "editorialPassed": true,
+        "magazineGrade": true,
+        "editorialReceipted": true,
+        "proofStandardComplete": false,
+        "xEligible": false
+      },
+      "editorial": {
+        "grade": "magazine",
+        "editorialHash": "20d2056ef3a070f6265cd33736c40af2c2307510b1d139013a27584ece26d419",
+        "blockers": 0,
+        "warnings": 0,
+        "beatsPassed": 8,
+        "beatsTotal": 8,
+        "beats": {
+          "physicalOpener": true,
+          "stakesContext": true,
+          "noRelayEcho": true,
+          "plainMetrics": true,
+          "segregatedProse": true,
+          "breathableParagraphs": true,
+          "whatStillStands": true,
+          "datedPublicRecord": true
+        }
+      },
+      "correspondence": false,
+      "dialogue": {
+        "status": "none",
+        "office": null,
+        "eventCount": 0,
+        "lastEventDate": null,
+        "postCorrectionCount": 0
+      },
+      "postCorrections": [],
+      "drift": [
+        "pubbug-unsynced"
+      ],
+      "publication": {
+        "discoveredAt": null,
+        "archive": "https://pubbug.org/proof/BSN-P-D7F1B64A/75c51d69e1a2ddd384c10ec9aab0342286c58fdb5577285ede8faff354c5498f/proof.zip",
+        "sha256": "6f0d2e1990820ebda96fc497a57dcb864f2aa0a0297c960b26bde73cebda6a4f"
+      },
+      "history": [],
+      "journalEvents": [
+        {
+          "kind": "Claim deposited",
+          "detail": "The two stress tests switch places",
+          "revision": "75c51d69e1a2ddd384c10ec9aab0342286c58fdb5577285ede8faff354c5498f",
+          "date": "2026-12-26T15:04:49.581155+00:00"
+        },
+        {
+          "kind": "Source status recorded",
+          "detail": "reproduced",
+          "revision": "75c51d69e1a2ddd384c10ec9aab0342286c58fdb5577285ede8faff354c5498f",
+          "date": "2026-12-26T15:04:49.581155+00:00"
+        },
+        {
+          "kind": "Journal correspondence updated",
+          "detail": "none",
+          "revision": "75c51d69e1a2ddd384c10ec9aab0342286c58fdb5577285ede8faff354c5498f",
+          "date": "2026-12-26T15:04:49.581155+00:00"
+        }
+      ]
+    },
+    {
+      "caseId": "BSN-P-A2C87CEB",
+      "type": "paper",
+      "slug": "liu-2023-ticagrelor-heart-events",
+      "publicSlug": "liu-2023-ticagrelor-heart-events",
+      "canonicalUrl": "https://bunsen.science/audits/liu-2023-ticagrelor-heart-events/",
+      "aliases": [
+        "/audits/liu-2023-ticagrelor-heart-events/"
+      ],
+      "doi": "10.5603/CJ.a2021.0105",
+      "pmcid": "PMC10635729",
+      "works": [
+        {
+          "role": "primary",
+          "doi": "10.5603/CJ.a2021.0105",
+          "pmcid": "PMC10635729",
+          "pmid": "34581430",
+          "shortCitation": "Liu et al. (2023)",
+          "title": "Modified ticagrelor loading doses according to the vasodilator-stimulated phosphoprotein phosphorylation index improve the clinical outcome in ST-elevation myocardial infarction patients with high on-treatment platelet reactivity",
+          "journal": "Cardiology Journal",
+          "year": 2023,
+          "citations": 3,
+          "issn": null,
+          "funders": [],
+          "openAccessUrls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC10635729/",
+            "https://pubmed.ncbi.nlm.nih.gov/34581430/"
+          ]
+        }
+      ],
+      "publishedAt": "2026-12-26",
+      "status": "reproduced",
+      "epistemicClass": "artifact-anomaly",
+      "auditKind": "data-reanalysis",
+      "headline": "Twenty events in one group and ten in the other",
+      "summary": "The paper gives p = 0.007 for major cardiac events. A direct comparison of the two groups gives 0.053 or 0.059. The paper also describes a test that uses event times, which the counts alone cannot reproduce.",
+      "claimRevisionHash": "35348bfa62ec4d86eb5ad94eade14173830d56bd1a78a2e47232039a545c3043",
+      "revised": false,
+      "revisionNote": null,
+      "grandfathered": false,
+      "evidenceBlocks": [
+        {
+          "kind": "executable_math",
+          "formulas": [
+            "Ticagrelor after a heart attack"
+          ],
+          "hasStdlibReproducer": true
+        }
+      ],
+      "triage": {
+        "structuralSeverity": "panel-or-table-integrity",
+        "downstreamImpact": {
+          "domainRisk": "drug-or-diagnostics",
+          "guidelineOrTrialRefs": 0,
+          "metaAnalysisCitations": 0,
+          "totalCitations": 3,
+          "citationsPerYear": 0.8
+        },
+        "priorityTier": "P2",
+        "impactTier": "bounded",
+        "impactRank": 0.399,
+        "impactOutcome": "untestable-without-raw-data",
+        "coreOverturn": false,
+        "impactNote": "The observed counts favour guided dosing. A list of first events, follow-up times and the test used for each row would let readers check the statistical claim.",
+        "xEligible": false,
+        "rationale": "panel-or-table-integrity in drug-or-diagnostics (3 citations) -> P2"
+      },
+      "proofStandard": {
+        "openScript": {
+          "present": true,
+          "url": "https://pubbug.org/proof/BSN-P-A2C87CEB/35348bfa62ec4d86eb5ad94eade14173830d56bd1a78a2e47232039a545c3043/reproduce.py",
+          "runtime": "python3-stdlib",
+          "reproducibleOffline": true
+        },
+        "coordinates": {
+          "present": true,
+          "items": [
+            {
+              "artifactName": "PMC10635729.1.pdf",
+              "artifactSha256": "9e884362a7eee2fa9d705891c60a1aa25696d22e62cbc866ccde2ce8b1463d89",
+              "artifactType": "pdf",
+              "location": "Table 3, all major adverse cardiac events and stent thrombosis at one month",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": "Table 3",
+              "figurePanel": null,
+              "member": null
+            }
+          ]
+        },
+        "calibration": {
+          "present": false,
+          "detectorId": "manual_source_check",
+          "detectorVersion": null,
+          "benchmarkCorpusId": "uncalibrated",
+          "benchmarkRef": null,
+          "negativeControlsTested": 0,
+          "empiricalFpr": null,
+          "fprUpper95Ci": null,
+          "status": "uncalibrated"
+        },
+        "impactTest": {
+          "present": true,
+          "outcome": "untestable-without-raw-data",
+          "counterfactualSummary": "The observed counts favour guided dosing. A list of first events, follow-up times and the test used for each row would let readers check the statistical claim.",
+          "whatStillStands": "The observed counts favour guided dosing. A list of first events, follow-up times and the test used for each row would let readers check the statistical claim.",
+          "scriptTested": false
+        },
+        "clusterCheck": {
+          "present": false,
+          "scope": "not-yet-screened",
+          "firstAuthorPapersChecked": null,
+          "firstAuthorMatches": null,
+          "seniorAuthorPapersChecked": null,
+          "seniorAuthorMatches": null,
+          "linkedCaseIds": []
+        },
+        "completeness": {
+          "score": 3,
+          "total": 5,
+          "complete": false,
+          "missing": [
+            "calibration",
+            "clusterCheck"
+          ]
+        }
+      },
+      "investigationPacket": {
+        "question": "Twenty events in one group and ten in the other",
+        "location": "Table 3, all major adverse cardiac events and stent thrombosis at one month",
+        "whatStillStands": "The observed counts favour guided dosing. A list of first events, follow-up times and the test used for each row would let readers check the statistical claim.",
+        "sourceArtifacts": [
+          {
+            "name": "source.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10635729&retmode=xml",
+            "sha256": "329f5b4bcb59d961681c14c15ea354198aae0695980b1aee7f853747a19bcea9"
+          },
+          {
+            "name": "PMC10635729.1.pdf",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10635729.1/PMC10635729.1.pdf",
+            "sha256": "9e884362a7eee2fa9d705891c60a1aa25696d22e62cbc866ccde2ce8b1463d89"
+          },
+          {
+            "name": "PMC10635729.1.xml",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10635729.1/PMC10635729.1.xml",
+            "sha256": "da5cb7eeb94b1e433b01699e07d3ea9d9c13a3c1337f9c70231b423a374cd292"
+          },
+          {
+            "name": "comparison.jpg",
+            "url": "https://bunsen.science/audits/liu-2023-ticagrelor-heart-events/comparison.jpg",
+            "sha256": "3692a0e81225c06d779c48c83c9f76cdec99c82c5d9220effee293af312ada61"
+          },
+          {
+            "name": "comparison.mp4",
+            "url": "https://bunsen.science/audits/liu-2023-ticagrelor-heart-events/comparison.mp4",
+            "sha256": "891d69a118e3f316d2b505c3b0bb627ddc2052908afe87af2c21de2e3fdd138f"
+          },
+          {
+            "name": "reproduce.py",
+            "url": "https://bunsen.science/audits/liu-2023-ticagrelor-heart-events/reproduce.py",
+            "sha256": "639038c9fcfc0e2b62fcaf2f7d547fae7b40f584cd2eb4e600319d6cda8dc171"
+          }
+        ],
+        "reproducerUrl": "https://pubbug.org/proof/BSN-P-A2C87CEB/35348bfa62ec4d86eb5ad94eade14173830d56bd1a78a2e47232039a545c3043/reproduce.py",
+        "evidenceUrl": "https://pubbug.org/proof/BSN-P-A2C87CEB/35348bfa62ec4d86eb5ad94eade14173830d56bd1a78a2e47232039a545c3043/evidence.json"
+      },
+      "tiers": {
+        "sourceAnchored": true,
+        "stamped": true,
+        "revisionNotarized": true,
+        "ogApproved": true,
+        "waybackArchived": false,
+        "pubbugSynced": false,
+        "reviewReceipted": true,
+        "editorialPassed": true,
+        "magazineGrade": true,
+        "editorialReceipted": true,
+        "proofStandardComplete": false,
+        "xEligible": false
+      },
+      "editorial": {
+        "grade": "magazine",
+        "editorialHash": "7be829fb4926d37a7c366596d58a10f628d82b618d415c654776c52b9770d7aa",
+        "blockers": 0,
+        "warnings": 0,
+        "beatsPassed": 8,
+        "beatsTotal": 8,
+        "beats": {
+          "physicalOpener": true,
+          "stakesContext": true,
+          "noRelayEcho": true,
+          "plainMetrics": true,
+          "segregatedProse": true,
+          "breathableParagraphs": true,
+          "whatStillStands": true,
+          "datedPublicRecord": true
+        }
+      },
+      "correspondence": false,
+      "dialogue": {
+        "status": "none",
+        "office": null,
+        "eventCount": 0,
+        "lastEventDate": null,
+        "postCorrectionCount": 0
+      },
+      "postCorrections": [],
+      "drift": [
+        "pubbug-unsynced"
+      ],
+      "publication": {
+        "discoveredAt": null,
+        "archive": "https://pubbug.org/proof/BSN-P-A2C87CEB/35348bfa62ec4d86eb5ad94eade14173830d56bd1a78a2e47232039a545c3043/proof.zip",
+        "sha256": "9dd82da2c9f313c878840853e24019897d0b474887eb2a885667dfb0831b4695"
+      },
+      "history": [],
+      "journalEvents": [
+        {
+          "kind": "Claim deposited",
+          "detail": "Twenty events in one group and ten in the other",
+          "revision": "35348bfa62ec4d86eb5ad94eade14173830d56bd1a78a2e47232039a545c3043",
+          "date": "2026-12-26T15:04:49.582819+00:00"
+        },
+        {
+          "kind": "Source status recorded",
+          "detail": "reproduced",
+          "revision": "35348bfa62ec4d86eb5ad94eade14173830d56bd1a78a2e47232039a545c3043",
+          "date": "2026-12-26T15:04:49.582819+00:00"
+        },
+        {
+          "kind": "Journal correspondence updated",
+          "detail": "none",
+          "revision": "35348bfa62ec4d86eb5ad94eade14173830d56bd1a78a2e47232039a545c3043",
+          "date": "2026-12-26T15:04:49.582819+00:00"
+        }
+      ]
+    },
+    {
+      "caseId": "BSN-P-B0A13D04",
+      "type": "paper",
+      "slug": "massoumi-2019-bypass-delirium",
+      "publicSlug": "massoumi-2019-bypass-delirium",
+      "canonicalUrl": "https://bunsen.science/audits/massoumi-2019-bypass-delirium/",
+      "aliases": [
+        "/audits/massoumi-2019-bypass-delirium/"
+      ],
+      "doi": "10.22122/arya.v15i1.1748",
+      "pmcid": "PMC6597799",
+      "works": [
+        {
+          "role": "primary",
+          "doi": "10.22122/arya.v15i1.1748",
+          "pmcid": "PMC6597799",
+          "pmid": "31440280",
+          "shortCitation": "Massoumi et al. (2019)",
+          "title": "Comparison of the incidence and severity of delirium and biochemical factors after coronary artery bypass grafting with dexmedetomidine: A randomized double-blind placebo-controlled clinical trial study",
+          "journal": "ARYA Atherosclerosis",
+          "year": 2019,
+          "citations": 19,
+          "issn": null,
+          "funders": [],
+          "openAccessUrls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC6597799/",
+            "https://pubmed.ncbi.nlm.nih.gov/31440280/"
+          ]
+        }
+      ],
+      "publishedAt": "2026-12-26",
+      "status": "reproduced",
+      "epistemicClass": "artifact-anomaly",
+      "auditKind": "data-reanalysis",
+      "headline": "The trial reports 0.040 for 4 cases versus 9",
+      "summary": "The trial reports that delirium occurred significantly less often with the sedative. The chi-square test named under the table gives p = 0.133. The paper prints 0.040.",
+      "claimRevisionHash": "ca3f9efa9fd424e608924700b453619d44692da0d5e4e2fc215cc325b4964734",
+      "revised": false,
+      "revisionNote": null,
+      "grandfathered": false,
+      "evidenceBlocks": [
+        {
+          "kind": "executable_math",
+          "formulas": [
+            "Delirium after bypass surgery"
+          ],
+          "hasStdlibReproducer": true
+        }
+      ],
+      "triage": {
+        "structuralSeverity": "panel-or-table-integrity",
+        "downstreamImpact": {
+          "domainRisk": "drug-or-diagnostics",
+          "guidelineOrTrialRefs": 0,
+          "metaAnalysisCitations": 0,
+          "totalCitations": 19,
+          "citationsPerYear": 2.4
+        },
+        "priorityTier": "P2",
+        "impactTier": "bounded",
+        "impactRank": 0.692,
+        "impactOutcome": "untestable-without-raw-data",
+        "coreOverturn": false,
+        "impactNote": "The observed difference of five cases remains. The trial output for the occurrence row could explain the reported probability. Severity of delirium was a separate question.",
+        "xEligible": false,
+        "rationale": "panel-or-table-integrity in drug-or-diagnostics (19 citations) -> P2"
+      },
+      "proofStandard": {
+        "openScript": {
+          "present": true,
+          "url": "https://pubbug.org/proof/BSN-P-B0A13D04/ca3f9efa9fd424e608924700b453619d44692da0d5e4e2fc215cc325b4964734/reproduce.py",
+          "runtime": "python3-stdlib",
+          "reproducibleOffline": true
+        },
+        "coordinates": {
+          "present": true,
+          "items": [
+            {
+              "artifactName": "PMC6597799.1.pdf",
+              "artifactSha256": "bb35a0a5c7ab1b4be99f128a98866e9ed0c1eeb3bf4eaa455ac78d4a789df4e1",
+              "artifactType": "pdf",
+              "location": "Table 4, occurrence of delirium in intensive care and the test footnote",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": "Table 4",
+              "figurePanel": null,
+              "member": null
+            }
+          ]
+        },
+        "calibration": {
+          "present": false,
+          "detectorId": "manual_source_check",
+          "detectorVersion": null,
+          "benchmarkCorpusId": "uncalibrated",
+          "benchmarkRef": null,
+          "negativeControlsTested": 0,
+          "empiricalFpr": null,
+          "fprUpper95Ci": null,
+          "status": "uncalibrated"
+        },
+        "impactTest": {
+          "present": true,
+          "outcome": "untestable-without-raw-data",
+          "counterfactualSummary": "The observed difference of five cases remains. The trial output for the occurrence row could explain the reported probability. Severity of delirium was a separate question.",
+          "whatStillStands": "The observed difference of five cases remains. The trial output for the occurrence row could explain the reported probability. Severity of delirium was a separate question.",
+          "scriptTested": false
+        },
+        "clusterCheck": {
+          "present": false,
+          "scope": "not-yet-screened",
+          "firstAuthorPapersChecked": null,
+          "firstAuthorMatches": null,
+          "seniorAuthorPapersChecked": null,
+          "seniorAuthorMatches": null,
+          "linkedCaseIds": []
+        },
+        "completeness": {
+          "score": 3,
+          "total": 5,
+          "complete": false,
+          "missing": [
+            "calibration",
+            "clusterCheck"
+          ]
+        }
+      },
+      "investigationPacket": {
+        "question": "The trial reports 0.040 for 4 cases versus 9",
+        "location": "Table 4, occurrence of delirium in intensive care and the test footnote",
+        "whatStillStands": "The observed difference of five cases remains. The trial output for the occurrence row could explain the reported probability. Severity of delirium was a separate question.",
+        "sourceArtifacts": [
+          {
+            "name": "source.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6597799&retmode=xml",
+            "sha256": "03c52a7eaed193376e3ef5f0bd9a7846ffe37e4fff88f9e74dd9a9fbf3ce7d43"
+          },
+          {
+            "name": "PMC6597799.1.pdf",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6597799.1/PMC6597799.1.pdf",
+            "sha256": "bb35a0a5c7ab1b4be99f128a98866e9ed0c1eeb3bf4eaa455ac78d4a789df4e1"
+          },
+          {
+            "name": "PMC6597799.1.xml",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6597799.1/PMC6597799.1.xml",
+            "sha256": "16c6e43f19fe624ae94e3bc59838b48f7c5742335b2f22126d30aac2b4ce536b"
+          },
+          {
+            "name": "comparison.jpg",
+            "url": "https://bunsen.science/audits/massoumi-2019-bypass-delirium/comparison.jpg",
+            "sha256": "3960dfee6c3b0d25e215b055b2a3267c057d6dab9927c4b58b72605d8c0958db"
+          },
+          {
+            "name": "comparison.mp4",
+            "url": "https://bunsen.science/audits/massoumi-2019-bypass-delirium/comparison.mp4",
+            "sha256": "84fb68089a3a63014fa5f2e99c851178f97f22f168adc1ed6d132f7167cdce82"
+          },
+          {
+            "name": "reproduce.py",
+            "url": "https://bunsen.science/audits/massoumi-2019-bypass-delirium/reproduce.py",
+            "sha256": "a1afdc403c01388b3c8c08b289d1250739ecbb067504442caf99b6861d1cc530"
+          }
+        ],
+        "reproducerUrl": "https://pubbug.org/proof/BSN-P-B0A13D04/ca3f9efa9fd424e608924700b453619d44692da0d5e4e2fc215cc325b4964734/reproduce.py",
+        "evidenceUrl": "https://pubbug.org/proof/BSN-P-B0A13D04/ca3f9efa9fd424e608924700b453619d44692da0d5e4e2fc215cc325b4964734/evidence.json"
+      },
+      "tiers": {
+        "sourceAnchored": true,
+        "stamped": true,
+        "revisionNotarized": true,
+        "ogApproved": true,
+        "waybackArchived": false,
+        "pubbugSynced": false,
+        "reviewReceipted": true,
+        "editorialPassed": true,
+        "magazineGrade": true,
+        "editorialReceipted": true,
+        "proofStandardComplete": false,
+        "xEligible": false
+      },
+      "editorial": {
+        "grade": "magazine",
+        "editorialHash": "732b7f049a64ca08c15dd72c7d6a81f1f30e7bd548cfdd311f21fb90bac11f8b",
+        "blockers": 0,
+        "warnings": 0,
+        "beatsPassed": 8,
+        "beatsTotal": 8,
+        "beats": {
+          "physicalOpener": true,
+          "stakesContext": true,
+          "noRelayEcho": true,
+          "plainMetrics": true,
+          "segregatedProse": true,
+          "breathableParagraphs": true,
+          "whatStillStands": true,
+          "datedPublicRecord": true
+        }
+      },
+      "correspondence": false,
+      "dialogue": {
+        "status": "none",
+        "office": null,
+        "eventCount": 0,
+        "lastEventDate": null,
+        "postCorrectionCount": 0
+      },
+      "postCorrections": [],
+      "drift": [
+        "pubbug-unsynced"
+      ],
+      "publication": {
+        "discoveredAt": null,
+        "archive": "https://pubbug.org/proof/BSN-P-B0A13D04/ca3f9efa9fd424e608924700b453619d44692da0d5e4e2fc215cc325b4964734/proof.zip",
+        "sha256": "a664800a7bd9db7d7635b7ff6d1308e2627c03fe8d0d0f0907483a6398e7ba30"
+      },
+      "history": [],
+      "journalEvents": [
+        {
+          "kind": "Claim deposited",
+          "detail": "The trial reports 0.040 for 4 cases versus 9",
+          "revision": "ca3f9efa9fd424e608924700b453619d44692da0d5e4e2fc215cc325b4964734",
+          "date": "2026-12-26T15:04:49.584540+00:00"
+        },
+        {
+          "kind": "Source status recorded",
+          "detail": "reproduced",
+          "revision": "ca3f9efa9fd424e608924700b453619d44692da0d5e4e2fc215cc325b4964734",
+          "date": "2026-12-26T15:04:49.584540+00:00"
+        },
+        {
+          "kind": "Journal correspondence updated",
+          "detail": "none",
+          "revision": "ca3f9efa9fd424e608924700b453619d44692da0d5e4e2fc215cc325b4964734",
+          "date": "2026-12-26T15:04:49.584540+00:00"
+        }
+      ]
+    },
+    {
+      "caseId": "BSN-P-88029D27",
+      "type": "paper",
+      "slug": "meersch-2014-kidney-injury",
+      "publicSlug": "meersch-2014-kidney-injury",
+      "canonicalUrl": "https://bunsen.science/audits/meersch-2014-kidney-injury/",
+      "aliases": [
+        "/audits/meersch-2014-kidney-injury/"
+      ],
+      "doi": "10.1371/journal.pone.0093460",
+      "pmcid": "PMC3968141",
+      "works": [
+        {
+          "role": "primary",
+          "doi": "10.1371/journal.pone.0093460",
+          "pmcid": "PMC3968141",
+          "pmid": "24675717",
+          "shortCitation": "Meersch et al. (2014)",
+          "title": "Urinary TIMP-2 and IGFBP7 as Early Biomarkers of Acute Kidney Injury and Renal Recovery following Cardiac Surgery",
+          "journal": "PLoS ONE",
+          "year": 2014,
+          "citations": 321,
+          "issn": null,
+          "funders": [],
+          "openAccessUrls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC3968141/",
+            "https://pubmed.ncbi.nlm.nih.gov/24675717/"
+          ]
+        }
+      ],
+      "publishedAt": "2026-12-26",
+      "status": "reproduced",
+      "epistemicClass": "artifact-anomaly",
+      "auditKind": "data-reanalysis",
+      "headline": "Two missed cases change 99% to about 89%",
+      "summary": "The paper gives a negative result a 99% chance of being right at one cutoff. Its figures imply that two of 18 negative tests missed an injury. That leaves 16 correct results, about 89%.",
+      "claimRevisionHash": "1cafd41edb19eb06f67bc510e8f677a14c39b3e72d6c34fda19a309cbd31b573",
+      "revised": false,
+      "revisionNote": null,
+      "grandfathered": false,
+      "evidenceBlocks": [
+        {
+          "kind": "executable_math",
+          "formulas": [
+            "Kidney injury after heart surgery"
+          ],
+          "hasStdlibReproducer": true
+        }
+      ],
+      "triage": {
+        "structuralSeverity": "panel-or-table-integrity",
+        "downstreamImpact": {
+          "domainRisk": "drug-or-diagnostics",
+          "guidelineOrTrialRefs": 0,
+          "metaAnalysisCitations": 0,
+          "totalCitations": 321,
+          "citationsPerYear": 24.7
+        },
+        "priorityTier": "P1",
+        "impactTier": "bounded",
+        "impactRank": 1.299,
+        "impactOutcome": "untestable-without-raw-data",
+        "coreOverturn": false,
+        "impactNote": "This check changes how reassuring one negative result looks in this cohort. It leaves the broader question of early detection open.",
+        "xEligible": true,
+        "rationale": "panel-or-table-integrity in drug-or-diagnostics (321 citations) -> P1"
+      },
+      "proofStandard": {
+        "openScript": {
+          "present": true,
+          "url": "https://pubbug.org/proof/BSN-P-88029D27/1cafd41edb19eb06f67bc510e8f677a14c39b3e72d6c34fda19a309cbd31b573/reproduce.py",
+          "runtime": "python3-stdlib",
+          "reproducibleOffline": true
+        },
+        "coordinates": {
+          "present": true,
+          "items": [
+            {
+              "artifactName": "PMC3968141.1.pdf",
+              "artifactSha256": "72bbcbc968c6accea86a9a0b409ce863254923cd844c7ee08b86e5936f16a7f2",
+              "artifactType": "pdf",
+              "location": "Table 3, composite time, cutoff 0.4, and the 12-hour comparison",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": "Table 3",
+              "figurePanel": null,
+              "member": null
+            }
+          ]
+        },
+        "calibration": {
+          "present": false,
+          "detectorId": "manual_source_check",
+          "detectorVersion": null,
+          "benchmarkCorpusId": "uncalibrated",
+          "benchmarkRef": null,
+          "negativeControlsTested": 0,
+          "empiricalFpr": null,
+          "fprUpper95Ci": null,
+          "status": "uncalibrated"
+        },
+        "impactTest": {
+          "present": true,
+          "outcome": "untestable-without-raw-data",
+          "counterfactualSummary": "This check changes how reassuring one negative result looks in this cohort. It leaves the broader question of early detection open.",
+          "whatStillStands": "This check changes how reassuring one negative result looks in this cohort. It leaves the broader question of early detection open.",
+          "scriptTested": false
+        },
+        "clusterCheck": {
+          "present": false,
+          "scope": "not-yet-screened",
+          "firstAuthorPapersChecked": null,
+          "firstAuthorMatches": null,
+          "seniorAuthorPapersChecked": null,
+          "seniorAuthorMatches": null,
+          "linkedCaseIds": []
+        },
+        "completeness": {
+          "score": 3,
+          "total": 5,
+          "complete": false,
+          "missing": [
+            "calibration",
+            "clusterCheck"
+          ]
+        }
+      },
+      "investigationPacket": {
+        "question": "Two missed cases change 99% to about 89%",
+        "location": "Table 3, composite time, cutoff 0.4, and the 12-hour comparison",
+        "whatStillStands": "This check changes how reassuring one negative result looks in this cohort. It leaves the broader question of early detection open.",
+        "sourceArtifacts": [
+          {
+            "name": "source.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3968141&retmode=xml",
+            "sha256": "0c71d917401ceef67b126799cc9d5cd6a1c10cbf6618bc737afc10c8b24074ab"
+          },
+          {
+            "name": "PMC3968141.1.pdf",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3968141.1/PMC3968141.1.pdf",
+            "sha256": "72bbcbc968c6accea86a9a0b409ce863254923cd844c7ee08b86e5936f16a7f2"
+          },
+          {
+            "name": "PMC3968141.1.xml",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3968141.1/PMC3968141.1.xml",
+            "sha256": "3914d91265ccc78169dd7c1ad9d229f8c72da0d3ce22a30e9c7cf2b548822137"
+          },
+          {
+            "name": "comparison.jpg",
+            "url": "https://bunsen.science/audits/meersch-2014-kidney-injury/comparison.jpg",
+            "sha256": "7e1ae1d3ec6390144439efe07ab85ab6aed3d47fb5237aa234c983484b8100c4"
+          },
+          {
+            "name": "comparison.mp4",
+            "url": "https://bunsen.science/audits/meersch-2014-kidney-injury/comparison.mp4",
+            "sha256": "dcc21b1a358dcf42e3fa8a12b075cec9a8a2c7f51865a8397f9525f351bec2e2"
+          },
+          {
+            "name": "reproduce.py",
+            "url": "https://bunsen.science/audits/meersch-2014-kidney-injury/reproduce.py",
+            "sha256": "bc9c26fab16cb61c063c919cef66a924d8371d07a172d6cbf655d5f28a96cbe5"
+          }
+        ],
+        "reproducerUrl": "https://pubbug.org/proof/BSN-P-88029D27/1cafd41edb19eb06f67bc510e8f677a14c39b3e72d6c34fda19a309cbd31b573/reproduce.py",
+        "evidenceUrl": "https://pubbug.org/proof/BSN-P-88029D27/1cafd41edb19eb06f67bc510e8f677a14c39b3e72d6c34fda19a309cbd31b573/evidence.json"
+      },
+      "tiers": {
+        "sourceAnchored": true,
+        "stamped": true,
+        "revisionNotarized": true,
+        "ogApproved": true,
+        "waybackArchived": false,
+        "pubbugSynced": false,
+        "reviewReceipted": true,
+        "editorialPassed": true,
+        "magazineGrade": true,
+        "editorialReceipted": true,
+        "proofStandardComplete": false,
+        "xEligible": false
+      },
+      "editorial": {
+        "grade": "magazine",
+        "editorialHash": "2ed2c317f344b96712095f783036b8d42687329423f3b01abeaa85eb88e4dd0e",
+        "blockers": 0,
+        "warnings": 0,
+        "beatsPassed": 8,
+        "beatsTotal": 8,
+        "beats": {
+          "physicalOpener": true,
+          "stakesContext": true,
+          "noRelayEcho": true,
+          "plainMetrics": true,
+          "segregatedProse": true,
+          "breathableParagraphs": true,
+          "whatStillStands": true,
+          "datedPublicRecord": true
+        }
+      },
+      "correspondence": false,
+      "dialogue": {
+        "status": "none",
+        "office": null,
+        "eventCount": 0,
+        "lastEventDate": null,
+        "postCorrectionCount": 0
+      },
+      "postCorrections": [],
+      "drift": [
+        "pubbug-unsynced"
+      ],
+      "publication": {
+        "discoveredAt": null,
+        "archive": "https://pubbug.org/proof/BSN-P-88029D27/1cafd41edb19eb06f67bc510e8f677a14c39b3e72d6c34fda19a309cbd31b573/proof.zip",
+        "sha256": "06b74b5c282298084c47ccde7786e72c654aafbe430f25c9731bad14bd9d9d44"
+      },
+      "history": [],
+      "journalEvents": [
+        {
+          "kind": "Claim deposited",
+          "detail": "Two missed cases change 99% to about 89%",
+          "revision": "1cafd41edb19eb06f67bc510e8f677a14c39b3e72d6c34fda19a309cbd31b573",
+          "date": "2026-12-26T15:04:49.586734+00:00"
+        },
+        {
+          "kind": "Source status recorded",
+          "detail": "reproduced",
+          "revision": "1cafd41edb19eb06f67bc510e8f677a14c39b3e72d6c34fda19a309cbd31b573",
+          "date": "2026-12-26T15:04:49.586734+00:00"
+        },
+        {
+          "kind": "Journal correspondence updated",
+          "detail": "none",
+          "revision": "1cafd41edb19eb06f67bc510e8f677a14c39b3e72d6c34fda19a309cbd31b573",
+          "date": "2026-12-26T15:04:49.586734+00:00"
+        }
+      ]
+    },
+    {
+      "caseId": "BSN-P-FF234941",
+      "type": "paper",
+      "slug": "motevalli-2014-calcium-score",
+      "publicSlug": "motevalli-2014-calcium-score",
+      "canonicalUrl": "https://bunsen.science/audits/motevalli-2014-calcium-score/",
+      "aliases": [
+        "/audits/motevalli-2014-calcium-score/"
+      ],
+      "doi": "10.5812/ircmj.26010",
+      "pmcid": "PMC4341255",
+      "works": [
+        {
+          "role": "primary",
+          "doi": "10.5812/ircmj.26010",
+          "pmcid": "PMC4341255",
+          "pmid": "25763246",
+          "shortCitation": "Motevalli et al. (2014)",
+          "title": "Diagnostic Efficacy of Vessel Specific Coronary Calcium Score in Detection of Coronary Artery Stenosis",
+          "journal": "Iranian Red Crescent Medical Journal",
+          "year": 2014,
+          "citations": 3,
+          "issn": null,
+          "funders": [],
+          "openAccessUrls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC4341255/",
+            "https://pubmed.ncbi.nlm.nih.gov/25763246/"
+          ]
+        }
+      ],
+      "publishedAt": "2026-12-26",
+      "status": "reproduced",
+      "epistemicClass": "artifact-anomaly",
+      "auditKind": "data-reanalysis",
+      "headline": "The lowest possible average is 0.75",
+      "summary": "At a calcium score cutoff of 120, the paper gives 0.8 and 0.98 for the two correct classification rates. The overall accuracy of 0.58 is too low for any mix of those groups.",
+      "claimRevisionHash": "6ce2714af95e3b1c1eb52dbc08ce23aa7070b469ed66be0b2b8b07c1c7402d23",
+      "revised": false,
+      "revisionNote": null,
+      "grandfathered": false,
+      "evidenceBlocks": [
+        {
+          "kind": "executable_math",
+          "formulas": [
+            "Coronary calcium after bypass"
+          ],
+          "hasStdlibReproducer": true
+        }
+      ],
+      "triage": {
+        "structuralSeverity": "panel-or-table-integrity",
+        "downstreamImpact": {
+          "domainRisk": "drug-or-diagnostics",
+          "guidelineOrTrialRefs": 0,
+          "metaAnalysisCitations": 0,
+          "totalCitations": 3,
+          "citationsPerYear": 0.2
+        },
+        "priorityTier": "P2",
+        "impactTier": "bounded",
+        "impactRank": 0.341,
+        "impactOutcome": "untestable-without-raw-data",
+        "coreOverturn": false,
+        "impactNote": "The classification table for the 506 patients with prior bypass surgery could distinguish a decimal error from a different analysis. The check concerns one artery and cutoff.",
+        "xEligible": false,
+        "rationale": "panel-or-table-integrity in drug-or-diagnostics (3 citations) -> P2"
+      },
+      "proofStandard": {
+        "openScript": {
+          "present": true,
+          "url": "https://pubbug.org/proof/BSN-P-FF234941/6ce2714af95e3b1c1eb52dbc08ce23aa7070b469ed66be0b2b8b07c1c7402d23/reproduce.py",
+          "runtime": "python3-stdlib",
+          "reproducibleOffline": true
+        },
+        "coordinates": {
+          "present": true,
+          "items": [
+            {
+              "artifactName": "PMC4341255.1.pdf",
+              "artifactSha256": "ae85f053122127484bd7fbf11f9ccabe031f05c6cfd10b1ba33666fa5763880e",
+              "artifactType": "pdf",
+              "location": "Table 3, previous bypass surgery, any narrowing in the left main artery, cutoff 120",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": "Table 3",
+              "figurePanel": null,
+              "member": null
+            }
+          ]
+        },
+        "calibration": {
+          "present": false,
+          "detectorId": "manual_source_check",
+          "detectorVersion": null,
+          "benchmarkCorpusId": "uncalibrated",
+          "benchmarkRef": null,
+          "negativeControlsTested": 0,
+          "empiricalFpr": null,
+          "fprUpper95Ci": null,
+          "status": "uncalibrated"
+        },
+        "impactTest": {
+          "present": true,
+          "outcome": "untestable-without-raw-data",
+          "counterfactualSummary": "The classification table for the 506 patients with prior bypass surgery could distinguish a decimal error from a different analysis. The check concerns one artery and cutoff.",
+          "whatStillStands": "The classification table for the 506 patients with prior bypass surgery could distinguish a decimal error from a different analysis. The check concerns one artery and cutoff.",
+          "scriptTested": false
+        },
+        "clusterCheck": {
+          "present": false,
+          "scope": "not-yet-screened",
+          "firstAuthorPapersChecked": null,
+          "firstAuthorMatches": null,
+          "seniorAuthorPapersChecked": null,
+          "seniorAuthorMatches": null,
+          "linkedCaseIds": []
+        },
+        "completeness": {
+          "score": 3,
+          "total": 5,
+          "complete": false,
+          "missing": [
+            "calibration",
+            "clusterCheck"
+          ]
+        }
+      },
+      "investigationPacket": {
+        "question": "The lowest possible average is 0.75",
+        "location": "Table 3, previous bypass surgery, any narrowing in the left main artery, cutoff 120",
+        "whatStillStands": "The classification table for the 506 patients with prior bypass surgery could distinguish a decimal error from a different analysis. The check concerns one artery and cutoff.",
+        "sourceArtifacts": [
+          {
+            "name": "source.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4341255&retmode=xml",
+            "sha256": "e0dd627568606325eda7a0b9a09d09072afb8bb64ee91dc62f77931274f6364a"
+          },
+          {
+            "name": "PMC4341255.1.pdf",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4341255.1/PMC4341255.1.pdf",
+            "sha256": "ae85f053122127484bd7fbf11f9ccabe031f05c6cfd10b1ba33666fa5763880e"
+          },
+          {
+            "name": "PMC4341255.1.xml",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4341255.1/PMC4341255.1.xml",
+            "sha256": "1affb462e35257a69331007c0910c2ce119a5429f365f8e681cdafed97fc9e0f"
+          },
+          {
+            "name": "comparison.jpg",
+            "url": "https://bunsen.science/audits/motevalli-2014-calcium-score/comparison.jpg",
+            "sha256": "031429b04e5f411305a8e6d9f9dc57a1ff4ff77d70cf35f8bb2287ed35ddf963"
+          },
+          {
+            "name": "comparison.mp4",
+            "url": "https://bunsen.science/audits/motevalli-2014-calcium-score/comparison.mp4",
+            "sha256": "a566482ae97965b6a5b51424a13d02d466057c2c76fe9dc5ce5c3166054dea22"
+          },
+          {
+            "name": "reproduce.py",
+            "url": "https://bunsen.science/audits/motevalli-2014-calcium-score/reproduce.py",
+            "sha256": "c6ffcbeee23ceb7169d7c06ad8634d7d5dc0fe42ebc132237dd18443de2b055d"
+          }
+        ],
+        "reproducerUrl": "https://pubbug.org/proof/BSN-P-FF234941/6ce2714af95e3b1c1eb52dbc08ce23aa7070b469ed66be0b2b8b07c1c7402d23/reproduce.py",
+        "evidenceUrl": "https://pubbug.org/proof/BSN-P-FF234941/6ce2714af95e3b1c1eb52dbc08ce23aa7070b469ed66be0b2b8b07c1c7402d23/evidence.json"
+      },
+      "tiers": {
+        "sourceAnchored": true,
+        "stamped": true,
+        "revisionNotarized": true,
+        "ogApproved": true,
+        "waybackArchived": false,
+        "pubbugSynced": false,
+        "reviewReceipted": true,
+        "editorialPassed": true,
+        "magazineGrade": true,
+        "editorialReceipted": true,
+        "proofStandardComplete": false,
+        "xEligible": false
+      },
+      "editorial": {
+        "grade": "magazine",
+        "editorialHash": "267b072f4ebd8d36254510d8b642cb079420efea0c8f50e8d1d753709898b0d6",
+        "blockers": 0,
+        "warnings": 0,
+        "beatsPassed": 8,
+        "beatsTotal": 8,
+        "beats": {
+          "physicalOpener": true,
+          "stakesContext": true,
+          "noRelayEcho": true,
+          "plainMetrics": true,
+          "segregatedProse": true,
+          "breathableParagraphs": true,
+          "whatStillStands": true,
+          "datedPublicRecord": true
+        }
+      },
+      "correspondence": false,
+      "dialogue": {
+        "status": "none",
+        "office": null,
+        "eventCount": 0,
+        "lastEventDate": null,
+        "postCorrectionCount": 0
+      },
+      "postCorrections": [],
+      "drift": [
+        "pubbug-unsynced"
+      ],
+      "publication": {
+        "discoveredAt": null,
+        "archive": "https://pubbug.org/proof/BSN-P-FF234941/6ce2714af95e3b1c1eb52dbc08ce23aa7070b469ed66be0b2b8b07c1c7402d23/proof.zip",
+        "sha256": "727446399bf19cb6dbb559a964403ed901f78f70a8612f823297586cabfddb66"
+      },
+      "history": [],
+      "journalEvents": [
+        {
+          "kind": "Claim deposited",
+          "detail": "The lowest possible average is 0.75",
+          "revision": "6ce2714af95e3b1c1eb52dbc08ce23aa7070b469ed66be0b2b8b07c1c7402d23",
+          "date": "2026-12-26T15:04:49.588672+00:00"
+        },
+        {
+          "kind": "Source status recorded",
+          "detail": "reproduced",
+          "revision": "6ce2714af95e3b1c1eb52dbc08ce23aa7070b469ed66be0b2b8b07c1c7402d23",
+          "date": "2026-12-26T15:04:49.588672+00:00"
+        },
+        {
+          "kind": "Journal correspondence updated",
+          "detail": "none",
+          "revision": "6ce2714af95e3b1c1eb52dbc08ce23aa7070b469ed66be0b2b8b07c1c7402d23",
+          "date": "2026-12-26T15:04:49.588672+00:00"
+        }
+      ]
+    },
+    {
+      "caseId": "BSN-P-7151231A",
+      "type": "paper",
+      "slug": "raj-2021-heart-device-leads",
+      "publicSlug": "raj-2021-heart-device-leads",
+      "canonicalUrl": "https://bunsen.science/audits/raj-2021-heart-device-leads/",
+      "aliases": [
+        "/audits/raj-2021-heart-device-leads/"
+      ],
+      "doi": "10.1016/j.ipej.2021.02.009",
+      "pmcid": "PMC8116790",
+      "works": [
+        {
+          "role": "primary",
+          "doi": "10.1016/j.ipej.2021.02.009",
+          "pmcid": "PMC8116790",
+          "pmid": "33636279",
+          "shortCitation": "Raj et al. (2021)",
+          "title": "Six months clinical outcome comparison between quadripolar and bipolar left ventricular leads in cardiac resynchronization therapy: A prospective, non-randomized, single-centre observational study",
+          "journal": "Indian Pacing and Electrophysiology Journal",
+          "year": 2021,
+          "citations": 0,
+          "issn": null,
+          "funders": [],
+          "openAccessUrls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC8116790/",
+            "https://pubmed.ncbi.nlm.nih.gov/33636279/"
+          ]
+        }
+      ],
+      "publishedAt": "2026-12-26",
+      "status": "reproduced",
+      "epistemicClass": "artifact-anomaly",
+      "auditKind": "data-reanalysis",
+      "headline": "Eight extra entries in each group",
+      "summary": "The table lists four complications. Their counts add to 15 and 18, short of the reported totals of 23 and 26. The gaps close if we also count the rows that describe how clinicians handled two complications.",
+      "claimRevisionHash": "ca622af107b15382e2b686925edb65e1f21606ee75fdaedc84cecb29d9ae7c21",
+      "revised": false,
+      "revisionNote": null,
+      "grandfathered": false,
+      "evidenceBlocks": [
+        {
+          "kind": "executable_math",
+          "formulas": [
+            "Cardiac resynchronization devices"
+          ],
+          "hasStdlibReproducer": true
+        }
+      ],
+      "triage": {
+        "structuralSeverity": "panel-or-table-integrity",
+        "downstreamImpact": {
+          "domainRisk": "drug-or-diagnostics",
+          "guidelineOrTrialRefs": 0,
+          "metaAnalysisCitations": 0,
+          "totalCitations": 0,
+          "citationsPerYear": 0
+        },
+        "priorityTier": "P2",
+        "impactTier": "bounded",
+        "impactRank": 0.165,
+        "impactOutcome": "untestable-without-raw-data",
+        "coreOverturn": false,
+        "impactNote": "The totals cannot tell readers how many distinct people had complications without a definition of what counted and a patient count that removes overlaps.",
+        "xEligible": false,
+        "rationale": "panel-or-table-integrity in drug-or-diagnostics (0 citations) -> P2"
+      },
+      "proofStandard": {
+        "openScript": {
+          "present": true,
+          "url": "https://pubbug.org/proof/BSN-P-7151231A/ca622af107b15382e2b686925edb65e1f21606ee75fdaedc84cecb29d9ae7c21/reproduce.py",
+          "runtime": "python3-stdlib",
+          "reproducibleOffline": true
+        },
+        "coordinates": {
+          "present": true,
+          "items": [
+            {
+              "artifactName": "PMC8116790.1.pdf",
+              "artifactSha256": "4a8e2b768fc919a641cd5ba05511f5791195e3cc68d805de017d0ba84a92f426",
+              "artifactType": "pdf",
+              "location": "Table 4, left ventricular lead complications and their management",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": "Table 4",
+              "figurePanel": null,
+              "member": null
+            }
+          ]
+        },
+        "calibration": {
+          "present": false,
+          "detectorId": "manual_source_check",
+          "detectorVersion": null,
+          "benchmarkCorpusId": "uncalibrated",
+          "benchmarkRef": null,
+          "negativeControlsTested": 0,
+          "empiricalFpr": null,
+          "fprUpper95Ci": null,
+          "status": "uncalibrated"
+        },
+        "impactTest": {
+          "present": true,
+          "outcome": "untestable-without-raw-data",
+          "counterfactualSummary": "The totals cannot tell readers how many distinct people had complications without a definition of what counted and a patient count that removes overlaps.",
+          "whatStillStands": "The totals cannot tell readers how many distinct people had complications without a definition of what counted and a patient count that removes overlaps.",
+          "scriptTested": false
+        },
+        "clusterCheck": {
+          "present": false,
+          "scope": "not-yet-screened",
+          "firstAuthorPapersChecked": null,
+          "firstAuthorMatches": null,
+          "seniorAuthorPapersChecked": null,
+          "seniorAuthorMatches": null,
+          "linkedCaseIds": []
+        },
+        "completeness": {
+          "score": 3,
+          "total": 5,
+          "complete": false,
+          "missing": [
+            "calibration",
+            "clusterCheck"
+          ]
+        }
+      },
+      "investigationPacket": {
+        "question": "Eight extra entries in each group",
+        "location": "Table 4, left ventricular lead complications and their management",
+        "whatStillStands": "The totals cannot tell readers how many distinct people had complications without a definition of what counted and a patient count that removes overlaps.",
+        "sourceArtifacts": [
+          {
+            "name": "source.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8116790&retmode=xml",
+            "sha256": "a8a6939dbc22e0c7d2c7a211f93b43b01058712a98ee3963b02bb3eb4b9bcf93"
+          },
+          {
+            "name": "PMC8116790.1.pdf",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8116790.1/PMC8116790.1.pdf",
+            "sha256": "4a8e2b768fc919a641cd5ba05511f5791195e3cc68d805de017d0ba84a92f426"
+          },
+          {
+            "name": "PMC8116790.1.xml",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8116790.1/PMC8116790.1.xml",
+            "sha256": "22bddf1cff8f3ec8d4277dd598f24c23805d896861d7c23eeec9deff904e5df5"
+          },
+          {
+            "name": "comparison.jpg",
+            "url": "https://bunsen.science/audits/raj-2021-heart-device-leads/comparison.jpg",
+            "sha256": "849436bcadc7855e0fbd8f2b57efe28118fe9522d900789d0d2863d0089c29b9"
+          },
+          {
+            "name": "comparison.mp4",
+            "url": "https://bunsen.science/audits/raj-2021-heart-device-leads/comparison.mp4",
+            "sha256": "ed6be4af2da27295a870d1da5e5aaaa5b918dd6204fb4e36ae0b6eb70d92818e"
+          },
+          {
+            "name": "reproduce.py",
+            "url": "https://bunsen.science/audits/raj-2021-heart-device-leads/reproduce.py",
+            "sha256": "18d481a7d7ae01fe43a41c0a2406365906ed57ec29d61ec067e2ef751c648f26"
+          }
+        ],
+        "reproducerUrl": "https://pubbug.org/proof/BSN-P-7151231A/ca622af107b15382e2b686925edb65e1f21606ee75fdaedc84cecb29d9ae7c21/reproduce.py",
+        "evidenceUrl": "https://pubbug.org/proof/BSN-P-7151231A/ca622af107b15382e2b686925edb65e1f21606ee75fdaedc84cecb29d9ae7c21/evidence.json"
+      },
+      "tiers": {
+        "sourceAnchored": true,
+        "stamped": true,
+        "revisionNotarized": true,
+        "ogApproved": true,
+        "waybackArchived": false,
+        "pubbugSynced": false,
+        "reviewReceipted": true,
+        "editorialPassed": true,
+        "magazineGrade": true,
+        "editorialReceipted": true,
+        "proofStandardComplete": false,
+        "xEligible": false
+      },
+      "editorial": {
+        "grade": "magazine",
+        "editorialHash": "4fdb89c7fefe23c80ad0db30fd9189c669d5f54f6b74c0318809545e8ac09c2b",
+        "blockers": 0,
+        "warnings": 0,
+        "beatsPassed": 8,
+        "beatsTotal": 8,
+        "beats": {
+          "physicalOpener": true,
+          "stakesContext": true,
+          "noRelayEcho": true,
+          "plainMetrics": true,
+          "segregatedProse": true,
+          "breathableParagraphs": true,
+          "whatStillStands": true,
+          "datedPublicRecord": true
+        }
+      },
+      "correspondence": false,
+      "dialogue": {
+        "status": "none",
+        "office": null,
+        "eventCount": 0,
+        "lastEventDate": null,
+        "postCorrectionCount": 0
+      },
+      "postCorrections": [],
+      "drift": [
+        "pubbug-unsynced"
+      ],
+      "publication": {
+        "discoveredAt": null,
+        "archive": "https://pubbug.org/proof/BSN-P-7151231A/ca622af107b15382e2b686925edb65e1f21606ee75fdaedc84cecb29d9ae7c21/proof.zip",
+        "sha256": "8ccec1fffe6396bb09013e51c7dec9de552b3060e51f8dacc3a18fbbaac81ce3"
+      },
+      "history": [],
+      "journalEvents": [
+        {
+          "kind": "Claim deposited",
+          "detail": "Eight extra entries in each group",
+          "revision": "ca622af107b15382e2b686925edb65e1f21606ee75fdaedc84cecb29d9ae7c21",
+          "date": "2026-12-26T15:04:49.590275+00:00"
+        },
+        {
+          "kind": "Source status recorded",
+          "detail": "reproduced",
+          "revision": "ca622af107b15382e2b686925edb65e1f21606ee75fdaedc84cecb29d9ae7c21",
+          "date": "2026-12-26T15:04:49.590275+00:00"
+        },
+        {
+          "kind": "Journal correspondence updated",
+          "detail": "none",
+          "revision": "ca622af107b15382e2b686925edb65e1f21606ee75fdaedc84cecb29d9ae7c21",
+          "date": "2026-12-26T15:04:49.590275+00:00"
+        }
+      ]
+    },
+    {
+      "caseId": "BSN-P-451B7706",
+      "type": "paper",
+      "slug": "sadiq-2022-heart-attack-blood-test",
+      "publicSlug": "sadiq-2022-heart-attack-blood-test",
+      "canonicalUrl": "https://bunsen.science/audits/sadiq-2022-heart-attack-blood-test/",
+      "aliases": [
+        "/audits/sadiq-2022-heart-attack-blood-test/"
+      ],
+      "doi": "10.12669/pjms.38.4.4910",
+      "pmcid": "PMC9121926",
+      "works": [
+        {
+          "role": "primary",
+          "doi": "10.12669/pjms.38.4.4910",
+          "pmcid": "PMC9121926",
+          "pmid": "35634594",
+          "shortCitation": "Sadiq et al. (2022)",
+          "title": "B-type natriuretic peptide as diagnostic and prognostic marker in various forms of acute coronary syndrome",
+          "journal": "Pakistan Journal of Medical Sciences",
+          "year": 2022,
+          "citations": 7,
+          "issn": null,
+          "funders": [],
+          "openAccessUrls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC9121926/",
+            "https://pubmed.ncbi.nlm.nih.gov/35634594/"
+          ]
+        }
+      ],
+      "publishedAt": "2026-12-26",
+      "status": "reproduced",
+      "epistemicClass": "artifact-anomaly",
+      "auditKind": "data-reanalysis",
+      "headline": "Two perfect rates and 78.5% accuracy",
+      "summary": "For one type of heart attack the table gives the test full marks both for finding cases and for ruling them out. Those two figures cannot yield 78.5% overall accuracy on the same people.",
+      "claimRevisionHash": "2381b262a50cab59b5a0c07174a02d6ce593947a8486f1a7e76562447afb2c45",
+      "revised": false,
+      "revisionNote": null,
+      "grandfathered": false,
+      "evidenceBlocks": [
+        {
+          "kind": "executable_math",
+          "formulas": [
+            "A blood test for heart attacks"
+          ],
+          "hasStdlibReproducer": true
+        }
+      ],
+      "triage": {
+        "structuralSeverity": "panel-or-table-integrity",
+        "downstreamImpact": {
+          "domainRisk": "drug-or-diagnostics",
+          "guidelineOrTrialRefs": 0,
+          "metaAnalysisCitations": 0,
+          "totalCitations": 7,
+          "citationsPerYear": 1.4
+        },
+        "priorityTier": "P2",
+        "impactTier": "bounded",
+        "impactRank": 0.524,
+        "impactOutcome": "untestable-without-raw-data",
+        "coreOverturn": false,
+        "impactNote": "The table alone cannot establish the true accuracy of the blood test for any of these diagnoses. These rows concern classification, separate from the study of later outcomes.",
+        "xEligible": false,
+        "rationale": "panel-or-table-integrity in drug-or-diagnostics (7 citations) -> P2"
+      },
+      "proofStandard": {
+        "openScript": {
+          "present": true,
+          "url": "https://pubbug.org/proof/BSN-P-451B7706/2381b262a50cab59b5a0c07174a02d6ce593947a8486f1a7e76562447afb2c45/reproduce.py",
+          "runtime": "python3-stdlib",
+          "reproducibleOffline": true
+        },
+        "coordinates": {
+          "present": true,
+          "items": [
+            {
+              "artifactName": "PMC9121926.1.pdf",
+              "artifactSha256": "34bbb94d2e81e9bbd2003fe420101007a97870884e9bbbbb6b1ec8ae2245facc",
+              "artifactType": "pdf",
+              "location": "Table IV, overall accuracy for heart attacks and unstable angina",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": "Table IV",
+              "figurePanel": null,
+              "member": null
+            }
+          ]
+        },
+        "calibration": {
+          "present": false,
+          "detectorId": "manual_source_check",
+          "detectorVersion": null,
+          "benchmarkCorpusId": "uncalibrated",
+          "benchmarkRef": null,
+          "negativeControlsTested": 0,
+          "empiricalFpr": null,
+          "fprUpper95Ci": null,
+          "status": "uncalibrated"
+        },
+        "impactTest": {
+          "present": true,
+          "outcome": "untestable-without-raw-data",
+          "counterfactualSummary": "The table alone cannot establish the true accuracy of the blood test for any of these diagnoses. These rows concern classification, separate from the study of later outcomes.",
+          "whatStillStands": "The table alone cannot establish the true accuracy of the blood test for any of these diagnoses. These rows concern classification, separate from the study of later outcomes.",
+          "scriptTested": false
+        },
+        "clusterCheck": {
+          "present": false,
+          "scope": "not-yet-screened",
+          "firstAuthorPapersChecked": null,
+          "firstAuthorMatches": null,
+          "seniorAuthorPapersChecked": null,
+          "seniorAuthorMatches": null,
+          "linkedCaseIds": []
+        },
+        "completeness": {
+          "score": 3,
+          "total": 5,
+          "complete": false,
+          "missing": [
+            "calibration",
+            "clusterCheck"
+          ]
+        }
+      },
+      "investigationPacket": {
+        "question": "Two perfect rates and 78.5% accuracy",
+        "location": "Table IV, overall accuracy for heart attacks and unstable angina",
+        "whatStillStands": "The table alone cannot establish the true accuracy of the blood test for any of these diagnoses. These rows concern classification, separate from the study of later outcomes.",
+        "sourceArtifacts": [
+          {
+            "name": "source.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9121926&retmode=xml",
+            "sha256": "9bff0ce685721c4b15a47c7d891937fd5668ad9f5c723f218996377bea3d283c"
+          },
+          {
+            "name": "PMC9121926.1.pdf",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9121926.1/PMC9121926.1.pdf",
+            "sha256": "34bbb94d2e81e9bbd2003fe420101007a97870884e9bbbbb6b1ec8ae2245facc"
+          },
+          {
+            "name": "PMC9121926.1.xml",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9121926.1/PMC9121926.1.xml",
+            "sha256": "f4dc78f34760dfdb773878a4f390fb20ac97fcdc84dd31df085543594091d9f4"
+          },
+          {
+            "name": "comparison.jpg",
+            "url": "https://bunsen.science/audits/sadiq-2022-heart-attack-blood-test/comparison.jpg",
+            "sha256": "5a3df0784525dfc0e36aa16cd7257878c3a138fe594e102181040a19b3a38c92"
+          },
+          {
+            "name": "comparison.mp4",
+            "url": "https://bunsen.science/audits/sadiq-2022-heart-attack-blood-test/comparison.mp4",
+            "sha256": "9917da22f3ce445369f0544b30ad1e2402bdc36ed4447dcb981cdf446c4c1dc6"
+          },
+          {
+            "name": "reproduce.py",
+            "url": "https://bunsen.science/audits/sadiq-2022-heart-attack-blood-test/reproduce.py",
+            "sha256": "3d6553c6398b3b320c7fe61a4170f8e03b5f465a73fa8df9cb291c45a1af2061"
+          }
+        ],
+        "reproducerUrl": "https://pubbug.org/proof/BSN-P-451B7706/2381b262a50cab59b5a0c07174a02d6ce593947a8486f1a7e76562447afb2c45/reproduce.py",
+        "evidenceUrl": "https://pubbug.org/proof/BSN-P-451B7706/2381b262a50cab59b5a0c07174a02d6ce593947a8486f1a7e76562447afb2c45/evidence.json"
+      },
+      "tiers": {
+        "sourceAnchored": true,
+        "stamped": true,
+        "revisionNotarized": true,
+        "ogApproved": true,
+        "waybackArchived": false,
+        "pubbugSynced": false,
+        "reviewReceipted": true,
+        "editorialPassed": true,
+        "magazineGrade": true,
+        "editorialReceipted": true,
+        "proofStandardComplete": false,
+        "xEligible": false
+      },
+      "editorial": {
+        "grade": "magazine",
+        "editorialHash": "1e71d3e53c2fbac98a880950a0973b759fd0621a35300e7dfad15ba07c553aad",
+        "blockers": 0,
+        "warnings": 0,
+        "beatsPassed": 8,
+        "beatsTotal": 8,
+        "beats": {
+          "physicalOpener": true,
+          "stakesContext": true,
+          "noRelayEcho": true,
+          "plainMetrics": true,
+          "segregatedProse": true,
+          "breathableParagraphs": true,
+          "whatStillStands": true,
+          "datedPublicRecord": true
+        }
+      },
+      "correspondence": false,
+      "dialogue": {
+        "status": "none",
+        "office": null,
+        "eventCount": 0,
+        "lastEventDate": null,
+        "postCorrectionCount": 0
+      },
+      "postCorrections": [],
+      "drift": [
+        "pubbug-unsynced"
+      ],
+      "publication": {
+        "discoveredAt": null,
+        "archive": "https://pubbug.org/proof/BSN-P-451B7706/2381b262a50cab59b5a0c07174a02d6ce593947a8486f1a7e76562447afb2c45/proof.zip",
+        "sha256": "f3e0135c52b9accf6e9054064722710123b1aa9305ad2d29bdd0fcb3e1981ac6"
+      },
+      "history": [],
+      "journalEvents": [
+        {
+          "kind": "Claim deposited",
+          "detail": "Two perfect rates and 78.5% accuracy",
+          "revision": "2381b262a50cab59b5a0c07174a02d6ce593947a8486f1a7e76562447afb2c45",
+          "date": "2026-12-26T15:04:49.592428+00:00"
+        },
+        {
+          "kind": "Source status recorded",
+          "detail": "reproduced",
+          "revision": "2381b262a50cab59b5a0c07174a02d6ce593947a8486f1a7e76562447afb2c45",
+          "date": "2026-12-26T15:04:49.592428+00:00"
+        },
+        {
+          "kind": "Journal correspondence updated",
+          "detail": "none",
+          "revision": "2381b262a50cab59b5a0c07174a02d6ce593947a8486f1a7e76562447afb2c45",
+          "date": "2026-12-26T15:04:49.592428+00:00"
+        }
+      ]
+    },
+    {
+      "caseId": "BSN-P-C28777B7",
+      "type": "paper",
+      "slug": "saucedo-2014-heart-clot-scans",
+      "publicSlug": "saucedo-2014-heart-clot-scans",
+      "canonicalUrl": "https://bunsen.science/audits/saucedo-2014-heart-clot-scans/",
+      "aliases": [
+        "/audits/saucedo-2014-heart-clot-scans/"
+      ],
+      "doi": "10.1155/2014/838727",
+      "pmcid": "PMC3950652",
+      "works": [
+        {
+          "role": "primary",
+          "doi": "10.1155/2014/838727",
+          "pmcid": "PMC3950652",
+          "pmid": "24701362",
+          "shortCitation": "Saucedo et al. (2014)",
+          "title": "Exclusion of Left Atrial Appendage Thrombus Using Single Phase Coronary Computed Tomography as Compared to Transesophageal Echocardiography in Patients Undergoing Pulmonary Vein Isolation",
+          "journal": "ISRN Cardiology",
+          "year": 2014,
+          "citations": 4,
+          "issn": null,
+          "funders": [],
+          "openAccessUrls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC3950652/",
+            "https://pubmed.ncbi.nlm.nih.gov/24701362/"
+          ]
+        }
+      ],
+      "publishedAt": "2026-12-26",
+      "status": "reproduced",
+      "epistemicClass": "artifact-anomaly",
+      "auditKind": "data-reanalysis",
+      "headline": "No clot found in 156 negative scans",
+      "summary": "The paper says ultrasound confirmed every negative CT scan. That gives 100% agreement among the 156 negatives in this sample. The printed 91.8% answers a different question.",
+      "claimRevisionHash": "6d947e8efb03bfbf93912a87511ae402d51ad610db91006d150e3305b5a910ad",
+      "revised": false,
+      "revisionNote": null,
+      "grandfathered": false,
+      "evidenceBlocks": [
+        {
+          "kind": "executable_math",
+          "formulas": [
+            "Heart scans before ablation"
+          ],
+          "hasStdlibReproducer": true
+        }
+      ],
+      "triage": {
+        "structuralSeverity": "panel-or-table-integrity",
+        "downstreamImpact": {
+          "domainRisk": "drug-or-diagnostics",
+          "guidelineOrTrialRefs": 0,
+          "metaAnalysisCitations": 0,
+          "totalCitations": 4,
+          "citationsPerYear": 0.3
+        },
+        "priorityTier": "P2",
+        "impactTier": "bounded",
+        "impactRank": 0.382,
+        "impactOutcome": "untestable-without-raw-data",
+        "coreOverturn": false,
+        "impactNote": "Only two patients had a clot on the reference test. A perfect count among these negative scans offers limited evidence about how often CT might miss a clot elsewhere.",
+        "xEligible": false,
+        "rationale": "panel-or-table-integrity in drug-or-diagnostics (4 citations) -> P2"
+      },
+      "proofStandard": {
+        "openScript": {
+          "present": true,
+          "url": "https://pubbug.org/proof/BSN-P-C28777B7/6d947e8efb03bfbf93912a87511ae402d51ad610db91006d150e3305b5a910ad/reproduce.py",
+          "runtime": "python3-stdlib",
+          "reproducibleOffline": true
+        },
+        "coordinates": {
+          "present": true,
+          "items": [
+            {
+              "artifactName": "PMC3950652.1.pdf",
+              "artifactSha256": "d9f01bdcc74d8676d1dda799cb56ddd7fb29a63f14c3d304f06bbe4118a3d1b5",
+              "artifactType": "pdf",
+              "location": "Tables 2 and 3 and the text describing the 156 negative scans",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": "Tables 2",
+              "figurePanel": null,
+              "member": null
+            }
+          ]
+        },
+        "calibration": {
+          "present": false,
+          "detectorId": "manual_source_check",
+          "detectorVersion": null,
+          "benchmarkCorpusId": "uncalibrated",
+          "benchmarkRef": null,
+          "negativeControlsTested": 0,
+          "empiricalFpr": null,
+          "fprUpper95Ci": null,
+          "status": "uncalibrated"
+        },
+        "impactTest": {
+          "present": true,
+          "outcome": "untestable-without-raw-data",
+          "counterfactualSummary": "Only two patients had a clot on the reference test. A perfect count among these negative scans offers limited evidence about how often CT might miss a clot elsewhere.",
+          "whatStillStands": "Only two patients had a clot on the reference test. A perfect count among these negative scans offers limited evidence about how often CT might miss a clot elsewhere.",
+          "scriptTested": false
+        },
+        "clusterCheck": {
+          "present": false,
+          "scope": "not-yet-screened",
+          "firstAuthorPapersChecked": null,
+          "firstAuthorMatches": null,
+          "seniorAuthorPapersChecked": null,
+          "seniorAuthorMatches": null,
+          "linkedCaseIds": []
+        },
+        "completeness": {
+          "score": 3,
+          "total": 5,
+          "complete": false,
+          "missing": [
+            "calibration",
+            "clusterCheck"
+          ]
+        }
+      },
+      "investigationPacket": {
+        "question": "No clot found in 156 negative scans",
+        "location": "Tables 2 and 3 and the text describing the 156 negative scans",
+        "whatStillStands": "Only two patients had a clot on the reference test. A perfect count among these negative scans offers limited evidence about how often CT might miss a clot elsewhere.",
+        "sourceArtifacts": [
+          {
+            "name": "source.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3950652&retmode=xml",
+            "sha256": "c95119336fc3cc13c9559313aa61e04a05903dce2ab706b645eaead2301a74c0"
+          },
+          {
+            "name": "PMC3950652.1.pdf",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3950652.1/PMC3950652.1.pdf",
+            "sha256": "d9f01bdcc74d8676d1dda799cb56ddd7fb29a63f14c3d304f06bbe4118a3d1b5"
+          },
+          {
+            "name": "PMC3950652.1.xml",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3950652.1/PMC3950652.1.xml",
+            "sha256": "cdc8137315106a8753a317294852cfb59b4a7cad3b962a9a2fd29bc1b1fbbe83"
+          },
+          {
+            "name": "comparison.jpg",
+            "url": "https://bunsen.science/audits/saucedo-2014-heart-clot-scans/comparison.jpg",
+            "sha256": "0ca1fde873f55e6ae7269578659552f244e7692358d10aba7e759b6ec241f643"
+          },
+          {
+            "name": "comparison.mp4",
+            "url": "https://bunsen.science/audits/saucedo-2014-heart-clot-scans/comparison.mp4",
+            "sha256": "19c8487855da52ce7911b261b1798fa4683fe0c74a33ed6e8c903c1fc059ae11"
+          },
+          {
+            "name": "reproduce.py",
+            "url": "https://bunsen.science/audits/saucedo-2014-heart-clot-scans/reproduce.py",
+            "sha256": "7bb68cf9683f248616533ce5d8d3ebf4dd6533ffe22812ac3353b2fd7f15d42e"
+          }
+        ],
+        "reproducerUrl": "https://pubbug.org/proof/BSN-P-C28777B7/6d947e8efb03bfbf93912a87511ae402d51ad610db91006d150e3305b5a910ad/reproduce.py",
+        "evidenceUrl": "https://pubbug.org/proof/BSN-P-C28777B7/6d947e8efb03bfbf93912a87511ae402d51ad610db91006d150e3305b5a910ad/evidence.json"
+      },
+      "tiers": {
+        "sourceAnchored": true,
+        "stamped": true,
+        "revisionNotarized": true,
+        "ogApproved": true,
+        "waybackArchived": false,
+        "pubbugSynced": false,
+        "reviewReceipted": true,
+        "editorialPassed": true,
+        "magazineGrade": true,
+        "editorialReceipted": true,
+        "proofStandardComplete": false,
+        "xEligible": false
+      },
+      "editorial": {
+        "grade": "magazine",
+        "editorialHash": "446b6147a25a576bfcb9c9eaeae7231c905212aa1b805b31a49d7aa9c4993fc0",
+        "blockers": 0,
+        "warnings": 0,
+        "beatsPassed": 8,
+        "beatsTotal": 8,
+        "beats": {
+          "physicalOpener": true,
+          "stakesContext": true,
+          "noRelayEcho": true,
+          "plainMetrics": true,
+          "segregatedProse": true,
+          "breathableParagraphs": true,
+          "whatStillStands": true,
+          "datedPublicRecord": true
+        }
+      },
+      "correspondence": false,
+      "dialogue": {
+        "status": "none",
+        "office": null,
+        "eventCount": 0,
+        "lastEventDate": null,
+        "postCorrectionCount": 0
+      },
+      "postCorrections": [],
+      "drift": [
+        "pubbug-unsynced"
+      ],
+      "publication": {
+        "discoveredAt": null,
+        "archive": "https://pubbug.org/proof/BSN-P-C28777B7/6d947e8efb03bfbf93912a87511ae402d51ad610db91006d150e3305b5a910ad/proof.zip",
+        "sha256": "3d9ab7976c1db42493284d34a431adb19769964ca877d9a0d8fcb3bc92fe4c57"
+      },
+      "history": [],
+      "journalEvents": [
+        {
+          "kind": "Claim deposited",
+          "detail": "No clot found in 156 negative scans",
+          "revision": "6d947e8efb03bfbf93912a87511ae402d51ad610db91006d150e3305b5a910ad",
+          "date": "2026-12-26T15:04:49.594686+00:00"
+        },
+        {
+          "kind": "Source status recorded",
+          "detail": "reproduced",
+          "revision": "6d947e8efb03bfbf93912a87511ae402d51ad610db91006d150e3305b5a910ad",
+          "date": "2026-12-26T15:04:49.594686+00:00"
+        },
+        {
+          "kind": "Journal correspondence updated",
+          "detail": "none",
+          "revision": "6d947e8efb03bfbf93912a87511ae402d51ad610db91006d150e3305b5a910ad",
+          "date": "2026-12-26T15:04:49.594686+00:00"
+        }
+      ]
+    },
+    {
+      "caseId": "BSN-P-86095DCE",
+      "type": "paper",
+      "slug": "tohamy-2025-blood-count-risk",
+      "publicSlug": "tohamy-2025-blood-count-risk",
+      "canonicalUrl": "https://bunsen.science/audits/tohamy-2025-blood-count-risk/",
+      "aliases": [
+        "/audits/tohamy-2025-blood-count-risk/"
+      ],
+      "doi": "10.7759/cureus.98890",
+      "pmcid": "PMC12790255",
+      "works": [
+        {
+          "role": "primary",
+          "doi": "10.7759/cureus.98890",
+          "pmcid": "PMC12790255",
+          "pmid": "41523462",
+          "shortCitation": "Tohamy et al. (2025)",
+          "title": "Neutrophil-to-Lymphocyte Ratio Correlation With the Synergy Between Percutaneous Coronary Intervention With Taxus and Cardiac Surgery (SYNTAX) Score in Patients With Non-ST-Segment Elevation Acute Coronary Syndrome",
+          "journal": "Cureus",
+          "year": 2025,
+          "citations": 0,
+          "issn": null,
+          "funders": [],
+          "openAccessUrls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC12790255/",
+            "https://pubmed.ncbi.nlm.nih.gov/41523462/"
+          ]
+        }
+      ],
+      "publishedAt": "2026-12-26",
+      "status": "reproduced",
+      "epistemicClass": "artifact-anomaly",
+      "auditKind": "data-reanalysis",
+      "headline": "The figures imply 13.3% among positive tests",
+      "summary": "Four of 100 patients died within 30 days. The paper says its blood test identified all four. Its other figures imply that 26 survivors also tested positive. That puts the share who died at 13.3% of positive tests.",
+      "claimRevisionHash": "ed986f3feec126cf2eb5dec6454673ad900e506fc201dea862b485d5cfe7493d",
+      "revised": false,
+      "revisionNote": null,
+      "grandfathered": false,
+      "evidenceBlocks": [
+        {
+          "kind": "executable_math",
+          "formulas": [
+            "Blood counts and heart disease"
+          ],
+          "hasStdlibReproducer": true
+        }
+      ],
+      "triage": {
+        "structuralSeverity": "panel-or-table-integrity",
+        "downstreamImpact": {
+          "domainRisk": "drug-or-diagnostics",
+          "guidelineOrTrialRefs": 0,
+          "metaAnalysisCitations": 0,
+          "totalCitations": 0,
+          "citationsPerYear": 0
+        },
+        "priorityTier": "P2",
+        "impactTier": "bounded",
+        "impactRank": 0.165,
+        "impactOutcome": "untestable-without-raw-data",
+        "coreOverturn": false,
+        "impactNote": "The authors describe the cutoffs as exploratory. Both caught all the reported cases in this small sample. The original classification counts could show whether the percentages refer to different groups or thresholds.",
+        "xEligible": false,
+        "rationale": "panel-or-table-integrity in drug-or-diagnostics (0 citations) -> P2"
+      },
+      "proofStandard": {
+        "openScript": {
+          "present": true,
+          "url": "https://pubbug.org/proof/BSN-P-86095DCE/ed986f3feec126cf2eb5dec6454673ad900e506fc201dea862b485d5cfe7493d/reproduce.py",
+          "runtime": "python3-stdlib",
+          "reproducibleOffline": true
+        },
+        "coordinates": {
+          "present": true,
+          "items": [
+            {
+              "artifactName": "PMC12790255.1.pdf",
+              "artifactSha256": "9af40bc2da064ed6b3440caa6e6a274b49b047f4a00918453588374e211d466c",
+              "artifactType": "pdf",
+              "location": "Results for Figures 1 and 2, PDF pages 6 and 7",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": null,
+              "figurePanel": "Figures 1 and 2",
+              "member": null
+            }
+          ]
+        },
+        "calibration": {
+          "present": false,
+          "detectorId": "manual_source_check",
+          "detectorVersion": null,
+          "benchmarkCorpusId": "uncalibrated",
+          "benchmarkRef": null,
+          "negativeControlsTested": 0,
+          "empiricalFpr": null,
+          "fprUpper95Ci": null,
+          "status": "uncalibrated"
+        },
+        "impactTest": {
+          "present": true,
+          "outcome": "untestable-without-raw-data",
+          "counterfactualSummary": "The authors describe the cutoffs as exploratory. Both caught all the reported cases in this small sample. The original classification counts could show whether the percentages refer to different groups or thresholds.",
+          "whatStillStands": "The authors describe the cutoffs as exploratory. Both caught all the reported cases in this small sample. The original classification counts could show whether the percentages refer to different groups or thresholds.",
+          "scriptTested": false
+        },
+        "clusterCheck": {
+          "present": false,
+          "scope": "not-yet-screened",
+          "firstAuthorPapersChecked": null,
+          "firstAuthorMatches": null,
+          "seniorAuthorPapersChecked": null,
+          "seniorAuthorMatches": null,
+          "linkedCaseIds": []
+        },
+        "completeness": {
+          "score": 3,
+          "total": 5,
+          "complete": false,
+          "missing": [
+            "calibration",
+            "clusterCheck"
+          ]
+        }
+      },
+      "investigationPacket": {
+        "question": "The figures imply 13.3% among positive tests",
+        "location": "Results for Figures 1 and 2, PDF pages 6 and 7",
+        "whatStillStands": "The authors describe the cutoffs as exploratory. Both caught all the reported cases in this small sample. The original classification counts could show whether the percentages refer to different groups or thresholds.",
+        "sourceArtifacts": [
+          {
+            "name": "source.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12790255&retmode=xml",
+            "sha256": "2a4f6378c50d18a9256638a0957a13a4df1f8d1a65ef64575a7d2880086a5a73"
+          },
+          {
+            "name": "PMC12790255.1.pdf",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12790255.1/PMC12790255.1.pdf",
+            "sha256": "9af40bc2da064ed6b3440caa6e6a274b49b047f4a00918453588374e211d466c"
+          },
+          {
+            "name": "PMC12790255.1.xml",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12790255.1/PMC12790255.1.xml",
+            "sha256": "6c2575cc9f81b6e0e0549a452a8a56803cf31fb78870b2d4e1345f8b1a4a20fb"
+          },
+          {
+            "name": "comparison.jpg",
+            "url": "https://bunsen.science/audits/tohamy-2025-blood-count-risk/comparison.jpg",
+            "sha256": "1791c49562b1db1f40af3ba2b1cff1229f5dfc52f945f3051e40cfef91468d77"
+          },
+          {
+            "name": "comparison.mp4",
+            "url": "https://bunsen.science/audits/tohamy-2025-blood-count-risk/comparison.mp4",
+            "sha256": "0399a630627ea31439bff6eeb496f325f1aeedb605ffcd78daaaeae171a84c14"
+          },
+          {
+            "name": "reproduce.py",
+            "url": "https://bunsen.science/audits/tohamy-2025-blood-count-risk/reproduce.py",
+            "sha256": "4c3cd08430c5d201626c0f2522e72924b1457514342cf1941d91edd7c580bd42"
+          }
+        ],
+        "reproducerUrl": "https://pubbug.org/proof/BSN-P-86095DCE/ed986f3feec126cf2eb5dec6454673ad900e506fc201dea862b485d5cfe7493d/reproduce.py",
+        "evidenceUrl": "https://pubbug.org/proof/BSN-P-86095DCE/ed986f3feec126cf2eb5dec6454673ad900e506fc201dea862b485d5cfe7493d/evidence.json"
+      },
+      "tiers": {
+        "sourceAnchored": true,
+        "stamped": true,
+        "revisionNotarized": true,
+        "ogApproved": true,
+        "waybackArchived": false,
+        "pubbugSynced": false,
+        "reviewReceipted": true,
+        "editorialPassed": true,
+        "magazineGrade": true,
+        "editorialReceipted": true,
+        "proofStandardComplete": false,
+        "xEligible": false
+      },
+      "editorial": {
+        "grade": "magazine",
+        "editorialHash": "9d51ba833399182625baf918c259fd43cadee370c99644312f8bdefae90526be",
+        "blockers": 0,
+        "warnings": 0,
+        "beatsPassed": 8,
+        "beatsTotal": 8,
+        "beats": {
+          "physicalOpener": true,
+          "stakesContext": true,
+          "noRelayEcho": true,
+          "plainMetrics": true,
+          "segregatedProse": true,
+          "breathableParagraphs": true,
+          "whatStillStands": true,
+          "datedPublicRecord": true
+        }
+      },
+      "correspondence": false,
+      "dialogue": {
+        "status": "none",
+        "office": null,
+        "eventCount": 0,
+        "lastEventDate": null,
+        "postCorrectionCount": 0
+      },
+      "postCorrections": [],
+      "drift": [
+        "pubbug-unsynced"
+      ],
+      "publication": {
+        "discoveredAt": null,
+        "archive": "https://pubbug.org/proof/BSN-P-86095DCE/ed986f3feec126cf2eb5dec6454673ad900e506fc201dea862b485d5cfe7493d/proof.zip",
+        "sha256": "59048a981395caaa96cf0a4c8965f339cc2f7bc08f4a6f460f2908e6221f8f0d"
+      },
+      "history": [],
+      "journalEvents": [
+        {
+          "kind": "Claim deposited",
+          "detail": "The figures imply 13.3% among positive tests",
+          "revision": "ed986f3feec126cf2eb5dec6454673ad900e506fc201dea862b485d5cfe7493d",
+          "date": "2026-12-26T15:04:49.596907+00:00"
+        },
+        {
+          "kind": "Source status recorded",
+          "detail": "reproduced",
+          "revision": "ed986f3feec126cf2eb5dec6454673ad900e506fc201dea862b485d5cfe7493d",
+          "date": "2026-12-26T15:04:49.596907+00:00"
+        },
+        {
+          "kind": "Journal correspondence updated",
+          "detail": "none",
+          "revision": "ed986f3feec126cf2eb5dec6454673ad900e506fc201dea862b485d5cfe7493d",
+          "date": "2026-12-26T15:04:49.596907+00:00"
+        }
+      ]
+    },
+    {
+      "caseId": "BSN-P-349CEF33",
+      "type": "paper",
+      "slug": "yang-2016-stent-scan-accuracy",
+      "publicSlug": "yang-2016-stent-scan-accuracy",
+      "canonicalUrl": "https://bunsen.science/audits/yang-2016-stent-scan-accuracy/",
+      "aliases": [
+        "/audits/yang-2016-stent-scan-accuracy/"
+      ],
+      "doi": "10.11909/j.issn.1671-5411.2016.10.002",
+      "pmcid": "PMC5131195",
+      "works": [
+        {
+          "role": "primary",
+          "doi": "10.11909/j.issn.1671-5411.2016.10.002",
+          "pmcid": "PMC5131195",
+          "pmid": "27928222",
+          "shortCitation": "Yang et al. (2016)",
+          "title": "Performance of dual-source CT with high pitch spiral mode for coronary stent patency compared with invasive coronary angiography",
+          "journal": "Journal of Geriatric Cardiology",
+          "year": 2016,
+          "citations": 3,
+          "issn": null,
+          "funders": [],
+          "openAccessUrls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC5131195/",
+            "https://pubmed.ncbi.nlm.nih.gov/27928222/"
+          ]
+        }
+      ],
+      "publishedAt": "2026-12-26",
+      "status": "reproduced",
+      "epistemicClass": "artifact-anomaly",
+      "auditKind": "data-reanalysis",
+      "headline": "The accuracy falls below both rates",
+      "summary": "The row for three or more stents reports 61.5% accuracy. If the same observations supplied both rates in that row, even the lowest possible average is 77.75% after rounding.",
+      "claimRevisionHash": "6466c86d0f9f53db2c05ee1658d9031cfa2720458a4f5059a5e3e6e42b38b264",
+      "revised": false,
+      "revisionNote": null,
+      "grandfathered": false,
+      "evidenceBlocks": [
+        {
+          "kind": "executable_math",
+          "formulas": [
+            "CT scans of coronary stents"
+          ],
+          "hasStdlibReproducer": true
+        }
+      ],
+      "triage": {
+        "structuralSeverity": "panel-or-table-integrity",
+        "downstreamImpact": {
+          "domainRisk": "drug-or-diagnostics",
+          "guidelineOrTrialRefs": 0,
+          "metaAnalysisCitations": 0,
+          "totalCitations": 3,
+          "citationsPerYear": 0.3
+        },
+        "priorityTier": "P2",
+        "impactTier": "bounded",
+        "impactRank": 0.354,
+        "impactOutcome": "untestable-without-raw-data",
+        "coreOverturn": false,
+        "impactNote": "The reported size of the drop for people with several stents is uncertain. This calculation leaves the overall comparison of imaging methods open.",
+        "xEligible": false,
+        "rationale": "panel-or-table-integrity in drug-or-diagnostics (3 citations) -> P2"
+      },
+      "proofStandard": {
+        "openScript": {
+          "present": true,
+          "url": "https://pubbug.org/proof/BSN-P-349CEF33/6466c86d0f9f53db2c05ee1658d9031cfa2720458a4f5059a5e3e6e42b38b264/reproduce.py",
+          "runtime": "python3-stdlib",
+          "reproducibleOffline": true
+        },
+        "coordinates": {
+          "present": true,
+          "items": [
+            {
+              "artifactName": "PMC5131195.1.pdf",
+              "artifactSha256": "070f62e0edff5431b837caf3b3a1b6d7d5c4490fe1c411baf746e1515b75c462",
+              "artifactType": "pdf",
+              "location": "Table 4, stent number, three or more stents",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": "Table 4",
+              "figurePanel": null,
+              "member": null
+            }
+          ]
+        },
+        "calibration": {
+          "present": false,
+          "detectorId": "manual_source_check",
+          "detectorVersion": null,
+          "benchmarkCorpusId": "uncalibrated",
+          "benchmarkRef": null,
+          "negativeControlsTested": 0,
+          "empiricalFpr": null,
+          "fprUpper95Ci": null,
+          "status": "uncalibrated"
+        },
+        "impactTest": {
+          "present": true,
+          "outcome": "untestable-without-raw-data",
+          "counterfactualSummary": "The reported size of the drop for people with several stents is uncertain. This calculation leaves the overall comparison of imaging methods open.",
+          "whatStillStands": "The reported size of the drop for people with several stents is uncertain. This calculation leaves the overall comparison of imaging methods open.",
+          "scriptTested": false
+        },
+        "clusterCheck": {
+          "present": false,
+          "scope": "not-yet-screened",
+          "firstAuthorPapersChecked": null,
+          "firstAuthorMatches": null,
+          "seniorAuthorPapersChecked": null,
+          "seniorAuthorMatches": null,
+          "linkedCaseIds": []
+        },
+        "completeness": {
+          "score": 3,
+          "total": 5,
+          "complete": false,
+          "missing": [
+            "calibration",
+            "clusterCheck"
+          ]
+        }
+      },
+      "investigationPacket": {
+        "question": "The accuracy falls below both rates",
+        "location": "Table 4, stent number, three or more stents",
+        "whatStillStands": "The reported size of the drop for people with several stents is uncertain. This calculation leaves the overall comparison of imaging methods open.",
+        "sourceArtifacts": [
+          {
+            "name": "source.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5131195&retmode=xml",
+            "sha256": "b5cfdb48279521161f58f2742949e99ccfda951bb878429b582cc9c387a454d3"
+          },
+          {
+            "name": "PMC5131195.1.pdf",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5131195.1/PMC5131195.1.pdf",
+            "sha256": "070f62e0edff5431b837caf3b3a1b6d7d5c4490fe1c411baf746e1515b75c462"
+          },
+          {
+            "name": "PMC5131195.1.xml",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5131195.1/PMC5131195.1.xml",
+            "sha256": "2cf2c664877c0c77e07c3d37830e1e0b2c68ec58f495c81bd044017b7ba34e3c"
+          },
+          {
+            "name": "comparison.jpg",
+            "url": "https://bunsen.science/audits/yang-2016-stent-scan-accuracy/comparison.jpg",
+            "sha256": "173a0f2197f33465ebdefc727224bfa0906941cd6bf4646a644793bb2c5f1518"
+          },
+          {
+            "name": "comparison.mp4",
+            "url": "https://bunsen.science/audits/yang-2016-stent-scan-accuracy/comparison.mp4",
+            "sha256": "45450011bd392ffaabf9d1a58b7f86aadd9fedda8cd59b3760df9752836d3cf7"
+          },
+          {
+            "name": "reproduce.py",
+            "url": "https://bunsen.science/audits/yang-2016-stent-scan-accuracy/reproduce.py",
+            "sha256": "c3bb652c88c2deaadbfb088daf132d1bf1ba2dbc889384e07447a47f801db346"
+          }
+        ],
+        "reproducerUrl": "https://pubbug.org/proof/BSN-P-349CEF33/6466c86d0f9f53db2c05ee1658d9031cfa2720458a4f5059a5e3e6e42b38b264/reproduce.py",
+        "evidenceUrl": "https://pubbug.org/proof/BSN-P-349CEF33/6466c86d0f9f53db2c05ee1658d9031cfa2720458a4f5059a5e3e6e42b38b264/evidence.json"
+      },
+      "tiers": {
+        "sourceAnchored": true,
+        "stamped": true,
+        "revisionNotarized": true,
+        "ogApproved": true,
+        "waybackArchived": false,
+        "pubbugSynced": false,
+        "reviewReceipted": true,
+        "editorialPassed": true,
+        "magazineGrade": true,
+        "editorialReceipted": true,
+        "proofStandardComplete": false,
+        "xEligible": false
+      },
+      "editorial": {
+        "grade": "magazine",
+        "editorialHash": "1f6997dd980c8983fd476c1bccef6e1ebdd98198771a043af60f7ded88f91e38",
+        "blockers": 0,
+        "warnings": 0,
+        "beatsPassed": 8,
+        "beatsTotal": 8,
+        "beats": {
+          "physicalOpener": true,
+          "stakesContext": true,
+          "noRelayEcho": true,
+          "plainMetrics": true,
+          "segregatedProse": true,
+          "breathableParagraphs": true,
+          "whatStillStands": true,
+          "datedPublicRecord": true
+        }
+      },
+      "correspondence": false,
+      "dialogue": {
+        "status": "none",
+        "office": null,
+        "eventCount": 0,
+        "lastEventDate": null,
+        "postCorrectionCount": 0
+      },
+      "postCorrections": [],
+      "drift": [
+        "pubbug-unsynced"
+      ],
+      "publication": {
+        "discoveredAt": null,
+        "archive": "https://pubbug.org/proof/BSN-P-349CEF33/6466c86d0f9f53db2c05ee1658d9031cfa2720458a4f5059a5e3e6e42b38b264/proof.zip",
+        "sha256": "44aaf71a3a634aebf578fd79c28b7e10901a6daf8355721824777bab420dd31b"
+      },
+      "history": [],
+      "journalEvents": [
+        {
+          "kind": "Claim deposited",
+          "detail": "The accuracy falls below both rates",
+          "revision": "6466c86d0f9f53db2c05ee1658d9031cfa2720458a4f5059a5e3e6e42b38b264",
+          "date": "2026-12-26T15:04:49.598643+00:00"
+        },
+        {
+          "kind": "Source status recorded",
+          "detail": "reproduced",
+          "revision": "6466c86d0f9f53db2c05ee1658d9031cfa2720458a4f5059a5e3e6e42b38b264",
+          "date": "2026-12-26T15:04:49.598643+00:00"
+        },
+        {
+          "kind": "Journal correspondence updated",
+          "detail": "none",
+          "revision": "6466c86d0f9f53db2c05ee1658d9031cfa2720458a4f5059a5e3e6e42b38b264",
+          "date": "2026-12-26T15:04:49.598643+00:00"
         }
       ]
     }

@@ -1,0 +1,189 @@
+{
+  "schema": "bunsen.audit.evidence.v1",
+  "recordedBy": "Bunsen (bunsen.science)",
+  "recordedAtUtc": "2026-12-26T15:01:38.132Z",
+  "findings": [
+    {
+      "title": "The two stress tests switch places",
+      "location": "Table II, patient counts in part A and negative predictive values in part B",
+      "published": "46.919% in print",
+      "required": "99 of 115 is 86.1%",
+      "delta": "99 correct and 16 misses",
+      "printLabel": "Paper reports",
+      "checkLabel": "Count check",
+      "explanation": "Start in the column for negative exercise electrocardiograms. The study set its threshold at 50% narrowing of a coronary artery. Of those with a negative exercise tracing, 99 fell below that threshold and 16 met it. Of 115 negative results, 99 were correct. That gives a negative predictive value of 86.09%. Part B prints 46.919%, the same number it lists under specificity. The counts give 99 of 212, or 46.70%, for specificity itself.",
+      "steps": [
+        "The ultrasound column contains 186 correct negatives and 34 misses. That makes 186 out of 220, or 84.55%. The paper gives 82.199%. Both individual tests cover 278 people.",
+        "The row combining the two tests offers a useful check. Its 86 correct negatives and 10 misses give 89.58%, in agreement with the table. But that row covers only 135 people. A fair comparison with the other tests would require the results for the same patients."
+      ],
+      "takeaway": "The reversal concerns one measure in this sample. The small gap between the individual tests does not establish that one works better in other patients."
+    }
+  ],
+  "context": {
+    "about": "Researchers compared an exercise electrocardiogram, which records electrical activity, with ultrasound images of the heart under stress.",
+    "whatWeChecked": "When a stress test came back negative, how often was it right? The published percentages put ultrasound far ahead of the electrical tracing. Counting the patients in the same table puts the two close together, in the opposite order.",
+    "whatStillStands": "The reversal concerns one measure in this sample. The small gap between the individual tests does not establish that one works better in other patients."
+  },
+  "canonicalUrl": "https://bunsen.science/audits/huang-2021-exercise-heart-tests/",
+  "verdict": "99 correct and 16 misses",
+  "previouslyUnknown": null,
+  "paper": {
+    "authors": "Qiong Huang, Junhong Wang, Dianfu Li, Jihong Zhao, Xiangjun Feng, Ningtian Zhou",
+    "title": "Exercise electrocardiography combined with stress echocardiography for predicting myocardial ischemia in adults",
+    "journal": "Experimental and Therapeutic Medicine",
+    "pmid": "33376512",
+    "pmcid": "PMC7751467",
+    "doi": "10.3892/etm.2020.9562",
+    "year": 2021,
+    "publishedDate": "2021-02",
+    "volume": "21",
+    "pages": "130",
+    "citationCheckedAt": "2026-12-26",
+    "citations": 2,
+    "citationSource": "Europe PMC",
+    "shortCitation": "Huang et al. (2021)",
+    "sampleDesign": "Researchers compared an exercise electrocardiogram, which records electrical activity, with ultrasound images of the heart under stress.",
+    "software": "Python 3",
+    "sourceXmlUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7751467&retmode=xml",
+    "sourceXmlSource": "NCBI PMC",
+    "sourceXmlSha256": "e17c70a3cd7c3ac5e1240410d74fca294f1de8fffad90a664df9e7dc601475d7",
+    "sourceXmlBytes": 75998
+  },
+  "priorRecordSnapshot": {
+    "checkedAtUtc": "2026-12-26T15:01:38.132Z",
+    "pubpeerPostsAtReview": null,
+    "crossref": {
+      "citedByCount": 6,
+      "updateTo": null,
+      "updatedBy": null
+    },
+    "openalex": {
+      "citedByCount": 6,
+      "isRetracted": false,
+      "id": "https://openalex.org/W3112694623"
+    }
+  },
+  "record": "On 26 December 2026 we found no linked correction resolving this comparison in PubMed or Europe PMC. Earlier discussion may exist.",
+  "references": [
+    [
+      "Journal article",
+      "https://doi.org/10.3892/etm.2020.9562"
+    ],
+    [
+      "Full text at PubMed Central",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7751467/"
+    ],
+    [
+      "Article PDF",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC7751467.1/PMC7751467.1.pdf"
+    ],
+    [
+      "Source XML",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC7751467.1/PMC7751467.1.xml"
+    ]
+  ],
+  "sourceHashes": {
+    "PMC7751467.1.pdf": "1b8f0a2d392a771f9d5824e47e0f84678dd33b1d92aa3bf272036f08d7bf96c2",
+    "PMC7751467.1.xml": "fe61fd76b4158e6ed26627c2360cf6e776d6437a9c07a91c5e03565183b3e92c",
+    "comparison.jpg": "770e290a162fe73cb9af796950fb96659951004cf06b403cfced5950f0df8ab2",
+    "comparison.mp4": "19cd18bca47cd6998b28aa4cb0ff0d514d1dbf50ba9197166774e3a809ca1a27",
+    "reproduce.py": "849074ea53d7d20133653307c702062e32e5e8ed94683cd4364d95061d55a220"
+  },
+  "tldr": {
+    "summary": "The table ranks stress ultrasound ahead of the exercise tracing on one measure. Count the negative tests that correctly ruled out artery narrowing and the tracing comes out slightly ahead, 86.1% to 84.5%.",
+    "metrics": [
+      {
+        "value": "115",
+        "label": "Negative exercise tracings"
+      },
+      {
+        "value": "99",
+        "label": "Correct negatives"
+      },
+      {
+        "value": "16",
+        "label": "Missed cases"
+      }
+    ]
+  },
+  "sourceTable": {
+    "title": "Table II, patient counts in part A and negative predictive values in part B",
+    "columns": [
+      "Test",
+      "Correct negatives",
+      "Missed cases",
+      "Printed value"
+    ],
+    "rows": [
+      [
+        "Exercise tracing",
+        "99",
+        "16",
+        "46.919%"
+      ],
+      [
+        "Stress ultrasound",
+        "186",
+        "34",
+        "82.199%"
+      ],
+      [
+        "Combined",
+        "86",
+        "10",
+        "89.583%"
+      ]
+    ],
+    "note": "Values from Huang et al. (2021)."
+  },
+  "comparisons": [
+    {
+      "id": "huang-2021-exercise-heart-tests-comparison",
+      "title": "Check the figures",
+      "description": "The combined row covers only 135 of 278 people.",
+      "columns": [
+        "Test",
+        "Printed",
+        "Fraction correct",
+        "Recalculated"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Exercise tracing",
+            "46.919%",
+            "99/115",
+            "86.09%"
+          ],
+          "highlight": true
+        },
+        {
+          "cells": [
+            "Stress ultrasound",
+            "82.199%",
+            "186/220",
+            "84.55%"
+          ],
+          "highlight": true
+        },
+        {
+          "cells": [
+            "Combined",
+            "89.583%",
+            "86/96",
+            "89.58%"
+          ],
+          "highlight": false
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Stress tests for narrowed arteries",
+      "expression": "Negative predictive value = correct negatives / all negative tests\n99 / (99 + 16) = 86.09%     186 / (186 + 34) = 84.55%"
+    }
+  ],
+  "pythonScript": "for label, tn, fn, reported in [(\"Exercise\",99,16,46.919), (\"Echo\",186,34,82.199),\n                                (\"Combined\",86,10,89.583)]:\n    print(label,\"reported NPV\",reported,\"%\", \"counted\",tn,\"of\",tn+fn,100*tn/(tn+fn),\"%\")",
+  "pythonVerificationStdout": "Exercise reported NPV 46.919 % counted 99 of 115 86.08695652173913 %\nEcho reported NPV 82.199 % counted 186 of 220 84.54545454545455 %\nCombined reported NPV 89.583 % counted 86 of 96 89.58333333333333 %"
+}

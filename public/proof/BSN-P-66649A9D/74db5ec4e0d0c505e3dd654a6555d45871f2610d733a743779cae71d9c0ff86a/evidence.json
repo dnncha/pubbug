@@ -1,0 +1,189 @@
+{
+  "schema": "bunsen.audit.evidence.v1",
+  "recordedBy": "Bunsen (bunsen.science)",
+  "recordedAtUtc": "2026-12-26T15:03:04.054Z",
+  "findings": [
+    {
+      "title": "One group of patients, two counts of men",
+      "location": "Table 1, male row across the three blood cell ratios",
+      "published": "240 in two groupings",
+      "required": "41 in the third",
+      "delta": "281 patients, sorted three ways",
+      "printLabel": "First two groupings",
+      "checkLabel": "Third grouping",
+      "explanation": "For the ratio of neutrophils to lymphocytes, Table 1 lists 79, 80 and 81 men. That adds to 240. For the platelet ratio the counts are 87, 74 and 79. Again the sum is 240.",
+      "steps": [
+        "The monocyte ratio gives 17, 10 and 14, a total of 41. Subtract each count from its group size and the answers are 77, 84 and 79. Those add to 240. A row showing women under the label for men would explain the pattern.",
+        "The reported statistical test cannot settle which label is right. Exchanging the two categories leaves the chi-square result unchanged. Other rows offer a useful check on the population. For example, each grouping contains 111 current smokers."
+      ],
+      "takeaway": "The table used to build the last three columns could resolve the label. This discrepancy leaves open how the researchers coded sex in their analysis of outcomes."
+    }
+  ],
+  "context": {
+    "about": "The study grouped people who had a heart attack and chronic obstructive pulmonary disease by three ratios calculated from their blood counts.",
+    "whatWeChecked": "A study of 281 patients divides them into three groups, then sorts them again using a different blood test. The patients can move from one group to another. The number of men in the whole study should stay the same.",
+    "whatStillStands": "The table used to build the last three columns could resolve the label. This discrepancy leaves open how the researchers coded sex in their analysis of outcomes."
+  },
+  "canonicalUrl": "https://bunsen.science/audits/dang-2024-heart-attack-patient-counts/",
+  "verdict": "281 patients, sorted three ways",
+  "previouslyUnknown": null,
+  "paper": {
+    "authors": "Peizhu Dang, Feiyang Wang, Hang Yu",
+    "title": "Prognostic potential of neutrophil-to-lymphocyte ratio, platelet to lymphocyte ratio, and monocyte to lymphocyte ratio in acute myocardial infarction patients combined with chronic obstructive pulmonary disease",
+    "journal": "Frontiers in Cardiovascular Medicine",
+    "pmid": "39070559",
+    "pmcid": "PMC11272454",
+    "doi": "10.3389/fcvm.2024.1401634",
+    "year": 2024,
+    "publishedDate": "2024-07-12",
+    "volume": "11",
+    "pages": "1401634",
+    "citationCheckedAt": "2026-12-26",
+    "citations": 6,
+    "citationSource": "Europe PMC",
+    "shortCitation": "Dang et al. (2024)",
+    "sampleDesign": "The study grouped people who had a heart attack and chronic obstructive pulmonary disease by three ratios calculated from their blood counts.",
+    "software": "Python 3",
+    "sourceXmlUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11272454&retmode=xml",
+    "sourceXmlSource": "NCBI PMC",
+    "sourceXmlSha256": "b1370e53a21281aabc9068ec12de965803809297fae12f9e97066068ee49d26e",
+    "sourceXmlBytes": 104855
+  },
+  "priorRecordSnapshot": {
+    "checkedAtUtc": "2026-12-26T15:03:04.054Z",
+    "pubpeerPostsAtReview": null,
+    "crossref": {
+      "citedByCount": 11,
+      "updateTo": null,
+      "updatedBy": null
+    },
+    "openalex": {
+      "citedByCount": 14,
+      "isRetracted": false,
+      "id": "https://openalex.org/W4400595190"
+    }
+  },
+  "record": "On 26 December 2026 we found no linked correction resolving this comparison in PubMed or Europe PMC. Earlier discussion may exist.",
+  "references": [
+    [
+      "Journal article",
+      "https://doi.org/10.3389/fcvm.2024.1401634"
+    ],
+    [
+      "Full text at PubMed Central",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272454/"
+    ],
+    [
+      "Article PDF",
+      "https://www.frontiersin.org/journals/cardiovascular-medicine/articles/10.3389/fcvm.2024.1401634/pdf"
+    ],
+    [
+      "Source XML",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC11272454.1/PMC11272454.1.xml"
+    ]
+  ],
+  "sourceHashes": {
+    "PMC11272454.1.pdf": "c6e689553133120f02075c873fe97b660c1684ed597926aa8653ea425b4f46b0",
+    "PMC11272454.1.xml": "4218acc162acbfbea85ae3da1086e47568891a7011d4184cbc8997d175298634",
+    "comparison.jpg": "3cc2739d4909bf953e4ed70cc8df5c731e10cd767030b29153d298dcf46b5415",
+    "comparison.mp4": "32545c569244da083aee05b360ab6f55d91fd19d90d7bea693bd4cb653ce1896",
+    "reproduce.py": "641366cb0b13d9dcd89c8cbd7f9e79cd4ba88ac22a8bd9e4267e48c059c7a446"
+  },
+  "tldr": {
+    "summary": "Sorting the same patients three ways should leave the total number of men unchanged. Two sets of columns give 240. The last gives 41, exactly the number left over.",
+    "metrics": [
+      {
+        "value": "281",
+        "label": "Patients"
+      },
+      {
+        "value": "240",
+        "label": "First two counts of men"
+      },
+      {
+        "value": "41",
+        "label": "Third count of men"
+      }
+    ]
+  },
+  "sourceTable": {
+    "title": "Table 1, male row across the three blood cell ratios",
+    "columns": [
+      "Ratio to lymphocytes",
+      "Low",
+      "Middle",
+      "High"
+    ],
+    "rows": [
+      [
+        "Neutrophils",
+        "79",
+        "80",
+        "81"
+      ],
+      [
+        "Platelets",
+        "87",
+        "74",
+        "79"
+      ],
+      [
+        "Monocytes",
+        "17",
+        "10",
+        "14"
+      ]
+    ],
+    "note": "Each cell counts patients in the row labelled male."
+  },
+  "comparisons": [
+    {
+      "id": "dang-2024-heart-attack-patient-counts-comparison",
+      "title": "Check the figures",
+      "description": "The last count may describe women. The label needs checking.",
+      "columns": [
+        "Grouping",
+        "Patients",
+        "Listed as male",
+        "Remainder"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Neutrophils",
+            "281",
+            "240",
+            "41"
+          ],
+          "highlight": false
+        },
+        {
+          "cells": [
+            "Platelets",
+            "281",
+            "240",
+            "41"
+          ],
+          "highlight": false
+        },
+        {
+          "cells": [
+            "Monocytes",
+            "281",
+            "41",
+            "240"
+          ],
+          "highlight": true
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Heart attacks and lung disease",
+      "expression": "79 + 80 + 81 = 240     87 + 74 + 79 = 240\n17 + 10 + 14 = 41     281 - 41 = 240"
+    }
+  ],
+  "pythonScript": "for label, groups, counts in [(\"NLR\",[94,93,94],[79,80,81]),\n                              (\"PLR\",[94,94,93],[87,74,79]),\n                              (\"MLR\",[94,94,93],[17,10,14])]:\n    rest = [n-x for n,x in zip(groups,counts)]\n    print(label,\"participants\",sum(groups),\"listed as male\",sum(counts),\"others\",rest,sum(rest))",
+  "pythonVerificationStdout": "NLR participants 281 listed as male 240 others [15, 13, 13] 41\nPLR participants 281 listed as male 240 others [7, 20, 14] 41\nMLR participants 281 listed as male 41 others [77, 84, 79] 240"
+}

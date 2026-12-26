@@ -1,0 +1,10 @@
+.jump { display: flex; flex-wrap: wrap; gap: .55rem 1rem; font-size: 1rem; }
+.cases { padding-left: 1.65rem; }
+.cases li { padding: .7rem 0 1.2rem .4rem; }
+.cases li + li { border-top: 1px solid var(--line); padding-top: 1.45rem; }
+.cases li::marker { font: 500 .95rem/1.5 var(--sans); color: var(--dim); }
+.cases h3 { font: 550 clamp(1.45rem, 3vw, 1.85rem)/1.16 var(--serif); }
+.cases h3 a { text-decoration: none; }
+.cases h3 a:hover { text-decoration: underline; }
+.cases li p { color: var(--ink); font: 420 1.16rem/1.5 var(--serif); margin: .55rem 0; }
+.cases small { display: block; font: 450 .9rem/1.6 var(--sans); color: var(--dim); overflow-wrap: anywhere; }

@@ -1,0 +1,191 @@
+{
+  "schema": "bunsen.audit.evidence.v1",
+  "recordedBy": "Bunsen (bunsen.science)",
+  "recordedAtUtc": "2026-12-26T15:01:38.047Z",
+  "findings": [
+    {
+      "title": "Eight extra entries in each group",
+      "location": "Table 4, left ventricular lead complications and their management",
+      "published": "23 in the total row",
+      "required": "15 in four main rows",
+      "delta": "5 + 2 + 4 + 4 = 15",
+      "printLabel": "Paper reports",
+      "checkLabel": "Count check",
+      "explanation": "Start with the bipolar column in Table 4. The rows for infection, implant failure, nerve stimulation and a lead that moved or failed to capture list 5, 2, 4 and 4 cases. Together they add to 15. If those four rows cover every complication, at most 15 people could have had one. Overlap can only reduce the count.",
+      "steps": [
+        "The table reports 23. The entries under the nerve and lead problems add another 4 and 4. Including those entries gives exactly 23. The same calculation in the quadripolar column takes the total from 18 to 26. Extra complications omitted from the table could also explain a gap.",
+        "Even the implant failure row raises a separate question. The table reports p = 0.039 for 2 of 31 versus 3 of 62. Comparing those proportions gives 0.745 with Pearson's test and 1 with a two-sided Fisher test."
+      ],
+      "takeaway": "The totals cannot tell readers how many distinct people had complications without a definition of what counted and a patient count that removes overlaps."
+    }
+  ],
+  "context": {
+    "about": "The study followed patients who received one of two types of electrical lead to help the heart pump in sync.",
+    "whatWeChecked": "When a heart device lead slips and a clinician repositions it, how many patients had a complication? The paper says 74.19% of 31 people with bipolar leads and 41.94% of 62 with quadripolar leads had complications.",
+    "whatStillStands": "The totals cannot tell readers how many distinct people had complications without a definition of what counted and a patient count that removes overlaps."
+  },
+  "canonicalUrl": "https://bunsen.science/audits/raj-2021-heart-device-leads/",
+  "verdict": "5 + 2 + 4 + 4 = 15",
+  "previouslyUnknown": null,
+  "paper": {
+    "authors": "Ajay Raj, Ajay Pratap Singh, Ranjit Kumar Nath, Neeraj Pandit, Puneet Aggarwal, Ashok Kumar Thakur, Rajeev Bharadwaj, Vinod Kumar",
+    "title": "Six months clinical outcome comparison between quadripolar and bipolar left ventricular leads in cardiac resynchronization therapy: A prospective, non-randomized, single-centre observational study",
+    "journal": "Indian Pacing and Electrophysiology Journal",
+    "pmid": "33636279",
+    "pmcid": "PMC8116790",
+    "doi": "10.1016/j.ipej.2021.02.009",
+    "year": 2021,
+    "publishedDate": "2021-02-23",
+    "volume": "21",
+    "pages": "162-168",
+    "citationCheckedAt": "2026-12-26",
+    "citations": 0,
+    "citationSource": "Europe PMC",
+    "shortCitation": "Raj et al. (2021)",
+    "sampleDesign": "The study followed patients who received one of two types of electrical lead to help the heart pump in sync.",
+    "software": "Python 3",
+    "sourceXmlUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8116790&retmode=xml",
+    "sourceXmlSource": "NCBI PMC",
+    "sourceXmlSha256": "a8a6939dbc22e0c7d2c7a211f93b43b01058712a98ee3963b02bb3eb4b9bcf93",
+    "sourceXmlBytes": 90178
+  },
+  "priorRecordSnapshot": {
+    "checkedAtUtc": "2026-12-26T15:01:38.047Z",
+    "pubpeerPostsAtReview": null,
+    "crossref": {
+      "citedByCount": 2,
+      "updateTo": null,
+      "updatedBy": null
+    },
+    "openalex": {
+      "citedByCount": 2,
+      "isRetracted": false,
+      "id": "https://openalex.org/W3131733861"
+    }
+  },
+  "record": "On 26 December 2026 we found no linked correction resolving this comparison in PubMed or Europe PMC. Earlier discussion may exist.",
+  "references": [
+    [
+      "Journal article",
+      "https://doi.org/10.1016/j.ipej.2021.02.009"
+    ],
+    [
+      "Full text at PubMed Central",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8116790/"
+    ],
+    [
+      "Article PDF",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC8116790.1/PMC8116790.1.pdf"
+    ],
+    [
+      "Source XML",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC8116790.1/PMC8116790.1.xml"
+    ]
+  ],
+  "sourceHashes": {
+    "PMC8116790.1.pdf": "4a8e2b768fc919a641cd5ba05511f5791195e3cc68d805de017d0ba84a92f426",
+    "PMC8116790.1.xml": "22bddf1cff8f3ec8d4277dd598f24c23805d896861d7c23eeec9deff904e5df5",
+    "comparison.jpg": "849436bcadc7855e0fbd8f2b57efe28118fe9522d900789d0d2863d0089c29b9",
+    "comparison.mp4": "ed6be4af2da27295a870d1da5e5aaaa5b918dd6204fb4e36ae0b6eb70d92818e",
+    "reproduce.py": "18d481a7d7ae01fe43a41c0a2406365906ed57ec29d61ec067e2ef751c648f26"
+  },
+  "tldr": {
+    "summary": "The table lists four complications. Their counts add to 15 and 18, short of the reported totals of 23 and 26. The gaps close if we also count the rows that describe how clinicians handled two complications.",
+    "metrics": [
+      {
+        "value": "15",
+        "label": "Bipolar main rows"
+      },
+      {
+        "value": "23",
+        "label": "Bipolar total in print"
+      },
+      {
+        "value": "8",
+        "label": "Gap in each group"
+      }
+    ]
+  },
+  "sourceTable": {
+    "title": "Table 4, left ventricular lead complications and their management",
+    "columns": [
+      "Complication",
+      "Bipolar",
+      "Quadripolar"
+    ],
+    "rows": [
+      [
+        "Site infection",
+        "5",
+        "7"
+      ],
+      [
+        "Implant failure",
+        "2",
+        "3"
+      ],
+      [
+        "Nerve stimulation",
+        "4",
+        "6"
+      ],
+      [
+        "Lead moved or failed to capture",
+        "4",
+        "2"
+      ],
+      [
+        "Reported total",
+        "23",
+        "26"
+      ]
+    ],
+    "note": "Values from Raj et al. (2021)."
+  },
+  "comparisons": [
+    {
+      "id": "raj-2021-heart-device-leads-comparison",
+      "title": "Check the figures",
+      "description": "Adding the care rows also gives 23. The patient count remains open.",
+      "columns": [
+        "What gets counted",
+        "Bipolar",
+        "Quadripolar"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Four main rows",
+            "15",
+            "18"
+          ],
+          "highlight": true
+        },
+        {
+          "cells": [
+            "Including the rows beneath them",
+            "23",
+            "26"
+          ],
+          "highlight": false
+        },
+        {
+          "cells": [
+            "Reported total",
+            "23",
+            "26"
+          ],
+          "highlight": false
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Cardiac resynchronization devices",
+      "expression": "Bipolar = 5 + 2 + 4 + 4 = 15     15 + 4 + 4 = 23\nQuadripolar = 7 + 3 + 6 + 2 = 18     18 + 6 + 2 = 26"
+    }
+  ],
+  "pythonScript": "from math import comb, erfc, sqrt\ndef check(label, a, n, b, m, printed):\n    total = n + m\n    cases = a + b\n    chi2 = total * (a*m-b*n)**2 / (n*m*cases*(total-cases))\n    def weight(x):\n        return comb(n,x)*comb(m,cases-x)\n    possible = range(max(0,cases-m), min(cases,n)+1)\n    exact = sum(weight(x) for x in possible if weight(x) <= weight(a))\n    print(label, f\"{a}/{n} vs {b}/{m}\", \"reported\", printed)\n    print(\"Pearson %.6f\" % erfc(sqrt(chi2/2)), \"Fisher %.6f\" % (exact/comb(total,cases)))\ncheck('Implant failure', 2, 31, 3, 62, '0.039')\nfor rows, detail, printed in [([5,2,4,4],[4,4],23), ([7,3,6,2],[6,2],26)]:\n    print(\"Main rows\", sum(rows), \"including detail\", sum(rows + detail), \"reported\", printed)",
+  "pythonVerificationStdout": "Implant failure 2/31 vs 3/62 reported 0.039\nPearson 0.745115 Fisher 1.000000\nMain rows 15 including detail 23 reported 23\nMain rows 18 including detail 26 reported 26"
+}

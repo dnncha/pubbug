@@ -1,0 +1,174 @@
+{
+  "schema": "bunsen.audit.evidence.v1",
+  "recordedBy": "Bunsen (bunsen.science)",
+  "recordedAtUtc": "2026-12-26T15:01:06.981Z",
+  "findings": [
+    {
+      "title": "Twenty events in one group and ten in the other",
+      "location": "Table 3, all major adverse cardiac events and stent thrombosis at one month",
+      "published": "Reported p = 0.007",
+      "required": "Pearson p = 0.053",
+      "delta": "20 of 186 vs 10 of 188",
+      "printLabel": "Paper reports",
+      "checkLabel": "Count check",
+      "explanation": "Table 3 gives group sizes of 186 and 188. Treating the counts as people with at least one event gives rates of 10.8% and 5.3%. Pearson's two-sided test gives p = 0.0531. Fisher's exact test gives 0.0586. The table gives 0.007.",
+      "steps": [
+        "The methods also mention a log-rank test. That test asks when events happened and who was still under observation at each point. Summing different kinds of events could also count a person twice. The text beside the survival plot refers to zero versus three, a different comparison. If the log-rank statistic of 5.613 in Figure 2 has one degree of freedom, it gives p = 0.0178. The figure pairs it with 0.028.",
+        "One row lets us make a narrower check. Three patients in the control group and one in the guided group had a clot in a stent. For small counts the paper specifies Fisher's exact test. That test gives 0.370 for the two groups, well above the printed 0.032. Breathlessness, also named in the primary endpoint, affected 24 of 186 and 34 of 188. Pearson gives 0.166 against the printed 0.019."
+      ],
+      "takeaway": "The observed counts favour guided dosing. A list of first events, follow-up times and the test used for each row would let readers check the statistical claim."
+    }
+  ],
+  "context": {
+    "about": "The trial compared standard ticagrelor dosing with a dose guided by a blood test after a heart attack.",
+    "whatWeChecked": "After a month, the trial lists 20 major cardiac events in the control group and 10 with test-guided dosing. The lower count is clear. The strength of evidence behind it is harder to trace.",
+    "whatStillStands": "The observed counts favour guided dosing. A list of first events, follow-up times and the test used for each row would let readers check the statistical claim."
+  },
+  "canonicalUrl": "https://bunsen.science/audits/liu-2023-ticagrelor-heart-events/",
+  "verdict": "20 of 186 vs 10 of 188",
+  "previouslyUnknown": null,
+  "paper": {
+    "authors": "Yaling Liu, Sheng Kang, Xiaolin Li, Zhongwen Liu, Yang Gao, Xiaodong Wang",
+    "title": "Modified ticagrelor loading doses according to the vasodilator-stimulated phosphoprotein phosphorylation index improve the clinical outcome in ST-elevation myocardial infarction patients with high on-treatment platelet reactivity",
+    "journal": "Cardiology Journal",
+    "pmid": "34581430",
+    "pmcid": "PMC10635729",
+    "doi": "10.5603/CJ.a2021.0105",
+    "year": 2023,
+    "publishedDate": "2023-10-27",
+    "volume": "30",
+    "pages": "771-780",
+    "citationCheckedAt": "2026-12-26",
+    "citations": 3,
+    "citationSource": "Europe PMC",
+    "shortCitation": "Liu et al. (2023)",
+    "sampleDesign": "The trial compared standard ticagrelor dosing with a dose guided by a blood test after a heart attack.",
+    "software": "Python 3",
+    "sourceXmlUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10635729&retmode=xml",
+    "sourceXmlSource": "NCBI PMC",
+    "sourceXmlSha256": "329f5b4bcb59d961681c14c15ea354198aae0695980b1aee7f853747a19bcea9",
+    "sourceXmlBytes": 88118
+  },
+  "priorRecordSnapshot": {
+    "checkedAtUtc": "2026-12-26T15:01:06.981Z",
+    "pubpeerPostsAtReview": null,
+    "crossref": {
+      "citedByCount": 0,
+      "updateTo": null,
+      "updatedBy": null
+    },
+    "openalex": {
+      "citedByCount": 5,
+      "isRetracted": false,
+      "id": "https://openalex.org/W3201819736"
+    }
+  },
+  "record": "On 26 December 2026 we found no linked correction resolving this comparison in PubMed or Europe PMC. Earlier discussion may exist.",
+  "references": [
+    [
+      "Journal article",
+      "https://doi.org/10.5603/CJ.a2021.0105"
+    ],
+    [
+      "Full text at PubMed Central",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10635729/"
+    ],
+    [
+      "Article PDF",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC10635729.1/PMC10635729.1.pdf"
+    ],
+    [
+      "Source XML",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC10635729.1/PMC10635729.1.xml"
+    ]
+  ],
+  "sourceHashes": {
+    "PMC10635729.1.pdf": "9e884362a7eee2fa9d705891c60a1aa25696d22e62cbc866ccde2ce8b1463d89",
+    "PMC10635729.1.xml": "da5cb7eeb94b1e433b01699e07d3ea9d9c13a3c1337f9c70231b423a374cd292",
+    "comparison.jpg": "3692a0e81225c06d779c48c83c9f76cdec99c82c5d9220effee293af312ada61",
+    "comparison.mp4": "891d69a118e3f316d2b505c3b0bb627ddc2052908afe87af2c21de2e3fdd138f",
+    "reproduce.py": "639038c9fcfc0e2b62fcaf2f7d547fae7b40f584cd2eb4e600319d6cda8dc171"
+  },
+  "tldr": {
+    "summary": "The paper gives p = 0.007 for major cardiac events. A direct comparison of the two groups gives 0.053 or 0.059. The paper also describes a test that uses event times, which the counts alone cannot reproduce.",
+    "metrics": [
+      {
+        "value": "20 of 186",
+        "label": "Control group"
+      },
+      {
+        "value": "10 of 188",
+        "label": "Guided group"
+      },
+      {
+        "value": "1 month",
+        "label": "Follow-up"
+      }
+    ]
+  },
+  "sourceTable": {
+    "title": "Table 3, all major adverse cardiac events and stent thrombosis at one month",
+    "columns": [
+      "One month",
+      "Control",
+      "Guided",
+      "Reported p"
+    ],
+    "rows": [
+      [
+        "All major cardiac events",
+        "20/186",
+        "10/188",
+        "0.007"
+      ],
+      [
+        "Stent thrombosis",
+        "3/186",
+        "1/188",
+        "0.032"
+      ]
+    ],
+    "note": "Values from Liu et al. (2023)."
+  },
+  "comparisons": [
+    {
+      "id": "liu-2023-ticagrelor-heart-events-comparison",
+      "title": "Check the figures",
+      "description": "The count comparison assumes one event per person. Event times may matter.",
+      "columns": [
+        "Count comparison",
+        "Reported p",
+        "Pearson p",
+        "Fisher p"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "All major events",
+            "0.007",
+            "0.0531",
+            "0.0586"
+          ],
+          "highlight": true
+        },
+        {
+          "cells": [
+            "Stent thrombosis",
+            "0.032",
+            "0.3096",
+            "0.3703"
+          ],
+          "highlight": true
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Ticagrelor after a heart attack",
+      "expression": "If each person counts once, observed risks are 20/186 and 10/188.\nFor stent thrombosis, the two rows are (3, 183) and (1, 187)."
+    }
+  ],
+  "pythonScript": "from math import comb, erfc, sqrt\ndef check(label, a, n, b, m, printed):\n    total = n + m\n    cases = a + b\n    chi2 = total * (a*m-b*n)**2 / (n*m*cases*(total-cases))\n    def weight(x):\n        return comb(n,x)*comb(m,cases-x)\n    possible = range(max(0,cases-m), min(cases,n)+1)\n    exact = sum(weight(x) for x in possible if weight(x) <= weight(a))\n    print(label, f\"{a}/{n} vs {b}/{m}\", \"reported\", printed)\n    print(\"Pearson %.6f\" % erfc(sqrt(chi2/2)), \"Fisher %.6f\" % (exact/comb(total,cases)))\ncheck('Major events, one per patient assumed', 20, 186, 10, 188, '0.007')\ncheck('Stent thrombosis', 3, 186, 1, 188, '0.032')\ncheck('Breathlessness', 24, 186, 34, 188, '0.019')\nprint('Figure 2, reported 0.028, one degree of freedom', erfc(sqrt(5.613/2)))",
+  "pythonVerificationStdout": "Major events, one per patient assumed 20/186 vs 10/188 reported 0.007\nPearson 0.053082 Fisher 0.058628\nStent thrombosis 3/186 vs 1/188 reported 0.032\nPearson 0.309554 Fisher 0.370313\nBreathlessness 24/186 vs 34/188 reported 0.019\nPearson 0.166295 Fisher 0.198715\nFigure 2, reported 0.028, one degree of freedom 0.017827715886037616"
+}

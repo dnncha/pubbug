@@ -1083,5 +1083,80 @@
     "revision": "8c6d227cdfe1f7cf4a39fc508357e4e086a8987bff81922d245766795577b891",
     "title": "A protein prediction study reports a distance error below zero",
     "lead": "Cell G46 in Supplementary Table 5 gives an error of −0.112 angstroms. The study calls this a root mean square deviation, or RMSD. Squaring the differences, averaging them and taking the square root can never give a negative value."
+  },
+  "BSN-P-68F929EF": {
+    "revision": "86c394dcba363695fa114ac87c6292cda668197908d97e71a05c16503d81b99d",
+    "title": "The same 18 cardiovascular deaths answer two different questions",
+    "lead": "Of 248 people in a heart failure trial, 28 died within six months. The paper gives the same p-value, 0.04, for two comparisons. One asks who died of cardiovascular causes. The other starts with the people who died and asks what killed them."
+  },
+  "BSN-P-F66AEBE6": {
+    "revision": "05f839c147ad80ac663ee8e52802d8319196d5eb4a110b8538f7a3300a0048a9",
+    "title": "A surgery trial recorded 8 heart events versus 15. How strong is the evidence?",
+    "lead": "The trial gives each group the same starting point, 40 patients. During the hospital stay, 8 in the trimetazidine group and 15 in the placebo group had a cardiovascular event. The paper reports that the difference met its threshold for statistical significance."
+  },
+  "BSN-P-A2C87CEB": {
+    "revision": "35348bfa62ec4d86eb5ad94eade14173830d56bd1a78a2e47232039a545c3043",
+    "title": "A heart attack trial reports 20 events versus 10. Its p-value needs another step",
+    "lead": "After a month, the trial lists 20 major cardiac events in the control group and 10 with test-guided dosing. The lower count is clear. The strength of evidence behind it is harder to trace."
+  },
+  "BSN-P-B0A13D04": {
+    "revision": "ca3f9efa9fd424e608924700b453619d44692da0d5e4e2fc215cc325b4964734",
+    "title": "Four cases of delirium versus nine give p = 0.133 in a bypass trial",
+    "lead": "Nine of 44 people receiving placebo developed delirium after bypass surgery. Four of 44 who received dexmedetomidine did. The trial calls the difference statistically significant. The test listed below the table does not reach that threshold."
+  },
+  "BSN-P-7151231A": {
+    "revision": "ca622af107b15382e2b686925edb65e1f21606ee75fdaedc84cecb29d9ae7c21",
+    "title": "Four complication counts add to 15. The heart device study reports 23",
+    "lead": "When a heart device lead slips and a clinician repositions it, how many patients had a complication? The paper says 74.19% of 31 people with bipolar leads and 41.94% of 62 with quadripolar leads had complications."
+  },
+  "BSN-P-86095DCE": {
+    "revision": "ed986f3feec126cf2eb5dec6454673ad900e506fc201dea862b485d5cfe7493d",
+    "title": "A blood test study reports 73.3% mortality above a cutoff. Its figures imply 13.3%",
+    "lead": "The study reports that 73.3% of patients above a blood count threshold died within 30 days. Yet there were only four deaths. To check the percentage, we need to know how many people crossed the threshold."
+  },
+  "BSN-P-D7F1B64A": {
+    "revision": "75c51d69e1a2ddd384c10ec9aab0342286c58fdb5577285ede8faff354c5498f",
+    "title": "Counting negative heart tracings changes 46.9% to 86.1% and switches the order",
+    "lead": "When a stress test came back negative, how often was it right? The published percentages put ultrasound far ahead of the electrical tracing. Counting the patients in the same table puts the two close together, in the opposite order."
+  },
+  "BSN-P-C28777B7": {
+    "revision": "6d947e8efb03bfbf93912a87511ae402d51ad610db91006d150e3305b5a910ad",
+    "title": "All 156 negative heart scans agreed with ultrasound. The table gives 91.8%",
+    "lead": "Before a procedure for an irregular heartbeat, 172 people had two tests for a clot. The authors say that all 156 people whose CT scan looked clear also had a clear ultrasound. Why, then, does the paper give negative scans a predictive value of 91.8%?"
+  },
+  "BSN-P-88029D27": {
+    "revision": "1cafd41edb19eb06f67bc510e8f677a14c39b3e72d6c34fda19a309cbd31b573",
+    "title": "A urine test after heart surgery gives 16 correct negatives out of 18, short of 99%",
+    "lead": "A study of 50 patients reports that a negative urine test was right 99% of the time at one cutoff. In a group this small, even one wrong answer matters. A single miss among 50 negatives would already bring the figure down to 98%."
+  },
+  "BSN-P-451B7706": {
+    "revision": "2381b262a50cab59b5a0c07174a02d6ce593947a8486f1a7e76562447afb2c45",
+    "title": "A blood test scores 100% in both groups but 78.5% overall",
+    "lead": "The heart attack study lists three numbers for one diagnosis. The blood test identified 100% of the people with the condition and correctly cleared 100% of those without it. The table puts its overall accuracy at 78.5%."
+  },
+  "BSN-P-349CEF33": {
+    "revision": "6466c86d0f9f53db2c05ee1658d9031cfa2720458a4f5059a5e3e6e42b38b264",
+    "title": "A stent scan scores 82.3% and 77.8% in two groups. How can it average 61.5%?",
+    "lead": "A CT study reports a sharp fall in accuracy in the row for three or more coronary stents. The figure of 61.5% looks plausible on its own. It could mean 16 correct decisions out of the 26 listed in the table."
+  },
+  "BSN-P-FF234941": {
+    "revision": "6ce2714af95e3b1c1eb52dbc08ce23aa7070b469ed66be0b2b8b07c1c7402d23",
+    "title": "A calcium score study gives 0.58 for an average of 0.8 and 0.98",
+    "lead": "After bypass surgery, how well does a calcium score pick up narrowing of the left main coronary artery? The answer in Table 3 depends on which column you read."
+  },
+  "BSN-P-E13CCF71": {
+    "revision": "b16a50215bccf8a01c855f918353e79fabd2b1c5b8e65a5212189bda18546fe3",
+    "title": "A heart tracing study reports 50.9%. Three other rates imply about 85%",
+    "lead": "The researchers matched 66 patients with a heart muscle disease to 66 controls of similar age and the same sex. For the spatial QRS-T angle, about half the negative readings were right according to Table 4. Three other entries in that row point to about five in six."
+  },
+  "BSN-P-B1B97D62": {
+    "revision": "9f2acaa068aaf3ebe06a4f90d669772de702a1403f64890361a02cdc3dcf5a11",
+    "title": "A postmortem heart test lists 8.5% for a result the other figures put near 80%",
+    "lead": "In a study of tests used after death, one number stands out. For a marker called CK-MB, the table gives a negative result an 8.5% chance of being right. A reconstruction from the same row puts it much closer to 80%."
+  },
+  "BSN-P-66649A9D": {
+    "revision": "74db5ec4e0d0c505e3dd654a6555d45871f2610d733a743779cae71d9c0ff86a",
+    "title": "The same 281 patients include 240 men in two columns and 41 in the third",
+    "lead": "A study of 281 patients divides them into three groups, then sorts them again using a different blood test. The patients can move from one group to another. The number of men in the whole study should stay the same."
   }
 }
