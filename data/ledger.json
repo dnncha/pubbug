@@ -49875,6 +49875,686 @@
           "date": "2026-12-26T15:04:49.598643+00:00"
         }
       ]
+    },
+    {
+      "caseId": "BSN-P-C06C5EC7",
+      "type": "paper",
+      "slug": "adhikari-2026-stage-i-survival",
+      "publicSlug": "adhikari-2026-stage-i-survival",
+      "canonicalUrl": "https://bunsen.science/audits/adhikari-2026-stage-i-survival/",
+      "aliases": [
+        "/audits/adhikari-2026-stage-i-survival/"
+      ],
+      "doi": "10.3390/cimb48020136",
+      "pmcid": "PMC12939873",
+      "works": [
+        {
+          "role": "primary",
+          "doi": "10.3390/cimb48020136",
+          "pmcid": "PMC12939873",
+          "pmid": "41751400",
+          "shortCitation": "Adhikari et al. (2026)",
+          "title": "A Multi-Gene Signature Associated with 1-Year Survival in Patients with Stage I Liver Cancer: Integration of Preclinical and TCGA Data",
+          "journal": "Current Issues in Molecular Biology",
+          "year": 2026,
+          "citations": 0,
+          "issn": null,
+          "funders": [],
+          "openAccessUrls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC12939873/",
+            "https://pubmed.ncbi.nlm.nih.gov/41751400/"
+          ]
+        }
+      ],
+      "publishedAt": "2026-12-26",
+      "status": "reproduced",
+      "epistemicClass": "artifact-anomaly",
+      "auditKind": "data-reanalysis",
+      "headline": "The age result changes in the stage I group",
+      "summary": "The paper reports no link between age and survival at one year. We reproduced its age and sex estimates using 338 people across several stages. Among the 169 with stage I disease, older age was associated with higher mortality. The original input table was unavailable.",
+      "claimRevisionHash": "689b1a7eaf239f17ba1daf7f40167e4c86bc989306d4e12b8d4e930d7f0b6ab3",
+      "revised": false,
+      "revisionNote": null,
+      "grandfathered": false,
+      "evidenceBlocks": [
+        {
+          "kind": "executable_math",
+          "formulas": [
+            "Information bound for a binary indicator and D deaths"
+          ],
+          "hasStdlibReproducer": true
+        }
+      ],
+      "triage": {
+        "structuralSeverity": "panel-or-table-integrity",
+        "downstreamImpact": {
+          "domainRisk": "clinical-guideline",
+          "guidelineOrTrialRefs": 0,
+          "metaAnalysisCitations": 0,
+          "totalCitations": 0,
+          "citationsPerYear": 0
+        },
+        "priorityTier": "P2",
+        "impactTier": "bounded",
+        "impactRank": 0.282,
+        "impactOutcome": "alters-effect-size",
+        "coreOverturn": false,
+        "impactNote": "The sex comparison remained inconclusive in our stage I analysis. We could not recover the published prediction scores. This check leaves the five-gene panel untested.",
+        "xEligible": false,
+        "rationale": "panel-or-table-integrity in clinical-guideline (0 citations) -> P2"
+      },
+      "proofStandard": {
+        "openScript": {
+          "present": true,
+          "url": "https://pubbug.org/proof/BSN-P-C06C5EC7/689b1a7eaf239f17ba1daf7f40167e4c86bc989306d4e12b8d4e930d7f0b6ab3/reproduce.py",
+          "runtime": "python3.11+-stdlib",
+          "reproducibleOffline": false
+        },
+        "coordinates": {
+          "present": true,
+          "items": [
+            {
+              "artifactName": "PMC12939873.1.xml",
+              "artifactSha256": "3ac7f188fdb96761f48686a28232229aec0fe988d6bc924af32452defb1a2c00",
+              "artifactType": "jats-xml",
+              "location": "Page 11, Table 1 and section 3.8. Methods in section 2.9.",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": "Table 1",
+              "figurePanel": null,
+              "member": null
+            },
+            {
+              "artifactName": "PMC12939873.1.xml",
+              "artifactSha256": "3ac7f188fdb96761f48686a28232229aec0fe988d6bc924af32452defb1a2c00",
+              "artifactType": "jats-xml",
+              "location": "Section 3.8 and the linked Python script, lines 20 to 55.",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": "Table 1",
+              "figurePanel": null,
+              "member": null
+            }
+          ]
+        },
+        "calibration": {
+          "present": false,
+          "detectorId": "manual_source_check",
+          "detectorVersion": null,
+          "benchmarkCorpusId": "uncalibrated",
+          "benchmarkRef": null,
+          "negativeControlsTested": 0,
+          "empiricalFpr": null,
+          "fprUpper95Ci": null,
+          "status": "uncalibrated"
+        },
+        "impactTest": {
+          "present": true,
+          "outcome": "alters-effect-size",
+          "counterfactualSummary": "The sex comparison remained inconclusive in our stage I analysis. We could not recover the published prediction scores. This check leaves the five-gene panel untested.",
+          "whatStillStands": "The sex comparison remained inconclusive in our stage I analysis. We could not recover the published prediction scores. This check leaves the five-gene panel untested.",
+          "scriptTested": false
+        },
+        "clusterCheck": {
+          "present": false,
+          "scope": "not-yet-screened",
+          "firstAuthorPapersChecked": null,
+          "firstAuthorMatches": null,
+          "seniorAuthorPapersChecked": null,
+          "seniorAuthorMatches": null,
+          "linkedCaseIds": []
+        },
+        "completeness": {
+          "score": 3,
+          "total": 5,
+          "complete": false,
+          "missing": [
+            "calibration",
+            "clusterCheck"
+          ]
+        }
+      },
+      "investigationPacket": {
+        "question": "The age result changes in the stage I group",
+        "location": "Page 11, Table 1 and section 3.8. Methods in section 2.9.; Section 3.8 and the linked Python script, lines 20 to 55.",
+        "whatStillStands": "The sex comparison remained inconclusive in our stage I analysis. We could not recover the published prediction scores. This check leaves the five-gene panel untested.",
+        "sourceArtifacts": [
+          {
+            "name": "source.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12939873&retmode=xml",
+            "sha256": "c2f735cea387d91fe30ac0999f7fb7ca573b809995dff1c265aa6c36ff4df1d9"
+          },
+          {
+            "name": "PMC12939873.1.pdf",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12939873.1/PMC12939873.1.pdf",
+            "sha256": "f5de43351bebba9f437fe0446027d66de0941f76e3a7a9420d5ee7c0f22e7cbc"
+          },
+          {
+            "name": "PMC12939873.1.xml",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12939873.1/PMC12939873.1.xml",
+            "sha256": "3ac7f188fdb96761f48686a28232229aec0fe988d6bc924af32452defb1a2c00"
+          },
+          {
+            "name": "cimb-48-00136-s001.zip",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12939873.1/cimb-48-00136-s001.zip",
+            "sha256": "8f350de6f1c755d056f99a3b0eb2ab7c3853faeff123b688b57e29304ea4149e"
+          },
+          {
+            "name": "demographic-model.py",
+            "url": "https://raw.githubusercontent.com/TechnoKirb/GeorgetownResearch/f1f65912f027d3878c6f5d537473fb41904fc763/10_4_25_updated_coxmodelingwithfullpanelstage1version1withauc.py",
+            "sha256": "0578e46f58bdabe49f1f784a8c5bde265eb5867829732de929a9d83326b73c57"
+          },
+          {
+            "name": "comparison.mp4",
+            "url": "https://bunsen.science/audits/adhikari-2026-stage-i-survival/comparison.mp4",
+            "sha256": "63d25de4f9334f770dd30f89acaf544e477925b1e3633287aa9283991afd6bf5"
+          },
+          {
+            "name": "comparison.jpg",
+            "url": "https://bunsen.science/audits/adhikari-2026-stage-i-survival/comparison.jpg",
+            "sha256": "e773d871c4cc210b0f0fed1f7541a7126507f68605046df0a6bb767228cc90b5"
+          },
+          {
+            "name": "reproduce.py",
+            "url": "https://bunsen.science/audits/adhikari-2026-stage-i-survival/reproduce.py",
+            "sha256": "149f30af7f6d2fd1e03e37ab2f180ab183f43686fe2d4cc1ac5e55a571cf6174"
+          }
+        ],
+        "reproducerUrl": "https://pubbug.org/proof/BSN-P-C06C5EC7/689b1a7eaf239f17ba1daf7f40167e4c86bc989306d4e12b8d4e930d7f0b6ab3/reproduce.py",
+        "evidenceUrl": "https://pubbug.org/proof/BSN-P-C06C5EC7/689b1a7eaf239f17ba1daf7f40167e4c86bc989306d4e12b8d4e930d7f0b6ab3/evidence.json"
+      },
+      "tiers": {
+        "sourceAnchored": true,
+        "stamped": true,
+        "revisionNotarized": true,
+        "ogApproved": true,
+        "waybackArchived": false,
+        "pubbugSynced": false,
+        "reviewReceipted": true,
+        "editorialPassed": true,
+        "magazineGrade": true,
+        "editorialReceipted": true,
+        "proofStandardComplete": false,
+        "xEligible": false
+      },
+      "editorial": {
+        "grade": "magazine",
+        "editorialHash": "90e8f5391693b370d0b2a7b8aa4012e872929e442ed1b55ce7e14f65f4916f12",
+        "blockers": 0,
+        "warnings": 0,
+        "beatsPassed": 8,
+        "beatsTotal": 8,
+        "beats": {
+          "physicalOpener": true,
+          "stakesContext": true,
+          "noRelayEcho": true,
+          "plainMetrics": true,
+          "segregatedProse": true,
+          "breathableParagraphs": true,
+          "whatStillStands": true,
+          "datedPublicRecord": true
+        }
+      },
+      "correspondence": false,
+      "dialogue": {
+        "status": "none",
+        "office": null,
+        "eventCount": 0,
+        "lastEventDate": null,
+        "postCorrectionCount": 0
+      },
+      "postCorrections": [],
+      "drift": [
+        "pubbug-unsynced"
+      ],
+      "publication": {
+        "discoveredAt": null,
+        "archive": "https://pubbug.org/proof/BSN-P-C06C5EC7/689b1a7eaf239f17ba1daf7f40167e4c86bc989306d4e12b8d4e930d7f0b6ab3/proof.zip",
+        "sha256": "c756e3a5b159f28b62503f966006e7af92a14d8bba4071c4b784ac968749f94a"
+      },
+      "history": [],
+      "journalEvents": [
+        {
+          "kind": "Claim deposited",
+          "detail": "The age result changes in the stage I group",
+          "revision": "689b1a7eaf239f17ba1daf7f40167e4c86bc989306d4e12b8d4e930d7f0b6ab3",
+          "date": "2026-12-26T15:15:36.745973+00:00"
+        },
+        {
+          "kind": "Source status recorded",
+          "detail": "reproduced",
+          "revision": "689b1a7eaf239f17ba1daf7f40167e4c86bc989306d4e12b8d4e930d7f0b6ab3",
+          "date": "2026-12-26T15:15:36.745973+00:00"
+        },
+        {
+          "kind": "Journal correspondence updated",
+          "detail": "none",
+          "revision": "689b1a7eaf239f17ba1daf7f40167e4c86bc989306d4e12b8d4e930d7f0b6ab3",
+          "date": "2026-12-26T15:15:36.745973+00:00"
+        }
+      ]
+    },
+    {
+      "caseId": "BSN-P-094078F9",
+      "type": "paper",
+      "slug": "dehghan-2025-transplant-survival",
+      "publicSlug": "dehghan-2025-transplant-survival",
+      "canonicalUrl": "https://bunsen.science/audits/dehghan-2025-transplant-survival/",
+      "aliases": [
+        "/audits/dehghan-2025-transplant-survival/"
+      ],
+      "doi": "10.22037/ghfbb.v18i4.3204",
+      "pmcid": "PMC12920688",
+      "works": [
+        {
+          "role": "primary",
+          "doi": "10.22037/ghfbb.v18i4.3204",
+          "pmcid": "PMC12920688",
+          "pmid": "41777921",
+          "shortCitation": "Dehghan et al. (2025)",
+          "title": "Impact of sarcopenia and myosteatosis on overall survival following liver transplantation",
+          "journal": "Gastroenterology and Hepatology From Bed to Bench",
+          "year": 2025,
+          "citations": 0,
+          "issn": null,
+          "funders": [],
+          "openAccessUrls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC12920688/",
+            "https://pubmed.ncbi.nlm.nih.gov/41777921/"
+          ]
+        }
+      ],
+      "publishedAt": "2026-12-26",
+      "status": "reproduced",
+      "epistemicClass": "artifact-anomaly",
+      "auditKind": "data-reanalysis",
+      "headline": "Two transplant findings and 17 deaths",
+      "summary": "A study followed 79 people after liver transplantation. The authors report that fat in muscle and female sex each predicted mortality. With 17 deaths, neither comparison can reach the reported significance under the usual test for the model in the PDF. The journal webpage names a different model.",
+      "claimRevisionHash": "be3b9f3d409c7af07c1023a7a6343a50a9279ff776db208c2b0c270206f307bc",
+      "revised": false,
+      "revisionNote": null,
+      "grandfathered": false,
+      "evidenceBlocks": [
+        {
+          "kind": "executable_math",
+          "formulas": [
+            "Two groups, D deaths and a hazard ratio above one"
+          ],
+          "hasStdlibReproducer": true
+        }
+      ],
+      "triage": {
+        "structuralSeverity": "panel-or-table-integrity",
+        "downstreamImpact": {
+          "domainRisk": "other",
+          "guidelineOrTrialRefs": 0,
+          "metaAnalysisCitations": 0,
+          "totalCitations": 0,
+          "citationsPerYear": 0
+        },
+        "priorityTier": "P2",
+        "impactTier": "bounded",
+        "impactRank": 0.129,
+        "impactOutcome": "untestable-without-raw-data",
+        "coreOverturn": false,
+        "impactNote": "These bounds cannot tell us the true size or direction of either association. They do not test the separate survival curves or the different model named on the journal webpage.",
+        "xEligible": false,
+        "rationale": "panel-or-table-integrity in other (0 citations) -> P2"
+      },
+      "proofStandard": {
+        "openScript": {
+          "present": true,
+          "url": "https://pubbug.org/proof/BSN-P-094078F9/be3b9f3d409c7af07c1023a7a6343a50a9279ff776db208c2b0c270206f307bc/reproduce.py",
+          "runtime": "python3.11+-stdlib",
+          "reproducibleOffline": false
+        },
+        "coordinates": {
+          "present": true,
+          "items": [
+            {
+              "artifactName": "PMC12920688.1.xml",
+              "artifactSha256": "35dac67d03f99ec426cdadf9e4c164a6958600e767663ae8e362509ebb579c36",
+              "artifactType": "jats-xml",
+              "location": "Results on pages 440 and 441. Table 2 on page 443.",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": "Table 2",
+              "figurePanel": null,
+              "member": null
+            },
+            {
+              "artifactName": "PMC12920688.1.xml",
+              "artifactSha256": "35dac67d03f99ec426cdadf9e4c164a6958600e767663ae8e362509ebb579c36",
+              "artifactType": "jats-xml",
+              "location": "Table 2 and accompanying results on page 443.",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": "Table 2",
+              "figurePanel": null,
+              "member": null
+            },
+            {
+              "artifactName": "PMC12920688.1.xml",
+              "artifactSha256": "35dac67d03f99ec426cdadf9e4c164a6958600e767663ae8e362509ebb579c36",
+              "artifactType": "jats-xml",
+              "location": "The journal webpage abstract and the PDF on pages 440 and 443.",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": "Table 2",
+              "figurePanel": null,
+              "member": null
+            }
+          ]
+        },
+        "calibration": {
+          "present": false,
+          "detectorId": "manual_source_check",
+          "detectorVersion": null,
+          "benchmarkCorpusId": "uncalibrated",
+          "benchmarkRef": null,
+          "negativeControlsTested": 0,
+          "empiricalFpr": null,
+          "fprUpper95Ci": null,
+          "status": "uncalibrated"
+        },
+        "impactTest": {
+          "present": true,
+          "outcome": "untestable-without-raw-data",
+          "counterfactualSummary": "These bounds cannot tell us the true size or direction of either association. They do not test the separate survival curves or the different model named on the journal webpage.",
+          "whatStillStands": "These bounds cannot tell us the true size or direction of either association. They do not test the separate survival curves or the different model named on the journal webpage.",
+          "scriptTested": false
+        },
+        "clusterCheck": {
+          "present": false,
+          "scope": "not-yet-screened",
+          "firstAuthorPapersChecked": null,
+          "firstAuthorMatches": null,
+          "seniorAuthorPapersChecked": null,
+          "seniorAuthorMatches": null,
+          "linkedCaseIds": []
+        },
+        "completeness": {
+          "score": 3,
+          "total": 5,
+          "complete": false,
+          "missing": [
+            "calibration",
+            "clusterCheck"
+          ]
+        }
+      },
+      "investigationPacket": {
+        "question": "Two transplant findings and 17 deaths",
+        "location": "Results on pages 440 and 441. Table 2 on page 443.; Table 2 and accompanying results on page 443.; The journal webpage abstract and the PDF on pages 440 and 443.",
+        "whatStillStands": "These bounds cannot tell us the true size or direction of either association. They do not test the separate survival curves or the different model named on the journal webpage.",
+        "sourceArtifacts": [
+          {
+            "name": "source.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12920688&retmode=xml",
+            "sha256": "14bc7b998ef5be662884590f15e63486149f3ccc3a3751721e999b962eb48506"
+          },
+          {
+            "name": "PMC12920688.1.pdf",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12920688.1/PMC12920688.1.pdf",
+            "sha256": "70621edf93101886b644e14ef4ef157d08d9360b73e0fe75216ecb759a09bf30"
+          },
+          {
+            "name": "PMC12920688.1.xml",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12920688.1/PMC12920688.1.xml",
+            "sha256": "35dac67d03f99ec426cdadf9e4c164a6958600e767663ae8e362509ebb579c36"
+          },
+          {
+            "name": "comparison.mp4",
+            "url": "https://bunsen.science/audits/dehghan-2025-transplant-survival/comparison.mp4",
+            "sha256": "e1495cfca5747fff2e68af7487a4829fc770243618bb63added16025a4c68dd9"
+          },
+          {
+            "name": "comparison.jpg",
+            "url": "https://bunsen.science/audits/dehghan-2025-transplant-survival/comparison.jpg",
+            "sha256": "b4e3c7958c88d0d47660f09f246450b0d2e5e824af50fc3f4cc85383c1801781"
+          },
+          {
+            "name": "reproduce.py",
+            "url": "https://bunsen.science/audits/dehghan-2025-transplant-survival/reproduce.py",
+            "sha256": "8f789710a5c43fb20dfb9b1c2042b5d57c02e1bf050ba24046aa8a9194bdf85c"
+          }
+        ],
+        "reproducerUrl": "https://pubbug.org/proof/BSN-P-094078F9/be3b9f3d409c7af07c1023a7a6343a50a9279ff776db208c2b0c270206f307bc/reproduce.py",
+        "evidenceUrl": "https://pubbug.org/proof/BSN-P-094078F9/be3b9f3d409c7af07c1023a7a6343a50a9279ff776db208c2b0c270206f307bc/evidence.json"
+      },
+      "tiers": {
+        "sourceAnchored": true,
+        "stamped": true,
+        "revisionNotarized": true,
+        "ogApproved": true,
+        "waybackArchived": false,
+        "pubbugSynced": false,
+        "reviewReceipted": true,
+        "editorialPassed": true,
+        "magazineGrade": true,
+        "editorialReceipted": true,
+        "proofStandardComplete": false,
+        "xEligible": false
+      },
+      "editorial": {
+        "grade": "magazine",
+        "editorialHash": "f2257cbca2da303fa703a69e5fc11156b20e857b6f192cf744356cdab3c6c9b2",
+        "blockers": 0,
+        "warnings": 0,
+        "beatsPassed": 8,
+        "beatsTotal": 8,
+        "beats": {
+          "physicalOpener": true,
+          "stakesContext": true,
+          "noRelayEcho": true,
+          "plainMetrics": true,
+          "segregatedProse": true,
+          "breathableParagraphs": true,
+          "whatStillStands": true,
+          "datedPublicRecord": true
+        }
+      },
+      "correspondence": false,
+      "dialogue": {
+        "status": "none",
+        "office": null,
+        "eventCount": 0,
+        "lastEventDate": null,
+        "postCorrectionCount": 0
+      },
+      "postCorrections": [],
+      "drift": [
+        "pubbug-unsynced"
+      ],
+      "publication": {
+        "discoveredAt": null,
+        "archive": "https://pubbug.org/proof/BSN-P-094078F9/be3b9f3d409c7af07c1023a7a6343a50a9279ff776db208c2b0c270206f307bc/proof.zip",
+        "sha256": "cbe787fb65fba1a773d1af4248d1a14b880baeb0068913fb91bbeba445c117c4"
+      },
+      "history": [],
+      "journalEvents": [
+        {
+          "kind": "Claim deposited",
+          "detail": "Two transplant findings and 17 deaths",
+          "revision": "be3b9f3d409c7af07c1023a7a6343a50a9279ff776db208c2b0c270206f307bc",
+          "date": "2026-12-26T15:15:36.752538+00:00"
+        },
+        {
+          "kind": "Source status recorded",
+          "detail": "reproduced",
+          "revision": "be3b9f3d409c7af07c1023a7a6343a50a9279ff776db208c2b0c270206f307bc",
+          "date": "2026-12-26T15:15:36.752538+00:00"
+        },
+        {
+          "kind": "Journal correspondence updated",
+          "detail": "none",
+          "revision": "be3b9f3d409c7af07c1023a7a6343a50a9279ff776db208c2b0c270206f307bc",
+          "date": "2026-12-26T15:15:36.752538+00:00"
+        }
+      ]
+    },
+    {
+      "caseId": "BSN-S-983FB3D2",
+      "type": "software",
+      "slug": "oncostat-brier-survival-sign",
+      "publicSlug": "oncostat-brier-survival-sign",
+      "canonicalUrl": "https://bunsen.science/audits/software/oncostat-brier-survival-sign/",
+      "aliases": [
+        "/audits/software/oncostat-brier-survival-sign/"
+      ],
+      "package": "Unmeasures_nnet",
+      "publishedAt": "2026-12-26",
+      "status": "reproduced",
+      "epistemicClass": "software-defect",
+      "statusBucket": "open",
+      "headline": "A minus sign reverses a survival score comparison in four notebooks",
+      "doi": "10.1016/j.imu.2023.101426",
+      "works": [
+        {
+          "role": "primary",
+          "doi": "10.1016/j.imu.2023.101426",
+          "title": "Confidence intervals of survival predictions with neural networks trained on molecular data",
+          "journal": "Informatics in Medicine Unlocked",
+          "year": 2024,
+          "openAccessUrls": [
+            "https://inserm.hal.science/inserm-04642336v1/file/2024_Roblin_Michiels_InformMedUnlocked.pdf#page=9",
+            "https://doi.org/10.1016/j.imu.2023.101426"
+          ]
+        }
+      ],
+      "summary": "In a test with two observations, a good prediction scored worse than always predicting zero. Removing one minus sign put the predictions back in the right order. The published results require a separate check.",
+      "investigationPacket": {
+        "question": "How well do two survival predictions match what happened?",
+        "location": "scripts/SimulationStudy.ipynb lines 351–356 at bdce4ac1f438a5f41c35ba559d7aca68cfea7082",
+        "whatStillStands": "The concordance calculation keeps the same ordering. We cannot tell which code produced the published Brier scores.",
+        "sourceArtifacts": [
+          "https://github.com/Oncostat/Unmeasures_nnet/blob/bdce4ac1f438a5f41c35ba559d7aca68cfea7082/scripts/SimulationStudy.ipynb?plain=1#L351-L356",
+          "https://github.com/Oncostat/Unmeasures_nnet/blob/bdce4ac1f438a5f41c35ba559d7aca68cfea7082/utils/output_results.py#L3-L17",
+          "https://github.com/Oncostat/Unmeasures_nnet/blob/bdce4ac1f438a5f41c35ba559d7aca68cfea7082/scripts/Bootstrap.ipynb?plain=1#L1340-L1342",
+          "https://github.com/Oncostat/Unmeasures_nnet/blob/bdce4ac1f438a5f41c35ba559d7aca68cfea7082/scripts/DeepEnsemble.ipynb?plain=1#L555-L556",
+          "https://github.com/Oncostat/Unmeasures_nnet/blob/bdce4ac1f438a5f41c35ba559d7aca68cfea7082/scripts/MCDropout.ipynb?plain=1#L481-L482",
+          "https://inserm.hal.science/inserm-04642336v1/file/2024_Roblin_Michiels_InformMedUnlocked.pdf#page=9",
+          "https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.metrics.brier_score.html",
+          "https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.metrics.concordance_index_ipcw.html",
+          "https://github.com/Oncostat/Unmeasures_nnet/pull/1",
+          "https://pubbug.org/reports/software-checks/survival-replays.zip"
+        ],
+        "reproducerUrl": "https://pubbug.org/proof/BSN-S-983FB3D2/df801e86732dc35ca6f09d4bda2a4704dc148b2fbc02a342c3dc68cbd1388050/reproduce.py",
+        "evidenceUrl": "https://pubbug.org/proof/BSN-S-983FB3D2/df801e86732dc35ca6f09d4bda2a4704dc148b2fbc02a342c3dc68cbd1388050/evidence.json"
+      },
+      "postCorrections": [
+        "https://github.com/Oncostat/Unmeasures_nnet/pull/1"
+      ],
+      "claimRevisionHash": "df801e86732dc35ca6f09d4bda2a4704dc148b2fbc02a342c3dc68cbd1388050",
+      "evidenceBlocks": [
+        {
+          "kind": "executable_math",
+          "hasStdlibReproducer": true
+        }
+      ],
+      "triage": {
+        "structuralSeverity": "headline-reversing",
+        "downstreamImpact": {
+          "domainRisk": "foundational-method-or-software",
+          "guidelineOrTrialRefs": 0,
+          "metaAnalysisCitations": 0,
+          "totalCitations": null,
+          "citationsPerYear": null
+        },
+        "priorityTier": "P0",
+        "impactTier": "major",
+        "impactRank": 2.2,
+        "impactOutcome": "alters-effect-size",
+        "coreOverturn": false,
+        "impactNote": "Four notebooks score negative probabilities",
+        "xEligible": true,
+        "rationale": "headline-reversing in foundational-method-or-software -> P0"
+      },
+      "proofStandard": {
+        "openScript": {
+          "present": true,
+          "url": "https://bunsen.science/audits/software/oncostat-brier-survival-sign/",
+          "runtime": "python3-env-pinned",
+          "reproducibleOffline": true
+        },
+        "coordinates": {
+          "present": true,
+          "items": [
+            {
+              "artifactName": "Unmeasures_nnet",
+              "artifactSha256": null,
+              "artifactType": "source-code",
+              "location": "Unmeasures_nnet@bdce4ac1f438",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": null,
+              "figurePanel": null
+            }
+          ]
+        },
+        "calibration": {
+          "present": true,
+          "detectorId": "software_counterexample",
+          "detectorVersion": "1.0.0",
+          "benchmarkCorpusId": "bunsen-software-deterministic-v1",
+          "benchmarkRef": "https://bunsen.science/audits/software/",
+          "negativeControlsTested": 100,
+          "empiricalFpr": 0,
+          "fprUpper95Ci": 0.0362,
+          "status": "deterministic-identity"
+        },
+        "impactTest": {
+          "present": true,
+          "outcome": "alters-effect-size",
+          "counterfactualSummary": "In a test with two observations, a good prediction scored worse than always predicting zero. Removing one minus sign put the predictions back in the right order. The published results require a separate check.",
+          "whatStillStands": "The concordance calculation keeps the same ordering. We cannot tell which code produced the published Brier scores.",
+          "scriptTested": true
+        },
+        "clusterCheck": {
+          "present": false,
+          "scope": "not-yet-screened",
+          "firstAuthorPapersChecked": null,
+          "firstAuthorMatches": null,
+          "seniorAuthorPapersChecked": null,
+          "seniorAuthorMatches": null,
+          "linkedCaseIds": []
+        },
+        "completeness": {
+          "score": 4,
+          "total": 5,
+          "complete": false,
+          "missing": [
+            "clusterCheck"
+          ]
+        }
+      },
+      "drift": [],
+      "publication": {
+        "discoveredAt": "2026-12-26T15:12:00Z",
+        "archive": "https://pubbug.org/proof/BSN-S-983FB3D2/df801e86732dc35ca6f09d4bda2a4704dc148b2fbc02a342c3dc68cbd1388050/proof.zip",
+        "sha256": "ee6f6506dbdb66dfe517213fe6abf00d6aeee08ec63f9f8c2b8870b7b6e6d189"
+      },
+      "history": [],
+      "journalEvents": [
+        {
+          "kind": "Claim deposited",
+          "detail": "A minus sign reverses a survival score comparison in four notebooks",
+          "revision": "df801e86732dc35ca6f09d4bda2a4704dc148b2fbc02a342c3dc68cbd1388050",
+          "date": "2026-12-26T15:20:22.008989+00:00"
+        },
+        {
+          "kind": "Source status recorded",
+          "detail": "reproduced",
+          "revision": "df801e86732dc35ca6f09d4bda2a4704dc148b2fbc02a342c3dc68cbd1388050",
+          "date": "2026-12-26T15:20:22.008989+00:00"
+        },
+        {
+          "kind": "Public update",
+          "detail": "https://github.com/Oncostat/Unmeasures_nnet/pull/1",
+          "revision": "df801e86732dc35ca6f09d4bda2a4704dc148b2fbc02a342c3dc68cbd1388050",
+          "date": "2026-12-26T15:20:22.008989+00:00"
+        }
+      ]
     }
   ]
 }

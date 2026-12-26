@@ -1158,5 +1158,20 @@
     "revision": "74db5ec4e0d0c505e3dd654a6555d45871f2610d733a743779cae71d9c0ff86a",
     "title": "The same 281 patients include 240 men in two columns and 41 in the third",
     "lead": "A study of 281 patients divides them into three groups, then sorts them again using a different blood test. The patients can move from one group to another. The number of men in the whole study should stay the same."
+  },
+  "BSN-P-C06C5EC7": {
+    "revision": "689b1a7eaf239f17ba1daf7f40167e4c86bc989306d4e12b8d4e930d7f0b6ab3",
+    "title": "Which patients were in the liver cancer study’s age analysis?",
+    "lead": "A study of stage I liver cancer reported no link between age and survival at one year. We could reproduce the published age and sex estimates in a larger group that included other stages. In the stage I group, older patients had a higher rate of death."
+  },
+  "BSN-P-094078F9": {
+    "revision": "be3b9f3d409c7af07c1023a7a6343a50a9279ff776db208c2b0c270206f307bc",
+    "title": "A transplant study recorded 17 deaths. How precise could its findings be?",
+    "lead": "A study followed 79 people after liver transplantation. The PDF reports that fat in muscle and female sex each predicted mortality after adjustment for other factors. Under the usual test for the model it describes, neither reported effect can meet the study’s significance threshold with 17 deaths."
+  },
+  "BSN-S-983FB3D2": {
+    "revision": "df801e86732dc35ca6f09d4bda2a4704dc148b2fbc02a342c3dc68cbd1388050",
+    "title": "When predicting zero beats a good survival forecast",
+    "lead": "Four research notebooks turn survival probabilities into negative numbers before scoring them. In a simple test, that made a good forecast look worse than predicting zero for everyone. Correcting the sign reversed the comparison."
   }
 }

@@ -1,0 +1,49 @@
+{
+  "caseId": "BSN-S-983FB3D2",
+  "slug": "oncostat-brier-survival-sign",
+  "package": "Unmeasures_nnet",
+  "repository": "Oncostat/Unmeasures_nnet",
+  "testedCommit": "bdce4ac1f438",
+  "publishedAt": "2026-12-26",
+  "discoveredAtUtc": "2026-12-26T15:12:00Z",
+  "doi": "10.1016/j.imu.2023.101426",
+  "headline": "A minus sign reverses a survival score comparison in four notebooks",
+  "prUrls": [
+    "https://github.com/Oncostat/Unmeasures_nnet/pull/1"
+  ],
+  "relatedLinks": [
+    {
+      "label": "Simulation scoring, including the reference probabilities",
+      "url": "https://github.com/Oncostat/Unmeasures_nnet/blob/bdce4ac1f438a5f41c35ba559d7aca68cfea7082/scripts/SimulationStudy.ipynb?plain=1#L351-L356"
+    },
+    {
+      "label": "Interpolation of survival probabilities",
+      "url": "https://github.com/Oncostat/Unmeasures_nnet/blob/bdce4ac1f438a5f41c35ba559d7aca68cfea7082/utils/output_results.py#L3-L17"
+    },
+    {
+      "label": "Bootstrap scoring",
+      "url": "https://github.com/Oncostat/Unmeasures_nnet/blob/bdce4ac1f438a5f41c35ba559d7aca68cfea7082/scripts/Bootstrap.ipynb?plain=1#L1340-L1342"
+    },
+    {
+      "label": "Deep ensemble scoring",
+      "url": "https://github.com/Oncostat/Unmeasures_nnet/blob/bdce4ac1f438a5f41c35ba559d7aca68cfea7082/scripts/DeepEnsemble.ipynb?plain=1#L555-L556"
+    },
+    {
+      "label": "Dropout scoring",
+      "url": "https://github.com/Oncostat/Unmeasures_nnet/blob/bdce4ac1f438a5f41c35ba559d7aca68cfea7082/scripts/MCDropout.ipynb?plain=1#L481-L482"
+    },
+    {
+      "label": "Tables 3 and 5 and the discussion",
+      "url": "https://inserm.hal.science/inserm-04642336v1/file/2024_Roblin_Michiels_InformMedUnlocked.pdf#page=9"
+    },
+    {
+      "label": "What the Brier score expects",
+      "url": "https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.metrics.brier_score.html"
+    },
+    {
+      "label": "What the concordance index expects",
+      "url": "https://scikit-survival.readthedocs.io/en/stable/api/generated/sksurv.metrics.concordance_index_ipcw.html"
+    }
+  ],
+  "claimRevisionHash": "df801e86732dc35ca6f09d4bda2a4704dc148b2fbc02a342c3dc68cbd1388050"
+}

@@ -1,0 +1,223 @@
+{
+  "schema": "bunsen.audit.evidence.v1",
+  "recordedBy": "Bunsen (bunsen.science)",
+  "recordedAtUtc": "2026-12-26T15:14:28.139Z",
+  "findings": [
+    {
+      "title": "How many deaths could the model have counted?",
+      "location": "Page 11, Table 1 and section 3.8. Methods in section 2.9.",
+      "published": "The paper reports a hazard ratio of 0.837 for men compared with women and a p-value of 0.368.",
+      "required": "The standard model in the linked code needs at least 102 deaths for those two numbers. The stage I table allows at most 62.",
+      "delta": "At most 62 deaths, at least 102 needed",
+      "printLabel": "Paper reports",
+      "checkLabel": "Model requires",
+      "explanation": "A hazard ratio compares the rates of death among people still being followed. Each observed death adds only a limited amount of information about the difference between two groups.",
+      "steps": [
+        "At five years, 39 people had died. Follow-up had ended for 107 others without a recorded death. Only 23 people remained under observation.",
+        "Even if all 23 later died during follow-up, the study could count at most 39 plus 23 deaths in this group.",
+        "The calculation below allows both published numbers to round in the direction that requires the fewest deaths. It assumes the ordinary unweighted Cox model and its default two-sided Wald test."
+      ],
+      "takeaway": "The printed pair cannot come from that model on the stage I group. A reporting error, different data or another method could explain the mismatch."
+    },
+    {
+      "title": "Which patients reproduce the published result?",
+      "location": "Section 3.8 and the linked Python script, lines 20 to 55.",
+      "published": "The study reports an age hazard ratio of 1.010 per year of age and a p-value of 0.207.",
+      "required": "Using the stage I group alone gave a hazard ratio of 1.041 and a p-value of 0.0069 over the same follow-up period.",
+      "delta": "The group changes from 338 to 169",
+      "printLabel": "Paper reports",
+      "checkLabel": "Stage I reconstruction",
+      "explanation": "The script sets aside the stage I patients. When it reaches the age and sex calculation, it reads the original table again.",
+      "steps": [
+        "Of 362 public records, 338 had a recorded stage. Using those 338 with full follow-up reproduced both hazard ratios and both p-values to the precision printed.",
+        "Change only the table used for that calculation. The 169 stage I records match the sex counts and the follow-up counts at all four time points in Table 1.",
+        "The median age was 62 across all 169 records. The four medians in Table 1 match when we count only people still at risk at each time point. The paper does not say whose ages went into those medians.",
+        "To examine the first year separately, stop follow-up at day 365. The age hazard ratio was 1.101 per year of age, with a 95% confidence interval from 1.040 to 1.166 and a p-value of 0.0010."
+      ],
+      "takeaway": "The age estimate was above one in both groups. The evidence for an association changed. With only 17 deaths in the first year, the size of the association remains uncertain."
+    }
+  ],
+  "context": {
+    "about": "A liver cancer study asks whether a panel of five genes can help identify patients at higher risk of dying within a year. A separate analysis asks how age and sex relate to survival in people with stage I disease.",
+    "whatWeChecked": "The printed sex comparison puts a lower limit on the number of deaths under the model in the code. We checked that limit, then repeated the age and sex analysis with public records from the Human Protein Atlas.",
+    "whatStillStands": "The sex comparison remained inconclusive in our stage I analysis. We could not recover the published prediction scores. This check leaves the five-gene panel untested."
+  },
+  "canonicalUrl": "https://bunsen.science/audits/adhikari-2026-stage-i-survival/",
+  "verdict": "The stated model needs more deaths than the stage I table allows",
+  "previouslyUnknown": null,
+  "paper": {
+    "authors": "Ritam Adhikari, Bhaskar V. S. Kallakury, Chiranjeev Dash, Rabindra Roy",
+    "title": "A Multi-Gene Signature Associated with 1-Year Survival in Patients with Stage I Liver Cancer: Integration of Preclinical and TCGA Data",
+    "journal": "Current Issues in Molecular Biology",
+    "pmid": "41751400",
+    "pmcid": "PMC12939873",
+    "doi": "10.3390/cimb48020136",
+    "year": 2026,
+    "publishedDate": "2026-01-27",
+    "volume": "48",
+    "pages": "136",
+    "citationCheckedAt": "2026-12-26",
+    "citations": 0,
+    "citationSource": "Europe PMC",
+    "shortCitation": "Adhikari et al. (2026)",
+    "sampleDesign": "Table 1 describes 169 patients with stage I liver cancer.",
+    "software": "Python, lifelines",
+    "sourceXmlUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12939873&retmode=xml",
+    "sourceXmlSource": "NCBI PMC",
+    "sourceXmlSha256": "c2f735cea387d91fe30ac0999f7fb7ca573b809995dff1c265aa6c36ff4df1d9",
+    "sourceXmlBytes": 178168
+  },
+  "priorRecordSnapshot": {
+    "checkedAtUtc": "2026-12-26T15:14:28.139Z",
+    "pubpeerPostsAtReview": null,
+    "crossref": {
+      "citedByCount": 0,
+      "updateTo": null,
+      "updatedBy": null
+    },
+    "openalex": {
+      "citedByCount": 0,
+      "isRetracted": false,
+      "id": "https://openalex.org/W7125775654"
+    }
+  },
+  "record": "On 26 December 2026 we found no linked correction or retraction in the Crossref, Europe PMC and OpenAlex records checked. We could not verify PubPeer coverage. Codex agents ran and challenged this focused reanalysis. It has had no independent human review.",
+  "references": [
+    [
+      "Journal article",
+      "https://doi.org/10.3390/cimb48020136"
+    ],
+    [
+      "Page 11, Table 1 and section 3.8",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC12939873.1/PMC12939873.1.pdf#page=11"
+    ],
+    [
+      "Study code, selection and model",
+      "https://github.com/TechnoKirb/GeorgetownResearch/blob/f1f65912f027d3878c6f5d537473fb41904fc763/10_4_25_updated_coxmodelingwithfullpanelstage1version1withauc.py#L20-L55"
+    ],
+    [
+      "Clinical follow-up in the Human Protein Atlas",
+      "https://v24.proteinatlas.org/ENSG00000172482-AGXT/cancer/liver+cancer"
+    ],
+    [
+      "Cox model implementation in lifelines",
+      "https://github.com/CamDavidsonPilon/lifelines/blob/v0.30.0/lifelines/fitters/coxph_fitter.py#L2149-L2174"
+    ],
+    [
+      "Supplementary material",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC12939873.1/cimb-48-00136-s001.zip"
+    ]
+  ],
+  "sourceHashes": {
+    "PMC12939873.1.pdf": "f5de43351bebba9f437fe0446027d66de0941f76e3a7a9420d5ee7c0f22e7cbc",
+    "PMC12939873.1.xml": "3ac7f188fdb96761f48686a28232229aec0fe988d6bc924af32452defb1a2c00",
+    "cimb-48-00136-s001.zip": "8f350de6f1c755d056f99a3b0eb2ab7c3853faeff123b688b57e29304ea4149e",
+    "demographic-model.py": "0578e46f58bdabe49f1f784a8c5bde265eb5867829732de929a9d83326b73c57",
+    "comparison.mp4": "63d25de4f9334f770dd30f89acaf544e477925b1e3633287aa9283991afd6bf5",
+    "comparison.jpg": "e773d871c4cc210b0f0fed1f7541a7126507f68605046df0a6bb767228cc90b5",
+    "reproduce.py": "149f30af7f6d2fd1e03e37ab2f180ab183f43686fe2d4cc1ac5e55a571cf6174"
+  },
+  "tldr": {
+    "summary": "The paper reports no link between age and survival at one year. We reproduced its age and sex estimates using 338 people across several stages. Among the 169 with stage I disease, older age was associated with higher mortality. The original input table was unavailable.",
+    "metrics": [
+      {
+        "value": "169",
+        "label": "Patients with stage I disease"
+      },
+      {
+        "value": "17",
+        "label": "Deaths by one year"
+      },
+      {
+        "value": "338",
+        "label": "Patients in the matching analysis"
+      }
+    ]
+  },
+  "sourceTable": {
+    "title": "Stage I follow-up in Table 1",
+    "columns": [
+      "Years",
+      "Deaths",
+      "Censored",
+      "Still at risk"
+    ],
+    "rows": [
+      [
+        "1",
+        "17",
+        "20",
+        "132"
+      ],
+      [
+        "2",
+        "31",
+        "69",
+        "69"
+      ],
+      [
+        "3",
+        "32",
+        "85",
+        "52"
+      ],
+      [
+        "5",
+        "39",
+        "107",
+        "23"
+      ]
+    ],
+    "note": "Each row accounts for 169 people. Censored means follow-up ended without an observed death by that time."
+  },
+  "comparisons": [
+    {
+      "id": "adhikari-2026-stage-i-survival-models",
+      "title": "The age and sex model in three analyses",
+      "description": "The first two fits use full follow-up. The last fit stops at one year. Each hazard ratio compares people one year apart in age, adjusting for sex.",
+      "columns": [
+        "Reconstruction",
+        "Deaths",
+        "Age ratio",
+        "Age p-value"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "All known stages",
+            "115",
+            "1.010",
+            "0.207"
+          ],
+          "highlight": false
+        },
+        {
+          "cells": [
+            "Stage I",
+            "42",
+            "1.041",
+            "0.0069"
+          ],
+          "highlight": true
+        },
+        {
+          "cells": [
+            "Stage I to day 365",
+            "17",
+            "1.101",
+            "0.0010"
+          ],
+          "highlight": false
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Information bound for a binary indicator and D deaths",
+      "expression": "Each weighted binary variance q(1 − q) ≤ 1/4, including Efron tie terms.\nIn this fit, estimating the age coefficient cannot increase information about sex beyond the diagonal entry.\nSE(log HR) ≥ 2 / √D\nz = inverse standard normal CDF at 1 − 0.3685 / 2\nD ≥ 4 × (z / ln(0.8365))² ≈ 101.494"
+    }
+  ],
+  "pythonScript": "from math import ceil, log\nfrom statistics import NormalDist\n\nmaximum = 39 + 23\nhr = 0.837 - 0.0005\np = 0.368 + 0.0005\nz = NormalDist().inv_cdf(1 - p / 2)\nminimum = ceil(4 * (z / log(hr)) ** 2)\nprint(\"Published male versus female HR 0.837, p = 0.368\")\nprint(\"Stage I deaths by one year\", 17)\nprint(\"Maximum observed deaths over all follow-up\", maximum)\nprint(\"Minimum for the standard Cox Wald result\", minimum)\nassert maximum == 62 and minimum == 102",
+  "pythonVerificationStdout": "Published male versus female HR 0.837, p = 0.368\nStage I deaths by one year 17\nMaximum observed deaths over all follow-up 62\nMinimum for the standard Cox Wald result 102"
+}

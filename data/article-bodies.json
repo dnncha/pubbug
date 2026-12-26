@@ -1930,5 +1930,38 @@
       "The reported statistical test cannot settle which label is right. Exchanging the two categories leaves the chi-square result unchanged. Other rows offer a useful check on the population. For example, each grouping contains 111 current smokers.",
       "A check of the table labels would be a useful first step. Whether the same coding entered the outcome models is a separate question for the analysis file."
     ]
+  },
+  "BSN-P-C06C5EC7": {
+    "revision": "689b1a7eaf239f17ba1daf7f40167e4c86bc989306d4e12b8d4e930d7f0b6ab3",
+    "paragraphs": [
+      "Start with the 169 patients in Table 1. After five years, 39 had died and 23 were still under observation. For the other 107, follow-up had already ended without a recorded death. Even if all 23 later died while the study was tracking them, the analysis could count at most 62 deaths.",
+      "That gives us a way to check the comparison between men and women. Each death supplies a limited amount of information about the difference between the groups. Under the standard Cox model in the study code, the published hazard ratio of 0.837 and p-value of 0.368 together require at least 102 deaths, even allowing for rounding.",
+      "Line 22 of the study script selects people with stage I disease. Line 47 goes back to the original table for the age and sex analysis. The original input file was unavailable, so we reconstructed the comparison from public records. Among 338 people with a known stage, both hazard ratios and both p-values matched the paper after rounding.",
+      "The median age was 62 across all 169 records. The four medians in Table 1 match when we count only people still at risk at each time point. The paper does not say whose ages went into those medians.",
+      "Switching only the input to the 169 stage I records changed the p-value for age from 0.207 to 0.0069. In a separate check that ended follow-up at one year, the hazard ratio per additional year of age was 1.101. Its 95% confidence interval ran from 1.040 to 1.166. Only 17 deaths contributed to that estimate.",
+      "The estimate for age was above one throughout. The evidence for an association changed. The sex comparison remained inconclusive. The original input table and fitted model summary could distinguish a difference in patient selection from a reporting error or another analysis.",
+      "We could not reproduce the prediction scores in section 3.8. We did not test the paper’s main five-gene result. This check concerns which records entered the analysis. It gives no evidence that a software package failed. Codex agents performed this reanalysis and checked the evidence independently of one another. There has been no independent human review."
+    ]
+  },
+  "BSN-P-094078F9": {
+    "revision": "be3b9f3d409c7af07c1023a7a6343a50a9279ff776db208c2b0c270206f307bc",
+    "paragraphs": [
+      "When someone dies, the model compares that person with everyone still under observation. For a comparison between two groups, each death can contribute only so much information. The most favorable case is an even split in the chance that the next death comes from either group.",
+      "Give the analysis that advantage at all 17 deaths. For fat in muscle, Table 2 gives a hazard ratio of 2.15 and a p-value of 0.041. Even allowing for rounding, that pair requires at least 29 deaths. The comparison by sex, with a hazard ratio of 2.29 and a p-value of 0.013, requires at least 36. Each minimum applies separately.",
+      "The calculation assumes the standard unweighted Cox model and two-sided Wald tests with model-based standard errors. At the printed effect sizes, the p-values would have to exceed 0.11 and 0.08 respectively. Both exceed the paper’s threshold of 0.05.",
+      "There is another clue on the journal website. The online abstract names a different survival model and reports a time ratio of 0.465 for muscle fat. Dividing one by 0.465 gives 2.15 after rounding. That numerical match cannot tell us which analysis ran. A ratio of survival times and a ratio of death rates generally measure different things.",
+      "An older abstract or a different way of calculating uncertainty could account for part of the discrepancy. The model command, number of events and coefficient summary would let readers check Table 2 without patient records. These bounds do not establish whether either factor predicts survival in the underlying population. Codex agents checked the calculations. There has been no independent human review."
+    ]
+  },
+  "BSN-S-983FB3D2": {
+    "revision": "df801e86732dc35ca6f09d4bda2a4704dc148b2fbc02a342c3dc68cbd1388050",
+    "paragraphs": [
+      "Consider two people whose survival times are one and three days. On day two the first person has died and the second is alive. Write those outcomes as 0 and 1. A forecast of 0.2 and 0.8 misses each by 0.2. The average squared error, called the Brier score, is 0.04.",
+      "The notebooks pass −0.2 and −0.8 to the scoring function in this example. The second error is now 1.8, and the score rises to 1.64. Predicting zero twice scores 0.50. We added that comparison to make the change easy to see. Lower scores are better.",
+      "The same negative sign is useful for a different question. The concordance index checks whether someone who dies earlier had a higher predicted risk. Negating survival probabilities puts them in risk order. We left that calculation alone. In all five paired calls on two versions of scikit-survival, concordance stayed at 1.",
+      "The authors also released one test set of 2,000 simulated observations. We scored the supplied reference probabilities at time 0.5. Across 94 training resamples the average fell from 0.589 to 0.148. Predicting zero scored 0.258. Six other resamples lacked the required follow-up. Table 1 averages 100 different test sets. The public example cannot tell us what ran for the paper.",
+      "The paper’s discussion credits CoxTime with the highest concordance in both patient cohorts. Tables 3 and 5 put PLANN first in both. Its best scores were 0.742 and 0.703, compared with 0.736 and 0.683 for CoxTime. CoxTime led one of the 16 settings and topped the fitted models in the separate simulation.",
+      "That discrepancy is separate from the Brier score error. Ranking the printed estimates cannot establish a clinical advantage. The original prediction files and scoring output would let readers connect the notebooks with the results. Codex agents checked the sources independently. There has been no independent human review."
+    ]
   }
 }

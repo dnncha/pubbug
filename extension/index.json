@@ -2781,6 +2781,43 @@
     "kind": "check"
   },
   {
+    "id": "CHK-adhikari-2026-stage-i-survival",
+    "doi": "10.3390/cimb48020136",
+    "paperTitle": "A Multi-Gene Signature Associated with 1-Year Survival in Patients with Stage I Liver Cancer: Integration of Preclinical and TCGA Data",
+    "keys": [
+      "10.3390/cimb48020136",
+      "pmid:41751400",
+      "pmc12939873"
+    ],
+    "title": "Which patients were in the liver cancer study’s age analysis?",
+    "corrected": false,
+    "kind": "check"
+  },
+  {
+    "id": "CHK-dehghan-2025-transplant-survival",
+    "doi": "10.22037/ghfbb.v18i4.3204",
+    "paperTitle": "Impact of sarcopenia and myosteatosis on overall survival following liver transplantation",
+    "keys": [
+      "10.22037/ghfbb.v18i4.3204",
+      "pmid:41777921",
+      "pmc12920688"
+    ],
+    "title": "A transplant study recorded 17 deaths. How precise could its findings be?",
+    "corrected": false,
+    "kind": "check"
+  },
+  {
+    "id": "CHK-oncostat-brier-survival-sign",
+    "doi": "10.1016/j.imu.2023.101426",
+    "paperTitle": "Confidence intervals of survival predictions with neural networks trained on molecular data",
+    "keys": [
+      "10.1016/j.imu.2023.101426"
+    ],
+    "title": "When predicting zero beats a good survival forecast",
+    "corrected": false,
+    "kind": "check"
+  },
+  {
     "id": "PB-001",
     "doi": "10.1016/j.chemosphere.2024.143319",
     "paperTitle": "From e-waste to living space: Flame retardants contaminating household items add to concern about plastic recycling",

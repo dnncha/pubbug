@@ -15,7 +15,7 @@ export default function Report() {
       <h1>Four ways the same data gave different answers</h1>
       <p className={s.deck}>One sample has nine individuals of each of two species. Another has seventeen of one and just one of the other. Which is more diverse?</p>
       <p>Pick two individuals at random without putting the first one back. In the evenly split sample, 81 of the 153 possible pairs belong to different species. In the other sample, only 17 do. Yet one setting in scikit-bio gave the uneven sample the higher score.</p>
-      <p>We reproduced that reversal and three other errors in statistical software. We found no published conclusion that reversed. Two results we could check against the papers held up.</p>
+      <p>We reproduced that reversal and three other errors in statistical software. We could not trace a published reversal to any of these four errors. Two results we could check against the papers held up.</p>
 
       <h2 id="simpson">When 272 becomes 16</h2>
       <p>In scikit-bio 0.7.4, asking for the finite sample correction makes the program count pairs from the same species first. For the larger group it multiplies 17 by 16. The answer, 272, exceeds the largest number an unsigned eight-bit integer can store, 255. The computer keeps 16.</p>
@@ -46,6 +46,12 @@ export default function Report() {
       <p>We found no Europe PMC record mentioning both lifelines and the exact option. That search misses code outside the indexed text. An event recorded at time zero is a different case, where conditioning can legitimately change the estimate.</p>
       <p><a href="https://github.com/CamDavidsonPilon/lifelines/pull/1770">Proposed fix for lifelines</a></p>
       <p><a href="/cases/lifelines-cox-before-first-observation">Open the lifelines case and its evidence</a></p>
+
+      <h2 id="follow-up">What changed when we checked the papers?</h2>
+      <p>Following the study code led to three separate findings. In a <a href="/cases/adhikari-2026-stage-i-survival">liver cancer study</a>, the published age and sex figures matched a larger group that included other stages. Restricting the reconstruction to stage I changed the evidence for age. The original input file was unavailable.</p>
+      <p>A <a href="/cases/dehghan-2025-transplant-survival">transplant study</a> recorded 17 deaths. At the reported effect sizes, neither of two comparisons could meet the paper’s significance threshold under the usual test for the model in the PDF. The web abstract describes a different model.</p>
+      <p>In <a href="/cases/oncostat-brier-survival-sign">four survival notebooks</a>, a minus sign made a good forecast score worse than always predicting zero in our test. The article’s tables also identify a different leading model from the discussion. That ranking uses another measure, which the fix leaves unchanged.</p>
+      <p><a href="https://github.com/Oncostat/Unmeasures_nnet/pull/1">Proposed notebook fix</a> · <a href="/reports/software-checks/survival-replays.zip" download>Repeat the scoring and table checks</a> · <a href="/reports/software-checks/survival-sha256.txt">Verify the download</a></p>
 
       <section id="evidence">
         <h2>Check the four examples</h2>
