@@ -50555,6 +50555,156 @@
           "date": "2026-12-26T15:20:22.008989+00:00"
         }
       ]
+    },
+    {
+      "caseId": "BSN-S-0863BAE6",
+      "type": "software",
+      "slug": "ocean-oxygen-forecast-smoothing",
+      "publicSlug": "ocean-oxygen-forecast-smoothing",
+      "canonicalUrl": "https://bunsen.science/audits/software/ocean-oxygen-forecast-smoothing/",
+      "aliases": [
+        "/audits/software/ocean-oxygen-forecast-smoothing/"
+      ],
+      "package": "Ocean oxygen forecast code",
+      "publishedAt": "2026-12-26",
+      "status": "reproduced",
+      "epistemicClass": "software-defect",
+      "statusBucket": "reproduced",
+      "headline": "Seven ocean forecast plots mark a different winner than their labels imply",
+      "doi": "10.7717/peerj-cs.591",
+      "works": [
+        {
+          "role": "primary",
+          "doi": "10.7717/peerj-cs.591",
+          "title": "A novel dissolved oxygen prediction model based on enhanced semi-naive Bayes for ocean ranches in northeast China",
+          "journal": "PeerJ Computer Science",
+          "year": 2021,
+          "openAccessUrls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC8205303/",
+            "https://doi.org/10.7717/peerj-cs.591"
+          ]
+        }
+      ],
+      "summary": "The plots mark the lowest percentage error. Their labels name a different measure. A separate fix to the forecasting code reverses which of two settings works better at the first site.",
+      "investigationPacket": {
+        "question": "Which settings minimize the error named on the axis?",
+        "location": "Supplement 1, packet/bestSearching.py lines 11–14 and 32, and packet/predict-main.go lines 310–399. Figure 6 and Supplement 6, ErrorValue1.csv lines 103 and 105.",
+        "whatStillStands": "The archived forecasts agree with the RMSE winners at all 15 plotted sites. The first site’s corrected scores still beat the competing scores printed in Table 1.",
+        "sourceArtifacts": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC8205303/",
+          "https://pmc-oa-opendata.s3.amazonaws.com/PMC8205303.1/peerj-cs-07-591-g006.jpg",
+          "https://pmc-oa-opendata.s3.amazonaws.com/PMC8205303.1/peerj-cs-07-591-s001.zip",
+          "https://pmc-oa-opendata.s3.amazonaws.com/PMC8205303.1/peerj-cs-07-591-s003.zip",
+          "https://pmc-oa-opendata.s3.amazonaws.com/PMC8205303.1/peerj-cs-07-591-s005.zip",
+          "https://pmc-oa-opendata.s3.amazonaws.com/PMC8205303.1/peerj-cs-07-591-s006.zip"
+        ],
+        "reproducerUrl": "https://pubbug.org/proof/BSN-S-0863BAE6/1a50f4eeb3ad1aabe24e91c3188f4c9e9aa2e928361401a633db710ee44b849b/reproduce.py",
+        "evidenceUrl": "https://pubbug.org/proof/BSN-S-0863BAE6/1a50f4eeb3ad1aabe24e91c3188f4c9e9aa2e928361401a633db710ee44b849b/evidence.json"
+      },
+      "claimRevisionHash": "1a50f4eeb3ad1aabe24e91c3188f4c9e9aa2e928361401a633db710ee44b849b",
+      "evidenceBlocks": [
+        {
+          "kind": "executable_math",
+          "hasStdlibReproducer": true
+        }
+      ],
+      "triage": {
+        "structuralSeverity": "headline-reversing",
+        "downstreamImpact": {
+          "domainRisk": "foundational-method-or-software",
+          "guidelineOrTrialRefs": 0,
+          "metaAnalysisCitations": 0,
+          "totalCitations": null,
+          "citationsPerYear": null
+        },
+        "priorityTier": "P0",
+        "impactTier": "major",
+        "impactRank": 2.2,
+        "impactOutcome": "alters-effect-size",
+        "coreOverturn": false,
+        "impactNote": "Seven ocean forecast plots change winners",
+        "xEligible": true,
+        "rationale": "headline-reversing in foundational-method-or-software -> P0"
+      },
+      "proofStandard": {
+        "openScript": {
+          "present": true,
+          "url": "https://bunsen.science/audits/software/ocean-oxygen-forecast-smoothing/",
+          "runtime": "python3-env-pinned",
+          "reproducibleOffline": true
+        },
+        "coordinates": {
+          "present": true,
+          "items": [
+            {
+              "artifactName": "Ocean oxygen forecast code",
+              "artifactSha256": null,
+              "artifactType": "source-code",
+              "location": "Ocean oxygen forecast code@PeerJ CS 591, Supplement 1",
+              "sheet": null,
+              "cellRange": null,
+              "tableRef": null,
+              "figurePanel": null
+            }
+          ]
+        },
+        "calibration": {
+          "present": true,
+          "detectorId": "software_counterexample",
+          "detectorVersion": "1.0.0",
+          "benchmarkCorpusId": "bunsen-software-deterministic-v1",
+          "benchmarkRef": "https://bunsen.science/audits/software/",
+          "negativeControlsTested": 100,
+          "empiricalFpr": 0,
+          "fprUpper95Ci": 0.0362,
+          "status": "deterministic-identity"
+        },
+        "impactTest": {
+          "present": true,
+          "outcome": "alters-effect-size",
+          "counterfactualSummary": "The plots mark the lowest percentage error. Their labels name a different measure. A separate fix to the forecasting code reverses which of two settings works better at the first site.",
+          "whatStillStands": "The archived forecasts agree with the RMSE winners at all 15 plotted sites. The first site’s corrected scores still beat the competing scores printed in Table 1.",
+          "scriptTested": true
+        },
+        "clusterCheck": {
+          "present": false,
+          "scope": "not-yet-screened",
+          "firstAuthorPapersChecked": null,
+          "firstAuthorMatches": null,
+          "seniorAuthorPapersChecked": null,
+          "seniorAuthorMatches": null,
+          "linkedCaseIds": []
+        },
+        "completeness": {
+          "score": 4,
+          "total": 5,
+          "complete": false,
+          "missing": [
+            "clusterCheck"
+          ]
+        }
+      },
+      "drift": [],
+      "publication": {
+        "discoveredAt": "2026-12-26T15:29:02Z",
+        "archive": "https://pubbug.org/proof/BSN-S-0863BAE6/1a50f4eeb3ad1aabe24e91c3188f4c9e9aa2e928361401a633db710ee44b849b/proof.zip",
+        "sha256": "09e5355ce80406f208f8c1fbc114f9ddb16848e65079476f3d78e9dffc76754e"
+      },
+      "history": [],
+      "journalEvents": [
+        {
+          "kind": "Claim deposited",
+          "detail": "Seven ocean forecast plots mark a different winner than their labels imply",
+          "revision": "1a50f4eeb3ad1aabe24e91c3188f4c9e9aa2e928361401a633db710ee44b849b",
+          "date": "2026-12-26T15:39:36.978097+00:00"
+        },
+        {
+          "kind": "Source status recorded",
+          "detail": "reproduced",
+          "revision": "1a50f4eeb3ad1aabe24e91c3188f4c9e9aa2e928361401a633db710ee44b849b",
+          "date": "2026-12-26T15:39:36.978097+00:00"
+        }
+      ]
     }
   ]
 }

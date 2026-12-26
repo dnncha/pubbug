@@ -48,10 +48,13 @@ export default function Report() {
       <p><a href="/cases/lifelines-cox-before-first-observation">Open the lifelines case and its evidence</a></p>
 
       <h2 id="follow-up">What changed when we checked the papers?</h2>
-      <p>Following the study code led to three separate findings. In a <a href="/cases/adhikari-2026-stage-i-survival">liver cancer study</a>, the published age and sex figures matched a larger group that included other stages. Restricting the reconstruction to stage I changed the evidence for age. The original input file was unavailable.</p>
+      <p>In a <a href="/cases/adhikari-2026-stage-i-survival">liver cancer study</a>, the published age and sex figures matched a larger group that included other stages. Restricting the reconstruction to stage I changed the evidence for age. The original input file was unavailable.</p>
       <p>A <a href="/cases/dehghan-2025-transplant-survival">transplant study</a> recorded 17 deaths. At the reported effect sizes, neither of two comparisons could meet the paper’s significance threshold under the usual test for the model in the PDF. The web abstract describes a different model.</p>
       <p>In <a href="/cases/oncostat-brier-survival-sign">four survival notebooks</a>, a minus sign made a good forecast score worse than always predicting zero in our test. The article’s tables also identify a different leading model from the discussion. That ranking uses another measure, which the fix leaves unchanged.</p>
       <p><a href="https://github.com/Oncostat/Unmeasures_nnet/pull/1">Proposed notebook fix</a> · <a href="/reports/software-checks/survival-replays.zip" download>Repeat the scoring and table checks</a> · <a href="/reports/software-checks/survival-sha256.txt">Verify the download</a></p>
+
+      <p>In a separate <a href="/cases/ocean-oxygen-forecast-smoothing">study of ocean oxygen forecasts</a>, seven of fifteen plots highlight a different setting from the one with the smallest error on the labeled measure. Correcting two counters in the forecasting code also reverses the order of two settings at the first site. All three errors favor setting 15 after the fix.</p>
+      <p><a href="/reports/software-checks/ocean-replays.zip" download>Download the two patches and rerun the forecasts</a> · <a href="/reports/software-checks/ocean-sha256.txt">Verify the ocean study download</a></p>
 
       <section id="evidence">
         <h2>Check the four examples</h2>

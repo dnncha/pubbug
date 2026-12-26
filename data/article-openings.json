@@ -1173,5 +1173,10 @@
     "revision": "df801e86732dc35ca6f09d4bda2a4704dc148b2fbc02a342c3dc68cbd1388050",
     "title": "When predicting zero beats a good survival forecast",
     "lead": "Four research notebooks turn survival probabilities into negative numbers before scoring them. In a simple test, that made a good forecast look worse than predicting zero for everyone. Correcting the sign reversed the comparison."
+  },
+  "BSN-S-0863BAE6": {
+    "revision": "1a50f4eeb3ad1aabe24e91c3188f4c9e9aa2e928361401a633db710ee44b849b",
+    "title": "Which ocean forecast won? Seven plots give a different answer",
+    "lead": "At seven marine ranches, the settings highlighted in a study of oxygen forecasts lose on the measure printed beside the graph. A separate error in the forecasting program changes which of two settings wins at the first ranch."
   }
 }

@@ -1,0 +1,39 @@
+{
+  "caseId": "BSN-S-0863BAE6",
+  "slug": "ocean-oxygen-forecast-smoothing",
+  "package": "Ocean oxygen forecast code",
+  "repository": null,
+  "testedCommit": null,
+  "publishedAt": "2026-12-26",
+  "discoveredAtUtc": "2026-12-26T15:29:02Z",
+  "doi": "10.7717/peerj-cs.591",
+  "headline": "Seven ocean forecast plots mark a different winner than their labels imply",
+  "prUrls": [],
+  "relatedLinks": [
+    {
+      "label": "Sun, Li and Fan (2021), Figure 6 and Tables 1–2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8205303/"
+    },
+    {
+      "label": "View the fifteen panels",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8205303.1/peerj-cs-07-591-g006.jpg"
+    },
+    {
+      "label": "Supplement 1 · Plotting and forecasting code",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8205303.1/peerj-cs-07-591-s001.zip"
+    },
+    {
+      "label": "Supplement 3 · Sensor observations",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8205303.1/peerj-cs-07-591-s003.zip"
+    },
+    {
+      "label": "Supplement 5 · Forecasts",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8205303.1/peerj-cs-07-591-s005.zip"
+    },
+    {
+      "label": "Supplement 6 · Errors by setting",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8205303.1/peerj-cs-07-591-s006.zip"
+    }
+  ],
+  "claimRevisionHash": "1a50f4eeb3ad1aabe24e91c3188f4c9e9aa2e928361401a633db710ee44b849b"
+}
