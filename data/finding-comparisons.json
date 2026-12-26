@@ -1022,5 +1022,125 @@
     "rightLabel": "Cell G46",
     "right": "−0.112 Å",
     "note": "The workbook stores −0.111690916259647 in G46. Rounding to three decimals preserves the minus sign."
+  },
+  "BSN-P-68F929EF": {
+    "revision": "86c394dcba363695fa114ac87c6292cda668197908d97e71a05c16503d81b99d",
+    "leftLabel": "Reported",
+    "left": "Reported p = 0.04",
+    "rightLabel": "Two-sided test",
+    "right": "Pearson p = 0.310",
+    "note": "Among the 28 who died, Pearson gives 0.04 after rounding."
+  },
+  "BSN-P-F66AEBE6": {
+    "revision": "05f839c147ad80ac663ee8e52802d8319196d5eb4a110b8538f7a3300a0048a9",
+    "leftLabel": "Reported",
+    "left": "Reported p = 0.02",
+    "rightLabel": "Two-sided test",
+    "right": "Pearson p = 0.084",
+    "note": "The drug group had fewer events. The two-sided test leaves uncertainty."
+  },
+  "BSN-P-A2C87CEB": {
+    "revision": "35348bfa62ec4d86eb5ad94eade14173830d56bd1a78a2e47232039a545c3043",
+    "leftLabel": "Reported",
+    "left": "Reported p = 0.007",
+    "rightLabel": "Two-sided test",
+    "right": "Pearson p = 0.053",
+    "note": "The count comparison assumes one event per person. Event times may matter."
+  },
+  "BSN-P-B0A13D04": {
+    "revision": "ca3f9efa9fd424e608924700b453619d44692da0d5e4e2fc215cc325b4964734",
+    "leftLabel": "Reported",
+    "left": "Reported p = 0.040",
+    "rightLabel": "Two-sided test",
+    "right": "Pearson p = 0.133",
+    "note": "Five fewer cases with the sedative. The test concerns occurrence only."
+  },
+  "BSN-P-7151231A": {
+    "revision": "ca622af107b15382e2b686925edb65e1f21606ee75fdaedc84cecb29d9ae7c21",
+    "leftLabel": "Reported",
+    "left": "23 in the total row",
+    "rightLabel": "From the counts",
+    "right": "15 in four main rows",
+    "note": "Adding the care rows also gives 23. The patient count remains open."
+  },
+  "BSN-P-86095DCE": {
+    "revision": "ed986f3feec126cf2eb5dec6454673ad900e506fc201dea862b485d5cfe7493d",
+    "leftLabel": "Reported",
+    "left": "73.3% in print",
+    "rightLabel": "From the counts",
+    "right": "4 of 30 is 13.3%",
+    "note": "The count follows from the reported rates in this group of 100."
+  },
+  "BSN-P-D7F1B64A": {
+    "revision": "75c51d69e1a2ddd384c10ec9aab0342286c58fdb5577285ede8faff354c5498f",
+    "leftLabel": "Reported",
+    "left": "46.919% in print",
+    "rightLabel": "From the counts",
+    "right": "99 of 115 is 86.1%",
+    "note": "The combined row covers only 135 of 278 people."
+  },
+  "BSN-P-C28777B7": {
+    "revision": "6d947e8efb03bfbf93912a87511ae402d51ad610db91006d150e3305b5a910ad",
+    "leftLabel": "Reported",
+    "left": "91.8% in print",
+    "rightLabel": "From the counts",
+    "right": "156 of 156 is 100%",
+    "note": "Only two people in the study had a clot on ultrasound."
+  },
+  "BSN-P-88029D27": {
+    "revision": "1cafd41edb19eb06f67bc510e8f677a14c39b3e72d6c34fda19a309cbd31b573",
+    "leftLabel": "Reported",
+    "left": "99% in print",
+    "rightLabel": "From the counts",
+    "right": "16 of 18 is 88.9%",
+    "note": "The counts follow from one cutoff for the first 24 hours."
+  },
+  "BSN-P-451B7706": {
+    "revision": "2381b262a50cab59b5a0c07174a02d6ce593947a8486f1a7e76562447afb2c45",
+    "leftLabel": "Reported",
+    "left": "78.5% overall",
+    "rightLabel": "Lower bound",
+    "right": "At least 99.5%",
+    "note": "The bound allows for rounding if both rates use the same test."
+  },
+  "BSN-P-349CEF33": {
+    "revision": "6466c86d0f9f53db2c05ee1658d9031cfa2720458a4f5059a5e3e6e42b38b264",
+    "leftLabel": "Reported",
+    "left": "61.5% overall",
+    "rightLabel": "Lower bound",
+    "right": "At least 77.75%",
+    "note": "The same observations must supply all three rates."
+  },
+  "BSN-P-FF234941": {
+    "revision": "6ce2714af95e3b1c1eb52dbc08ce23aa7070b469ed66be0b2b8b07c1c7402d23",
+    "leftLabel": "Reported",
+    "left": "0.58 overall",
+    "rightLabel": "Lower bound",
+    "right": "At least 0.75",
+    "note": "Changing 0.8 to 0.08 still leaves a discrepancy."
+  },
+  "BSN-P-E13CCF71": {
+    "revision": "b16a50215bccf8a01c855f918353e79fabd2b1c5b8e65a5212189bda18546fe3",
+    "leftLabel": "Reported",
+    "left": "50.9% in print",
+    "rightLabel": "Consistency check",
+    "right": "About 85% implied",
+    "note": "A consistency check only. Equal groups give a different estimate."
+  },
+  "BSN-P-B1B97D62": {
+    "revision": "9f2acaa068aaf3ebe06a4f90d669772de702a1403f64890361a02cdc3dcf5a11",
+    "leftLabel": "Reported",
+    "left": "8.5% in print",
+    "rightLabel": "Consistency check",
+    "right": "About 80% implied",
+    "note": "The other three rates imply this value for the same cases."
+  },
+  "BSN-P-66649A9D": {
+    "revision": "74db5ec4e0d0c505e3dd654a6555d45871f2610d733a743779cae71d9c0ff86a",
+    "leftLabel": "First two groupings",
+    "left": "240 in two groupings",
+    "rightLabel": "Third grouping",
+    "right": "41 in the third",
+    "note": "The last count may describe women. The label needs checking."
   }
 }

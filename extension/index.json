@@ -2586,6 +2586,201 @@
     "kind": "check"
   },
   {
+    "id": "CHK-cavusoglu-2017-heart-failure-follow-up",
+    "doi": "10.14744/AnatolJCardiol.2016.6812",
+    "paperTitle": "Post-discharge heart failure monitoring program in Turkey: Hit-PoinT",
+    "keys": [
+      "10.14744/anatoljcardiol.2016.6812",
+      "pmid:27488754",
+      "pmc5336747"
+    ],
+    "title": "The same 18 cardiovascular deaths answer two different questions",
+    "corrected": false,
+    "kind": "check"
+  },
+  {
+    "id": "CHK-cortez-2017-ecg-angle",
+    "doi": "10.1186/s12872-017-0696-x",
+    "paperTitle": "Right precordial-directed electrocardiographical markers identify arrhythmogenic right ventricular cardiomyopathy in the absence of conventional depolarization or repolarization abnormalities",
+    "keys": [
+      "10.1186/s12872-017-0696-x",
+      "pmid:29029613",
+      "pmc5640940"
+    ],
+    "title": "A heart tracing study reports 50.9%. Three other rates imply about 85%",
+    "corrected": false,
+    "kind": "check"
+  },
+  {
+    "id": "CHK-dai-2021-surgery-heart-events",
+    "doi": "10.1186/s12872-021-02287-w",
+    "paperTitle": "Trimetazidine offers myocardial protection in elderly coronary artery disease patients undergoing non-cardiac surgery: a randomized, double-blind, placebo-controlled trial",
+    "keys": [
+      "10.1186/s12872-021-02287-w",
+      "pmid:34598676",
+      "pmc8485575"
+    ],
+    "title": "A surgery trial recorded 8 heart events versus 15. How strong is the evidence?",
+    "corrected": false,
+    "kind": "check"
+  },
+  {
+    "id": "CHK-dang-2024-heart-attack-patient-counts",
+    "doi": "10.3389/fcvm.2024.1401634",
+    "paperTitle": "Prognostic potential of neutrophil-to-lymphocyte ratio, platelet to lymphocyte ratio, and monocyte to lymphocyte ratio in acute myocardial infarction patients combined with chronic obstructive pulmonary disease",
+    "keys": [
+      "10.3389/fcvm.2024.1401634",
+      "pmid:39070559",
+      "pmc11272454"
+    ],
+    "title": "The same 281 patients include 240 men in two columns and 41 in the third",
+    "corrected": false,
+    "kind": "check"
+  },
+  {
+    "id": "CHK-federspiel-2025-postmortem-heart-marker",
+    "doi": "10.1007/s00414-025-03517-y",
+    "paperTitle": "Assessment of cardiac biomarker “point-of-care” testing as postmortem diagnostic tool",
+    "keys": [
+      "10.1007/s00414-025-03517-y",
+      "pmid:40439936",
+      "pmc12354503"
+    ],
+    "title": "A postmortem heart test lists 8.5% for a result the other figures put near 80%",
+    "corrected": false,
+    "kind": "check"
+  },
+  {
+    "id": "CHK-huang-2021-exercise-heart-tests",
+    "doi": "10.3892/etm.2020.9562",
+    "paperTitle": "Exercise electrocardiography combined with stress echocardiography for predicting myocardial ischemia in adults",
+    "keys": [
+      "10.3892/etm.2020.9562",
+      "pmid:33376512",
+      "pmc7751467"
+    ],
+    "title": "Counting negative heart tracings changes 46.9% to 86.1% and switches the order",
+    "corrected": false,
+    "kind": "check"
+  },
+  {
+    "id": "CHK-liu-2023-ticagrelor-heart-events",
+    "doi": "10.5603/CJ.a2021.0105",
+    "paperTitle": "Modified ticagrelor loading doses according to the vasodilator-stimulated phosphoprotein phosphorylation index improve the clinical outcome in ST-elevation myocardial infarction patients with high on-treatment platelet reactivity",
+    "keys": [
+      "10.5603/cj.a2021.0105",
+      "pmid:34581430",
+      "pmc10635729"
+    ],
+    "title": "A heart attack trial reports 20 events versus 10. Its p-value needs another step",
+    "corrected": false,
+    "kind": "check"
+  },
+  {
+    "id": "CHK-massoumi-2019-bypass-delirium",
+    "doi": "10.22122/arya.v15i1.1748",
+    "paperTitle": "Comparison of the incidence and severity of delirium and biochemical factors after coronary artery bypass grafting with dexmedetomidine: A randomized double-blind placebo-controlled clinical trial study",
+    "keys": [
+      "10.22122/arya.v15i1.1748",
+      "pmid:31440280",
+      "pmc6597799"
+    ],
+    "title": "Four cases of delirium versus nine give p = 0.133 in a bypass trial",
+    "corrected": false,
+    "kind": "check"
+  },
+  {
+    "id": "CHK-meersch-2014-kidney-injury",
+    "doi": "10.1371/journal.pone.0093460",
+    "paperTitle": "Urinary TIMP-2 and IGFBP7 as Early Biomarkers of Acute Kidney Injury and Renal Recovery following Cardiac Surgery",
+    "keys": [
+      "10.1371/journal.pone.0093460",
+      "pmid:24675717",
+      "pmc3968141"
+    ],
+    "title": "A urine test after heart surgery gives 16 correct negatives out of 18, short of 99%",
+    "corrected": false,
+    "kind": "check"
+  },
+  {
+    "id": "CHK-motevalli-2014-calcium-score",
+    "doi": "10.5812/ircmj.26010",
+    "paperTitle": "Diagnostic Efficacy of Vessel Specific Coronary Calcium Score in Detection of Coronary Artery Stenosis",
+    "keys": [
+      "10.5812/ircmj.26010",
+      "pmid:25763246",
+      "pmc4341255"
+    ],
+    "title": "A calcium score study gives 0.58 for an average of 0.8 and 0.98",
+    "corrected": false,
+    "kind": "check"
+  },
+  {
+    "id": "CHK-raj-2021-heart-device-leads",
+    "doi": "10.1016/j.ipej.2021.02.009",
+    "paperTitle": "Six months clinical outcome comparison between quadripolar and bipolar left ventricular leads in cardiac resynchronization therapy: A prospective, non-randomized, single-centre observational study",
+    "keys": [
+      "10.1016/j.ipej.2021.02.009",
+      "pmid:33636279",
+      "pmc8116790"
+    ],
+    "title": "Four complication counts add to 15. The heart device study reports 23",
+    "corrected": false,
+    "kind": "check"
+  },
+  {
+    "id": "CHK-sadiq-2022-heart-attack-blood-test",
+    "doi": "10.12669/pjms.38.4.4910",
+    "paperTitle": "B-type natriuretic peptide as diagnostic and prognostic marker in various forms of acute coronary syndrome",
+    "keys": [
+      "10.12669/pjms.38.4.4910",
+      "pmid:35634594",
+      "pmc9121926"
+    ],
+    "title": "A blood test scores 100% in both groups but 78.5% overall",
+    "corrected": false,
+    "kind": "check"
+  },
+  {
+    "id": "CHK-saucedo-2014-heart-clot-scans",
+    "doi": "10.1155/2014/838727",
+    "paperTitle": "Exclusion of Left Atrial Appendage Thrombus Using Single Phase Coronary Computed Tomography as Compared to Transesophageal Echocardiography in Patients Undergoing Pulmonary Vein Isolation",
+    "keys": [
+      "10.1155/2014/838727",
+      "pmid:24701362",
+      "pmc3950652"
+    ],
+    "title": "All 156 negative heart scans agreed with ultrasound. The table gives 91.8%",
+    "corrected": false,
+    "kind": "check"
+  },
+  {
+    "id": "CHK-tohamy-2025-blood-count-risk",
+    "doi": "10.7759/cureus.98890",
+    "paperTitle": "Neutrophil-to-Lymphocyte Ratio Correlation With the Synergy Between Percutaneous Coronary Intervention With Taxus and Cardiac Surgery (SYNTAX) Score in Patients With Non-ST-Segment Elevation Acute Coronary Syndrome",
+    "keys": [
+      "10.7759/cureus.98890",
+      "pmid:41523462",
+      "pmc12790255"
+    ],
+    "title": "A blood test study reports 73.3% mortality above a cutoff. Its figures imply 13.3%",
+    "corrected": false,
+    "kind": "check"
+  },
+  {
+    "id": "CHK-yang-2016-stent-scan-accuracy",
+    "doi": "10.11909/j.issn.1671-5411.2016.10.002",
+    "paperTitle": "Performance of dual-source CT with high pitch spiral mode for coronary stent patency compared with invasive coronary angiography",
+    "keys": [
+      "10.11909/j.issn.1671-5411.2016.10.002",
+      "pmid:27928222",
+      "pmc5131195"
+    ],
+    "title": "A stent scan scores 82.3% and 77.8% in two groups. How can it average 61.5%?",
+    "corrected": false,
+    "kind": "check"
+  },
+  {
     "id": "PB-001",
     "doi": "10.1016/j.chemosphere.2024.143319",
     "paperTitle": "From e-waste to living space: Flame retardants contaminating household items add to concern about plastic recycling",

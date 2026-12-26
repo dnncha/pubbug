@@ -1120,5 +1120,95 @@
     "field": "Model evaluation",
     "place": "Results on page 3 and Supplementary Table 5, cells B3 through G129",
     "question": "How can the four means agree with the paper while one of the values used to calculate them falls outside the possible range?"
+  },
+  "BSN-P-68F929EF": {
+    "revision": "86c394dcba363695fa114ac87c6292cda668197908d97e71a05c16503d81b99d",
+    "field": "Cardiology",
+    "place": "Hit-PoinT, Table 2 and six-month mortality results",
+    "question": "How does the comparison change when the denominator includes every participant?"
+  },
+  "BSN-P-F66AEBE6": {
+    "revision": "05f839c147ad80ac663ee8e52802d8319196d5eb4a110b8538f7a3300a0048a9",
+    "field": "Cardiology",
+    "place": "Abstract, in-hospital outcomes and Figures 1 and 2",
+    "question": "Do the two groups of 40 support the probability in Figure 1?"
+  },
+  "BSN-P-A2C87CEB": {
+    "revision": "35348bfa62ec4d86eb5ad94eade14173830d56bd1a78a2e47232039a545c3043",
+    "field": "Cardiology",
+    "place": "Table 3, all major adverse cardiac events and stent thrombosis at one month",
+    "question": "How much of the reported difference can we check from event counts alone?"
+  },
+  "BSN-P-B0A13D04": {
+    "revision": "ca3f9efa9fd424e608924700b453619d44692da0d5e4e2fc215cc325b4964734",
+    "field": "Cardiology",
+    "place": "Table 4, occurrence of delirium in intensive care and the test footnote",
+    "question": "What does the test under Table 4 give for the occurrence of delirium?"
+  },
+  "BSN-P-7151231A": {
+    "revision": "ca622af107b15382e2b686925edb65e1f21606ee75fdaedc84cecb29d9ae7c21",
+    "field": "Cardiology",
+    "place": "Table 4, left ventricular lead complications and their management",
+    "question": "Which rows count complications and which describe their treatment?"
+  },
+  "BSN-P-86095DCE": {
+    "revision": "ed986f3feec126cf2eb5dec6454673ad900e506fc201dea862b485d5cfe7493d",
+    "field": "Cardiology",
+    "place": "Results for Figures 1 and 2, PDF pages 6 and 7",
+    "question": "How many survivors crossed the same cutoff as the four people who died?"
+  },
+  "BSN-P-D7F1B64A": {
+    "revision": "75c51d69e1a2ddd384c10ec9aab0342286c58fdb5577285ede8faff354c5498f",
+    "field": "Cardiology",
+    "place": "Table II, patient counts in part A and negative predictive values in part B",
+    "question": "What share of negative exercise tracings cleared the reference test?"
+  },
+  "BSN-P-C28777B7": {
+    "revision": "6d947e8efb03bfbf93912a87511ae402d51ad610db91006d150e3305b5a910ad",
+    "field": "Cardiology",
+    "place": "Tables 2 and 3 and the text describing the 156 negative scans",
+    "question": "How often did ultrasound confirm a negative scan in this sample?"
+  },
+  "BSN-P-88029D27": {
+    "revision": "1cafd41edb19eb06f67bc510e8f677a14c39b3e72d6c34fda19a309cbd31b573",
+    "field": "Cardiology",
+    "place": "Table 3, composite time, cutoff 0.4, and the 12-hour comparison",
+    "question": "How many negative urine tests missed an injury at the first-day cutoff of 0.4?"
+  },
+  "BSN-P-451B7706": {
+    "revision": "2381b262a50cab59b5a0c07174a02d6ce593947a8486f1a7e76562447afb2c45",
+    "field": "Cardiology",
+    "place": "Table IV, overall accuracy for heart attacks and unstable angina",
+    "question": "Can the two group scores yield the reported accuracy for this type of heart attack?"
+  },
+  "BSN-P-349CEF33": {
+    "revision": "6466c86d0f9f53db2c05ee1658d9031cfa2720458a4f5059a5e3e6e42b38b264",
+    "field": "Cardiology",
+    "place": "Table 4, stent number, three or more stents",
+    "question": "What range of accuracy is possible in the row for three or more stents?"
+  },
+  "BSN-P-FF234941": {
+    "revision": "6ce2714af95e3b1c1eb52dbc08ce23aa7070b469ed66be0b2b8b07c1c7402d23",
+    "field": "Cardiology",
+    "place": "Table 3, previous bypass surgery, any narrowing in the left main artery, cutoff 120",
+    "question": "Can the calcium score figures describe one group at a cutoff of 120?"
+  },
+  "BSN-P-E13CCF71": {
+    "revision": "b16a50215bccf8a01c855f918353e79fabd2b1c5b8e65a5212189bda18546fe3",
+    "field": "Cardiology",
+    "place": "Table 4, spatial QRS-T angle at 50.8 degrees",
+    "question": "Can all four rates for one angle come from the same heart tracings?"
+  },
+  "BSN-P-B1B97D62": {
+    "revision": "9f2acaa068aaf3ebe06a4f90d669772de702a1403f64890361a02cdc3dcf5a11",
+    "field": "Cardiology",
+    "place": "Table 5, group 1b, CK-MB above 80.0 ng/ml",
+    "question": "Can the four percentages for this heart marker describe a single set of results?"
+  },
+  "BSN-P-66649A9D": {
+    "revision": "74db5ec4e0d0c505e3dd654a6555d45871f2610d733a743779cae71d9c0ff86a",
+    "field": "Cardiology",
+    "place": "Table 1, male row across the three blood cell ratios",
+    "question": "Does sorting the same patients three ways change the count in the male row?"
   }
 }
