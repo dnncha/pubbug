@@ -1,0 +1,203 @@
+{
+  "schema": "bunsen.audit.evidence.v1",
+  "recordedBy": "Bunsen (bunsen.science)",
+  "recordedAtUtc": "2026-12-26T15:14:53.311Z",
+  "findings": [
+    {
+      "title": "How much can each death tell us?",
+      "location": "Results on pages 440 and 441. Table 2 on page 443.",
+      "published": "Table 2 reports a hazard ratio of 2.15 for fat in muscle and a p-value of 0.041. The study recorded 17 deaths.",
+      "required": "Even allowing for rounding, that combination needs at least 29 deaths under the standard test. With 17 deaths the p-value must exceed 0.11.",
+      "delta": "At least 29 deaths for the muscle result",
+      "printLabel": "PDF reports",
+      "checkLabel": "Standard test requires",
+      "explanation": "A hazard ratio compares death rates among people still under observation. Each death tells us something about the difference between the two groups. It tells us most when the model gives both groups an equal chance of accounting for that death.",
+      "steps": [
+        "Start with all 17 deaths. Allow every death to give the most information possible, even though real groups rarely stay so evenly balanced.",
+        "Allow the hazard ratio and the p-value to round in whichever direction helps the result fit. Even then, the comparison misses the study’s 0.05 threshold."
+      ],
+      "takeaway": "This check holds the published hazard ratio fixed within its rounding interval. It does not estimate a new hazard ratio."
+    },
+    {
+      "title": "The second comparison also falls short",
+      "location": "Table 2 and accompanying results on page 443.",
+      "published": "The female sex row gives a hazard ratio of 2.29 and a p-value of 0.013.",
+      "required": "That pair would need at least 36 deaths. With 17, the smallest possible p-value exceeds 0.08 under the same test.",
+      "delta": "At least 36 deaths for the sex result",
+      "printLabel": "PDF reports",
+      "checkLabel": "Standard test requires",
+      "explanation": "A second check uses the width of each reported 95% confidence interval. A narrower interval indicates more precision.",
+      "steps": [
+        "With 17 deaths the standard error of either log hazard ratio must be at least 0.485.",
+        "Even widening the printed intervals to allow for rounding gives standard errors below 0.377 for muscle fat and 0.336 for sex."
+      ],
+      "takeaway": "The two minimum counts apply separately to the same study. They should never be added."
+    },
+    {
+      "title": "The journal describes two different analyses",
+      "location": "The journal webpage abstract and the PDF on pages 440 and 443.",
+      "published": "The PDF describes a Cox model and reports hazard ratios. The abstract on the journal webpage describes a mixture cure model with a generalized gamma distribution.",
+      "required": "The webpage gives an acceleration factor of 0.465 for muscle fat. Taking reciprocals of 0.465 and the interval endpoints, 0.223 and 0.968, gives 2.15 and 1.03 to 4.48 after rounding.",
+      "delta": "Two models for the same 79 people",
+      "printLabel": "Study descriptions",
+      "checkLabel": "Numerical comparison",
+      "explanation": "An acceleration factor describes time to an event. A hazard ratio compares rates. Taking the reciprocal of one generally does not give the other.",
+      "steps": [
+        "For female sex the two versions print the same estimate, 2.29. Both versions report 17 deaths over 60,173 person-days. The matching numbers do not establish which analysis produced Table 2."
+      ],
+      "takeaway": "An earlier abstract, a different model, unusual weights or another way of estimating uncertainty could help explain the discrepancy. The fitted model call, event count and coefficient table would distinguish these possibilities."
+    }
+  ],
+  "context": {
+    "about": "After a liver transplant, doctors want to know which patients are most likely to die during follow-up. This study examined whether fat deposits in muscle, called myosteatosis, helped distinguish those patients.",
+    "whatWeChecked": "We used the event count and estimates in the PDF to calculate how precise each of two comparisons could be. The calculation assumes the usual unweighted Cox model and two-sided Wald test with model-based standard errors.",
+    "whatStillStands": "These bounds cannot tell us the true size or direction of either association. They do not test the separate survival curves or the different model named on the journal webpage."
+  },
+  "canonicalUrl": "https://bunsen.science/audits/dehghan-2025-transplant-survival/",
+  "verdict": "Two reported comparisons need more than 17 deaths under the standard Cox test",
+  "previouslyUnknown": null,
+  "paper": {
+    "authors": "Pooneh Dehghan, Mehdi Eshaghzadeh, Amirhassan Rabbani, Mahdi Mehrian, Mohsen Kaveh, Mahmoud Amiri, Farshad Shouhani",
+    "title": "Impact of sarcopenia and myosteatosis on overall survival following liver transplantation",
+    "journal": "Gastroenterology and Hepatology From Bed to Bench",
+    "pmid": "41777921",
+    "pmcid": "PMC12920688",
+    "doi": "10.22037/ghfbb.v18i4.3204",
+    "year": 2025,
+    "publishedDate": "2025-12-13",
+    "volume": "18",
+    "pages": "438–445",
+    "citationCheckedAt": "2026-12-26",
+    "citations": 0,
+    "citationSource": "Europe PMC",
+    "shortCitation": "Dehghan et al. (2025)",
+    "sampleDesign": "79 liver transplant recipients, 17 deaths and 62 censored observations.",
+    "software": "R 4.4.1, survival",
+    "sourceXmlUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12920688&retmode=xml",
+    "sourceXmlSource": "NCBI PMC",
+    "sourceXmlSha256": "14bc7b998ef5be662884590f15e63486149f3ccc3a3751721e999b962eb48506",
+    "sourceXmlBytes": 37116
+  },
+  "priorRecordSnapshot": {
+    "checkedAtUtc": "2026-12-26T15:14:53.311Z",
+    "pubpeerPostsAtReview": null,
+    "crossref": null,
+    "openalex": {
+      "citedByCount": 0,
+      "isRetracted": false,
+      "id": "https://openalex.org/W7133516928"
+    }
+  },
+  "record": "On 26 December 2026 the journal abstract and PDF described different models. We found no linked correction or retraction in Europe PMC or OpenAlex. Crossref returned no record for the DOI. PubPeer coverage remains unverified. Codex agents checked these calculations. No independent human review is recorded.",
+  "references": [
+    [
+      "Journal webpage and abstract",
+      "https://journals.sbmu.ac.ir/ghfbb/index.php/ghfbb/article/view/3204"
+    ],
+    [
+      "Table 2 in the journal PDF",
+      "https://journals.sbmu.ac.ir/ghfbb/index.php/ghfbb/article/download/3204/1655#page=6"
+    ],
+    [
+      "Full text in PubMed Central",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12920688/"
+    ],
+    [
+      "Cox model options in R",
+      "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/coxph.html"
+    ],
+    [
+      "Standard errors and tests in R",
+      "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/summary.coxph.html"
+    ]
+  ],
+  "sourceHashes": {
+    "PMC12920688.1.pdf": "70621edf93101886b644e14ef4ef157d08d9360b73e0fe75216ecb759a09bf30",
+    "PMC12920688.1.xml": "35dac67d03f99ec426cdadf9e4c164a6958600e767663ae8e362509ebb579c36",
+    "comparison.mp4": "e1495cfca5747fff2e68af7487a4829fc770243618bb63added16025a4c68dd9",
+    "comparison.jpg": "b4e3c7958c88d0d47660f09f246450b0d2e5e824af50fc3f4cc85383c1801781",
+    "reproduce.py": "8f789710a5c43fb20dfb9b1c2042b5d57c02e1bf050ba24046aa8a9194bdf85c"
+  },
+  "tldr": {
+    "summary": "A study followed 79 people after liver transplantation. The authors report that fat in muscle and female sex each predicted mortality. With 17 deaths, neither comparison can reach the reported significance under the usual test for the model in the PDF. The journal webpage names a different model.",
+    "metrics": [
+      {
+        "value": "17",
+        "label": "Deaths recorded"
+      },
+      {
+        "value": "29",
+        "label": "Minimum for the muscle result"
+      },
+      {
+        "value": "36",
+        "label": "Minimum for the sex result"
+      }
+    ]
+  },
+  "sourceTable": {
+    "title": "Two comparisons in Table 2 of the PDF",
+    "columns": [
+      "Predictor",
+      "Hazard ratio",
+      "95% interval",
+      "p-value"
+    ],
+    "rows": [
+      [
+        "Myosteatosis",
+        "2.15",
+        "1.03 to 4.48",
+        "0.041"
+      ],
+      [
+        "Female sex",
+        "2.29",
+        "1.19 to 4.41",
+        "0.013"
+      ]
+    ],
+    "note": "The abstract in the PDF gives 4.14 as the upper limit for sex. We used 4.41 from Table 2 and the results text, which gives the wider interval."
+  },
+  "comparisons": [
+    {
+      "id": "dehghan-2025-transplant-survival-bounds",
+      "title": "What 17 observed deaths allow",
+      "description": "The lower limits assume an ordinary model-based Wald test. They are conservative bounds on the p-values, not estimates from a refitted model.",
+      "columns": [
+        "Comparison",
+        "Printed p",
+        "Lower bound",
+        "Deaths needed"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Muscle fat",
+            "0.041",
+            "0.113",
+            "At least 29"
+          ],
+          "highlight": true
+        },
+        {
+          "cells": [
+            "Female sex",
+            "0.013",
+            "0.086",
+            "At least 36"
+          ],
+          "highlight": true
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Two groups, D deaths and a hazard ratio above one",
+      "expression": "Each weighted binary variance q(1 − q) ≤ 1/4, also for Efron ties.\nWithin this model, estimating the other coefficients cannot increase information beyond the diagonal entry.\nSE(log HR) ≥ 2 / √D\n|z| ≤ ln(HR + 0.005) × √D / 2  (upper bound)\nUse the two-sided normal tail and allow p to rise by 0.0005."
+    }
+  ],
+  "pythonScript": "from math import ceil, erfc, log, sqrt\nfrom statistics import NormalDist\n\ndeaths = 17\nmin_se = 2 / sqrt(deaths)\nprint(\"Deaths\", deaths, \"Minimum log HR standard error\", round(min_se, 5))\nfor name, hr, lo, hi, p in [\n    (\"Myosteatosis\", 2.15, 1.03, 4.48, 0.041),\n    (\"Female sex\", 2.29, 1.19, 4.41, 0.013),\n]:\n    max_b = log(hr + 0.005)\n    floor = erfc(max_b / (min_se * sqrt(2)))\n    z = NormalDist().inv_cdf(1 - (p + 0.0005) / 2)\n    need = ceil(4 * (z / max_b) ** 2)\n    se = log((hi + 0.005) / (lo - 0.005)) / (2 * NormalDist().inv_cdf(.975))\n    print(name, \"published p\", p, \"p at least\", floor)\n    print(\"Minimum deaths for p\", need, \"largest SE from CI\", round(se, 5))\n    assert floor > .05 and need > deaths and se < min_se",
+  "pythonVerificationStdout": "Deaths 17 Minimum log HR standard error 0.48507\nMyosteatosis published p 0.041 p at least 0.11345768044785329\nMinimum deaths for p 29 largest SE from CI 0.37655\nFemale sex published p 0.013 p at least 0.08678622137529934\nMinimum deaths for p 36 largest SE from CI 0.33553"
+}
