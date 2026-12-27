@@ -447,6 +447,23 @@
 }
 
 @media (max-width: 600px) {
+  .dropzone {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+  }
+
+  .dropMain {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .selectPill {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
   .statsStrip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
