@@ -52,20 +52,51 @@ export default function Report() {
     <p>Numbers alone cannot tell which figure slipped. Both mean roughly seven in ten patients; we did not test the ultrasound conclusions.</p>
     <figure>
       <h2>Every calculation in the sample</h2>
-      {groups.map(name => {
-        const rows = data.sample.filter(row => group(row) === name);
-        return <details key={name} className={table.group}>
-          <summary>{name} <strong>{rows.length}</strong></summary>
-          <table>
-            <thead><tr><th>Abstract</th><th>Printed</th><th>Division × 100</th></tr></thead>
-            <tbody>{rows.map(row => <tr key={row.doi}>
-              <td><a href={"https://europepmc.org/article/MED/" + row.pmid}>{row.count}/{row.total}</a></td>
-              <td>{row.qualifier ? row.qualifier + " " : ""}{row.reported}%</td>
-              <td>{(100 * row.count / row.total).toFixed(4)}%</td>
-            </tr>)}</tbody>
-          </table>
-        </details>;
-      })}
+      {(() => {
+        const meta: Record<string, { cls: string; color: string }> = {
+          "Agrees after rounding": { cls: table.segOk ?? "", color: "var(--ok)" },
+          "Fits if digits were dropped": { cls: table.segTrunc ?? "", color: "var(--green)" },
+          "Qualified wording": { cls: table.segQual ?? "", color: "var(--amber)" },
+          "Still differs": { cls: table.segDiff ?? "", color: "var(--red)" },
+        };
+        const counts = groups.map(name => ({
+          name,
+          rows: data.sample.filter(row => group(row) === name),
+        }));
+        return <>
+          <div className={table.barWrap} aria-label="Breakdown of 100 percentage checks">
+            <div className={table.bar}>
+              {counts.map(({ name, rows }) => (
+                <span key={name} className={meta[name]?.cls} style={{ flexGrow: Math.max(rows.length, 0.8) }} title={`${name}: ${rows.length}`} />
+              ))}
+            </div>
+            <div className={table.legend}>
+              {counts.map(({ name, rows }) => (
+                <span key={name}><i style={{ background: meta[name]?.color }} />{name}: <strong>{rows.length}</strong></span>
+              ))}
+            </div>
+          </div>
+          {counts.map(({ name, rows }) => (
+            <details key={name} className={table.group}>
+              <summary>
+                <span className={table.dot} style={{ background: meta[name]?.color }} aria-hidden="true" />
+                <span className={table.groupTitle}>{name}</span>
+                <strong className={table.groupCount}>{rows.length}</strong>
+              </summary>
+              <div className={table.tableScroll}>
+                <table>
+                  <thead><tr><th>Abstract</th><th>Printed</th><th>Division × 100</th></tr></thead>
+                  <tbody>{rows.map(row => <tr key={row.doi}>
+                    <td><a href={"https://europepmc.org/article/MED/" + row.pmid}>{row.count}/{row.total}</a></td>
+                    <td>{row.qualifier ? row.qualifier + " " : ""}{row.reported}%</td>
+                    <td>{(100 * row.count / row.total).toFixed(4)}%</td>
+                  </tr>)}</tbody>
+                </table>
+              </div>
+            </details>
+          ))}
+        </>;
+      })()}
       <figcaption>Select a group and fraction to read the abstract. Checks use exact fractions; the right column shows four decimals.</figcaption>
     </figure>
     <p><a href="/passed?task=full">Browse matching papers and open checks</a>.</p>
