@@ -145,46 +145,60 @@ async function auditStylesheetCapabilities(page) {
   });
 }
 
+function parseRgba(str) {
+  if (!str || str === "transparent") return [0, 0, 0, 0];
+  const m = str.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?\s*\)/);
+  if (m) return [Number(m[1]), Number(m[2]), Number(m[3]), m[4] === undefined ? 1 : Number(m[4])];
+  const hex = str.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (hex) {
+    const h = hex[1].length === 3 ? hex[1].split("").map(c => c + c).join("") : hex[1];
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), 1];
+  }
+  return null;
+}
+
+function blend(fg, bg) {
+  const a = fg[3] + bg[3] * (1 - fg[3]);
+  if (a <= 0) return [255, 255, 255, 1];
+  return [
+    (fg[0] * fg[3] + bg[0] * bg[3] * (1 - fg[3])) / a,
+    (fg[1] * fg[3] + bg[1] * bg[3] * (1 - fg[3])) / a,
+    (fg[2] * fg[3] + bg[2] * bg[3] * (1 - fg[3])) / a,
+    a,
+  ];
+}
+
+function luminance(rgb) {
+  const chan = rgb.slice(0, 3).map(v => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * chan[0] + 0.7152 * chan[1] + 0.0722 * chan[2];
+}
+
+function isVisible(el) {
+  if (!(el instanceof HTMLElement)) return false;
+  if (el.hidden || el.closest(".sr-only")) return false;
+  if (typeof el.checkVisibility === "function" && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) {
+    return false;
+  }
+  const r = el.getBoundingClientRect();
+  return r.width >= 2 && r.height >= 2;
+}
+
 function evaluatePageMetrics({ width, scheme, sheetCaps }) {
   const fallbackBg = scheme === "dark" ? [14, 19, 18, 1] : [251, 250, 247, 1];
-  const parseRgba = (str) => {
-    if (!str || str === "transparent") return [0, 0, 0, 0];
-    const m = str.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?\s*\)/);
-    if (m) return [Number(m[1]), Number(m[2]), Number(m[3]), m[4] === undefined ? 1 : Number(m[4])];
-    const hex = str.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
-    if (hex) {
-      const h = hex[1].length === 3 ? hex[1].split("").map(c => c + c).join("") : hex[1];
-      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), 1];
-    }
-    return null;
-  };
-  const blend = (fg, bg) => {
-    const a = fg[3] + bg[3] * (1 - fg[3]);
-    if (a <= 0) return [255, 255, 255, 1];
-    return [
-      (fg[0] * fg[3] + bg[0] * bg[3] * (1 - fg[3])) / a,
-      (fg[1] * fg[3] + bg[1] * bg[3] * (1 - fg[3])) / a,
-      (fg[2] * fg[3] + bg[2] * bg[3] * (1 - fg[3])) / a,
-      a,
-    ];
-  };
-  const luminance = (rgb) => {
-    const chan = rgb.slice(0, 3).map(v => {
-      const c = v / 255;
-      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
-    });
-    return 0.2126 * chan[0] + 0.7152 * chan[1] + 0.0722 * chan[2];
-  };
+  const { parseRgba: readRgba, blend: blendRgba, luminance: readLum, isVisible: elemVisible } = globalThis.__pbPolish;
   const contrastRatio = (c1, c2) => {
-    const l1 = luminance(c1);
-    const l2 = luminance(c2);
+    const l1 = readLum(c1);
+    const l2 = readLum(c2);
     return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
   };
   const effectiveBg = (el) => {
     const layers = [];
     let cur = el;
     while (cur && cur.nodeType === 1) {
-      const bg = parseRgba(getComputedStyle(cur).backgroundColor);
+      const bg = readRgba(getComputedStyle(cur).backgroundColor);
       if (bg && bg[3] > 0.001) {
         layers.push(bg);
         if (bg[3] >= 0.995) break;
@@ -192,17 +206,8 @@ function evaluatePageMetrics({ width, scheme, sheetCaps }) {
       cur = cur.parentElement;
     }
     let out = fallbackBg;
-    for (let i = layers.length - 1; i >= 0; i--) out = blend(layers[i], out);
+    for (let i = layers.length - 1; i >= 0; i--) out = blendRgba(layers[i], out);
     return out;
-  };
-  const isVisible = (el) => {
-    if (!(el instanceof HTMLElement)) return false;
-    if (el.hidden || el.closest(".sr-only")) return false;
-    if (typeof el.checkVisibility === "function" && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) {
-      return false;
-    }
-    const r = el.getBoundingClientRect();
-    return r.width >= 2 && r.height >= 2;
   };
   const tokenColor = (name) => {
     const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -211,7 +216,7 @@ function evaluatePageMetrics({ width, scheme, sheetCaps }) {
     probe.style.color = `var(${name})`;
     probe.style.display = "none";
     document.body.appendChild(probe);
-    const parsed = parseRgba(getComputedStyle(probe).color);
+    const parsed = readRgba(getComputedStyle(probe).color);
     probe.remove();
     return parsed;
   };
@@ -223,14 +228,14 @@ function evaluatePageMetrics({ width, scheme, sheetCaps }) {
   const bodySize = parseFloat(bodySt.fontSize) || 16;
   const bodyLh = (parseFloat(bodySt.lineHeight) || bodySize * 1.5) / bodySize;
   const bodyBg = effectiveBg(document.body);
-  const bodyBgLum = luminance(bodyBg);
+  const bodyBgLum = readLum(bodyBg);
 
   const fontsLoaded = [...document.fonts].filter(f => f.status === "loaded").map(f => f.family.replace(/["']/g, ""));
   const hasNewsreader = fontsLoaded.some(f => /newsreader/i.test(f));
   const hasGeist = fontsLoaded.some(f => /geist/i.test(f));
   const hasAntialiased = (bodySt.webkitFontSmoothing || "").includes("antialiased") || (root.webkitFontSmoothing || "").includes("antialiased");
 
-  const headings = [...document.querySelectorAll("main h1, main h2, main h3")].filter(isVisible);
+  const headings = [...document.querySelectorAll("main h1, main h2, main h3")].filter(elemVisible);
   const h1 = headings.find(h => h.tagName === "H1");
   const h1Size = h1 ? parseFloat(getComputedStyle(h1).fontSize) : 0;
   const h2Sizes = headings.filter(h => h.tagName === "H2").map(h => parseFloat(getComputedStyle(h).fontSize));
@@ -240,7 +245,7 @@ function evaluatePageMetrics({ width, scheme, sheetCaps }) {
   const descendingOk = (!h1Size || !h2Sizes.length || h1Size > Math.max(...h2Sizes)) && (!h2Sizes.length || h2Sizes.every(s => s >= bodySize - 0.5));
   const h1Lh = h1 ? parseFloat(getComputedStyle(h1).lineHeight) / h1Size : 1.1;
 
-  const longParas = [...document.querySelectorAll("main p")].filter(el => isVisible(el) && el.innerText.trim().length >= 110);
+  const longParas = [...document.querySelectorAll("main p")].filter(el => elemVisible(el) && el.innerText.trim().length >= 110);
   const measureOk = longParas.filter(el => {
     const r = el.getBoundingClientRect();
     const fontSize = parseFloat(getComputedStyle(el).fontSize) || 16;
@@ -248,20 +253,20 @@ function evaluatePageMetrics({ width, scheme, sheetCaps }) {
     return estChars >= 38 && estChars <= 88;
   }).length;
   const measureRate = longParas.length ? measureOk / longParas.length : 1;
-  const prettyParas = [...document.querySelectorAll("main p")].filter(isVisible);
+  const prettyParas = [...document.querySelectorAll("main p")].filter(elemVisible);
   const prettyOk = prettyParas.filter(el => getComputedStyle(el).textWrap === "pretty" || getComputedStyle(el).textWrapStyle === "pretty").length;
   const prettyRate = prettyParas.length ? prettyOk / prettyParas.length : 1;
 
-  const numEls = [...document.querySelectorAll("main strong, main td, main th, .stat-box strong, .example-row strong, .nav-count, .meta")].filter(el => isVisible(el) && /\d/.test(el.innerText));
+  const numEls = [...document.querySelectorAll("main strong, main td, main th, .stat-box strong, .example-row strong, .nav-count, .meta")].filter(el => elemVisible(el) && /\d/.test(el.innerText));
   const tabularOk = numEls.filter(el => (getComputedStyle(el).fontVariantNumeric || "").includes("tabular-nums")).length;
   const tabularRate = numEls.length ? tabularOk / numEls.length : 1;
 
-  const inputs = [...document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file]), textarea, select")].filter(isVisible);
+  const inputs = [...document.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file]), textarea, select")].filter(elemVisible);
   const mobileSmallInputs = width <= 480 ? inputs.filter(el => parseFloat(getComputedStyle(el).fontSize) < 15.5).length : 0;
 
   let stackedIssues = 0;
   for (const element of document.querySelectorAll("main *, body > footer *, body > header *")) {
-    if (!isVisible(element)) continue;
+    if (!elemVisible(element)) continue;
     const rect = element.getBoundingClientRect();
     if (rect.height < 2 || rect.width < 2 || rect.width > 112) continue;
     const text = Array.from(element.childNodes).filter(n => n.nodeType === 3).map(n => n.textContent).join(" ").trim();
@@ -284,8 +289,8 @@ function evaluatePageMetrics({ width, scheme, sheetCaps }) {
   const tokenWell = tokenColor("--well");
   const tokenLine = tokenColor("--line");
   const tokenControl = tokenColor("--control");
-  const surfaceSep1 = tokenCanvas && tokenSurface ? Math.abs(luminance(tokenCanvas) - luminance(tokenSurface)) : 0;
-  const surfaceSep2 = tokenSurface && tokenWell ? Math.abs(luminance(tokenSurface) - luminance(tokenWell)) : 0;
+  const surfaceSep1 = tokenCanvas && tokenSurface ? Math.abs(readLum(tokenCanvas) - readLum(tokenSurface)) : 0;
+  const surfaceSep2 = tokenSurface && tokenWell ? Math.abs(readLum(tokenSurface) - readLum(tokenWell)) : 0;
   const borderContrast = tokenSurface && tokenLine ? contrastRatio(tokenLine, tokenSurface) : 1;
   const controlContrast = tokenSurface && tokenControl ? contrastRatio(tokenControl, tokenSurface) : 1;
 
@@ -293,7 +298,7 @@ function evaluatePageMetrics({ width, scheme, sheetCaps }) {
   const sep1Ok = surfaceSep1 >= minSep;
   const sep2Ok = surfaceSep2 >= minSep;
 
-  const cards = [...document.querySelectorAll(".card, .panel, .not-found-box, .stat-box, .example, .composer-box, .abstract-box, .aside-card, .empty-note")].filter(el => isVisible(el) && !el.closest(".intro"));
+  const cards = [...document.querySelectorAll(".card, .panel, .not-found-box, .stat-box, .example, .composer-box, .abstract-box, .aside-card, .empty-note")].filter(el => elemVisible(el) && !el.closest(".intro"));
   const cardsWithBorder = cards.filter(el => {
     const st = getComputedStyle(el);
     return parseFloat(st.borderTopWidth) >= 1 && parseFloat(st.borderBottomWidth) >= 1;
@@ -321,20 +326,20 @@ function evaluatePageMetrics({ width, scheme, sheetCaps }) {
   const brandLines = brandSpan ? Math.round(brandSpan.offsetHeight / Math.max(1, parseFloat(getComputedStyle(brandSpan).lineHeight))) : 1;
   const navEl = document.querySelector("body > header nav");
   const navOverflow = navEl ? navEl.scrollWidth - navEl.clientWidth : 0;
-  const navItems = [...document.querySelectorAll("body > header nav > a, body > header nav > details > summary")].filter(isVisible);
+  const navItems = [...document.querySelectorAll("body > header nav > a, body > header nav > details > summary")].filter(elemVisible);
   const navCenters = navItems.map(el => {
     const r = el.getBoundingClientRect();
     return r.top + r.height / 2;
   });
   const navAlignDelta = navCenters.length > 1 ? Math.max(...navCenters) - Math.min(...navCenters) : 0;
 
-  const tables = [...document.querySelectorAll("main table")].filter(isVisible);
+  const tables = [...document.querySelectorAll("main table")].filter(elemVisible);
   let tableScoreRate = 1;
   if (tables.length) {
     let ok = 0;
     for (const t of tables) {
-      const ths = [...t.querySelectorAll("thead th")].filter(isVisible);
-      const tds = [...t.querySelectorAll("tbody td")].filter(isVisible);
+      const ths = [...t.querySelectorAll("thead th")].filter(elemVisible);
+      const tds = [...t.querySelectorAll("tbody td")].filter(elemVisible);
       const padOk = [...ths, ...tds].length === 0 || [...ths, ...tds].slice(0, 12).every(c => parseFloat(getComputedStyle(c).paddingTop) >= 6);
       const thBorder = ths.length === 0 || parseFloat(getComputedStyle(ths[0]).borderBottomWidth) >= 1;
       if (padOk && thBorder) ok += 1;
@@ -342,7 +347,7 @@ function evaluatePageMetrics({ width, scheme, sheetCaps }) {
     tableScoreRate = ok / tables.length;
   }
 
-  const controls = [...document.querySelectorAll("button, .cta, .run, .pill-btn, body > header nav a, body > header nav summary, body > footer a")].filter(isVisible);
+  const controls = [...document.querySelectorAll("button, .cta, .run, .pill-btn, body > header nav a, body > header nav summary, body > footer a")].filter(elemVisible);
   const withTransition = controls.filter(el => {
     const td = parseFloat(getComputedStyle(el).transitionDuration) || 0;
     return td >= 0.05 && td <= 0.35;
@@ -352,15 +357,15 @@ function evaluatePageMetrics({ width, scheme, sheetCaps }) {
   const contrastSamples = [];
   const lowContrast = [];
   const sampleGroup = (selector, groupName, minRatio) => {
-    const els = [...document.querySelectorAll(selector)].filter(isVisible).slice(0, 28);
+    const els = [...document.querySelectorAll(selector)].filter(elemVisible).slice(0, 28);
     for (const el of els) {
       const txt = (el.innerText || "").trim();
       if (!txt) continue;
       const st = getComputedStyle(el);
-      const fgRaw = parseRgba(st.color);
+      const fgRaw = readRgba(st.color);
       if (!fgRaw) continue;
       const bg = effectiveBg(el);
-      const fg = fgRaw[3] < 0.995 ? blend(fgRaw, bg) : fgRaw;
+      const fg = fgRaw[3] < 0.995 ? blendRgba(fgRaw, bg) : fgRaw;
       const ratio = contrastRatio(fg, bg);
       const fontSize = parseFloat(st.fontSize) || 14;
       const fw = parseInt(st.fontWeight, 10) || 400;
@@ -393,7 +398,7 @@ function evaluatePageMetrics({ width, scheme, sheetCaps }) {
   const overflow = document.documentElement.scrollWidth - window.innerWidth;
   const pageOverflowOk = overflow <= 1;
 
-  const primaryTargets = [...document.querySelectorAll("body > header nav > a, body > header .nav-more summary, main button, main .cta, main .run, main .pill-btn, .reading-pagination button")].filter(isVisible);
+  const primaryTargets = [...document.querySelectorAll("body > header nav > a, body > header .nav-more summary, main button, main .cta, main .run, main .pill-btn, .reading-pagination button")].filter(elemVisible);
   const mobileTargetSmall = width <= 480
     ? primaryTargets.filter(el => el.getBoundingClientRect().height < 40)
     : [];
@@ -407,7 +412,7 @@ function evaluatePageMetrics({ width, scheme, sheetCaps }) {
     ? (primaryTargets.length - mobileTargetStrict.length) / primaryTargets.length
     : 1;
 
-  const footerLinks = [...document.querySelectorAll("body > footer a")].filter(isVisible);
+  const footerLinks = [...document.querySelectorAll("body > footer a")].filter(elemVisible);
   const footerLinkHeights = footerLinks.map(el => el.getBoundingClientRect().height);
   const footerTouchRate = width <= 480 && footerLinkHeights.length
     ? footerLinkHeights.filter(h => h >= 44).length / footerLinkHeights.length
@@ -588,6 +593,9 @@ async function run() {
         viewport: { width: cfg.width, height: cfg.height },
         colorScheme: cfg.scheme,
         deviceScaleFactor: 1,
+      });
+      await page.addInitScript({
+        content: `globalThis.__pbPolish = { ${parseRgba.toString()}, ${blend.toString()}, ${luminance.toString()}, ${isVisible.toString()} };`,
       });
       page.setDefaultTimeout(15000);
       for (const view of views) {
