@@ -63,16 +63,12 @@ export default function Report() {
           name,
           rows: data.sample.filter(row => group(row) === name),
         }));
+        const summaryLabel = counts.map(({ name, rows }) => `${rows.length} ${name.toLowerCase()}`).join(", ");
         return <>
-          <div className={table.barWrap} aria-label="Breakdown of 100 percentage checks">
-            <div className={table.bar}>
+          <div className={table.barWrap}>
+            <div className={table.bar} role="img" aria-label={summaryLabel}>
               {counts.map(({ name, rows }) => (
                 <span key={name} className={meta[name]?.cls} style={{ flexGrow: Math.max(rows.length, 0.8) }} title={`${name}: ${rows.length}`} />
-              ))}
-            </div>
-            <div className={table.legend}>
-              {counts.map(({ name, rows }) => (
-                <span key={name}><i style={{ background: meta[name]?.color }} />{name}: <strong>{rows.length}</strong></span>
               ))}
             </div>
           </div>
@@ -95,9 +91,16 @@ export default function Report() {
               </div>
             </details>
           ))}
+          <figcaption>
+            <div className={table.legend} style={{ marginBottom: 8 }}>
+              {counts.map(({ name, rows }) => (
+                <span key={name}><i style={{ background: meta[name]?.color }} />{name}: <strong>{rows.length}</strong></span>
+              ))}
+            </div>
+            Select a group and fraction to read the abstract. Checks use exact fractions; the right column shows four decimals.
+          </figcaption>
         </>;
       })()}
-      <figcaption>Select a group and fraction to read the abstract. Checks use exact fractions; the right column shows four decimals.</figcaption>
     </figure>
     <p><a href="/passed?task=full">Browse matching papers and open checks</a>.</p>
     <h2>What did we miss?</h2>
