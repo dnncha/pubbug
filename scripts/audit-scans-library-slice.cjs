@@ -76,23 +76,7 @@ function auditInPage({ kind, mobile: isMobile }) {
     return acc;
   }
 
-  function contrastRatio(fg, bg) {
-    const a = fg[3];
-    const blended = a < 1
-      ? [fg[0] * a + bg[0] * (1 - a), fg[1] * a + bg[1] * (1 - a), fg[2] * a + bg[2] * (1 - a), 1]
-      : fg;
-    const ch1 = [blended[0], blended[1], blended[2]].map((v) => {
-      const s = v / 255;
-      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-    });
-    const ch2 = [bg[0], bg[1], bg[2]].map((v) => {
-      const s = v / 255;
-      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-    });
-    const l1 = 0.2126 * ch1[0] + 0.7152 * ch1[1] + 0.0722 * ch1[2];
-    const l2 = 0.2126 * ch2[0] + 0.7152 * ch2[1] + 0.0722 * ch2[2];
-    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
-  }
+
 
   const main = document.querySelector("main") || document.body;
   const overflowPx = Math.max(0, Math.round(document.documentElement.scrollWidth - window.innerWidth));
@@ -186,7 +170,21 @@ function auditInPage({ kind, mobile: isMobile }) {
         const fg = parseColor(style.color);
         if (fg && fg[3] > 0.1) {
           const bg = effectiveBg(el);
-          const ratio = contrastRatio(fg, bg);
+          const fgAlpha = fg[3];
+          const blended = fgAlpha < 1
+            ? [fg[0] * fgAlpha + bg[0] * (1 - fgAlpha), fg[1] * fgAlpha + bg[1] * (1 - fgAlpha), fg[2] * fgAlpha + bg[2] * (1 - fgAlpha), 1]
+            : fg;
+          const ch1 = [blended[0], blended[1], blended[2]].map((v) => {
+            const s = v / 255;
+            return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+          });
+          const ch2 = [bg[0], bg[1], bg[2]].map((v) => {
+            const s = v / 255;
+            return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+          });
+          const l1 = 0.2126 * ch1[0] + 0.7152 * ch1[1] + 0.0722 * ch1[2];
+          const l2 = 0.2126 * ch2[0] + 0.7152 * ch2[1] + 0.0722 * ch2[2];
+          const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
           const isLarge = fs >= 24 || (fs >= 18.66 && parseInt(style.fontWeight, 10) >= 700);
           const aa = isLarge ? 3.0 : 4.5;
           const aaPlus = isLarge ? 3.5 : 5.5;
