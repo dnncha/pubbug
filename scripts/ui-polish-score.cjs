@@ -594,9 +594,9 @@ async function run() {
         colorScheme: cfg.scheme,
         deviceScaleFactor: 1,
       });
-      await page.addInitScript({
-        content: `globalThis.__pbPolish = { ${parseRgba.toString()}, ${blend.toString()}, ${luminance.toString()}, ${isVisible.toString()} };`,
-      });
+      await page.addInitScript(
+        `globalThis.__pbPolish = { parseRgba: ${parseRgba.toString()}, blend: ${blend.toString()}, luminance: ${luminance.toString()}, isVisible: ${isVisible.toString()} };`,
+      );
       page.setDefaultTimeout(15000);
       for (const view of views) {
         const res = await page.goto(base + view.path, { waitUntil: "load" });
