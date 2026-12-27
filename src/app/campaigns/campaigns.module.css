@@ -250,6 +250,7 @@
 
 .recordGrid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -315,6 +316,7 @@
 
 .scansList {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin: 14px 0 20px;
 }
