@@ -104,7 +104,7 @@ function CalculatorView({ tool, slug }: { tool: CalculatorTool; slug: string }) 
       ].join("\n")
     : "";
   return (
-    <section className={s.instrument}>
+    <section className={`calculator ${s.instrument}`}>
       <div className={s.instrumentBody}>
         {notice && <p role="alert" className={s.notice}>{notice}</p>}
         <div className={s.fields}>

@@ -70,10 +70,11 @@
   text-wrap: pretty;
 }
 
-.instrument {
+.instrument.instrument {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 16px;
+  padding: 0;
   overflow: hidden;
   box-shadow:
     0 1px 2px rgb(0 0 0 / 4%),
@@ -146,7 +147,7 @@
   box-shadow: 0 0 0 3px var(--wash);
 }
 
-.helper {
+.instrument .helper {
   margin: -4px 0 0;
   font: 400 12.5px/1.4 var(--sans);
   color: var(--dim);
@@ -280,7 +281,7 @@
   transform: scale(0.97);
 }
 
-.footerNote {
+.instrument .footerNote {
   margin: 0;
   font: 400 12.5px/1.4 var(--sans);
   color: var(--dim);
