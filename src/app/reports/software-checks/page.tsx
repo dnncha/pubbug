@@ -73,8 +73,8 @@ export default function Report() {
             <tr>
               <th scope="row"><a href="#cox">lifelines</a></th>
               <td><code>0.30.3</code></td>
-              <td><span className={s.goodVal}>4 days</span></td>
-              <td><span className={s.badVal}>2 days</span></td>
+              <td><span className={s.goodVal}>2 days</span></td>
+              <td><span className={s.badVal}>4 days</span></td>
             </tr>
           </tbody>
         </table>
