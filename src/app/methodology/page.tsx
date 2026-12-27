@@ -82,7 +82,7 @@ export default async function MethodologyPage() {
   const totalCases = cases.length;
   const calibratedCount = DETECTOR_CALIBRATIONS.length;
   const scienceMapRows = getScienceMapSummary(DETECTOR_CALIBRATIONS);
-  const totalMappedDetectors = scienceMapRows.reduce((s, r) => s + r.detectorCount, 0);
+  const totalMappedDetectors = scienceMapRows.reduce((sum, r) => sum + r.detectorCount, 0);
   const reproducedCount = data ? cases.filter(c => reviewStanding(c, data)?.independent).length : "—";
 
   return (

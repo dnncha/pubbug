@@ -49,24 +49,6 @@ function auditInPage({ kind, mobile: isMobile }) {
     return [d[0], d[1], d[2], d[3] / 255];
   }
 
-  function luminance([r, g, b]) {
-    const ch = [r, g, b].map((v) => {
-      const s = v / 255;
-      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-    });
-    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
-  }
-
-  function blend(fg, bg) {
-    const a = fg[3];
-    return [
-      fg[0] * a + bg[0] * (1 - a),
-      fg[1] * a + bg[1] * (1 - a),
-      fg[2] * a + bg[2] * (1 - a),
-      1,
-    ];
-  }
-
   function effectiveBg(el) {
     const chain = [];
     let cur = el;
@@ -81,15 +63,34 @@ function auditInPage({ kind, mobile: isMobile }) {
     }
     for (let i = chain.length - 1; i >= 0; i--) {
       const bg = parseColor(getComputedStyle(chain[i]).backgroundColor);
-      if (bg && bg[3] > 0) acc = blend(bg, acc);
+      if (bg && bg[3] > 0) {
+        const a = bg[3];
+        acc = [
+          bg[0] * a + acc[0] * (1 - a),
+          bg[1] * a + acc[1] * (1 - a),
+          bg[2] * a + acc[2] * (1 - a),
+          1,
+        ];
+      }
     }
     return acc;
   }
 
   function contrastRatio(fg, bg) {
-    const blended = fg[3] < 1 ? blend(fg, bg) : fg;
-    const l1 = luminance(blended);
-    const l2 = luminance(bg);
+    const a = fg[3];
+    const blended = a < 1
+      ? [fg[0] * a + bg[0] * (1 - a), fg[1] * a + bg[1] * (1 - a), fg[2] * a + bg[2] * (1 - a), 1]
+      : fg;
+    const ch1 = [blended[0], blended[1], blended[2]].map((v) => {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    const ch2 = [bg[0], bg[1], bg[2]].map((v) => {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    const l1 = 0.2126 * ch1[0] + 0.7152 * ch1[1] + 0.0722 * ch1[2];
+    const l2 = 0.2126 * ch2[0] + 0.7152 * ch2[1] + 0.0722 * ch2[2];
     return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
   }
 
