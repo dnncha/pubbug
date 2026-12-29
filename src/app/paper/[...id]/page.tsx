@@ -1315,16 +1315,19 @@ export default async function Page({ params, searchParams }: Props) {
 
         <div className={styles.bibLine}>
           {authorSummary && <span>{authorSummary}</span>}
-          <span>DOI {canonicalDoi}</span>
+          {!unidentified && <span>{canonicalDoi.startsWith("10.") ? "DOI " : ""}{canonicalDoi}</span>}
           <a href={"/citations?id="+encodeURIComponent(canonicalDoi)}>Explore citation map</a>
-          <Copy label="Copy DOI" value={canonicalDoi} className="run compact-btn" />
+          <Copy label={canonicalDoi.startsWith("10.") ? "Copy DOI" : "Copy identifier"} value={canonicalDoi} className="run compact-btn" />
         </div>
 
         <div className={styles.source}>
-          {data && <a className="cta" href="#compose-comment">Ask about this paper</a>}
-          <a href={sourceUrl} target="_blank" rel="noreferrer">
-            {unidentified ? "Look up identifier" : "Read original"} <ExternalLink size={13} aria-hidden="true" />
-          </a>
+          {unidentified && <a className="cta" href={sourceUrl} target="_blank" rel="noreferrer">
+            Look up identifier <ExternalLink size={13} aria-hidden="true" />
+          </a>}
+          {data && <a className={unidentified ? undefined : "cta"} href="#compose-comment">Ask about this paper</a>}
+          {!unidentified && <a href={sourceUrl} target="_blank" rel="noreferrer">
+            Read original <ExternalLink size={13} aria-hidden="true" />
+          </a>}
           <a href="#authors">Authors and paper IDs</a>
           <a
             href={pubpeerUrl}

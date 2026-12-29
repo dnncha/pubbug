@@ -2,7 +2,7 @@
 import { describe } from "@/lib/positions";
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { commentDraftKeys } from "@/lib/domain/comment-drafts";
-import { CornerDownRight, ExternalLink, Search, MessageSquare } from "lucide-react";
+import { CornerDownRight, ExternalLink, Search } from "lucide-react";
 import { QuestionShare } from "./QuestionShare";
 import { QuestionWatch } from "./QuestionWatch";
 import { Authorship } from "./Authorship";
@@ -428,14 +428,13 @@ export function PaperThread(thread: Thread) {
     <div className="thread-heading">
       <h2>Discussion</h2>
       <a href="/discussions">Browse discussions</a>
-      <a href="#compose-comment" onClick={()=>requestAnimationFrame(()=>document.querySelector<HTMLTextAreaElement>("#compose-comment textarea")?.focus())}><MessageSquare size={16}/> Add a comment</a>
     </div>
-    <div className="thread-heading">
-      <h3>{comments.length ? comments.length + (comments.length === 1 ? " comment" : " comments") : "Start the conversation"}</h3>
+    {comments.length > 0 && <div className="thread-heading">
+      <h3>{comments.length} {comments.length === 1 ? "comment" : "comments"}</h3>
       {comments.length > 1 && <select aria-label="Sort comments" value={order} onChange={e=>sort(e.target.value)}>
         <option value="Newest">Latest activity</option><option>Oldest</option><option>Top</option>
       </select>}
-    </div>
+    </div>}
     {issue && <p role="alert">{issue}</p>}
     <Composer thread={thread} incoming={incoming?.replyTo ? undefined : incoming} consumed={()=>receive(undefined)} posted={posted}/>
     {thread.introduction}

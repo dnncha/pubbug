@@ -124,7 +124,6 @@ function Navigation({search, tools}: MenuProps & {search: string}) {
           <ChevronDown size={14} className="nav-chevron" aria-hidden="true" />
         </summary>
         <div className="nav-menu-panel">
-          {!terms.length && <div className="nav-shortcuts">{primary.map(([href,label]) => navLink(href,label))}</div>}
           <div className="nav-finder">
             <div className="nav-finder-field">
               <Search size={15} className="nav-finder-icon" aria-hidden="true" />
@@ -139,6 +138,7 @@ function Navigation({search, tools}: MenuProps & {search: string}) {
               </a>)}
             </div>}
           </div>
+          {!terms.length && <div className="nav-shortcuts">{primary.map(([href,label]) => navLink(href,href === "/tools" ? "All tools" : label))}</div>}
           {!terms.length && NAV_MENU_GROUPS.map(({title,pillar}) => {
             const Icon = icons[pillar];
             const active = expanded === pillar;

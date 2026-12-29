@@ -61,6 +61,15 @@ async function checkReader(page) {
   await search.fill("https://doi.org/"+doi+"?ref="+marker);
   const hits = page.locator("#papers a[data-paper-hit]");
   await hits.first().waitFor();
+  const identity=hits.first().getByText("DOI "+doi,{exact:true});
+  await identity.waitFor();
+  for(const width of [320,390]) {
+    await page.setViewportSize({width,height:844});
+    assert.ok(await identity.evaluate(el=>{
+      const r=el.getBoundingClientRect();
+      return el.scrollWidth<=el.clientWidth && r.left>=0 && r.right<=innerWidth;
+    }));
+  }
   await search.press("ArrowDown");
   assert.ok(await hits.first().evaluate(el=>document.activeElement===el));
   await page.keyboard.press("Escape");
@@ -129,6 +138,15 @@ async function checkReader(page) {
   assert.match(await files.getByRole("link",{name:"Current revision evidence (JSON)"}).getAttribute("href"),/\/revision-evidence\.json$/);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1));
 
+  const comments=page.locator("#discussion");
+  assert.equal(await comments.getByRole("link",{name:"Add a comment"}).count(),0);
+  await comments.getByRole("textbox",{name:"Add a comment",exact:true}).waitFor();
+  await page.goto(base+"/paper/10.1000%2Fa-synthetic-id",{waitUntil:"networkidle"});
+  const lookup=page.getByRole("link",{name:"Look up identifier"});
+  await lookup.waitFor();
+  assert.ok(await lookup.evaluate(el=>el.classList.contains("cta")));
+  assert.equal(await lookup.getAttribute("href"),"https://doi.org/10.1000/a-synthetic-id");
+  assert.equal(await page.locator("main a.cta[href='#compose-comment']").count(),0);
   await page.goto(base+"/validate?mode=text",{waitUntil:"networkidle"});
   const passage = page.getByLabel("Paste a result or table");
   await passage.fill(claim);

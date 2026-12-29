@@ -514,13 +514,13 @@ export function PaperDirectory({
             Hide findings while I check
           </label>
           {!blind && !id && !trimmedQuery && <a className={styles.passed} href="/scans">Scan index</a>}
-          {!id && <div className={styles.filters} role="group" aria-label="Filter papers">
+          {!id && (!trimmedQuery || results.length > 0 || filter !== "all") && <div className={styles.filters} role="group" aria-label="Filter papers">
             {Object.entries(paperFilters).map(([key, name]) =>
               <button key={key} type="button" aria-pressed={key === filter} onClick={() => {setFilter(readPaperFilter(key)); setLimit(12);}}>{name}</button>
             )}
           </div>}
         </div>
-        {!id && !blind && trimmedQuery && <div className={styles.resultTools}>
+        {!id && !blind && trimmedQuery && (submitted || results.length > 0) && <div className={styles.resultTools}>
           <a href={"/discussions/search?q=" + encodeURIComponent(trimmedQuery.slice(0,240))}>Search discussions →</a>
           {!waiting && !activeScanHits?.failed && !filteredScanPapers.length && <a href={"/scans?q=" + encodeURIComponent(trimmedQuery)}>Search scanned papers</a>}
         </div>}
@@ -533,6 +533,7 @@ export function PaperDirectory({
             <span className={styles.journal}>{row.journal || "Paper record"}{row.year > 0 && <small>{row.year}</small>}</span>
             <span>
               <strong>{highlight(row.title)}</strong>
+              {id && row.id.startsWith("10.") && <small className={styles.identifier}>DOI {row.id}</small>}
               {trimmedQuery && (row.authors || row.citations) && <small title={row.authorSource}>{highlight(byline(row) ?? "")}</small>}
               {row.observations?.length && !blind ? <span className={styles.question}>{row.observations[0]}</span> : !row.observations && !row.titles.length && <span className={styles.question}>Paper discussion</span>}
             </span>

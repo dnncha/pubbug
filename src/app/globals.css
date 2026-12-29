@@ -524,7 +524,8 @@ header:has(+ main .studio-open) .nav-menu-panel {
   .nav-menu-panel, header:has(+ main .studio-open) .nav-menu-panel {width:min(440px,100%);grid-template-columns:1fr;padding:8px;row-gap:0}
   header:has(+ main .studio-open) .nav-menu-panel {width:min(440px,100% - 24px)}
   .nav-shortcuts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-bottom:8px}
-  .nav-shortcuts a {display:grid;place-items:center;min-height:44px;font-size:13px;font-weight:550}
+  .nav-shortcuts a {display:flex;align-items:center;min-height:44px;font-size:14px;font-weight:550;padding:6px 10px;overflow-wrap:anywhere}
+  .nav-section .nav-menu-item:is([href="/tools"],[href="/discussions"]) {display:none}
   .nav-section {border-top:1px solid var(--line);padding:3px 0}
   .nav-section button {
     display:flex;
@@ -543,6 +544,8 @@ header:has(+ main .studio-open) .nav-menu-panel {
   .nav-section > div {padding-bottom:6px}
   .nav-more summary {min-height:44px}
   .nav-menu-item {padding:9px 10px 9px 35px}
+  .nav-item-label {font-size:14px}
+  .nav-item-hint {font-size:13.5px;line-height:1.35}
   .nav-menu-footer {margin:0;padding:4px 0 0;justify-content:space-between}
   .nav-menu-footer a {min-height:44px}
 }

@@ -123,6 +123,7 @@
 .row strong {display: block; font-size: clamp(20px, 2.2vw, 24px); line-height: 1.2; text-wrap: pretty}
 .row svg {align-self: center; color: var(--accent); transition: transform 160ms var(--ease)}
 .row small, .question {display: block; color: var(--dim); font-size: 13.5px; margin-top: 4px; line-height: 1.45}
+.row small.identifier {font: 500 13px/1.5 var(--mono); overflow-wrap: anywhere; color: var(--green-dark)}
 .count, .journal {font-size: 13.5px; font-weight: 550; color: var(--dim); font-variant-numeric: tabular-nums}
 .count {text-align: right}
 .resultLink {display: flex; align-items: baseline; gap: 6px 20px; min-height: 44px; padding-block: 8px; line-height: 1.45; font-size: 15px; text-decoration: none; border-top: 1px dashed color-mix(in srgb, var(--line) 80%, transparent)}

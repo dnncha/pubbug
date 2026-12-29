@@ -12,7 +12,7 @@
 	handle_response @missing_page {
 		@record {
 			method GET HEAD
-			path /cases/* /paper/*
+			path /cases/* /paper/* /preprints/* /publish /checks/* /people/* /ideas/* /library/* /missions/* /agents/* /bug/* /tools/* /weekly/* /second-reading/* /records/* /pcve/* /start
 			header !RSC
 			header !Next-Router-State-Tree
 			header !Next-Router-Prefetch

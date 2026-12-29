@@ -7,11 +7,11 @@ export default function NotFound() {
     <div className="not-found-box">
       <div className="shell-state-kicker">
         <Compass size={13} aria-hidden="true" />
-        <span>404 · Not found</span>
+        <span>Error 404</span>
       </div>
       <h1>Record not found</h1>
       <p>
-        Check the link, or search by title, DOI, or PMID.
+        Check the link or find the paper below.
       </p>
       <form action="/" method="get" className="search" role="search">
         <Search size={17} aria-hidden="true" />
@@ -19,12 +19,12 @@ export default function NotFound() {
           type="search"
           name="q"
           aria-label="Find a paper by title, DOI, or PMID"
-          placeholder="Search by title, DOI, or PMID"
+          placeholder="Title, DOI or PMID"
         />
         <button type="submit">Find paper</button>
       </form>
       <div className="actions">
-        <a className="cta" href="/">
+        <a className="run" href="/">
           Home
         </a>
         <a className="run" href="/cases">

@@ -129,6 +129,11 @@ test("missing records serve the built recovery form without requiring JavaScript
   const snippet = config.split("\npubbug.org {")[0];
   assert.match(snippet, /@missing_page \{\s+status 404\s+header Content-Type text\/html\*/);
   assert.match(snippet, /@record \{\s+method GET HEAD\s+path \/cases\/\* \/paper\/\*/);
+  const paths = snippet.match(/@record [^{]*\{[^}]*?path ([^\n]+)/)[1].trim().split(/\s+/);
+  for (const route of ["preprints","checks","people","ideas","library","missions","agents","bug","tools","weekly","second-reading","records","pcve"]) {
+    assert.ok(paths.includes("/" + route + "/*"));
+  }
+  assert.ok(paths.every(path => !path.startsWith("/api") && path !== "/*"));
   for (const header of ["RSC","Next-Router-State-Tree","Next-Router-Prefetch","Next-Action"]) {
     assert.ok(snippet.includes("header !" + header));
   }
