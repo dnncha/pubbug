@@ -39,10 +39,10 @@ const examples = [
     heading: "The spreadsheet gives 3.64. The paper reports 4.17.",
     text: "We reproduced the pattern Audit Science reported in all 1,538 grades and 4,056 survey answers using a random number generator with seed 42. A separate question remains. The first four questions average 3.64 in the file. Different weights for respondents or a different survey export could explain the gap with Table 3.",
   },
-].map((example) => {
-  const check = rechecks.find((item) => item.id === example.id);
-  if (!check) throw new Error("Missing audit example " + example.id);
-  return { ...example, paper: paperLink(check.doi) };
+].map(({ id, topic, heading, text }) => {
+  const check = rechecks.find((item) => item.id === id);
+  if (!check) throw new Error("Missing audit example " + id);
+  return { id, topic, heading, text, paper: paperLink(check.doi) };
 });
 
 const format = (count: number) => count.toLocaleString("en");
