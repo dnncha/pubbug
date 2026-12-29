@@ -312,6 +312,8 @@ test("sitemap.ts emits DDD canonical /cases URLs, finding DOIs with lastmod, and
     for (const required of [
       "/",
       "/audit",
+      "/great-ai-audit",
+      "/investigations/rechecks",
       "/cases",
       "/observations",
       "/literature",
@@ -355,6 +357,13 @@ test("sitemap.ts emits DDD canonical /cases URLs, finding DOIs with lastmod, and
             `missing companion work DOI ${work.doi}`,
           );
         }
+      }
+    }
+    const { reportDirectory } = require("@/lib/external-reports");
+    const { replayFor } = require("@/lib/rechecks");
+    for (const { doi } of reportDirectory) {
+      if (replayFor(doi)) {
+        assert.ok(byUrl.has(SITE_URL + "/paper/" + encodeURIComponent(doi)), "missing recheck " + doi);
       }
     }
     for (const paper of observationCatalog().papers) {
