@@ -173,6 +173,11 @@ const SR_ONLY_STYLE: React.CSSProperties = {
   border: 0,
 };
 
+function authorMatches(names: string[], term: string) {
+  const words = term.split(/\s+/).filter(word => word.length > 2);
+  return words.length ? names.filter(name => words.some(word => name.toLowerCase().includes(word))) : [];
+}
+
 function includesQuery(text: string, query: string) {
   const searchable = text.toLowerCase();
   return query.split(/\s+/).every((word) => searchable.includes(word));
@@ -510,7 +515,6 @@ export function Explorer({
   }, [allCases, commentJournals, activeComments, observationJournals, activeObservations]);
 
   const q = normalizeIdentifier(query).toLowerCase();
-  const authorTerms = q.split(/\s+/).filter(word => word.length > 2);
   const directId = searchIdentifier(query);
   const caseOnlyFiltersActive = Boolean(
     method ||
@@ -1275,9 +1279,7 @@ export function Explorer({
 
           <div className="tracker-list">
             {visibleCases.map((c) => {
-              const authors = authorTerms.length ? c.authors.filter(name =>
-                authorTerms.some(word => name.toLowerCase().includes(word)),
-              ) : [];
+              const authors = authorMatches(c.authors, q);
               const isCommunityProof = c.origin === "community" && c.slug.startsWith("C-");
               const pendingMatch = c.status === "reproduced" && !c.reviews?.independent;
               const cue = pendingMatch ? "open" : c.status;

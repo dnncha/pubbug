@@ -280,15 +280,10 @@
 .terminalCode {
   flex: 1;
   min-width: 0;
-  overflow-x: auto;
-  white-space: nowrap;
-  font: 400 12.5px/1.4 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 400 13px/1.55 var(--mono);
   color: #f4f4f5;
-  scrollbar-width: none;
-}
-
-.terminalCode::-webkit-scrollbar {
-  display: none;
 }
 
 .terminalPrompt {

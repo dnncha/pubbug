@@ -228,7 +228,6 @@ export function AgentsWorkbench({
               <TerminalBlock
                 code={oneSentencePrompt}
                 copyLabel="Copy prompt"
-                wrap
               />
               <div className={styles.paneActions}>
                 <a className="run" href="/agent">

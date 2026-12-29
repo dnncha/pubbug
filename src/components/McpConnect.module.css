@@ -111,15 +111,10 @@
   background: transparent;
   border: none;
   border-radius: 0;
-  overflow-x: auto;
   max-width: 100%;
-  white-space: pre;
-  tab-size: 2;
-}
-
-.terminalPreWrap {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  tab-size: 2;
 }
 
 .terminalPrompt {

@@ -374,7 +374,12 @@ export function PaperDirectory({
       <div className={styles.introGrid} data-home={!searching && !following}>
       {!following && !searching && <PreprintHero/>}
       <section className={styles.finder}>
-        {following || searching ? <h1>{following && !searching ? "Following" : isReport ? "Check a claim" : "Find a paper"}</h1> : <h2>Find a paper</h2>}
+        {searching ? <div className={styles.finderHeading}>
+          <h1>{isReport ? "Check a claim" : "Find a paper"}</h1>
+          <button type="button" className={styles.back} onClick={returnToFeed} aria-label={following ? "Back to Following" : "Back to findings"}>
+            <ArrowLeft size={16} aria-hidden="true"/>{following ? "Following" : "Findings"}
+          </button>
+        </div> : following ? <h1>Following</h1> : <h2>Find a paper</h2>}
         {following && !searching && <p>New findings and corrections for your topics in this browser.</p>}
         <form role="search" onPointerEnter={() => { void ensureRows(); }} onSubmit={async event => {
           event.preventDefault();
@@ -402,20 +407,19 @@ export function PaperDirectory({
               event.preventDefault();
               review(value);
             }
-          }} type="search" aria-label="Find a paper" placeholder="Title, author or DOI" autoComplete="off"
+          }} type="search" aria-label="Find a paper" aria-describedby={searching || following ? undefined : "search-privacy"} placeholder="Title, author or DOI" autoComplete="off"
           value={query} onChange={event => editQuery(event.target.value)} />
           {query && <button type="button" className={styles.clear} aria-label="Clear search" onClick={()=>{clearSearch(); input.current?.focus();}}><X size={17}/></button>}
           <button className={styles.searchAction} type="submit">{action}</button>
         </form>
-        {id && !isReport && !blind && <div className={styles.tools}>
-          <a className={styles.talk} href={paperLink(id)+"?ask=1#compose-comment"}>Ask about this paper →</a>
-        </div>}
-        {!searching && !following && <div className={styles.tools}>
+        {!searching && !following && <>
+        <p id="search-privacy" className={styles.hint}>PubBug searches as you type. Keep drafts private with “{draft !== null ? "Resume review" : "Check a claim"}”.</p>
+        <div className={styles.tools}>
           <button type="button" onMouseEnter={() => { void ensureRows(); }} onFocus={() => { void ensureRows(); }} onClick={()=>review(draft || "")}>{draft !== null ? "Resume review" : "Check a claim"}</button>
           <button type="button" onMouseEnter={() => { void ensureRows(); }} onFocus={() => { void ensureRows(); }} onClick={() => browseResults()}>All papers</button>
           <a href="/discussions">Discussions</a>
           <a href="/tools">More tools</a>
-        </div>}
+        </div></>}
       </section>
       {!following && !searching && <PreprintExample version={example} select={setExample}/>}
       </div>
@@ -477,11 +481,8 @@ export function PaperDirectory({
         {coverage}
         <Investigation items={findings} live={live}/>
       </> : <section id="papers" tabIndex={-1} aria-label="Paper records">
-        <button className={styles.back} type="button" onClick={returnToFeed}>
-          <ArrowLeft size={16} aria-hidden="true"/>{following ? "Back to Following" : "Back to findings"}
-        </button>
         {isReport ? <div className={styles.empty}>
-          <p>Check this passage in your browser. PubBug keeps it out of the address and paper search.</p>
+          <p>You can check this passage in your browser without sending it to the paper search.</p>
           <p>Looking for a paper? Clear the field and enter its title or DOI.</p>
           {trimmedQuery.length <= 300 && !/^https?:/.test(trimmedQuery) && <details>
             <summary>Search for this text as a title</summary>
@@ -493,26 +494,23 @@ export function PaperDirectory({
         {papersView && <>
         <div className={styles.bar}>
           <h2 aria-live="polite">{rowsLoading && !results.length ? "Searching papers…" : rowsError && !results.length ? "Could not load papers" : scanOnly ? "Scanned papers" : !results.length ? waiting ? "Searching scans…" : exploring ? "Searching findings…" : id ? blind ? "No independent check yet" : "No case or discussion yet" : "No matching papers" : results.length + (results.length === 1 ? " paper" : " papers")}</h2>
-          {!blind && !id && <a className={styles.passed} href="/scans">Scan index</a>}
+          <label className={styles.blind}>
+            <input type="checkbox" checked={blind} onChange={event=>hideFindings(event.target.checked)}/>
+            Hide findings while I check
+          </label>
+          {!blind && !id && !trimmedQuery && <a className={styles.passed} href="/scans">Scan index</a>}
           {!id && <div className={styles.filters} role="group" aria-label="Filter papers">
             {Object.entries(paperFilters).map(([key, name]) =>
               <button key={key} type="button" aria-pressed={key === filter} onClick={() => {setFilter(readPaperFilter(key)); setLimit(12);}}>{name}</button>
             )}
           </div>}
         </div>
+        {!id && !blind && trimmedQuery && <div className={styles.resultTools}>
+          <a href={"/discussions/search?q=" + encodeURIComponent(trimmedQuery.slice(0,240))}>Search discussions →</a>
+          {!waiting && !activeScanHits?.failed && !filteredScanPapers.length && <a href={"/scans?q=" + encodeURIComponent(trimmedQuery)}>Search scanned papers</a>}
+        </div>}
         {!!corrections?.length && !blind && <p className={styles.correction} role="status">Close matches for <strong>{corrections.join(", ")}</strong></p>}
         {activeScanHits?.failed && <p role="status">Couldn’t load scanned papers. <a href={"/scans?q=" + encodeURIComponent(trimmedQuery)}>Try the scan index</a></p>}
-        {!blind && trimmedQuery && <div className={styles.tools}>
-          <a href={"/discussions/search?q=" + encodeURIComponent(trimmedQuery.slice(0,240))}>Search discussions →</a>
-          {id && !/^PMC/i.test(id) && <button type="button" onClick={()=>{
-            try { sessionStorage.setItem("pubbug-scan-once",id); } catch {}
-            window.location.assign("/validate?q="+encodeURIComponent(id));
-          }}>Run checks</button>}
-        </div>}
-        <label className={styles.blind}>
-          <input type="checkbox" checked={blind} onChange={event=>hideFindings(event.target.checked)}/>
-          Hide findings while I check
-        </label>
         {!live && <p role="status">Saved records only. Live reviews offline.</p>}
         {results.slice(0,limit).map(row => (
           <article key={row.id} className={styles.paperResult}>
@@ -543,6 +541,14 @@ export function PaperDirectory({
           </div>)}
           </article>
         ))}
+        {id && !blind && <div className={styles.resultTools}>
+          <a href={paperLink(id)+"?ask=1#compose-comment"}>Ask about this paper →</a>
+          {!/^PMC/i.test(id) && <button type="button" onClick={()=>{
+            try { sessionStorage.setItem("pubbug-scan-once",id); } catch {}
+            window.location.assign("/validate?q="+encodeURIComponent(id));
+          }}>Run checks</button>}
+          <a href={"/discussions/search?q=" + encodeURIComponent(id.slice(0,240))}>Search discussions →</a>
+        </div>}
         {waiting && results.length > 0 && <p role="status">Searching scanned papers…</p>}
         {activeScanHits && filteredScanPapers.length > 0 && !blind && (
           <section className={styles.scanMatches} aria-label="Passed automated scans">
@@ -580,7 +586,7 @@ export function PaperDirectory({
             ))}
           </section>
         )}
-        {query.trim() && !blind && !isReport && !waiting && !activeScanHits?.failed && filteredScanPapers.length === 0 && (
+        {id && !blind && !waiting && !activeScanHits?.failed && filteredScanPapers.length === 0 && (
           <p><a href={"/scans?q=" + encodeURIComponent(trimmedQuery)}>Search scanned papers</a></p>
         )}
         {rowsLoading ? <p role="status">Loading more papers…</p> : rowsError ? <div role="alert" className={styles.empty}>
@@ -590,7 +596,7 @@ export function PaperDirectory({
             : id ? <p>No record for <strong>{id}</strong> yet. <a href={paperLink(id)}>Look up this paper</a> for notices or to start a check.</p>
             : filter !== "all" ? <p>Try another filter or <button type="button" onClick={()=>setFilter("all")}>search all papers</button>.</p>
             : <>
-              <p>Try fewer words, a DOI, or a PubMed ID. Searches cases, observations, and discussions.</p>
+              <p>Try a surname, fewer words, a DOI or a PubMed ID.</p>
               {query.trim() && <button type="button" className="run" onClick={()=>review(query)}>Check as a claim</button>}
 
             </>}

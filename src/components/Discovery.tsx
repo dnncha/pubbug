@@ -172,7 +172,7 @@ export function useDiscovery(
           setTopic("");
           reset();
         }}>
-          {Object.entries(filters).map(([name,test])=><option key={name} value={name}>{name === "Featured" ? "All findings" : name} ({items.filter(test).length})</option>)}
+          {Object.entries(filters).map(([name,test])=><option key={name} value={name}>{name === "Featured" ? "All cases" : name} ({items.filter(test).length})</option>)}
         </select>
       </label>
       <label>Topic

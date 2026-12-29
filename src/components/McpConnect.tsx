@@ -152,12 +152,10 @@ export function TerminalBlock({
   code,
   copyLabel = "Copy",
   showPrompt = false,
-  wrap = false,
 }: {
   code: string;
   copyLabel?: string;
   showPrompt?: boolean;
-  wrap?: boolean;
 }) {
   const [copied, setCopied] = useState(false);
   const [manual, setManual] = useState("");
@@ -188,12 +186,7 @@ export function TerminalBlock({
         )}
         <span>{copied ? "Copied" : copyLabel}</span>
       </button>
-      <pre
-        tabIndex={0}
-        role="region"
-        aria-label={showPrompt ? "Terminal command" : "Connection settings"}
-        className={`${styles.terminalPre} ${wrap ? styles.terminalPreWrap : ""}`}
-      >
+      <pre className={styles.terminalPre}>
         {showPrompt && (
           <span className={styles.terminalPrompt} aria-hidden="true">
             $

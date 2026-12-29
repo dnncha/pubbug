@@ -39,7 +39,7 @@
 .actions {gap:12px 22px;margin:22px 0 8px}
 .actions a {display:inline-flex;align-items:center}
 .kicker {color:var(--green-dark);font:600 12px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase}
-.page>.kicker {margin-top:24px}
+.page>.kicker {margin-top:8px}
 .line {border-top:1px solid var(--line);font-size:15px;min-height:38px;gap:10px}
 .line span {margin-left:auto;font:500 14px var(--mono)}
 .example strong {display:block;line-height:1.5}
@@ -139,4 +139,9 @@
   .draftHeading .kicker {letter-spacing:.04em}
   .draftHeading + h1 {margin:8px 0}
   .page .fields .draft {gap:8px}
+  .page h1 {font-size:clamp(32px,8.75vw,38px);line-height:1.07;margin:12px 0}
+  .page .actions {margin-top:12px;gap:6px 20px}
+  .page .actions a {min-height:44px}
+  .page .results {margin-top:10px;padding-block:12px}
+  .page .sheet {margin-block:18px}
 }
