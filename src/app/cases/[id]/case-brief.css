@@ -108,6 +108,9 @@
 }
 
 .brief-tech-script {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-top: 10px;
 }
 
@@ -187,7 +190,7 @@
   font:500 14px/1.5 var(--sans);
 }
 .case-byline a {color:inherit; text-decoration:none}
-.case-byline .case-back {color:var(--green-dark); font-weight:600}
+.case-byline .case-back {color:var(--green-dark); font-weight:600; min-height:36px}
 .case-byline .pill {font:550 13px/1.35 var(--sans); background:none; padding:0; border:none}
 .case-byline a:hover {text-decoration:underline}
 .case-shell .case-primary-actions {

@@ -78,3 +78,16 @@ test("citations identify a single paper without changing strict record routes",(
   assert.equal(paperIdentifier("Study. doi:10.1234/abc."),"");
   assert.deepEqual(referenceIds("PMID: 12345678\nhttps://arxiv.org/pdf/2401.12345v2.pdf\n10.1234%2FABC\n10.1234/abc"),["PMID:12345678","10.48550/arXiv.2401.12345","10.1234/ABC"]);
 });
+
+test("claim detection protects pasted measurements without intercepting references", () => {
+  const { looksLikeClaim, readPaperFilter, acceptsPaper } = require("../src/lib/domain/directory-state.ts");
+  for (const claim of ["3 of 8", "Participants 3/8 (75%)", "3/8 patients", "p ≤ .05", "80％", "Multiple sentences. More follows.", "Result 3 out of 8 (doi:10.1234/abc)", "https://x.com/author/status/42", "https://example.org/a?private=1"]) {
+    assert.equal(looksLikeClaim(claim), true, claim);
+  }
+  for (const reference of ["Banerjee 2018", "doi:10.1234/abc", "Study. doi:10.1234/abc(2).", "https://doi.org/10.1234/1234", "PMID:12345678"]) {
+    assert.equal(looksLikeClaim(reference), false, reference);
+  }
+  for (const value of ["missing", "constructor", ["open"], null]) assert.equal(readPaperFilter(value), "all");
+  const row = {questions:["one","two"], open:1, disputed:0};
+  assert.deepEqual(["all","open","multiple","disputed"].map(key=>acceptsPaper(row,key)), [true,true,true,false]);
+});

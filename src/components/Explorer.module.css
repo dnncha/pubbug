@@ -368,6 +368,22 @@
   transition: color 140ms var(--ease), background-color 140ms var(--ease), transform 120ms var(--ease);
 }
 
+.checksPage :global(.tracker-search):focus-within {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.checksPage :global(.tracker-search) input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.checksPage :global(.tracker-search-clear) {
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+}
+
 .checksPage :global(.tracker-search) input {
   min-height: 44px;
   font-size: 16px;

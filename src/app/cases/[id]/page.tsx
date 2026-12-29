@@ -89,7 +89,7 @@ import { first } from "@/lib/weekly";
 
 export const dynamic = "force-dynamic";
 
-type Props = { params: Promise<{ id: string }> };
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ via?: string | string[] }> };
 
 function statusPillClass(status: CaseStatus) {
   if (status === "disputed" || status === "overturned" || status === "withdrawn") {
@@ -225,7 +225,7 @@ export async function generateMetadata({ params }: Props) {
   });
 }
 
-export default async function Page({ params }: Props) {
+export default async function Page({ params, searchParams }: Props) {
   const { id } = await params;
   const decoded = decodeURIComponent(id);
   const staticCase = findUnifiedCase(decoded, null);
@@ -239,9 +239,19 @@ export default async function Page({ params }: Props) {
   ]);
   const c = findUnifiedCase(decoded, data);
   if (!c) notFound();
-  if (c.slug !== decoded) permanentRedirect(c.canonicalPath);
+  const fromBunsen = (await searchParams).via === "bunsen";
+  if (c.slug !== decoded) permanentRedirect(c.canonicalPath + (fromBunsen ? "?via=bunsen" : ""));
+  const report = c.credit?.startsWith("https://bunsen.science/audits/") ? c.credit : null;
+  const revisionEvidence = c.investigationPacket.evidenceUrl?.endsWith("/revision-evidence.json")
+    ? c.investigationPacket.evidenceUrl : null;
 
   const brief = buildFindingBrief(c);
+  const artifact = brief.technical.openScriptUrl;
+  const artifactLabel = artifact?.endsWith(".json")
+    ? artifact === revisionEvidence ? "Current revision evidence (JSON)" : revisionEvidence ? "Original evidence (JSON)" : "Open evidence (JSON)"
+    : artifact?.endsWith(".zip") ? "Download verification files (ZIP)"
+    : artifact && /\.(?:py|js|mjs|r|sh|jl)$/i.test(artifact) ? "Open verification script"
+    : "Open verification material";
   const reading = caseReading(c);
   const film = filmFor(c);
   const blotStage = blotStageFor(c);
@@ -567,6 +577,9 @@ export default async function Page({ params }: Props) {
               <a className="case-back" href={paperLink(c.doi) + "#" + c.caseId}>
                 <ArrowLeft size={14} aria-hidden="true" /> {shortCitation || c.journal || "Paper record"}
               </a>
+              {fromBunsen && report && <a className="case-back" href={report}>
+                <ArrowLeft size={14} aria-hidden="true" /> Bunsen report
+              </a>}
               {c.handle && <a href={"/people/" + c.handle}>@{c.handle}</a>}
               {status && (
                 <span className={statusPillClass(journal ? "corrected" : c.status)}>
@@ -1005,8 +1018,13 @@ export default async function Page({ params }: Props) {
                                 target="_blank"
                                 rel="noopener noreferrer"
                               >
-                                {visual?.kind === "durability" ? "Open the archived six-row example" : "Open verification script"} <ExternalLink size={13} aria-hidden="true" />
+                                {visual?.kind === "durability" ? "Open the archived six-row example" : artifactLabel} <ExternalLink size={13} aria-hidden="true" />
                               </a>
+                              {revisionEvidence && revisionEvidence !== artifact && (
+                                <a className="run" href={revisionEvidence} target="_blank" rel="noopener noreferrer">
+                                  Current revision evidence (JSON) <ExternalLink size={13} aria-hidden="true" />
+                                </a>
+                              )}
                             </div>
                           )}
                         </div>
@@ -1158,7 +1176,7 @@ export default async function Page({ params }: Props) {
                     <a href={"/api/cases/" + encodeURIComponent(c.slug)} target="_blank" rel="noreferrer">Evidence JSON ↗</a>
                     {c.investigationPacket.evidenceUrl && (
                       <a href={c.investigationPacket.evidenceUrl} target="_blank" rel="noreferrer">
-                        Original evidence ↗
+                        {revisionEvidence ? "Current revision evidence (JSON)" : "Source evidence"} ↗
                       </a>
                     )}
                     <a href={"/feed.xml?doi=" + encodeURIComponent(c.doi)}>Follow via RSS</a>

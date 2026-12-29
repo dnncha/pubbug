@@ -7,6 +7,9 @@ import { Coverage } from "@/components/Coverage";
 import { PaperDirectory } from "@/components/PaperDirectory";
 import { getHomeRows, getHomeSnapshotBundle, getObservedBundle } from "@/lib/home-data";
 import { getScanIndexStats } from "@/lib/scan-index";
+import { acceptsPaper, looksLikeClaim, readPaperFilter } from "@/lib/domain/directory-state";
+import { searchIdentifier } from "@/lib/domain/paper-id-search";
+import { instantSearch } from "@/lib/domain/instant-search";
 import { buildMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -35,13 +38,26 @@ export default async function Page({ searchParams }: {
   const observed = observationCatalog().papers;
   const { initialHomeObservations, observationCounts } = getObservedBundle(observed);
   const initialQuery = filters.get("q") || "";
-  const needsRowsOnSsr = params.papers === "1" || params.claim === "1" || Boolean(initialQuery);
-  const rows = needsRowsOnSsr ? getHomeRows(snapshot, observed) : undefined;
+  const initialFilter = readPaperFilter(params.paperFilter);
+  const browsePapers = params.papers === "1" || initialFilter !== "all" || params.hide === "1";
+  function previewRows() {
+    if (params.claim === "1" || looksLikeClaim(initialQuery) || (!browsePapers && !initialQuery)) return;
+    const rows = getHomeRows(snapshot, observed);
+    const id = searchIdentifier(initialQuery);
+    if (id) return rows.filter(row => row.identifiers.includes(id.toLowerCase())).slice(0, 12);
+    if (!initialQuery) return rows.filter(row => acceptsPaper(row, initialFilter)).slice(0, 12);
+    const byCase = new Map(bundle.findings.map(item => [item.caseId, item]));
+    const index = instantSearch(rows, row => row.caseIds.flatMap(key => byCase.get(key) ?? []));
+    return index.search(initialQuery).rows.filter(row => acceptsPaper(row, initialFilter)).slice(0, 12);
+  }
   const scanStats = getScanIndexStats();
   return (
     <PaperDirectory
       checkClaim={params.claim === "1"}
-      browsePapers={params.papers === "1"}
+      browsePapers={browsePapers}
+      initialFilter={initialFilter}
+      initiallyHidden={params.hide === "1"}
+      initialExample={typeof params.example === "string" && /^[1-4]$/.test(params.example) ? Number(params.example) : 0}
       scanStats={scanStats}
       coverage={
         <Coverage
@@ -58,7 +74,7 @@ export default async function Page({ searchParams }: {
       findings={bundle.findings}
       observations={initialHomeObservations}
       observationCounts={observationCounts}
-      rows={rows}
+      preview={previewRows()}
       live={Boolean(snapshot)}
       initial={initialQuery}
     />

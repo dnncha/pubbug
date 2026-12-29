@@ -71,8 +71,8 @@
   font-size: 14px;
 }
 .tools, .tools details div {justify-content: center; margin: 6px 0 0}
-.tools > a.passed, .filters .passed {color: color-mix(in srgb, var(--ok) 76%, var(--ink)); font-weight: 600; text-decoration: none}
-.tools > a.passed::before, .filters .passed::before {content: "✓"; margin-right: 5px}
+.tools > a.passed {color: color-mix(in srgb, var(--ok) 76%, var(--ink)); font-weight: 600; text-decoration: none}
+.tools > a.passed::before {content: "✓"; margin-right: 5px}
 .tools details {margin: 0}
 .tools details[open] {flex-basis: 100%}
 .tools summary, .tools button, .tools > a, .finder .clear, .filters button, .directory .back, .empty p button {
@@ -182,7 +182,6 @@
   .tools button, .tools summary, .tools > a {font-size: 13px; min-height: 44px; padding-block: 7px}
   .filters {display: grid; grid-template-columns: 1fr 1fr; width: 100%; margin-top: 8px; gap: 4px}
   .filters button {justify-content: center; border: 1px solid var(--line)}
-  .filters a.passed {display: inline-flex; align-items: center; justify-content: center; min-height: 44px}
   .filters button[aria-pressed=true] {border-color: var(--accent)}
   .directory section > :global(.run) {min-height: 44px}
   .stream .story {padding: 18px 0 12px}
@@ -367,39 +366,20 @@
 
 .introGrid[data-home=true] {
   display:grid;
-  grid-template-columns:minmax(0,1.85fr) minmax(292px,1fr);
-  gap:clamp(28px,5vw,60px);
-  align-items:center;
-  padding:clamp(12px,3vw,34px) 0 clamp(28px,4.5vw,54px);
+  grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);
+  gap:clamp(20px,2.4vw,36px) clamp(28px,5vw,64px);
+  align-items:start;
+  padding:clamp(10px,2vw,24px) 0 clamp(28px,3vw,44px);
 }
-.introGrid[data-home=true] > div:last-child {
-  padding: 20px 22px;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 3%), 0 10px 26px -18px rgb(0 0 0 / 12%);
-}
-.introGrid[data-home=true] > div:last-child p {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  text-align: left;
-  line-height: 1.5;
-}
-.introGrid[data-home=true] > div:last-child p svg {
-  flex: none;
-  margin-top: 3px;
-  color: var(--green);
-}
-.introGrid[data-home=true] > div:last-child button {
-  transition: background-color 140ms var(--ease), border-color 140ms var(--ease), transform 120ms var(--ease);
-}
-.introGrid[data-home=true] > div:last-child button:active {
-  transform: scale(0.97);
-}
-.introGrid[data-home=true] .finder {margin:0; text-align:left; width:100%}
-.introGrid[data-home=true] .finder p {margin-inline:0; max-width:52ch; text-wrap:pretty}
-.introGrid[data-home=true] .finder h1 {font-size:clamp(36px,4.6vw,54px); letter-spacing:-.034em}
+.introGrid[data-home=true] .finder {margin:0;text-align:left;width:100%;border-top:1px solid var(--control);padding-top:22px}
+.introGrid[data-home=true] .finder form {margin-top:14px}
+.introGrid[data-home=true] .finder h2 {font-size:clamp(26px,3vw,32px)}
+.introGrid[data-home=true] .tools a,.introGrid[data-home=true] .tools button {color:var(--accent);min-height:44px;font-weight:550}
+.finder .hint {margin:8px 0 0;font-size:14px;text-align:left}
+.finder .clear {min-width:44px}
+.bar a {display:inline-flex;min-height:44px;align-items:center}
+.bar .filters {width:100%;margin-top:4px}
+.directory .searchHint {margin:12px 0;color:var(--dim)}
 .introGrid .tools {display:flex; gap:2px 18px; justify-content:start}
 .introGrid .tools a {text-decoration:none}
 .introGrid .tools button:hover,.introGrid .tools a:hover {color:var(--green-dark); text-decoration:underline; text-underline-offset:3px}
@@ -409,13 +389,15 @@
 .feedback button:hover {background:none; text-decoration:underline}
 @media(max-width:800px) {
   .introGrid[data-home=true] {grid-template-columns:minmax(0,1fr); gap:18px; padding-top:4px; padding-bottom:24px}
-  .introGrid[data-home=true] > div:last-child {padding:16px 18px}
   .introGrid .tools {gap:0 14px}
-  .introGrid .tools button, .introGrid .tools > a {font-size:13.5px; min-height:40px}
+  .introGrid .tools button, .introGrid .tools > a {font-size:13.5px; min-height:44px}
 }
 @media(max-width:460px) {
   .introGrid .tools {gap:0 12px}
-  .introGrid .tools button, .introGrid .tools > a {min-height:38px}
+}
+@media(max-width:375px) {
+  .introGrid[data-home=true] .tools {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+  .introGrid[data-home=true] .tools :is(a,button) {justify-content:start;text-align:left}
 }
 .filters button {transition: background-color 140ms var(--ease), color 140ms var(--ease), transform 120ms var(--ease)}
 .filters button:active {transform: scale(0.97)}
@@ -423,11 +405,6 @@
 .scanCta:active {transform: scale(0.97)}
 .scanSuitePill {font-variant-numeric: tabular-nums; transition: border-color 140ms var(--ease), background-color 140ms var(--ease), transform 120ms var(--ease)}
 .scanSuitePill:active {transform: scale(0.98)}
-@media (prefers-color-scheme: dark) {
-  .introGrid[data-home=true] > div:last-child {
-    box-shadow: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 12px 30px -18px rgb(0 0 0 / 50%);
-  }
-}
 .correction {
   color: var(--dim);
   margin: 14px 0 0;
@@ -445,3 +422,5 @@
   outline: 2px solid var(--green);
   outline-offset: 4px;
 }
+.auditLink {display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.empty details summary {cursor:pointer;padding-block:10px;color:var(--accent)}

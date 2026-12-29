@@ -14,7 +14,8 @@
 }
 .source {position: relative; gap: 8px 18px}
 .sectionTitle {font-size: 27px; margin: 0}
-.back {color: var(--dim); margin-bottom: 22px; gap: 8px}
+.back {color: var(--dim); margin-bottom: 10px}
+.back a, .source a {display:inline-flex; align-items:center; gap:5px; min-height:44px}
 .record h1 {font-size: clamp(30px, 4vw, 46px); line-height: 1.09; margin: 12px 0 14px; max-width: 38ch; text-wrap: balance}
 .byline {gap: 6px 14px; color: var(--dim); font-variant-numeric: tabular-nums}
 .byline code {font-size: 13px; white-space: normal}

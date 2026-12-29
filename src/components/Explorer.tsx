@@ -66,6 +66,7 @@ export type ExplorerCase = {
   pmcid?: string | undefined;
   works: Array<PaperIdentifierCarrier>;
   paperTitle: string;
+  authors: string[];
   journal: string;
   year: number;
   location: string;
@@ -509,6 +510,7 @@ export function Explorer({
   }, [allCases, commentJournals, activeComments, observationJournals, activeObservations]);
 
   const q = normalizeIdentifier(query).toLowerCase();
+  const authorTerms = q.split(/\s+/).filter(word => word.length > 2);
   const directId = searchIdentifier(query);
   const caseOnlyFiltersActive = Boolean(
     method ||
@@ -602,6 +604,7 @@ export function Explorer({
           c.pmcid || "",
           c.category || "",
           c.paperTitle,
+          ...c.authors,
           c.location,
           c.excerpt || "",
           c.question || "",
@@ -650,7 +653,7 @@ export function Explorer({
   }, [activeObservations, group, caseOnlyFiltersActive, journalFilter, directId, q]);
 
   const typeCounts = useMemo(() => {
-    const counts = new Map<FindingTypeId, number>();
+    const counts = new Map<FindingTypeId, { cases: number; observations: number }>();
     const usePrecomputedObsCounts =
       !obsFullLoaded &&
       Boolean(observationCounts) &&
@@ -664,7 +667,7 @@ export function Explorer({
       const obsHits = usePrecomputedObsCounts
         ? (observationCounts?.[item.id] ?? 0)
         : baseMatchingObservations.filter((o) => o.findingTypes.includes(item.id)).length;
-      counts.set(item.id, caseHits + obsHits);
+      counts.set(item.id, { cases: caseHits, observations: obsHits });
     }
     return counts;
   }, [
@@ -908,7 +911,7 @@ export function Explorer({
                 <input
                   type="search"
                   aria-label="Search cases and discussions"
-                  placeholder="Search by paper, journal or case ID"
+                  placeholder="Title, author, journal, DOI or case ID"
                   value={query}
                   onFocus={ensureObservations}
                   onChange={(e) => {
@@ -949,12 +952,16 @@ export function Explorer({
                   {group === "comments"
                     ? commentsLoading
                       ? "Loading discussion posts…"
-                      : `${shownCount} of ${totalMatches} discussion posts`
+                      : totalMatches ? `${shownCount} of ${totalMatches} discussion posts` : "No matching discussions"
                     : matchingObservations.length > 0 && matchingCases.length > 0
                       ? `${shownCount} of ${totalMatches} findings (${matchingCases.length} ${matchingCases.length === 1 ? "case" : "cases"} · ${matchingObservations.length} ${matchingObservations.length === 1 ? "observation" : "observations"})`
                       : matchingObservations.length > 0
                         ? `${shownCount} of ${matchingObservations.length} ${matchingObservations.length === 1 ? "observation" : "observations"}`
-                        : `${visibleCases.length} of ${matchingCases.length} ${matchingCases.length === 1 ? "case" : "cases"}`}
+                        : visibleCases.length < matchingCases.length
+                          ? `${visibleCases.length} of ${matchingCases.length} matching cases`
+                          : hasFilters
+                            ? `${matchingCases.length} ${matchingCases.length === 1 ? "match" : "matches"} in ${allCases.length} cases`
+                            : `${allCases.length} ${allCases.length === 1 ? "case" : "cases"}`}
                 </span>
                 {hasFilters && (
                   <button
@@ -1012,11 +1019,11 @@ export function Explorer({
                     className={styles.typeChip}
                     onClick={() => setFindingType("all")}
                   >
-                    <span>All types</span>
+                    <span>All cases</span>
                     <span className={styles.typeCount}>{baseMatchingCases.length}</span>
                   </button>
                   {FINDING_TYPES.map((item) => {
-                    const total = typeCounts.get(item.id) ?? 0;
+                    const total = typeCounts.get(item.id);
                     return (
                       <button
                         key={item.id}
@@ -1033,7 +1040,8 @@ export function Explorer({
                         }}
                       >
                         <span>{item.label}</span>
-                        <span className={styles.typeCount}>{total}</span>
+                        <span className={styles.typeCount}>{total?.cases ?? 0}</span>
+                        {!!total?.observations && <span className={styles.typeCount}>+ {total.observations} {total.observations === 1 ? "observation" : "observations"}</span>}
                       </button>
                     );
                   })}
@@ -1267,6 +1275,9 @@ export function Explorer({
 
           <div className="tracker-list">
             {visibleCases.map((c) => {
+              const authors = authorTerms.length ? c.authors.filter(name =>
+                authorTerms.some(word => name.toLowerCase().includes(word)),
+              ) : [];
               const isCommunityProof = c.origin === "community" && c.slug.startsWith("C-");
               const pendingMatch = c.status === "reproduced" && !c.reviews?.independent;
               const cue = pendingMatch ? "open" : c.status;
@@ -1295,6 +1306,9 @@ export function Explorer({
                     <h3>
                       <a href={c.path}>{c.readingTitle}</a>
                     </h3>
+                    {authors.length > 0 && (
+                      <p className="tracker-snippet">{authors.join(", ")} · {c.paperTitle}</p>
+                    )}
                     {c.lead && <p className="tracker-snippet">{c.lead.split("\n")[0]}</p>}
                     {c.change && (
                       <a href={c.path + "#revision"}>
@@ -1501,7 +1515,7 @@ export function Explorer({
               !(showObservations && (obsLoading || obsError)) && (
                 <div className="tracker-empty">
                   <p>
-                    {group === "comments" ? "No discussion posts match." : "No findings match."}{" "}
+                    {group === "comments" ? "No discussion posts match." : "No findings match. Try a surname, a DOI or fewer words."}{" "}
                     {query.trim() && (
                       <a href={"/passed?q=" + encodeURIComponent(query.trim())}>
                         Search papers with passed checks

@@ -53,7 +53,7 @@ export default async function Page({params,searchParams}:Props) {
       <a href="#cite">Cite</a>
     </div>
     {prior && before && <details className={s.sheet}>
-      <summary>Compare with v{p.version-1} · {before.flags} → {now.flags} calculation flags</summary>
+      <summary>Compare with v{p.version-1} · {before.flags === now.flags ? "Calculation flags unchanged ("+now.flags+")" : "Calculation flags went from "+before.flags+" to "+now.flags}</summary>
       <p>{m.changes}</p>
       <p>Previous version · {before.passed} passed · {before.flags} flagged · {before.skipped} unresolved. Removed text can also clear a flag.</p>
       {before.rows.map(row=><div key={row.start+"-"+row.excerpt}>{row.excerpt} · {row.message}</div>)}

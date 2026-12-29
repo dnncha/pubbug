@@ -63,6 +63,7 @@ run_reading_core() {
   run_parallel 4 \
     scripts/paper-record.cjs \
     scripts/report-directory.cjs \
+    scripts/reader-journeys.cjs \
     scripts/audit-desk.cjs \
     scripts/investigate.cjs \
     scripts/check-public.sh \
@@ -87,6 +88,7 @@ run_reading_all() {
   run_parallel 4 \
     scripts/paper-record.cjs \
     scripts/report-directory.cjs \
+    scripts/reader-journeys.cjs \
     scripts/audit-desk.cjs \
     scripts/investigate.cjs \
     scripts/check-public.sh \

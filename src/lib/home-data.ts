@@ -316,6 +316,7 @@ function compactCaseImpact(impact: CaseImpactSummary): CaseImpactSummary {
 }
 
 function buildExplorerCases(snapshot: CommunitySnapshot | null): ExplorerCase[] {
+  const catalog = searchCatalog();
   const cases = unifiedCases(snapshot);
   return cases.map((c) => {
     const scope = scopeOfFinding(c);
@@ -372,6 +373,7 @@ function buildExplorerCases(snapshot: CommunitySnapshot | null): ExplorerCase[] 
       readingTitle: reading.title,
       works: extraWorks,
       paperTitle: c.paperTitle,
+      authors: searchMetadata(c.doi, catalog)?.authors ?? [],
       year: c.year,
       location: c.location,
       status: c.status,

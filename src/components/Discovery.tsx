@@ -45,12 +45,15 @@ const filters = {
   "Challenges": (item:Finding) => Boolean(item.challenges),
 };
 
+export type ObservationState = "idle" | "loading" | "ready" | "failed";
+
 export function useDiscovery(
   items: Finding[],
   feed: HomeFeed,
   observations: FindingObservation[] = [],
   observationCounts?: Partial<Record<FindingTypeId, number>>,
   loadObservations?: () => void,
+  observationState: ObservationState = "ready",
 ) {
   const [view,setView] = useState<keyof typeof filters>("Featured");
   const [findingType,setFindingType] = useState<"all" | FindingTypeId>("all");
@@ -89,11 +92,10 @@ export function useDiscovery(
     ? observations.filter(obs => obs.findingTypes.includes(findingType))
     : [];
   const visible = matching;
-  const totalCount =
-    visible.length +
-    (includeObs && findingType !== "all"
-      ? Math.max(matchingObservations.length, observationCounts?.[findingType] ?? 0)
-      : matchingObservations.length);
+  const selectedObservations = includeObs && findingType !== "all";
+  const expectedObservations = selectedObservations ? observationCounts?.[findingType] ?? 0 : 0;
+  const incomplete = selectedObservations && observationState !== "ready" && expectedObservations > matchingObservations.length;
+  const totalCount = visible.length + matchingObservations.length;
   function reset() {
     setLimit(defaultLimit);
     setCaughtUp(false);
@@ -136,16 +138,11 @@ export function useDiscovery(
         className={s.typeChip}
         onClick={() => { setFindingType("all"); reset(); }}
       >
-        <span>All</span>
+        <span>All cases</span>
         <span className={s.typeCount}>{topicMatched.length}</span>
       </button>
       {FINDING_TYPES.map(item => {
-        const obsCount =
-          observationCounts?.[item.id] ??
-          observations.filter(obs => obs.findingTypes.includes(item.id)).length;
-        const countForType =
-          topicMatched.filter(entry => entry.findingTypes.includes(item.id)).length +
-          (includeObs ? obsCount : 0);
+        const countForType = topicMatched.filter(entry => entry.findingTypes.includes(item.id)).length;
         return (
           <button
             key={item.id}
@@ -186,6 +183,13 @@ export function useDiscovery(
         </select>
       </label>
     </div>
+    {selectedObservations && <div className={s.coverage} role="status">
+      <span>{visible.length} {visible.length === 1 ? "case" : "cases"} · {matchingObservations.length} {matchingObservations.length === 1 ? "observation" : "observations"}{incomplete ? " available" : ""}</span>
+      {incomplete && (observationState === "failed" ? <>
+        <span>More observations couldn’t load.</span>
+        <button type="button" onClick={loadObservations}>Retry</button>
+      </> : <span>Loading more observations…</span>)}
+    </div>}
     {filteredView && <div className={s.applied}>
       <span className={s.appliedText}>
         {[activeType?.label, view !== "Featured" && view, topic].filter(Boolean).join(" · ")}
@@ -202,7 +206,7 @@ export function useDiscovery(
       <button type="button" onClick={clearHistory}>Reset read history</button>
     </div>;
 
-  return {view,controls,history,visible,visibleObservations:matchingObservations,limit,setLimit,opened};
+  return {view,controls,history,visible,incomplete,visibleObservations:matchingObservations,limit,setLimit,opened};
 }
 
 export function SizeComparison({item}:{item:Finding}) {

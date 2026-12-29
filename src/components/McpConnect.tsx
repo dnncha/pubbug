@@ -189,6 +189,9 @@ export function TerminalBlock({
         <span>{copied ? "Copied" : copyLabel}</span>
       </button>
       <pre
+        tabIndex={0}
+        role="region"
+        aria-label={showPrompt ? "Terminal command" : "Connection settings"}
         className={`${styles.terminalPre} ${wrap ? styles.terminalPreWrap : ""}`}
       >
         {showPrompt && (

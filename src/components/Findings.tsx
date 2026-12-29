@@ -2,7 +2,7 @@
 import type { FindingObservation, FindingTypeId } from "@/lib/domain/finding-types";
 import type { reviewStanding } from "@/lib/domain/result-check";
 import { reviewSummary } from "@/lib/domain/review-summary-pure";
-import { Evidence, SizeComparison, useDiscovery } from "./Discovery";
+import { Evidence, SizeComparison, useDiscovery, type ObservationState } from "./Discovery";
 import { QuickFollowButton, useList } from "./Following";
 import type { Proof } from "@/lib/proof";
 import { useEffect, useState } from "react";
@@ -149,6 +149,7 @@ export function Findings({
   observations = EMPTY_OBSERVATIONS,
   observationCounts,
   loadObservations,
+  observationState,
   live,
   weekly,
 }: {
@@ -158,14 +159,16 @@ export function Findings({
   observations?: FindingObservation[] | undefined;
   observationCounts?: Partial<Record<FindingTypeId, number>> | undefined;
   loadObservations?: (() => void) | undefined;
+  observationState?: ObservationState;
   live: boolean;
 }) {
-  const { view, controls, history, visible, visibleObservations, limit, setLimit, opened } = useDiscovery(
+  const { view, controls, history, visible, incomplete, visibleObservations, limit, setLimit, opened } = useDiscovery(
     items,
     feed,
     observations,
     observationCounts,
     loadObservations,
+    observationState,
   );
   const following = useList();
   useEffect(() => { count("feed"); }, []);
@@ -179,7 +182,7 @@ export function Findings({
     {controls}
     {!live && <p role="status">Saved findings only. Live reviews offline.</p>}
     {following.failed && <p role="alert">Browser storage is unavailable.</p>}
-    {!totalVisible && <p>No findings match these filters.</p>}
+    {!totalVisible && !incomplete && <p>No findings match these filters.</p>}
     <div className={styles.reading}>
     <div>
     {shownCases.map(item => {

@@ -6,6 +6,7 @@ import { inspectPreprint, maxPDF,maxText,preprintSource,type Paper } from "@/lib
 import { PreprintChecks } from "@/components/PreprintChecks";
 import s from "@/components/Preprint.module.css";
 
+const retry="We couldn’t confirm publication. Retry with the same details to open your version without creating a duplicate.";
 const empty={title:"",authors:"",abstract:"",text:"",source:"",replay:"",changes:""};
 const limits={title:300,authors:1500,abstract:5000,text:maxText,source:240,replay:maxReplay,changes:2000};
 const labels={title:"Title",authors:"Authors",abstract:"Abstract",text:"Manuscript text",changes:"What changed?"};
@@ -161,7 +162,6 @@ export default function Publisher({previous}:{previous:Paper|null}) {
   async function publish() {
     const {title,authors,abstract,text,changes,source:link}=draft;
     const body={title,authors,abstract,text,changes,source:link,ai,validation:ai?protocol:undefined,replay:draft.replay.trim()||undefined,pdf:attach && file?await encode(file):undefined};
-    const retry="We couldn’t confirm publication. Retry with the same details to open your version without creating a duplicate.";
     const res=await fetch("/api/preprints",{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({op:"preprint_publish",id:previous?.id,number:version-1,as:user,body,consent})}).catch(()=>{throw Error(retry);});
     const result=await res.json().catch(()=>{throw Error(retry);});
@@ -173,18 +173,21 @@ export default function Publisher({previous}:{previous:Paper|null}) {
     window.location.assign("/preprints/"+result.id+"?v="+result.version);
   }
   return <article className={s.page}>
+    <div className={s.draftHeading}>
     <a href={previous?"/preprints/"+previous.id:"/preprints"}>← {previous?"Back to preprint":"Preprints"}</a>
     <div className={s.kicker}>Version {version} · Private draft</div>
+    </div>
     <h1 tabIndex={-1} id="preview">{preview?"Private check":previous?"Prepare a revision":"Start a preprint"}</h1>
     {!preview ? <fieldset disabled={!!busy} className={s.fields}>
       <div className={s.draft}>
-        <label>{labels.text}<textarea id="text" rows={6} value={draft.text} maxLength={maxText} placeholder="Paste a result or the full manuscript." onChange={e=>update({...draft,text:e.target.value})}/></label>
+        <div className={s.entryChoice}><label htmlFor="text">{labels.text}</label><a href="#load-text">Use a file or preprint</a></div>
+        <textarea id="text" rows={6} value={draft.text} maxLength={maxText} placeholder="Paste a result or the full manuscript." onChange={e=>update({...draft,text:e.target.value})}/>
         <button className={s.primary} onClick={()=>stage(true)}>Check draft privately</button>
         {feedback("draft")}
         <small aria-live="polite">{saved==="unavailable"?"This tab can’t save changes. Keep a copy before leaving.":saved==="restored"?"Draft text restored in this tab. Reattach any PDF.":"Text stays in this tab across reloads. Files need to be reattached."}</small>
         {(saved!=="initial" || file) && <div><button onClick={discard}>Discard edits</button></div>}
       </div>
-      <label>Load manuscript text from a file<input type="file" accept=".pdf,.docx,.txt,.md,.tex,.qmd,.rmd" onChange={e=>{
+      <label id="load-text">Load manuscript text from a file<input type="file" accept=".pdf,.docx,.txt,.md,.tex,.qmd,.rmd" onChange={e=>{
         const chosen=e.target.files?.[0]; e.target.value="";
         if(chosen && (!draft.text && !draft.source || window.confirm("Replace the manuscript text and remove any linked source, observations and attachment?"))) void run("Reading…",()=>load(chosen),"file");
       }}/></label>
@@ -194,7 +197,7 @@ export default function Publisher({previous}:{previous:Paper|null}) {
         <p>PubBug requests the public record and PDF. Check the version and your right to republish.</p>
         <form onSubmit={e=>{e.preventDefault();void run("Importing…",importPaper,"import");}}>
           <label>Public link or ID<input value={source} onChange={e=>{setSource(e.target.value);warn("");setNotice("");}}/></label>
-          <button>Import preprint</button>
+          <button>{area==="import" && error && preprintSource(source) ? "Retry import" : "Import preprint"}</button>
           {feedback("import")}
         </form>
       </details>
@@ -220,8 +223,9 @@ export default function Publisher({previous}:{previous:Paper|null}) {
         <button className={s.primary} onClick={()=>stage(true)}>Review before publishing</button>
       </div>
     </fieldset>:<>
-      <PreprintChecks abstract={draft.abstract.trim()} text={draft.text.trim()}/>
-      <button id="edit-draft" disabled={!!busy} onClick={()=>stage(false)}>Edit draft</button>
+      <PreprintChecks abstract={draft.abstract.trim()} text={draft.text.trim()}>
+        <button id="edit-draft" disabled={!!busy} onClick={()=>stage(false)}>Edit draft</button>
+      </PreprintChecks>
       <section className={s.sheet}>
         {draft.title && <h2>{draft.title}</h2>}
         {draft.authors && <p>{draft.authors}</p>}
@@ -256,12 +260,13 @@ export default function Publisher({previous}:{previous:Paper|null}) {
         {register && <small>Save your login to revise or withdraw. There is no email reset.</small>}
         <div className={s.actions}><button disabled={!!busy}>{register?"Create account":"Sign in"}</button><button type="button" onClick={()=>toggle(!register)}>{register?"Already registered?":"Create an account"}</button></div>
       </form>:previous && previous.owner!==user?<p>Sign in as @{previous.owner} to revise this preprint.</p>:<fieldset disabled={!!busy} className={s.fields}>
-        <label className={s.option}><input type="checkbox" checked={ai} onChange={e=>allow(e.target.checked)}/><span><strong>Request a public AI review</strong>After publication, two OpenAI models independently review the abstract, up to 96,000 manuscript characters, observations, source abstracts and PDF image screen results. PubBug looks up DOIs with Crossref and Europe PMC. Reports are public.</span></label>
-        <label className={s.option}><input type="checkbox" checked={consent} onChange={e=>agree(e.target.checked)}/>I have permission from all authors to make this version public on PubBug under @{user}, including the text, observations and any attachment. It contains no confidential information. Earlier versions remain accessible.</label>
+        <label className={s.option}><input type="checkbox" checked={ai} disabled={error===retry} onChange={e=>allow(e.target.checked)}/><span><strong>Request a public AI review · Optional</strong>Two OpenAI models independently review the abstract, up to 96,000 manuscript characters, observations, source abstracts and PDF image checks after publication. PubBug looks up DOIs with Crossref and Europe PMC. Both reviews are public.</span></label>
+        <label className={s.option}><input type="checkbox" checked={consent} onChange={e=>agree(e.target.checked)}/><span><strong>Permission to publish · Required</strong>I have permission from all authors to make this version public on PubBug under @{user}, including the text, observations and any attachment. It contains no confidential information. Earlier versions remain accessible.</span></label>
         <a href="/privacy#preprints" target="_blank" rel="noreferrer">Publication and withdrawal policy</a>
-        <button className={s.primary} disabled={!!busy||!consent} onClick={()=>run("Publishing…",publish)}>Publish version {version} publicly</button>
+        {error===retry && feedback("publish")}
+        <button className={s.primary} disabled={!!busy||!consent} onClick={()=>run("Publishing…",publish)}>{error===retry ? "Retry publication of version "+version : "Publish version "+version+" publicly"}</button>
       </fieldset>}
-      {feedback("publish")}
+      {error!==retry && feedback("publish")}
     </>}
   </article>;
 }

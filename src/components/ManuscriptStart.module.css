@@ -1,4 +1,12 @@
-.start {padding: 4px 0 4px clamp(22px,3vw,40px); border-left:1px solid var(--control)}
+.start {padding:24px 0;border-block:1px solid var(--control);margin-bottom:28px}
+.private svg {flex:none}
+@media(min-width:801px) {
+  .start > div {display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:4px clamp(28px,5vw,64px)}
+  .start .private {grid-area:2/1;align-items:baseline}
+  .start .actions {grid-area:1/2;margin:0}
+  .start .links {grid-area:2/2}
+  .start small {grid-area:3/2}
+}
 .start[data-drag="true"] {outline:2px dashed var(--green); outline-offset:6px; background:var(--wash)}
 .start h2 {margin:0 0 7px; font:500 27px/1.2 var(--serif); letter-spacing:-.02em}
 .start small,.private {color:var(--dim); font-size:14px}
@@ -12,8 +20,8 @@
 .links button {font-size:13px}
 .links button:hover,.actions .paste:hover {text-decoration:underline; background:none}
 @media(max-width:800px) {
-  .start {border:none; border-top:1px solid var(--line); padding:22px 0 0}
+  .start {padding:22px 0}
   .start h2 {font-size:24px}
-  .start small {display:none}
+  .start small {margin-block:8px}
   .actions {margin:10px 0 0}
 }

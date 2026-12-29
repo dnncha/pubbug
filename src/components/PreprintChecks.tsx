@@ -2,7 +2,7 @@ import { CircleCheck, CircleAlert, CircleDashed } from "lucide-react";
 import { inspectPreprint } from "@/lib/preprint";
 import s from "./Preprint.module.css";
 
-export function PreprintChecks({abstract,text,summary=false}:{abstract:string;text:string;summary?:boolean}) {
+export function PreprintChecks({abstract,text,summary=false,children}:{abstract:string;text:string;summary?:boolean;children?:React.ReactNode}) {
   const {rows,passed,flags,skipped,status}=inspectPreprint(abstract,text);
   return <section id="checks" className={s.sheet} aria-label="Calculation evidence">
     {summary?<h2>Calculation details</h2>:<><span className={s.kicker}>Calculation checks</span>
@@ -17,6 +17,7 @@ export function PreprintChecks({abstract,text,summary=false}:{abstract:string;te
         {row.detail && <p>{row.detail}</p>}
       </details>;
     })}
-    <p className={s.small}>Checks cover recognized percentages, equations, interval bounds and p-values in the abstract and manuscript text. Repeated results can appear twice. Figures, source files, raw data and conclusions are outside these checks.</p>
+    {children}
+    <p className={s.small}>PubBug checks percentages, equations, interval bounds and p-values it recognizes in the abstract and manuscript. Repeated results can appear twice. These checks exclude figures, source files, raw data and conclusions.</p>
   </section>;
 }

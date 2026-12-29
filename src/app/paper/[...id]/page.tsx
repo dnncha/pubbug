@@ -1134,11 +1134,12 @@ export default async function Page({ params, searchParams }: Props) {
   const agentBriefHref = primarySlugId
     ? paperAgentBriefPath(primarySlugId)
     : undefined;
+  const unidentified = title.toLowerCase() === canonicalDoi.toLowerCase();
   const pubpeerUrl = meta?.pubpeerUrl || pubpeerSearchUrl(canonicalDoi);
   const pubpeerLabel =
     meta?.pubpeer?.checked && typeof meta.pubpeer.totalComments === "number"
       ? `PubPeer (${meta.pubpeer.totalComments} ${meta.pubpeer.totalComments === 1 ? "comment" : "comments"}) ↗`
-      : "PubPeer ↗";
+      : "Search PubPeer ↗";
   const citedCount =
     meta?.citedByCount ??
     (scanRecord && scanRecord.citations > 0 ? scanRecord.citations : undefined) ??
@@ -1307,6 +1308,7 @@ export default async function Page({ params, searchParams }: Props) {
         </div>
 
         <h1 data-quotable>{title}</h1>
+        {unidentified && <p role="status">We couldn’t verify the paper title for this identifier. Check it at the source before posting.</p>}
         {["10.1186/1471-2407-13-464", "10.1186/1476-4598-13-68"].includes(canonicalDoi) && (
           <p><a href="/image-audits/lung-cancer">Bunsen image audit · Compare Figure 4 with the other lung cancer study →</a></p>
         )}
@@ -1321,7 +1323,7 @@ export default async function Page({ params, searchParams }: Props) {
         <div className={styles.source}>
           {data && <a className="cta" href="#compose-comment">Ask about this paper</a>}
           <a href={sourceUrl} target="_blank" rel="noreferrer">
-            Read original <ExternalLink size={13} aria-hidden="true" />
+            {unidentified ? "Look up identifier" : "Read original"} <ExternalLink size={13} aria-hidden="true" />
           </a>
           <a href="#authors">Authors and paper IDs</a>
           <a
@@ -1331,7 +1333,7 @@ export default async function Page({ params, searchParams }: Props) {
             className={
               meta?.pubpeer?.checked && (meta.pubpeer.totalComments ?? 0) > 0
                 ? "pill pill-challenge"
-                : "pill"
+                : undefined
             }
           >
             {pubpeerLabel}
@@ -1550,7 +1552,7 @@ export default async function Page({ params, searchParams }: Props) {
                 </p>
               )}
               <PaperThread doi={canonicalDoi} initialComments={paperComments} introduction={pubpeerUrl && (
-                <p>Also on <a href={pubpeerUrl} rel="noreferrer" target="_blank">{pubpeerLabel}</a>. Add its URL as a source to cite an outside comment.</p>
+                <p><a href={pubpeerUrl} rel="noreferrer" target="_blank">{pubpeerLabel}</a>. To cite an outside comment, add its link as a source.</p>
               )}/>
             </>
           )}

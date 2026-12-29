@@ -159,3 +159,16 @@ button.play {border:none; padding:0; background:none; box-shadow:none}
 .sort button:not([aria-pressed]) {margin-left:auto; color:var(--accent)}
 .sort button:hover {text-decoration:underline; text-underline-offset:4px}
 @media (max-width:480px) {.sort {gap:0 12px} .sort button:not([aria-pressed]) {margin-left:0}}
+.coverage {
+  display:flex;
+  align-items:center;
+  gap:4px 14px;
+  flex-wrap:wrap;
+  padding-block:10px;
+  font-size:15px;
+  line-height:1.55;
+  font-variant-numeric:tabular-nums;
+  border-bottom:1px solid var(--line);
+}
+.coverage span:first-child {font-weight:600}
+.coverage button {min-height:44px}
