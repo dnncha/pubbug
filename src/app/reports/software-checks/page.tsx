@@ -54,27 +54,27 @@ export default function Report() {
           <tbody>
             <tr>
               <th scope="row"><a href="#simpson">scikit-bio</a></th>
-              <td><code>0.7.4</code></td>
-              <td><span className={s.goodVal}>0.1111</span></td>
-              <td><span className={s.badVal}>0.9477</span></td>
+              <td><span className={s.mobileHeader} aria-hidden="true">Version</span><code>0.7.4</code></td>
+              <td><span className={s.mobileHeader} aria-hidden="true">Expected</span><span className={s.goodVal}>0.1111</span></td>
+              <td><span className={s.mobileHeader} aria-hidden="true">Returned</span><span className={s.badVal}>0.9477</span></td>
             </tr>
             <tr>
               <th scope="row"><a href="#page">scikit-posthocs</a></th>
-              <td><code>0.20.0</code></td>
-              <td><span className={s.goodVal}>p = 0.00000649</span></td>
-              <td><span className={s.badVal}>p = 0.999998</span></td>
+              <td><span className={s.mobileHeader} aria-hidden="true">Version</span><code>0.20.0</code></td>
+              <td><span className={s.mobileHeader} aria-hidden="true">Expected</span><span className={s.goodVal}>p = 0.00000649</span></td>
+              <td><span className={s.mobileHeader} aria-hidden="true">Returned</span><span className={s.badVal}>p = 0.999998</span></td>
             </tr>
             <tr>
               <th scope="row"><a href="#auc">scikit-survival</a></th>
-              <td><code>0.28.0</code></td>
-              <td><span className={s.goodVal}>AUC 1</span></td>
-              <td><span className={s.badVal}>AUC 0</span></td>
+              <td><span className={s.mobileHeader} aria-hidden="true">Version</span><code>0.28.0</code></td>
+              <td><span className={s.mobileHeader} aria-hidden="true">Expected</span><span className={s.goodVal}>AUC 1</span></td>
+              <td><span className={s.mobileHeader} aria-hidden="true">Returned</span><span className={s.badVal}>AUC 0</span></td>
             </tr>
             <tr>
               <th scope="row"><a href="#cox">lifelines</a></th>
-              <td><code>0.30.3</code></td>
-              <td><span className={s.goodVal}>2 days</span></td>
-              <td><span className={s.badVal}>4 days</span></td>
+              <td><span className={s.mobileHeader} aria-hidden="true">Version</span><code>0.30.3</code></td>
+              <td><span className={s.mobileHeader} aria-hidden="true">Expected</span><span className={s.goodVal}>2 days</span></td>
+              <td><span className={s.mobileHeader} aria-hidden="true">Returned</span><span className={s.badVal}>4 days</span></td>
             </tr>
           </tbody>
         </table>

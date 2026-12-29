@@ -45,7 +45,7 @@ export function FlaggedPapers({ papers, initialQuery, initialTopic, initialPrior
       <div className={s.searchShell}>
         <div className={s.searchBar}>
           <Search size={19} aria-hidden="true" />
-          <input type="search" aria-label="Search flagged papers" placeholder="Search by title, journal, DOI, PMID, or PMCID"
+          <input type="search" aria-label="Search flagged papers" placeholder="Title, journal or paper ID"
             value={query} onChange={e => filter(e.target.value, topic)} />
         </div>
         <div className={s.controls}>

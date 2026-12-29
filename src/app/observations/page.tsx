@@ -60,6 +60,7 @@ export default async function Observations({
   const params = await searchParams;
   const papers = observationCatalog().papers;
   const { observations } = getObservedBundle(papers);
+  const replays = observations.filter((item) => item.kind === "blacklight-replay").length;
   const noteTotal = papers.reduce((sum, p) => sum + p.notes.length, 0);
 
   const initialType: "all" | FindingTypeId = isFindingTypeId(params.type)
@@ -115,7 +116,7 @@ export default async function Observations({
         </div>
         <h1>Image, table and workbook observations</h1>
         <p className="page-lead" style={{ maxWidth: "66ch", lineHeight: 1.55 }}>
-          {noteTotal} observations across {papers.length} papers, plus three random-number replays. Open the <a href="/image-audits">image audits</a> for side-by-side comparisons, or browse <a href="/cases">full findings</a>. Filter by type or search by DOI, seed, formula, or method.
+          Each record groups one paper’s observations or shows a random-number replay. Browse {noteTotal} observations from {papers.length} papers and {replays} {replays === 1 ? "replay" : "replays"}. <a href="/image-audits">Compare images</a> or <a href="/cases">browse full findings</a>.
         </p>
         <ObservationsExplorer
           items={initialSlice}

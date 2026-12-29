@@ -180,7 +180,7 @@ export function ScanIndexExplorer({
             ref={inputRef}
             type="search"
             aria-label="Search scanned papers"
-            placeholder="Search by title, journal, DOI, PMID, or PMCID"
+            placeholder="Title, journal or paper ID"
             autoComplete="off"
             value={query}
             onChange={(e) => {

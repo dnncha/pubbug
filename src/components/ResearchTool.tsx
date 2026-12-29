@@ -20,12 +20,21 @@ function rowTone(line: string): "match" | "warn" | "neutral" {
 
 export function ResearchTool({ slug, example }: { slug: string; example: string }) {
   const [images, add] = useState<LabImageAsset[]>([]);
-  const [text, set] = useState("");
+  const [draft, setDraft] = useState("");
+  const [sample, setSample] = useState<string | null>(null);
+  const text = sample ?? draft;
+  const fieldLabel = slug === "machine-learning-data-leakage-checker" ? "Python code" :
+    slug === "statistical-consistency-checker" ? "Reported results" :
+    slug === "clinical-trial-registration-checker" ? "Registered and published text" : "Data to check";
   const [result, display] = useState<string[]>([]);
   const [ran, setRan] = useState(false);
   const [error, warn] = useState("");
   function edit(value: string) {
-    set(value);
+    if (sample === null) setDraft(value);
+    else setSample(value);
+    resetResult();
+  }
+  function resetResult() {
     display([]);
     setRan(false);
     warn("");
@@ -69,14 +78,14 @@ export function ResearchTool({ slug, example }: { slug: string; example: string 
             }}
           >
             <label className={s.researchLabel}>
-              Data to check
+              {sample === null ? fieldLabel : "Example · " + fieldLabel}
               <textarea
                 className={s.researchTextarea}
                 value={text}
                 onChange={e => edit(e.target.value)}
                 maxLength={200000}
                 rows={5}
-                placeholder="Paste your data here or load the example below"
+                placeholder={sample === null ? "Example\n" + example.split("\n").slice(0, 4).join("\n") : "Edit the example here"}
               />
             </label>
             <div className={s.actions}>
@@ -86,17 +95,21 @@ export function ResearchTool({ slug, example }: { slug: string; example: string 
               <button
                 className="run"
                 type="button"
-                disabled={!example || text === example}
-                onClick={() => edit(example)}
+                disabled={!example}
+                onClick={() => {
+                  setSample(sample === null ? example : null);
+                  resetResult();
+                }}
               >
-                Load example
+                {sample === null ? "Load example" : draft ? "Restore my input" : "Use my own data"}
               </button>
               {text && (
                 <button className="run" type="button" onClick={() => edit("")}>
-                  Clear
+                  {sample === null ? "Clear" : "Clear example"}
                 </button>
               )}
             </div>
+            {sample !== null && draft && <p role="status" className={s.notice}>This is an example. Your input is still in this tab.</p>}
           </form>
         )}
         {error && <p role="alert" className={s.notice}>{error}</p>}

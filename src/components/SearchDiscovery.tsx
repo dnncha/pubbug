@@ -5,13 +5,13 @@ import { paperLink } from "@/lib/community-meta";
 import s from "./SearchDiscovery.module.css";
 
 type View = "Papers" | "Evidence" | "Related" | "Citations";
-export function useDiscovery(query:string, empty:boolean, preview:(q:string,empty:boolean)=>Discovery|undefined) {
+export function useDiscovery(query:string, empty:boolean, preview:(q:string,empty:boolean)=>Discovery|undefined, published:boolean) {
   const local = useMemo(()=>preview(query,empty),[query,empty,preview]);
   const delay=local ? 110 : 65;
   const [response,save]=useState<{query:string;data:Discovery|null}>();
   const [choice,choose]=useState<{query:string;view:View}>();
   useEffect(()=>{
-    if (!query) return;
+    if (!query || !published) return;
     const controller=new AbortController();
     const timer=setTimeout(()=>{
       void (async ()=>{
@@ -26,8 +26,8 @@ export function useDiscovery(query:string, empty:boolean, preview:(q:string,empt
       })();
     },delay);
     return ()=>{clearTimeout(timer);controller.abort();};
-  },[query,delay]);
-  const remote=query && query===response?.query ? response.data : undefined;
+  },[query,delay,published]);
+  const remote=published && query && query===response?.query ? response.data : undefined;
   const data=local && !remote ? local : remote;
   const preferred=choice?.query===query ? choice.view : undefined;
   const available=preferred==="Papers" || (preferred==="Evidence" && data?.evidence.length) ||

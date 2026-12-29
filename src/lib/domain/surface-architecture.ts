@@ -68,8 +68,8 @@ export const PRIVACY_BOUNDARIES: Record<PrivacyBoundary, PrivacyBoundaryMeta> = 
   },
   "server-analyzed": {
     id: "server-analyzed",
-    label: "Sent to PubBug",
-    shortLabel: "Sent to PubBug",
+    label: "Checks run on PubBug",
+    shortLabel: "Checks run on PubBug",
     detail: "Sends text to PubBug for checks. Published material only.",
     tone: "warn",
   },

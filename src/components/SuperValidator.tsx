@@ -306,7 +306,9 @@ export function SuperValidator({
   const [id, edit] = useState(initialQuery);
   const [githubUrl, setGithubUrl] = useState("");
   const [extraText, setExtraText] = useState("");
-  const [text, paste] = useState("");
+  const [passage, paste] = useState("");
+  const [samplePassage, showSamplePassage] = useState<string | null>(null);
+  const text = samplePassage ?? passage;
   const [error, warn] = useState("");
   const [decision, setDecision] = useState("");
   const [busy, wait] = useState(false);
@@ -322,6 +324,7 @@ export function SuperValidator({
   const [collabReport, setCollabReport] = useState<CollaboratorReport | null>(null);
 
   const [draftText, setDraftText] = useState("");
+  const [sampleDraft, showSampleDraft] = useState<string | null>(null);
   const [draftResult, setDraftResult] = useState<DraftBundleResult | null>(null);
   const [draftSnapshot, setDraftSnapshot] = useState<DraftSnapshot | null>(null);
   const [snapshotError, setSnapshotError] = useState("");
@@ -531,7 +534,7 @@ export function SuperValidator({
       const calculations = reviewCalculations(body);
       showQuick(calculations.numbers);
       const report = await buildLocalTextAudit(
-        "Your passage",
+        sampleOverride || samplePassage !== null ? "Example passage" : "Your passage",
         body,
         "Checked in your browser",
         calculations,
@@ -900,7 +903,7 @@ export function SuperValidator({
                       {agent === "local" && id.trim() && <details className="sv-extra-attach">
                         <summary>{extraText.trim() || githubUrl.trim() ? "Extra material attached" : "Add a published table or GitHub repo"}</summary>
                         <div className="sv-extra-fields">
-                          <p className={styles.hint}>Sent to PubBug with this check. For unpublished work, <a href="/notebook">check a private draft</a>.</p>
+                          <p className={styles.hint}>Running this check sends the text to PubBug. For unpublished work, <a href="/notebook">check a private draft</a>.</p>
                           <label htmlFor="paper-repo">Public GitHub repository</label>
                           <input
                             id="paper-repo"
@@ -974,7 +977,9 @@ export function SuperValidator({
                         <textarea
                           rows={4}
                           value={text}
-                          disabled={!ready}
+                          spellCheck={false}
+                          autoComplete="off"
+                          disabled={controlsDisabled}
                           placeholder="For example, 3 of 8 participants (75%) responded."
                           onKeyDown={(e) => {
                             if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && text.trim()) {
@@ -985,28 +990,43 @@ export function SuperValidator({
                           }}
                           onChange={(e) => {
                             clearResults();
-                            paste(e.target.value);
+                            if (samplePassage !== null && passage) showSamplePassage(e.target.value);
+                            else {
+                              showSamplePassage(null);
+                              paste(e.target.value);
+                            }
                           }}
                         />
                       </label>
+                      {samplePassage !== null && passage && (
+                        <p role="status">You’re editing an example. Your text is still in this tab.</p>
+                      )}
                       <div className={styles.cardActions}>
-                        <button type="button" disabled={!ready || !text.trim()}
+                        {samplePassage !== null && passage && (
+                          <button type="button" disabled={controlsDisabled} onClick={() => {
+                            clearResults();
+                            showSamplePassage(null);
+                          }}>Restore my text</button>
+                        )}
+                        <button type="button" disabled={controlsDisabled || !text.trim()}
                           onClick={() => { if (agent === "local") void runPastedTextSuperValidate(); else transferToStudio("passage", text); }}>
                           {agent === "local" ? "Check text" : "Load text"}
                         </button>
                         <button
                           type="button"
                           className="run"
-                          disabled={!ready}
+                          disabled={controlsDisabled}
                           onClick={() => {
-                            paste(EXAMPLE_RESULT);
+                            clearResults();
+                            showSamplePassage(EXAMPLE_RESULT);
                             void runPastedTextSuperValidate(EXAMPLE_RESULT);
                           }}
                         >
                           Try a mismatch
                         </button>
-                        {local && <button type="button" className="run" disabled={!ready} onClick={() => {
-                          paste(PASSING_RESULT);
+                        {local && <button type="button" className="run" disabled={controlsDisabled} onClick={() => {
+                          clearResults();
+                          showSamplePassage(PASSING_RESULT);
                           void runPastedTextSuperValidate(PASSING_RESULT);
                         }}>
                           Try a passing example
@@ -1021,7 +1041,7 @@ export function SuperValidator({
                     {mode === "Paper ID" ? (
                       <>
                         <Info size={14} aria-hidden="true" />
-                        <span>{local ? "Sent to PubBug for automated checks · Looks up public indexes" : "Opens in Studio before running your assistant"}</span>
+                        <span>{local ? "PubBug will check this ID against public indexes." : "Opens in Studio before running your assistant"}</span>
                       </>
                     ) : (
                       <>
@@ -1114,6 +1134,7 @@ export function SuperValidator({
                 <div className={styles.commandBody}>
                   <div className="sv-mode-body">
                     <div
+                      hidden={sampleDraft !== null}
                       onDragEnter={(e) => {
                         e.preventDefault();
                         if (!busy) setDraftDragging(true);
@@ -1163,10 +1184,11 @@ export function SuperValidator({
                         spellCheck={false}
                         autoComplete="off"
                         disabled={controlsDisabled}
-                        value={draftText}
+                        value={sampleDraft ?? draftText}
+                        readOnly={sampleDraft !== null}
                         placeholder="Paste manuscript sections, tables, or stats…"
                         onKeyDown={(e) => {
-                          if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && !busy && draftText.trim()) {
+                          if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && !busy && sampleDraft === null && draftText.trim()) {
                             e.preventDefault();
                             void runPrivateDraftFiles([]);
                           }
@@ -1174,7 +1196,14 @@ export function SuperValidator({
                         onChange={(e) => { clearResults(); setDraftText(e.target.value); }}
                       />
                     </label>
+                    {sampleDraft !== null && <p role="status">Sample draft · Read only{draftText ? ". Your draft is still in this tab." : ""}</p>}
                     <div className={styles.cardActions}>
+                      {sampleDraft !== null ? (
+                        <button type="button" disabled={controlsDisabled} onClick={() => {
+                          clearResults();
+                          showSampleDraft(null);
+                        }}>{draftText ? "Restore my draft" : "Use my own draft"}</button>
+                      ) : <>
                       <button
                         type="button"
                         disabled={controlsDisabled || !draftText.trim()}
@@ -1188,7 +1217,7 @@ export function SuperValidator({
                         disabled={controlsDisabled}
                         onClick={() => {
                           clearResults();
-                          setDraftText(DEMO_PASSAGE);
+                          showSampleDraft(DEMO_PASSAGE);
                           wait(true);
                           void (async () => {
                             try {
@@ -1216,6 +1245,7 @@ export function SuperValidator({
                       >
                         Try sample draft
                       </button>
+                      </>}
                       <a className="run" href="/lab">
                         Inspect figures &amp; blots in Lab
                       </a>
@@ -1334,7 +1364,7 @@ export function SuperValidator({
                         <b>{excerpt}</b>
                         <Replay proof={proof} defaultOpen />
                         <small>{assumption}</small>
-                        {mismatch && text !== EXAMPLE_RESULT && <StartReport {...{ excerpt, proof, assumption }} />}
+                        {mismatch && samplePassage === null && text !== EXAMPLE_RESULT && <StartReport {...{ excerpt, proof, assumption }} />}
                       </div>
                     ))}
                     {quickResults.length > 5 && <small>Showing the first five.</small>}

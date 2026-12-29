@@ -66,12 +66,6 @@
   flex-shrink: 0;
 }
 
-.privacySep {
-  font-weight: 500;
-  color: var(--ok);
-  opacity: 1;
-}
-
 .privacyToggle {
   display: inline-flex;
   align-items: center;

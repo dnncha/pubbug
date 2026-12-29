@@ -89,14 +89,16 @@ export function ObservationsExplorer({
     setLoadError(false);
     setLoading(true);
     fetchRef.current = (async () => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
       try {
-        const res = await fetch(lazySource);
+        const res = await fetch(lazySource, { signal: controller.signal });
         if (!res.ok) {
           setLoadError(true);
           return;
         }
         const data = (await res.json()) as { observations?: FindingObservation[] };
-        if (Array.isArray(data.observations)) {
+        if (Array.isArray(data.observations) && (typeof totalCount !== "number" || data.observations.length >= totalCount)) {
           setLoadedItems(data.observations);
           setLoadError(false);
         } else {
@@ -105,11 +107,12 @@ export function ObservationsExplorer({
       } catch {
         setLoadError(true);
       } finally {
+        clearTimeout(timer);
         setLoading(false);
         fetchRef.current = null;
       }
     })();
-  }, [lazySource, loadedItems]);
+  }, [lazySource, loadedItems, totalCount]);
 
   const didMountRef = useRef(false);
   useEffect(() => {
@@ -133,15 +136,10 @@ export function ObservationsExplorer({
     loadedItems === null &&
     findingType === initialFindingType &&
     query.trim() === initialQuery.trim();
-  const canFilterLocallyFromInitialSlice =
-    loadedItems === null &&
-    findingType === initialFindingType &&
-    !initialQuery.trim() &&
-    typeof filteredTotalCount === "number" &&
-    filteredTotalCount <= items.length;
-  const needsRemoteNow =
-    loadedItems === null &&
-    ((!matchesInitialView && !canFilterLocallyFromInitialSlice) || limit > items.length);
+  const incompleteFilter = loadedItems === null && !matchesInitialView;
+  const needsRemoteNow = incompleteFilter || (
+    loadedItems === null && limit > items.length && (filteredTotalCount ?? totalCount ?? 0) > items.length
+  );
 
   useEffect(() => {
     if (needsRemoteNow && !loadError) {
@@ -201,8 +199,8 @@ export function ObservationsExplorer({
               setLimit(PAGE_SIZE);
             }}
           >
-            <span>All observations</span>
-            <span className={styles.count}>{displayAllCount}</span>
+            <span>All records</span>
+            {!incompleteFilter && <span className={styles.count}>{displayAllCount}</span>}
           </button>
           {availableTypes.map((meta) => {
             const count =
@@ -223,7 +221,7 @@ export function ObservationsExplorer({
                 }}
               >
                 <span>{meta.label}</span>
-                <span className={styles.count}>{count}</span>
+                {!incompleteFilter && <span className={styles.count}>{count}</span>}
               </button>
             );
           })}
@@ -235,7 +233,7 @@ export function ObservationsExplorer({
             <input
               type="search"
               aria-label="Search observations"
-              placeholder="Title, journal, DOI, seed 42, RAND or odds ratio"
+              placeholder="Title, DOI, seed or formula"
               value={query}
               onChange={(e) => {
                 if (e.target.value.trim()) ensureLoaded();
@@ -254,11 +252,13 @@ export function ObservationsExplorer({
               </button>
             )}
           </div>
-          <div className={styles.metaRow} role="status">
+          <div className={styles.metaRow} role="status" aria-busy={needsRemoteNow && loading}>
             <span>
-              {needsRemoteNow && loading
-                ? "Loading observations…"
-                : `${Math.min(limit, displayVisibleTotal)} of ${displayVisibleTotal} ${
+              {needsRemoteNow && !loadError
+                ? "Loading records…"
+                : incompleteFilter
+                  ? "Search incomplete"
+                  : `${Math.min(limit, visible.length)} of ${displayVisibleTotal} ${
                     displayVisibleTotal === 1 ? "record" : "records"
                   }`}
             </span>
@@ -289,20 +289,16 @@ export function ObservationsExplorer({
         )}
       </div>
 
-      {loadError && (
+      {loadError && needsRemoteNow && (
         <div className={styles.empty} role="alert">
-          Could not load all observations.{" "}
+          Couldn’t load all records. Your search and filters are saved in this tab.{" "}
           <button type="button" className={styles.clearBtn} onClick={ensureLoaded}>
             Retry
           </button>
         </div>
       )}
 
-      {needsRemoteNow && loading ? (
-        <p className={styles.empty} role="status">
-          Loading observations…
-        </p>
-      ) : visible.length === 0 ? (
+      {incompleteFilter ? null : visible.length === 0 ? (
         <p className={styles.empty}>
           No observations match these filters.{" "}
           <button
@@ -348,7 +344,7 @@ export function ObservationsExplorer({
         ))
       )}
 
-      {displayVisibleTotal > limit && (
+      {!needsRemoteNow && displayVisibleTotal > limit && (
         <div className={styles.moreWrap}>
           <button
             type="button"
@@ -360,7 +356,7 @@ export function ObservationsExplorer({
               setLimit(limit + PAGE_SIZE);
             }}
           >
-            Show {Math.min(PAGE_SIZE, displayVisibleTotal - limit)} more observations
+            Show {Math.min(PAGE_SIZE, displayVisibleTotal - limit)} more records
           </button>
         </div>
       )}

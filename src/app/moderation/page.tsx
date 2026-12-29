@@ -38,7 +38,7 @@ export default async function Page() {
         <div>
           <div className="eyebrow-row">
             <SyncStatus
-              state={online ? "live" : "static-ledger"}
+              state={!online ? "offline" : status.enabled ? "live" : "static-ledger"}
               label={
                 !online
                   ? "Review queue status unavailable"

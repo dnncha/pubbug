@@ -93,6 +93,9 @@ export default async function Page({
           How reviewers assessed public submissions — what the evidence supports, what was challenged, and what still needs checking.
         </p>
         <ReviewStatus data={data} active="assessments" />
+        {assessments.length === 0 && (
+          <p>There are no public assessments to read yet. You can <a href="/checks">choose a question to review</a> or <a href="/contribute">report a calculation</a>.</p>
+        )}
         <AssessmentsExplorer
           items={pageItems}
           mode="full"

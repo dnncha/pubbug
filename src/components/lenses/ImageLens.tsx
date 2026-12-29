@@ -565,7 +565,7 @@ export function ImageLens({
         id: `img-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         name: f.name,
         url: URL.createObjectURL(f),
-        source: "Uploaded figure",
+        source: "Local figure",
       });
     }
     const firstAdded = added[0];
@@ -667,12 +667,12 @@ export function ImageLens({
           <div className="lens-empty-actions">
             <label className="file-btn">
               <ImageIcon size={15} aria-hidden="true" />
-              Upload figures
+              Open figures
               <input
                 type="file"
                 accept="image/*"
                 multiple
-                hidden
+                className="overlay-file-input"
                 onChange={(e) => {
                   handleUpload(e.target.files);
                   e.target.value = "";
@@ -684,7 +684,7 @@ export function ImageLens({
             </button>
           </div>
           <small>
-            Upload PNG or JPEG panels, or open <a href="/lab?lens=images">Forensic Lab</a> for full PDF pages.
+            Choose PNG or JPEG panels on this device. Open <a href="/lab?lens=images">Forensic Lab</a> for full PDF pages.
           </small>
         </section>
       ) : (
@@ -697,7 +697,7 @@ export function ImageLens({
                 type="file"
                 accept="image/*"
                 multiple
-                hidden
+                className="overlay-file-input"
                 onChange={(e) => {
                   handleUpload(e.target.files);
                   e.target.value = "";

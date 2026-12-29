@@ -580,7 +580,6 @@ export function ManuscriptChecker() {
           <div className={s.privacyPill}>
             <ShieldCheck size={14} aria-hidden="true" />
             <span>Nothing you check here is published.</span>
-            <span className={s.privacySep}>· Local in this tab</span>
           </div>
           <button
             type="button"

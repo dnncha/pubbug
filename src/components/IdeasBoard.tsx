@@ -312,7 +312,7 @@ export function IdeasBoard({
             onClick={() => setAgentPanelOpen((prev) => !prev)}
           >
             <Bot size={15} strokeWidth={2} aria-hidden="true" />
-            <span>Donate agent thinking</span>
+            <span>Review with AI</span>
           </button>
         </div>
       </div>
@@ -347,7 +347,7 @@ export function IdeasBoard({
         <section
           id="donate-agent-panel"
           className="card ideas-agent-panel"
-          aria-label="Donate agent thinking"
+          aria-label="Review with AI"
         >
           <div className="ideas-agent-head">
             <div>

@@ -238,7 +238,7 @@ export function ComputePool({ initialOverview, unavailable = false }: ComputePoo
             <span className="compute-kpi-label">Active Colab tabs</span>
             <strong className="compute-kpi-value">{summary ? summary.onlineNodes : "-"}</strong>
             <span className="compute-kpi-sub">
-              {summary ? `${summary.throughputMultiplier}x scan speed vs. 1 worker` : "Telemetry offline"}
+              {!summary ? "Telemetry offline" : summary.onlineNodes === 0 ? "No tabs scanning" : `Estimated capacity · ${summary.throughputMultiplier}× one worker`}
             </span>
           </div>
           <div className="compute-kpi">

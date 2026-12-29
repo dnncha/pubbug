@@ -82,8 +82,8 @@ export default async function Page({searchParams}: {
       </details>
     </div>
     {!index ? <p role="status">Discussions are unavailable. <a href={searchPath(options,page)}>Retry</a></p> : total === 0 && <div className={styles.empty}>
-      <h2>No matches here</h2>
-      <p>{all.length ? <a href={searchPath({...options,filter:"all"})}>See all matching posts</a> : "Try fewer words, or look up a paper to start the discussion."}</p>
+      <h2>{!index.length ? "No public posts yet" : query ? "No matching posts" : "No posts in this category"}</h2>
+      <p>{all.length ? <a href={searchPath({...options,filter:"all"})}>See all matching posts</a> : query && index.length ? "Try fewer words or look up the paper." : "Choose a paper and ask a question to start a discussion."}</p>
       <a href={"/?papers=1" + (query ? "&q=" + encodeURIComponent(query) : "")}>Find a paper →</a>
     </div>}
     {results.slice((page-1)*pageSize,page*pageSize).map(post=><article key={post.number}>

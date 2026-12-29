@@ -5,6 +5,37 @@
 	}
 	header_up X-Real-IP {remote_host}
 	header_up -X-Vercel-Forwarded-For
+	@missing_page {
+		status 404
+		header Content-Type text/html*
+	}
+	handle_response @missing_page {
+		@record {
+			method GET HEAD
+			path /cases/* /paper/*
+			header !RSC
+			header !Next-Router-State-Tree
+			header !Next-Router-Prefetch
+			header !Next-Action
+			file {
+				root /opt/pubbug-web/current/.next/server/app
+				try_files /_not-found.html
+			}
+		}
+		handle @record {
+			root * /opt/pubbug-web/current/.next/server/app
+			rewrite * /_not-found.html
+			header X-Robots-Tag noindex
+			header Cache-Control "private, no-store"
+			header X-Content-Type-Options nosniff
+			file_server {
+				status 404
+			}
+		}
+		handle {
+			copy_response
+		}
+	}
 }
 
 pubbug.org {

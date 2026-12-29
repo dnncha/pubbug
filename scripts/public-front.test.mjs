@@ -123,3 +123,17 @@ test("the public audit directory is shared only for the bare URL and current rel
   assert.match(await (await fetch(base+path)).text(),/two/);
   assert.equal(loads,2);
 });
+
+test("missing records serve the built recovery form without requiring JavaScript", () => {
+  const config = readFileSync("ops/pubbug-web.caddy", "utf8");
+  const snippet = config.split("\npubbug.org {")[0];
+  assert.match(snippet, /@missing_page \{\s+status 404\s+header Content-Type text\/html\*/);
+  assert.match(snippet, /@record \{\s+method GET HEAD\s+path \/cases\/\* \/paper\/\*/);
+  for (const header of ["RSC","Next-Router-State-Tree","Next-Router-Prefetch","Next-Action"]) {
+    assert.ok(snippet.includes("header !" + header));
+  }
+  assert.ok(snippet.includes("try_files /_not-found.html"));
+  assert.ok(snippet.includes("rewrite * /_not-found.html"));
+  assert.match(snippet,/file_server \{\s+status 404/);
+  assert.match(snippet,/handle \{\s+copy_response/);
+});

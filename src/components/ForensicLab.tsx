@@ -900,7 +900,7 @@ export function ForensicLab({
             <h1 className={styles.title}>Forensic Lab</h1>
             <span className={styles.statusPill}>
               <span className={styles.statusDot} aria-hidden="true" />
-              Files stay local · Repo &amp; ID lookups go online
+              Files stay local · Links and IDs go online
             </span>
           </div>
           <p className={styles.subtitle}>
@@ -962,7 +962,7 @@ export function ForensicLab({
             className={styles.searchInput}
             value={intakeInput}
             onChange={(e) => setIntakeInput(e.target.value)}
-            placeholder="Paste a DOI, arXiv ID, GitHub repo, or public Drive link…"
+            placeholder="Paper ID or link"
             aria-label="Paper identifier, GitHub repository, or Google Drive URL"
           />
           <button type="submit" className={styles.scanBtn} disabled={busy || !intakeInput.trim()}>

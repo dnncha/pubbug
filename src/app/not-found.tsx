@@ -1,5 +1,7 @@
 import { Compass, Search } from "lucide-react";
 
+export const metadata = { title: "Record not found" };
+
 export default function NotFound() {
   return (
     <div className="not-found-box">

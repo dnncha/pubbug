@@ -77,6 +77,7 @@ export function PaperDirectory({
   const [start, launch] = useState<Start>();
   const [audit,show] = useState(checkClaim);
   const [query, setQuery] = useState(initial);
+  const [submitted, setSubmitted] = useState(Boolean(initial.trim()));
   const [isReport, markClaim] = useState(() => looksLikeClaim(initial));
   const [blind,hideFindings] = useState(initiallyHidden);
   const [example, setExample] = useState(initialExample);
@@ -168,6 +169,8 @@ export function PaperDirectory({
 
   const id = searchIdentifier(query);
   const trimmedQuery = id && /^https?:\/\//i.test(query.trim()) ? query.trim().split(/[?#]/)[0] ?? id : query.trim();
+  const publicId = id && /^https?:\/\/\S+$/i.test(trimmedQuery) ? trimmedQuery : id;
+  const sharedQuery = isReport ? "" : publicId || (submitted ? trimmedQuery : "");
   const searching = browse || Boolean(trimmedQuery);
   const wasSearching = useRef(searching);
   useLayoutEffect(() => {
@@ -182,7 +185,7 @@ export function PaperDirectory({
     if (audit || start) return;
     const url = new URL(window.location.href);
     const fields = {
-      q: isReport ? "" : trimmedQuery,
+      q: sharedQuery,
       paperFilter: filter === "all" ? "" : filter,
       hide: blind ? "1" : "",
       papers: browse ? "1" : "",
@@ -193,7 +196,7 @@ export function PaperDirectory({
       else url.searchParams.delete(key);
     }
     if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
-  }, [trimmedQuery, isReport, browse, blind, filter, example, audit, start]);
+  }, [sharedQuery, browse, blind, filter, example, audit, start]);
 
   const activeRows = useMemo(() => loadedRows ?? (preview && query === initial && filter === initialFilter ? preview : findingRows(findings)), [loadedRows, preview, query, initial, filter, initialFilter, findings]);
   const directoryIndex = useMemo(()=>prepared ?? instantSearch(activeRows,matches),[prepared,activeRows,matches]);
@@ -225,9 +228,16 @@ export function PaperDirectory({
       count("searching");
       void ensureRows();
     }
+    setSubmitted(false);
     markClaim(claim);
     setQuery(value);
     setLimit(12);
+  }
+  function rememberSearch() {
+    if (sharedQuery || isReport || !trimmedQuery) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("q", trimmedQuery);
+    window.history.replaceState(window.history.state, "", url);
   }
   function clearSearch() {
     editQuery("");
@@ -272,7 +282,7 @@ export function PaperDirectory({
     requestAnimationFrame(()=>input.current?.focus());
   }
   const knownPaper = Boolean(direct && results.length);
-  const searchScans = !audit && !start && trimmedQuery.length >= 2 && !isReport && !blind && !knownPaper &&
+  const searchScans = !audit && !start && sharedQuery.length >= 2 && !blind && !knownPaper &&
     (filter === "all" || !!id) && !/^(?:pb-|bsn-)/i.test(trimmedQuery) && (!id || !!loadedRows);
   useEffect(() => {
     if (!searchScans) {
@@ -326,8 +336,9 @@ export function PaperDirectory({
   const citationRequest = !!id && /^(?:who (?:has )?cited|citations?|replications?|contrasts?|conflicts?)\b/i.test(trimmedQuery);
   const discoveryQuery = !blind && !isReport && !audit && !start && filter==="all" &&
     trimmedQuery.length>=3 && trimmedQuery.length<=180 ? (citationRequest ? trimmedQuery : id || trimmedQuery) : "";
-  const discovery = useDiscovery(discoveryQuery,!results.length, directoryIndex.preview);
-  const exploring = !!discoveryQuery && !id && !results.length && !scanOnly && discovery.data===undefined;
+  const canDiscover = Boolean(sharedQuery) && (!citationRequest || submitted);
+  const discovery = useDiscovery(discoveryQuery, !results.length, directoryIndex.preview, canDiscover);
+  const exploring = canDiscover && !!discoveryQuery && !id && !results.length && !scanOnly && discovery.data===undefined;
   const papersView = discovery.view==="Papers";
   const corrections = scanOnly ? activeScanHits?.corrections : ranked.corrections;
   const highlightTerms = !id && trimmedQuery && trimmedQuery.length <= 240
@@ -364,7 +375,7 @@ export function PaperDirectory({
     if (next < 0) input.current?.focus();
     else hits[next]?.focus();
   }
-  const action = isReport ? "Check claim" : blind ? "Show papers" : direct && !citationRequest ? "Open paper" : query.trim() ? "Show results" : "Search";
+  const action = isReport ? "Check claim" : blind ? "Show papers" : direct && !citationRequest ? "Open paper" : query.trim() && submitted ? "Show results" : "Search";
   return (
     <>
     {start && <AuthorReview start={start} close={() => launch(undefined)}/>}
@@ -385,6 +396,8 @@ export function PaperDirectory({
           event.preventDefault();
           if (isReport) {review(query);return;}
           const term = query.trim();
+          rememberSearch();
+          setSubmitted(true);
           const pending = !loadedRows && term && (!direct || blind) ? await ensureRows() : null;
           const current = pending ? (id ? pending : readyIndex.current?.search(term).rows ?? results) : results;
           if (term !== input.current?.value.trim()) return;
@@ -413,7 +426,7 @@ export function PaperDirectory({
           <button className={styles.searchAction} type="submit">{action}</button>
         </form>
         {!searching && !following && <>
-        <p id="search-privacy" className={styles.hint}>PubBug searches as you type. Keep drafts private with “{draft !== null ? "Resume review" : "Check a claim"}”.</p>
+        <p id="search-privacy" className={styles.hint}>PubBug looks up paper IDs as you type. Other words stay here until you search or open a match.</p>
         <div className={styles.tools}>
           <button type="button" onMouseEnter={() => { void ensureRows(); }} onFocus={() => { void ensureRows(); }} onClick={()=>review(draft || "")}>{draft !== null ? "Resume review" : "Check a claim"}</button>
           <button type="button" onMouseEnter={() => { void ensureRows(); }} onFocus={() => { void ensureRows(); }} onClick={() => browseResults()}>All papers</button>
@@ -480,20 +493,22 @@ export function PaperDirectory({
         )}
         {coverage}
         <Investigation items={findings} live={live}/>
-      </> : <section id="papers" tabIndex={-1} aria-label="Paper records">
+      </> : <section id="papers" tabIndex={-1} aria-label="Paper records" onClickCapture={event => {
+        if (event.target instanceof Element && event.target.closest("a[data-paper-hit]")) rememberSearch();
+      }}>
         {isReport ? <div className={styles.empty}>
           <p>You can check this passage in your browser without sending it to the paper search.</p>
           <p>Looking for a paper? Clear the field and enter its title or DOI.</p>
           {trimmedQuery.length <= 300 && !/^https?:/.test(trimmedQuery) && <details>
             <summary>Search for this text as a title</summary>
             <p>This puts the text in the web address and sends it to PubBug.</p>
-            <button type="button" onClick={() => markClaim(false)}>Search published titles</button>
+            <button type="button" onClick={() => { markClaim(false); setSubmitted(true); }}>Search published titles</button>
           </details>}
         </div> : <>
         <SearchDiscovery key={discoveryQuery} {...discovery} navigate={navigateHits}/>
         {papersView && <>
         <div className={styles.bar}>
-          <h2 aria-live="polite">{rowsLoading && !results.length ? "Searching papers…" : rowsError && !results.length ? "Could not load papers" : scanOnly ? "Scanned papers" : !results.length ? waiting ? "Searching scans…" : exploring ? "Searching findings…" : id ? blind ? "No independent check yet" : "No case or discussion yet" : "No matching papers" : results.length + (results.length === 1 ? " paper" : " papers")}</h2>
+          <h2 aria-live="polite">{rowsLoading && !results.length ? "Searching papers…" : rowsError && !results.length ? "Could not load papers" : scanOnly ? "Scanned papers" : !results.length ? waiting ? "Searching scans…" : exploring ? "Searching findings…" : id ? blind ? "No independent check yet" : "No case or discussion yet" : trimmedQuery && !submitted ? "No local matches" : "No matching papers" : results.length + (results.length === 1 ? " paper" : " papers")}</h2>
           <label className={styles.blind}>
             <input type="checkbox" checked={blind} onChange={event=>hideFindings(event.target.checked)}/>
             Hide findings while I check
@@ -596,7 +611,7 @@ export function PaperDirectory({
             : id ? <p>No record for <strong>{id}</strong> yet. <a href={paperLink(id)}>Look up this paper</a> for notices or to start a check.</p>
             : filter !== "all" ? <p>Try another filter or <button type="button" onClick={()=>setFilter("all")}>search all papers</button>.</p>
             : <>
-              <p>Try a surname, fewer words, a DOI or a PubMed ID.</p>
+              <p>{trimmedQuery && !submitted && !blind ? "Press Search to include scanned papers and related studies." : "Try a surname, fewer words, a DOI or a PubMed ID."}</p>
               {query.trim() && <button type="button" className="run" onClick={()=>review(query)}>Check as a claim</button>}
 
             </>}
