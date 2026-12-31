@@ -35,7 +35,7 @@ async function auditGuideInteractive(browser) {
   await page.getByText(/Bioinspired self-flowing wood/).first().waitFor();
   await page.getByRole("tab", { name: /Random seed vs\. shifted control/ }).click();
   await page.locator("#proof-panel-seeds").getByText(/59,733 \/ 59,744/).waitFor();
-  assert.equal(await page.locator("#recheck-ledger article:visible").count(), 8);
+  assert.equal(await page.locator("#recheck-ledger article:visible").count(), 6);
   await page.getByRole("button", { name: /Show all 25 rechecks/ }).click();
   assert.equal(await page.locator("#recheck-ledger article:visible").count(), 25);
   await page.getByRole("button", { name: /Table or math gap/ }).click();
