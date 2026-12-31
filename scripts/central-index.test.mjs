@@ -185,6 +185,38 @@ test("batchLookupCentralIndex normalizes identifiers, joins ledger cases, dedupl
   assert.match(missingRow.note, /not a clean bill of health/i);
   assert.ok(res.counts.notIndexed >= 1);
   assert.ok(res.counts.withPubbugCases >= 1);
+
+  const aliasRes = batchLookupCentralIndex({
+    identifiers: ["PMID:19654386", "10.2147/OTT.S262661"],
+  });
+  const aliasByNorm = new Map(
+    aliasRes.results.map((r) => [r.normalizedId.toLowerCase(), r]),
+  );
+  const pmidAlias = aliasByNorm.get("pmid:19654386");
+  assert.ok(pmidAlias);
+  assert.equal(pmidAlias.indexed, true);
+  assert.equal(pmidAlias.doi, "10.1001/jama.2009.1109");
+  assert.ok(pmidAlias.sourceCount >= 1);
+
+  const companionRow = aliasByNorm.get("10.2147/ott.s262661");
+  assert.ok(companionRow);
+  assert.equal(companionRow.doi?.toLowerCase(), "10.2147/ott.s262661");
+  assert.ok(companionRow.pubbugCases.some((c) => c.caseId === "BSN-P-0D7628ED"));
+  assert.ok(companionRow.paperUrl?.toLowerCase().includes("s262661"));
+
+  const aliasFeed = validateAuditFeed({
+    source: "Alias Feed Auditor",
+    items: [
+      {
+        pmid: "19654386",
+        url: "https://example.org/alias/1",
+        topic: "numbers",
+      },
+    ],
+  });
+  assert.equal(aliasFeed.valid, true);
+  assert.equal(aliasFeed.summary.overlappingPapersInIndex, 1);
+  assert.equal(aliasFeed.summary.newPapersNotInIndex, 0);
 });
 
 test("getCentralIndexSummary totals, pairwise overlaps, sources, topics, and years are internally consistent", () => {

@@ -262,6 +262,26 @@ function buildCaseIndex(cases: UnifiedCase[]) {
   return byKey;
 }
 
+function resolveExternalAndMeta(
+  normalized: string,
+  metaMap: Map<string, SnapshotLookupEntry>,
+) {
+  const lower = normalized.toLowerCase();
+  const aliasKey = lower.replace(/^pmid-/, "pmid:").replace(/^pmcid-/, "");
+  const initialMeta = metaMap.get(lower) ?? metaMap.get(aliasKey) ?? null;
+  const ext =
+    externalReports(normalized) ??
+    (initialMeta?.doi ? externalReports(initialMeta.doi) : null) ??
+    (initialMeta?.pmid ? externalReports("PMID:" + initialMeta.pmid) : null) ??
+    (initialMeta?.pmcid ? externalReports(initialMeta.pmcid) : null);
+  const snapMeta =
+    (ext?.doi ? metaMap.get(ext.doi.toLowerCase()) : undefined) ??
+    (ext?.pmid ? metaMap.get("pmid:" + ext.pmid) : undefined) ??
+    (ext?.pmcid ? metaMap.get(ext.pmcid.toLowerCase()) : undefined) ??
+    initialMeta;
+  return { ext, snapMeta };
+}
+
 export function batchLookupCentralIndex(options: {
   identifiers: string[];
   excludeSource?: string | undefined;
@@ -297,18 +317,29 @@ export function batchLookupCentralIndex(options: {
     : new Map<string, UnifiedCase[]>();
   const metaMap = getSnapshotMetaMap();
 
+  const resolvedInputs = deduped.map((entry) => {
+    const { ext, snapMeta } = resolveExternalAndMeta(entry.normalized, metaMap);
+    return { entry, ext, snapMeta };
+  });
+
   const scanMap = includeScans
     ? batchLookupPaperScans(
-        deduped.map((entry) => {
-          const ext = externalReports(entry.normalized);
+        resolvedInputs.map(({ entry, ext, snapMeta }) => {
           const pmidMatch = /^pmid:(\d{5,9})$/i.exec(entry.normalized);
           const pmcidMatch = /^(PMC\d{4,9})$/i.exec(entry.normalized);
           return {
             key: entry.key,
             raw: entry.query,
-            doi: ext?.doi || (entry.normalized.startsWith("10.") ? entry.normalized : null),
-            pmid: ext?.pmid || pmidMatch?.[1] || null,
-            pmcid: ext?.pmcid || pmcidMatch?.[1]?.toUpperCase() || null,
+            doi:
+              ext?.doi ||
+              snapMeta?.doi ||
+              (entry.normalized.startsWith("10.") ? entry.normalized : null),
+            pmid: ext?.pmid || snapMeta?.pmid || pmidMatch?.[1] || null,
+            pmcid:
+              ext?.pmcid ||
+              snapMeta?.pmcid ||
+              pmcidMatch?.[1]?.toUpperCase() ||
+              null,
           };
         }),
       )
@@ -322,156 +353,194 @@ export function batchLookupCentralIndex(options: {
   let scanPassedOnly = 0;
   let notIndexed = 0;
 
-  const results: CentralIndexLookupItem[] = deduped.map((entry) => {
-    const ext = externalReports(entry.normalized);
-    const metaKey =
-      ext?.doi?.toLowerCase() ||
-      (ext?.pmid ? "pmid:" + ext.pmid : "") ||
-      ext?.pmcid?.toLowerCase() ||
-      entry.key;
-    const snapMeta = metaMap.get(metaKey) ?? metaMap.get(entry.key) ?? null;
-
-    const lookupKeys = new Set<string>([entry.key]);
-    if (ext?.doi) lookupKeys.add(normalizeIdentifier(ext.doi).toLowerCase());
-    if (ext?.pmid) lookupKeys.add("pmid:" + ext.pmid);
-    if (ext?.pmcid) lookupKeys.add(ext.pmcid.toLowerCase());
-
-    const matchedCasesMap = new Map<string, UnifiedCase>();
-    for (const k of lookupKeys) {
-      const hits = casesByKey.get(k);
-      if (!hits) continue;
-      for (const hit of hits) {
-        if (!matchedCasesMap.has(hit.slug)) matchedCasesMap.set(hit.slug, hit);
+  const results: CentralIndexLookupItem[] = resolvedInputs.map(
+    ({ entry, ext, snapMeta }) => {
+      const lookupKeys = new Set<string>([entry.key]);
+      if (ext?.doi) lookupKeys.add(normalizeIdentifier(ext.doi).toLowerCase());
+      if (ext?.pmid) lookupKeys.add("pmid:" + ext.pmid);
+      if (ext?.pmcid) lookupKeys.add(ext.pmcid.toLowerCase());
+      if (snapMeta?.doi) {
+        lookupKeys.add(normalizeIdentifier(snapMeta.doi).toLowerCase());
       }
-    }
-    const matchedCases: CentralIndexLookupCase[] = [...matchedCasesMap.values()].map(
-      (c) => ({
-        caseId: c.caseId,
-        slug: c.slug,
-        status: c.status,
-        epistemicClass: c.epistemicClass,
-        title: c.title,
-        url: c.canonicalUrl,
-        packetUrl: `https://pubbug.org/api/v1/cases/${encodeURIComponent(c.caseId)}/packet`,
-      }),
-    );
+      if (snapMeta?.pmid) lookupKeys.add("pmid:" + snapMeta.pmid);
+      if (snapMeta?.pmcid) lookupKeys.add(snapMeta.pmcid.toLowerCase());
 
-    const scanRecord = scanMap.get(entry.key) ?? null;
-    const links: CentralIndexLink[] = (ext?.links ?? []).map((link) => ({
-      source: link.source,
-      detail: link.detail,
-      topic: topicOfDetail(link.detail),
-      url: link.url,
-    }));
-    const sources = [...new Set(links.map((l) => l.source))].toSorted();
-    const otherSources = excludeSource
-      ? sources.filter((s) => s !== excludeSource)
-      : sources;
-    const alreadyCoveredByExcludedSource = Boolean(
-      excludeSource && sources.includes(excludeSource),
-    );
-    const topics = [...new Set(links.map((l) => l.topic))].toSorted();
-    const pubbugRecheck = ext?.recheck
-      ? { title: ext.recheck.title, url: ext.recheck.url }
-      : null;
+      const matchedCasesMap = new Map<string, UnifiedCase>();
+      for (const k of lookupKeys) {
+        const hits = casesByKey.get(k);
+        if (!hits) continue;
+        for (const hit of hits) {
+          if (!matchedCasesMap.has(hit.slug)) matchedCasesMap.set(hit.slug, hit);
+        }
+      }
+      const matchedCaseValues = [...matchedCasesMap.values()];
+      const matchedCases: CentralIndexLookupCase[] = matchedCaseValues.map(
+        (c) => ({
+          caseId: c.caseId,
+          slug: c.slug,
+          status: c.status,
+          epistemicClass: c.epistemicClass,
+          title: c.title,
+          url: c.canonicalUrl,
+          packetUrl: `https://pubbug.org/api/v1/cases/${encodeURIComponent(c.caseId)}/packet`,
+        }),
+      );
 
-    const resolvedDoi =
-      ext?.doi ||
-      matchedCasesMap.values().next().value?.doi ||
-      scanRecord?.doi ||
-      (entry.normalized.startsWith("10.") ? entry.normalized : null);
-    const resolvedPmid = ext?.pmid || snapMeta?.pmid || scanRecord?.pmid || null;
-    const resolvedPmcid = ext?.pmcid || snapMeta?.pmcid || scanRecord?.pmcid || null;
-    const resolvedTitle =
-      ext?.title ||
-      snapMeta?.title ||
-      matchedCasesMap.values().next().value?.paperTitle ||
-      scanRecord?.title ||
-      null;
-    const resolvedJournal =
-      snapMeta?.journal ||
-      matchedCasesMap.values().next().value?.journal ||
-      scanRecord?.journal ||
-      null;
-    const resolvedYear =
-      (snapMeta?.year && snapMeta.year > 0 ? snapMeta.year : null) ||
-      matchedCasesMap.values().next().value?.year ||
-      (scanRecord?.year && scanRecord.year > 0 ? scanRecord.year : null) ||
-      null;
+      const matchedWork = matchedCaseValues
+        .flatMap((c) => c.works)
+        .find(
+          (w) =>
+            (w.doi && lookupKeys.has(normalizeIdentifier(w.doi).toLowerCase())) ||
+            (w.pmid && lookupKeys.has("pmid:" + w.pmid)) ||
+            (w.pmcid && lookupKeys.has(w.pmcid.toLowerCase())),
+        );
+      const primaryMatchedCase = matchedCaseValues.find(
+        (c) =>
+          (c.doi && lookupKeys.has(normalizeIdentifier(c.doi).toLowerCase())) ||
+          (c.pmid && lookupKeys.has("pmid:" + c.pmid)) ||
+          (c.pmcid && lookupKeys.has(c.pmcid.toLowerCase())),
+      );
 
-    const indexed = Boolean(ext);
-    let statusSummary: CentralIndexStatusSummary;
-    if (matchedCases.length > 0) {
-      statusSummary = "pubbug_case";
-    } else if (pubbugRecheck) {
-      statusSummary = "pubbug_rechecked";
-    } else if (sources.length >= 2) {
-      statusSummary = "external_consensus";
-    } else if (sources.length === 1) {
-      statusSummary = "external_single_lead";
-    } else if (scanRecord && scanRecord.passedSuitesCount > 0) {
-      statusSummary = "scan_passed";
-    } else {
-      statusSummary = "not_indexed";
-    }
+      const scanRecord = scanMap.get(entry.key) ?? null;
+      const links: CentralIndexLink[] = (ext?.links ?? []).map((link) => ({
+        source: link.source,
+        detail: link.detail,
+        topic: topicOfDetail(link.detail),
+        url: link.url,
+      }));
+      const sources = [...new Set(links.map((l) => l.source))].toSorted();
+      const otherSources = excludeSource
+        ? sources.filter((s) => s !== excludeSource)
+        : sources;
+      const alreadyCoveredByExcludedSource = Boolean(
+        excludeSource && sources.includes(excludeSource),
+      );
+      const topics = [...new Set(links.map((l) => l.topic))].toSorted();
+      const pubbugRecheck = ext?.recheck
+        ? { title: ext.recheck.title, url: ext.recheck.url }
+        : null;
 
-    if (indexed) indexedInCentralIndex += 1;
-    if (otherSources.length > 0) withOtherAuditors += 1;
-    if (sources.length >= 2) multiSourceConsensus += 1;
-    if (pubbugRecheck) pubbugRechecked += 1;
-    if (matchedCases.length > 0) withPubbugCases += 1;
-    if (statusSummary === "scan_passed") scanPassedOnly += 1;
-    if (statusSummary === "not_indexed") notIndexed += 1;
+      const resolvedDoi =
+        ext?.doi ||
+        snapMeta?.doi ||
+        (entry.normalized.startsWith("10.") ? entry.normalized : null) ||
+        matchedWork?.doi ||
+        primaryMatchedCase?.doi ||
+        scanRecord?.doi ||
+        null;
+      const resolvedPmid =
+        ext?.pmid ||
+        snapMeta?.pmid ||
+        matchedWork?.pmid ||
+        primaryMatchedCase?.pmid ||
+        scanRecord?.pmid ||
+        null;
+      const resolvedPmcid =
+        ext?.pmcid ||
+        snapMeta?.pmcid ||
+        matchedWork?.pmcid ||
+        primaryMatchedCase?.pmcid ||
+        scanRecord?.pmcid ||
+        null;
+      const resolvedTitle =
+        ext?.title ||
+        snapMeta?.title ||
+        matchedWork?.title ||
+        primaryMatchedCase?.paperTitle ||
+        scanRecord?.title ||
+        null;
+      const resolvedJournal =
+        snapMeta?.journal ||
+        matchedWork?.journal ||
+        primaryMatchedCase?.journal ||
+        scanRecord?.journal ||
+        null;
+      const resolvedYear =
+        (snapMeta?.year && snapMeta.year > 0 ? snapMeta.year : null) ||
+        (matchedWork?.year && matchedWork.year > 0 ? matchedWork.year : null) ||
+        (primaryMatchedCase?.year && primaryMatchedCase.year > 0
+          ? primaryMatchedCase.year
+          : null) ||
+        (scanRecord?.year && scanRecord.year > 0 ? scanRecord.year : null) ||
+        null;
 
-    const note =
-      matchedCases.length > 0
-        ? `${matchedCases.length} PubBug ledger case(s) and ${links.length} external lead(s). Inspect primary evidence before acting.`
-        : pubbugRecheck
-          ? `Independently rechecked by PubBug (${pubbugRecheck.title}) with ${links.length} external lead(s).`
-          : indexed
-            ? `${links.length} attributed external lead(s) across ${sources.length} source(s); not yet rechecked by PubBug.`
-            : scanRecord && scanRecord.passedSuitesCount > 0
-              ? `No external audit leads indexed; ${scanRecord.passedSuitesCount} PubBug automated scan suite(s) passed on tested artifacts.`
-              : "No central index entry or PubBug case found. Absence of a record is not a clean bill of health.";
+      const indexed = Boolean(ext);
+      let statusSummary: CentralIndexStatusSummary;
+      if (matchedCases.length > 0) {
+        statusSummary = "pubbug_case";
+      } else if (pubbugRecheck) {
+        statusSummary = "pubbug_rechecked";
+      } else if (sources.length >= 2) {
+        statusSummary = "external_consensus";
+      } else if (sources.length === 1) {
+        statusSummary = "external_single_lead";
+      } else if (scanRecord && scanRecord.passedSuitesCount > 0) {
+        statusSummary = "scan_passed";
+      } else {
+        statusSummary = "not_indexed";
+      }
 
-    const paperTarget = resolvedDoi || (resolvedPmid ? "PMID:" + resolvedPmid : null);
+      if (indexed) indexedInCentralIndex += 1;
+      if (otherSources.length > 0) withOtherAuditors += 1;
+      if (sources.length >= 2) multiSourceConsensus += 1;
+      if (pubbugRecheck) pubbugRechecked += 1;
+      if (matchedCases.length > 0) withPubbugCases += 1;
+      if (statusSummary === "scan_passed") scanPassedOnly += 1;
+      if (statusSummary === "not_indexed") notIndexed += 1;
 
-    return {
-      query: entry.query,
-      normalizedId: entry.normalized,
-      indexed,
-      statusSummary,
-      doi: resolvedDoi,
-      pmid: resolvedPmid,
-      pmcid: resolvedPmcid,
-      title: resolvedTitle,
-      journal: resolvedJournal,
-      year: resolvedYear,
-      paperUrl: paperTarget
-        ? "https://pubbug.org" + paperLink(paperTarget) + (indexed ? "#external-reports" : "")
-        : null,
-      externalReportCount: links.length,
-      sourceCount: sources.length,
-      sources,
-      otherSourceCount: otherSources.length,
-      otherSources,
-      alreadyCoveredByExcludedSource,
-      topics,
-      links,
-      pubbugRecheck,
-      pubbugCases: matchedCases,
-      automatedScans: scanRecord
-        ? {
-            passedSuitesCount: scanRecord.passedSuitesCount,
-            latestSuitesCount: scanRecord.latestSuitesCount,
-            outdatedSuitesCount: scanRecord.outdatedSuitesCount,
-            lastScannedAt: scanRecord.lastScannedAt ?? null,
-          }
-        : null,
-      screening: ext?.screening ?? null,
-      note,
-    };
-  });
+      const note =
+        matchedCases.length > 0
+          ? `${matchedCases.length} PubBug ledger case(s) and ${links.length} external lead(s). Inspect primary evidence before acting.`
+          : pubbugRecheck
+            ? `Independently rechecked by PubBug (${pubbugRecheck.title}) with ${links.length} external lead(s).`
+            : indexed
+              ? `${links.length} attributed external lead(s) across ${sources.length} source(s); not yet rechecked by PubBug.`
+              : scanRecord && scanRecord.passedSuitesCount > 0
+                ? `No external audit leads indexed; ${scanRecord.passedSuitesCount} PubBug automated scan suite(s) passed on tested artifacts.`
+                : "No central index entry or PubBug case found. Absence of a record is not a clean bill of health.";
+
+      const paperTarget =
+        resolvedDoi || (resolvedPmid ? "PMID:" + resolvedPmid : null);
+
+      return {
+        query: entry.query,
+        normalizedId: entry.normalized,
+        indexed,
+        statusSummary,
+        doi: resolvedDoi,
+        pmid: resolvedPmid,
+        pmcid: resolvedPmcid,
+        title: resolvedTitle,
+        journal: resolvedJournal,
+        year: resolvedYear,
+        paperUrl: paperTarget
+          ? "https://pubbug.org" +
+            paperLink(paperTarget) +
+            (indexed ? "#external-reports" : "")
+          : null,
+        externalReportCount: links.length,
+        sourceCount: sources.length,
+        sources,
+        otherSourceCount: otherSources.length,
+        otherSources,
+        alreadyCoveredByExcludedSource,
+        topics,
+        links,
+        pubbugRecheck,
+        pubbugCases: matchedCases,
+        automatedScans: scanRecord
+          ? {
+              passedSuitesCount: scanRecord.passedSuitesCount,
+              latestSuitesCount: scanRecord.latestSuitesCount,
+              outdatedSuitesCount: scanRecord.outdatedSuitesCount,
+              lastScannedAt: scanRecord.lastScannedAt ?? null,
+            }
+          : null,
+        screening: ext?.screening ?? null,
+        note,
+      };
+    },
+  );
 
   return {
     schema: CENTRAL_INDEX_SCHEMA,
@@ -1076,6 +1145,7 @@ export function validateAuditFeed(
   const truncated = totalRaw > MAX_FEED_ITEMS;
   const slice = parsed.items.slice(0, MAX_FEED_ITEMS);
   const casesByKey = buildCaseIndex(unifiedCases(options?.comm ?? null));
+  const metaMap = getSnapshotMetaMap();
 
   let validItems = 0;
   let invalidItems = 0;
@@ -1179,20 +1249,36 @@ export function validateAuditFeed(
     const topic = normalizeFeedTopic(rawTopic, rawDetail);
     topicCounts.set(topic, (topicCounts.get(topic) ?? 0) + 1);
 
+    const snapMeta =
+      (normDoi ? metaMap.get(normDoi) : undefined) ??
+      (rawPmid ? metaMap.get("pmid:" + rawPmid) : undefined) ??
+      (rawPmcid ? metaMap.get(rawPmcid.toLowerCase()) : undefined) ??
+      null;
     const ext =
       (normDoi ? externalReports(normDoi) : null) ??
       (rawPmid ? externalReports("PMID:" + rawPmid) : null) ??
-      (rawPmcid ? externalReports(rawPmcid) : null);
+      (rawPmcid ? externalReports(rawPmcid) : null) ??
+      (snapMeta?.doi ? externalReports(snapMeta.doi) : null) ??
+      (snapMeta?.pmid ? externalReports("PMID:" + snapMeta.pmid) : null) ??
+      (snapMeta?.pmcid ? externalReports(snapMeta.pmcid) : null);
 
     const existingSources = ext
       ? [...new Set(ext.links.map((l) => l.source))].toSorted()
       : [];
+    const resolvedCanonicalDoi =
+      ext?.doi?.toLowerCase() || snapMeta?.doi?.toLowerCase() || normDoi;
+    const resolvedCanonicalPmid = ext?.pmid || snapMeta?.pmid || rawPmid;
+    const resolvedCanonicalPmcid =
+      ext?.pmcid?.toLowerCase() ||
+      snapMeta?.pmcid?.toLowerCase() ||
+      rawPmcid.toLowerCase();
     const hasCase = Boolean(
-      (normDoi && casesByKey.has(normDoi)) ||
-        (rawPmid && casesByKey.has("pmid:" + rawPmid)) ||
-        (rawPmcid && casesByKey.has(rawPmcid.toLowerCase())),
+      (resolvedCanonicalDoi && casesByKey.has(resolvedCanonicalDoi)) ||
+        (resolvedCanonicalPmid &&
+          casesByKey.has("pmid:" + resolvedCanonicalPmid)) ||
+        (resolvedCanonicalPmcid && casesByKey.has(resolvedCanonicalPmcid)),
     );
-    const canonicalPaperKey = ext?.doi?.toLowerCase() || paperKey;
+    const canonicalPaperKey = resolvedCanonicalDoi || paperKey;
     if (!uniquePapers.has(canonicalPaperKey)) {
       uniquePapers.set(canonicalPaperKey, {
         alreadyInIndex: Boolean(ext),
