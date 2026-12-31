@@ -734,7 +734,7 @@ test("MCP central index tools, resource, paper_record parity, and non-blocking p
       },
       null,
     );
-    const extCheck = preflight.checks.find((c) => c.id === "external_audit_leads");
+    const extCheck = preflight.passed.find((c) => c.id === "external_audit_leads");
     assert.ok(extCheck);
     assert.equal(extCheck.outcome, "pass");
     assert.match(extCheck.detail, /Blacklight/);
