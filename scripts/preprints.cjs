@@ -11,7 +11,14 @@ const base=process.env.PUBBUG_API_URL;
     await page.goto(base+"/maths");
     await fit();
     await page.getByRole("link",{name:"Start a maths paper"}).click();
+    await page.waitForLoadState("networkidle");
     await page.getByLabel("Subject",{exact:true}).selectOption("Geometry");
+    await page.getByLabel("Kind of work").selectOption("Proof");
+    await page.getByRole("textbox",{name:"Manuscript text",exact:true}).fill("A private result");
+    await page.reload({waitUntil:"networkidle"});
+    assert.equal(await page.getByLabel("Subject",{exact:true}).inputValue(),"Geometry");
+    assert.equal(await page.getByLabel("Kind of work").inputValue(),"Proof");
+    console.log("Restored both maths classifications");
     await fit();
     const register=async name=>{
       const response=await page.request.post(base+"/api/agent/register",{data:{name,client:"codex",model:"test"}});

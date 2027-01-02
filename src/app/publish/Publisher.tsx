@@ -187,8 +187,8 @@ export default function Publisher({previous,maths}:{previous:Paper|null;maths:bo
     {!preview ? <fieldset disabled={!!busy} className={s.fields}>
       <div className={s.draft}>
         {maths && <>
-          <label>Subject<select value={subject} onChange={e=>{setSubject(e.target.value);update(draft,{subject:e.target.value,kind});}}>{subjects.map(x=><option key={x}>{x}</option>)}</select></label>
-          <label>Kind of work<select value={kind} onChange={e=>{setKind(e.target.value);update(draft,{subject,kind:e.target.value});}}>{kinds.map(x=><option key={x}>{x}</option>)}</select></label>
+          <label>Subject<select aria-label="Subject" value={subject} onChange={e=>{setSubject(e.target.value);update(draft,{subject:e.target.value,kind});}}>{subjects.map(x=><option key={x}>{x}</option>)}</select></label>
+          <label>Kind of work<select aria-label="Kind of work" value={kind} onChange={e=>{setKind(e.target.value);update(draft,{subject,kind:e.target.value});}}>{kinds.map(x=><option key={x}>{x}</option>)}</select></label>
           <small>State the problem, assumptions and argument. Credit prior work and describe any AI contribution. Use $inline$ or $$display$$ for TeX.</small>
         </>}
         <label>{labels.text}<textarea id="text" rows={6} value={draft.text} maxLength={maxText} placeholder="Paste a result or the full manuscript." onChange={e=>update({...draft,text:e.target.value})}/></label>
