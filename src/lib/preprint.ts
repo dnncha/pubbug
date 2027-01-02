@@ -24,6 +24,7 @@ export function inspectPreprint(abstract:string,text:string) {
 }
 
 export type Manuscript = {
+  maths?:import("./maths").Maths;
   title:string; authors:string; abstract:string; text:string; source:string; changes:string;
   replay?:string; validation?:string;
   original?: {passed:number; flags:number; skipped:number; engine:string};
