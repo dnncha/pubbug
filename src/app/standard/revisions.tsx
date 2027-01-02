@@ -17,8 +17,9 @@ async function assess(bytes: Uint8Array, revisit: string[]) {
     sha256: await fingerprint(bytes),
     change: record.change,
     claims: check(record).map((row: Finding) => {
-      const claim = claims.get(row.id)!
-      return { ...row, statement: claim.statement, sources: claim.sources, requires: claim.requires, revisit: revisit.includes(row.id) }
+      const claim = claims.get(row.id)
+      if (!claim) throw new Error("Missing claim " + row.id)
+      return Object.assign({}, row, { statement: claim.statement, sources: claim.sources, requires: claim.requires, revisit: revisit.includes(row.id) })
     }) as (Finding & Claim & { revisit: boolean })[],
   }
 }
